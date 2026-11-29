@@ -1,0 +1,54 @@
+# Charte graphique (kit Elementor, jetons, police)
+
+**Domaine** : general · **Creee** : 2026-11-29 · **Derniere intervention** : 2026-11-29
+
+> Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
+> intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
+> une entree. On ne cree jamais de seconde fiche.
+
+## Objectif metier
+
+Que tout le site parle la charte Esquisse Web (teal, orange en ponctuation, EB Garamond) sans que chaque page la porte : un titre, un texte ou un bouton pose dans Elementor sort directement aux couleurs et typographies de la marque, et un changement de couleur se fait a un seul endroit.
+
+## Decisions en vigueur
+
+- **Le kit Elementor fait autorite** sur couleurs et typographies. Il est pose par `bin/elementor-kit-charte.php`, rejouable, pour retrouver la meme charte en preprod et en prod.
+- **Couleurs systeme** : primary = teal profond `#066057`, secondary = vert sauge `#318067`, text = encre `#22231F`, accent = orange terre `#E1814C`. **Personnalisees**, avec des identifiants lisibles : `creme`, `fondsauge`, `blanc`, `saugepale`, `gris`, `filet`, `menthe`, `rouge` (`--e-global-color-<id>`).
+- **Typographies** : systeme Titres / Promesse (italique) / Texte (18 px, 17 px en mobile, 1.5) / Boutons (700, 17 px) ; personnalisees Titre hero, Titre de section (`clamp()` en unite `custom`), Titre de carte, Surtitre, Legende. Tailles relevees sur `Accueil v5`.
+- **Styles du theme dans le kit** : h1 → Titre hero, h2 → Titre de section, h3 → Titre de carte, titres en teal ; liens teal, vert sauge au survol ; boutons teal / creme, survol orange / encre (5,6:1), pilule 999 px, 12 × 22 px ; contenu 1240 px.
+- **« Couleurs et polices par defaut » d'Elementor desactivees** (`elementor_disable_color_schemes`, `elementor_disable_typography_schemes`, posees par le script) : sinon chaque widget reprend un global par defaut qui passe devant le style du kit.
+- **EB Garamond hebergee par le theme** (woff2 de la charte, latin, 400 / 400 italique / 700) et declaree a Elementor dans un groupe propre, `esw` : Elementor ne la demande jamais a Google.
+- Ecarte : chargement local des Google Fonts par Elementor — il ecrit l'URL absolue du domaine dans `uploads/elementor/google-fonts/`, qui casse a la mise en ligne.
+- Ecarte : design system « Organic » reference par la maquette — il n'y sert plus qu'aux classes `.btn` ; la charte qui fait foi est « Direction artistique ».
+
+## Fichiers et fonctions
+
+- `bin/elementor-kit-charte.php` — applique la charte au kit actif (`--user=<ID admin>` obligatoire) ; `esw_charte_fusion()` fusionne par `_id`.
+- `src/BrandFonts.php` — groupe de polices `esw`, declaration d'EB Garamond (`elementor/fonts/additional_fonts`), prechargement 400 et 700 (`wp_preload_resources`).
+- `assets/css/fonts.css` — `@font-face`, mis en file par `AssetsManager::enqueueGlobalStyles()` avant `variables.css`.
+- `assets/fonts/` — les trois woff2 et `OFL.txt` (licence obligatoire avec les fichiers).
+- `assets/css/variables.css` — reflet des globaux Elementor (sur `body`) et jetons propres au theme (sur `:root`).
+- `assets/css/global.css` — anneau de focus, selection, transitions des boutons, ancres.
+- `assets/images/logo-assets/` — logos, wordmarks et icones de la charte en SVG (verifies : ni script ni image embarquee).
+
+## Points de vigilance
+
+- **Reflet sur `body`, pas sur `:root`** : Elementor definit `--e-global-*` sur la classe du kit, posee sur `body`. Sur `:root`, le `var()` vaudrait toujours son repli.
+- **`update_settings()` fusionne par position** (`array_replace_recursive`) : passer une liste de couleurs qui prolonge l'existante, sinon une couleur ajoutee a la main est ecrasee.
+- **Focus** : `reset.css` d'Hello cible `a:focus-visible`, `button:focus-visible`… (0,1,1). Un `:focus-visible` seul perd ; `global.css` reprend ses selecteurs.
+- **`.elementor-button` a `transition: all`** : l'anneau de focus s'animait de 0 a 2 px. `global.css` limite la transition, avec deux classes, car `frontend.min.css` est charge apres.
+- **Graisse 500** : non servie. La maquette l'emploie pour le mot en italique du hero et la note des avis ; elle retombe sur la 400.
+- Les templates Header et Footer sont vides au 2026-11-29 : sans contenu Elementor sur une page, `post-4.css` (le kit) n'est pas charge.
+
+## Tests
+
+- Pas de test automatise. Verifie le 2026-11-29 par mesure du rendu (agent render-inspector) a 1440 et 390 px sur une page de test temporaire, supprimee depuis : fond, texte, h1 a h3, lien et survol, bouton et survol, polices chargees, zero requete Google, anneau de focus — tout conforme.
+
+## Journal
+
+### 2026-11-29 — creation
+
+Charte posee dans le kit Elementor, EB Garamond hebergee par le theme, jetons et regles globales.
+
+**Difficulte** : trois ecarts au premier rendu. Bouton orange au repos (global par defaut des widgets), anneau de focus noir (reset d'Hello plus specifique), anneau de focus invisible juste apres la mise au point (`transition: all` d'Elementor).
+**Solution** : options « couleurs et polices par defaut » desactivees par le script du kit ; selecteurs de focus alignes sur ceux d'Hello ; transition des boutons limitee aux proprietes animees par la maquette.

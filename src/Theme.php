@@ -22,6 +22,7 @@ final class Theme {
 		( new self(
 			[
 				new AssetsManager(),
+				new BrandFonts(),
 				new Hardening(),
 				new SiteHeader(),
 				new SiteFooter(),

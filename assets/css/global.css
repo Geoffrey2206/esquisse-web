@@ -23,9 +23,47 @@
 	min-height: var( --esw-cible-tactile );
 }
 
-/* --- Ancres : ne pas finir sous le header collant --- */
+/* --- Boutons : transitions de la maquette, pas « all » ---
+   Elementor pose transition: all .3s sur .elementor-button : l'anneau de
+   focus s'anime alors de 0 à 2 px, d'abord dans la couleur du texte. Deux
+   classes : frontend.min.css d'Elementor est chargé après cette feuille. */
+.elementor-widget-button .elementor-button {
+	transition-property: background-color, border-color, color, box-shadow, transform;
+	transition-duration: 300ms;
+	transition-timing-function: ease;
+}
+
+/* --- Ancres : ne pas finir sous le header collant ---
+   Elementor pose scroll-behavior: smooth ; l'arrivée animée sur une ancre
+   est calculée avant le chargement des polices et finit trop bas. */
 html {
 	scroll-padding-top: var( --esw-header-hauteur, 0px );
+}
+
+html:has( :target ) {
+	scroll-behavior: auto;
+}
+
+/* --- Focus clavier : l'anneau de la charte ---
+   Teal sur crème, 7,1:1. Sur un fond teal, le composant le passe en crème.
+   Mêmes sélecteurs que reset.css d'Hello (outline noir, halo blanc) : à
+   spécificité égale, cette feuille, chargée après, l'emporte. Un
+   :focus-visible seul (0,1,0) perdrait contre son a:focus-visible (0,1,1). */
+:focus-visible,
+[tabindex]:not( [tabindex="-1"] ):not( [contenteditable] ):focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+	outline: 2px solid var( --esw-color-primary );
+	outline-offset: 3px;
+	box-shadow: none;
+}
+
+::selection {
+	background: var( --esw-color-sauge-pale );
+	color: var( --esw-color-text );
 }
 
 /* --- Mouvement réduit ---

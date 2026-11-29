@@ -48,7 +48,8 @@ final class AssetsManager implements Hookable {
 	}
 
 	public function enqueueGlobalStyles(): void {
-		// Jetons en premier : tout le reste en dépend.
+		// Polices de la charte (BrandFonts), puis jetons : tout le reste en dépend.
+		$this->style( 'esw-fonts', 'assets/css/fonts.css', [] );
 		$this->style( 'esw-variables', 'assets/css/variables.css', [] );
 
 		// reset.css d'Hello avant nos règles — mais seulement s'il est là : son
