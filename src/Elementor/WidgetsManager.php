@@ -31,6 +31,7 @@ final class WidgetsManager implements Hookable {
 		Widgets\ListeLiens::class,
 		Widgets\BoutonAppel::class,
 		Widgets\Logo::class,
+		Widgets\Hero::class,
 	];
 
 	/**
@@ -42,6 +43,7 @@ final class WidgetsManager implements Hookable {
 		'esw-liste-liens'  => 'assets/css/components/liste-liens.css',
 		'esw-bouton-appel' => 'assets/css/components/bouton-appel.css',
 		'esw-logo'         => 'assets/css/components/logo.css',
+		'esw-hero'         => 'assets/css/components/hero.css',
 	];
 
 	/**
@@ -51,6 +53,7 @@ final class WidgetsManager implements Hookable {
 	private const SCRIPTS = [
 		'esw-navigation'   => [ 'assets/js/components/navigation.js', [] ],
 		'esw-bouton-appel' => [ 'assets/js/components/bouton-appel.js', [] ],
+		'esw-hero'         => [ 'assets/js/components/hero.js', [] ],
 	];
 
 	public function register(): void {
