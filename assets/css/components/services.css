@@ -124,9 +124,12 @@
 /* Le texte prend la place libre de la carte (étirée à la hauteur de sa
    rangée) : les pieds d'une même rangée s'alignent, quelle que soit la
    longueur des textes. 4.6em : trois lignes au moins, comme la maquette. */
+/* Couleur posée ici, pas héritée du lien : .elementor-kit-N a:hover (0,2,1)
+   passerait le texte en sauge au survol. */
 .esw-services__texte {
 	display: block;
 	flex: 1 0 auto;
+	color: var( --esw-color-text );
 	min-height: 4.6em;
 	margin: 0 0 18px;
 	text-wrap: pretty;

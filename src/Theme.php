@@ -26,6 +26,8 @@ final class Theme {
 				new Hardening(),
 				new SiteHeader(),
 				new SiteFooter(),
+				new Realisations\TypeRealisation(),
+				new Realisations\Champs(),
 				new Elementor\WidgetsManager(),
 			]
 		) )->registerServices();

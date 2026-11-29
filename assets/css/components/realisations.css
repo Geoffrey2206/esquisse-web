@@ -1,0 +1,334 @@
+/**
+ * Widget Réalisations de l'accueil — ruban de pastilles qui s'ouvrent.
+ *
+ * Maquette Accueil v5, section #realisations. Chaque projet est une photo
+ * ronde dans un cercle fin, un arc orange. Au survol (souris) ou au focus
+ * clavier, à partir de 768 px, la pastille s'ouvre en carte teal : la photo
+ * grandit, le texte glisse à sa droite, l'arc tourne de 70°.
+ *
+ * Tout l'état ouvert tient dans une propriété, --esw-realisations-o (0 ou
+ * 1) : largeur, fond, opacité, décalage et angle en sont calculés. Les deux
+ * déclencheurs (survol, focus) ne posent qu'elle.
+ *
+ * À plat (sans JS, mouvement réduit, éditeur) : la rangée se fait défiler à
+ * la main. Animée (.esw-realisations--anime, posée par realisations.js) :
+ * fenêtre masquée, piste déplacée par le script.
+ */
+
+.esw-realisations {
+	/* Diamètre de la pastille fermée, puis ouverte. */
+	--esw-realisations-d: clamp( 200px, 21vw, 300px );
+	--esw-realisations-d1: clamp( 300px, 27vw, 380px );
+	/* Zone de texte de la carte ouverte. */
+	--esw-realisations-texte: 460px;
+	--esw-realisations-o: 0;
+}
+
+.esw-realisations__fenetre {
+	display: flex;
+	align-items: center;
+	height: calc( clamp( 340px, 30vw, 420px ) + 40px );
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: thin;
+	scrollbar-color: var( --esw-color-sauge-pale ) transparent;
+}
+
+.esw-realisations .esw-realisations__piste {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 36px;
+	width: max-content;
+	/* Centrée tant qu'elle tient dans la fenêtre ; sinon, elle défile. */
+	margin: 0 auto;
+	padding: 0 18px;
+	list-style: none;
+}
+
+.esw-realisations__projet {
+	flex: none;
+}
+
+/* La pastille, lien entier vers le projet. */
+
+.esw-realisations .esw-realisations__carte {
+	--esw-realisations-taille: calc( var( --esw-realisations-d ) + var( --esw-realisations-o ) * ( var( --esw-realisations-d1 ) - var( --esw-realisations-d ) ) );
+	display: flex;
+	align-items: center;
+	width: calc( var( --esw-realisations-taille ) + var( --esw-realisations-o ) * var( --esw-realisations-texte ) );
+	height: var( --esw-realisations-taille );
+	border-radius: var( --esw-radius-pilule );
+	/* Le texte, invisible pastille fermée, ne doit pas déborder du ruban. */
+	overflow: hidden;
+	background: color-mix( in srgb, var( --esw-color-primary ) calc( var( --esw-realisations-o ) * 100% ), transparent );
+	text-decoration: none;
+	transition:
+		width 0.6s var( --esw-courbe ),
+		height 0.6s var( --esw-courbe ),
+		background-color 0.4s;
+}
+
+@media ( min-width: 768px ) {
+
+	.esw-realisations__carte:focus-visible {
+		--esw-realisations-o: 1;
+	}
+}
+
+@media ( min-width: 768px ) and ( hover: hover ) and ( pointer: fine ) {
+
+	.esw-realisations__carte:hover {
+		--esw-realisations-o: 1;
+	}
+}
+
+.esw-realisations__cercle {
+	position: relative;
+	flex: none;
+	width: var( --esw-realisations-taille );
+	height: var( --esw-realisations-taille );
+	transition:
+		width 0.6s var( --esw-courbe ),
+		height 0.6s var( --esw-courbe );
+}
+
+.esw-realisations__anneau {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.esw-realisations__trait {
+	fill: none;
+	stroke: color-mix( in srgb, var( --esw-color-primary ) calc( 100% - var( --esw-realisations-o ) * 100% ), color-mix( in srgb, var( --esw-color-creme ) 55%, transparent ) );
+	stroke-width: 1;
+	transition: stroke 0.4s;
+}
+
+/* Centre du viewBox : la boîte de référence d'un élément SVG est le viewBox. */
+.esw-realisations__arc {
+	fill: none;
+	stroke: var( --esw-color-accent );
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	transform-origin: 100px 100px;
+	rotate: calc( var( --esw-realisations-arc, 0deg ) + var( --esw-realisations-o ) * 70deg );
+	transition: rotate 0.9s var( --esw-courbe );
+}
+
+.esw-realisations__photo {
+	position: absolute;
+	inset: 8%;
+	overflow: hidden;
+	border-radius: 50%;
+	background: var( --esw-color-sauge-pale );
+}
+
+/* Deux classes : .elementor img impose height: auto. */
+.esw-realisations__photo .esw-realisations__image {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	object-fit: cover;
+	object-position: var( --esw-realisations-x, 50% ) var( --esw-realisations-y, 50% );
+}
+
+/* Texte de la carte ouverte : largeurs fixes, il ne se recompose pas en s'ouvrant. */
+
+/* Le crème est posé ici, pas sur le lien : .elementor-kit-N a:hover (0,2,1)
+   passe le lien en sauge au survol, illisible sur le teal. */
+.esw-realisations__details {
+	flex: 1;
+	color: var( --esw-color-creme );
+	min-width: 0;
+	padding: 0 40px 0 30px;
+	overflow: hidden;
+	opacity: var( --esw-realisations-o );
+	translate: calc( ( var( --esw-realisations-o ) - 1 ) * 16px ) 0;
+	transition:
+		opacity 0.35s ease calc( var( --esw-realisations-o ) * 0.25s ),
+		translate 0.5s var( --esw-courbe ) calc( var( --esw-realisations-o ) * 0.25s );
+}
+
+.esw-realisations__badge,
+.esw-realisations__technos {
+	display: block;
+	margin-bottom: 8px;
+	font-size: 14px;
+	color: var( --esw-color-sauge-pale );
+	white-space: nowrap;
+}
+
+.esw-realisations__badge {
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.esw-realisations__technos {
+	margin-bottom: 12px;
+}
+
+/* Deux classes : .elementor-kit-N h3 impose la typographie du kit. */
+.esw-realisations__details .esw-realisations__nom {
+	margin: 0 0 8px;
+	font-family: var( --esw-font-heading );
+	font-size: 27px;
+	font-weight: 700;
+	line-height: 1.1;
+	color: inherit;
+	white-space: nowrap;
+}
+
+.esw-realisations__resume {
+	display: block;
+	width: 370px;
+	margin-bottom: 12px;
+	font-size: 16px;
+	line-height: 1.4;
+}
+
+.esw-realisations__etiquettes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	width: 380px;
+	margin-bottom: 8px;
+}
+
+.esw-realisations__etiquette {
+	padding: 5px 12px;
+	border: 1px solid color-mix( in srgb, var( --esw-color-creme ) 45%, transparent );
+	border-radius: var( --esw-radius-pilule );
+	font-size: 14px;
+	white-space: nowrap;
+}
+
+.esw-realisations__aller {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	font-size: 17px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.esw-realisations__aller span {
+	translate: calc( var( --esw-realisations-o ) * 4px ) 0;
+	transition: translate 0.25s 0.4s;
+}
+
+/* Points, compteur, pause : seulement quand le ruban défile. */
+
+.esw-realisations__suivi:not( [hidden] ) {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	justify-content: center;
+	margin-top: 28px;
+}
+
+.esw-realisations__reperes {
+	display: flex;
+	gap: 14px;
+}
+
+.esw-realisations__repere {
+	width: 8px;
+	height: 8px;
+	border-radius: var( --esw-radius-pilule );
+	background: var( --esw-color-sauge-pale );
+	transition:
+		width 0.4s,
+		background-color 0.4s;
+}
+
+.esw-realisations__repere.est-actif {
+	width: 28px;
+	background: var( --esw-color-primary );
+}
+
+.esw-realisations__compteur {
+	min-width: 3em;
+	margin-left: 6px;
+	font-size: 15px;
+	color: var( --esw-color-gris );
+	font-variant-numeric: tabular-nums;
+}
+
+.esw-realisations .esw-realisations__pause {
+	display: grid;
+	place-items: center;
+	width: var( --esw-cible-tactile );
+	height: var( --esw-cible-tactile );
+	padding: 0;
+	border: 1px solid var( --esw-color-filet );
+	border-radius: 50%;
+	background: transparent;
+	color: var( --esw-color-primary );
+	cursor: pointer;
+	transition: background-color var( --esw-transition );
+}
+
+.esw-realisations .esw-realisations__pause:hover {
+	background: color-mix( in srgb, var( --esw-color-text ) 7%, transparent );
+}
+
+/* Deux barres en lecture, un triangle en pause. */
+.esw-realisations__icone {
+	box-sizing: border-box;
+	width: 12px;
+	height: 14px;
+	border-inline: 4px solid currentcolor;
+}
+
+.esw-realisations__pause.est-en-pause .esw-realisations__icone {
+	width: 0;
+	height: 0;
+	margin-left: 3px;
+	border-block: 7px solid transparent;
+	border-inline-start: 12px solid currentcolor;
+	border-inline-end: 0;
+}
+
+/* Animée : le script déplace la piste, la fenêtre ne se fait plus défiler à la main. */
+
+.esw-realisations--anime .esw-realisations__fenetre {
+	overflow: hidden;
+}
+
+.esw-realisations--anime .esw-realisations__piste {
+	margin: 0;
+	will-change: transform;
+}
+
+.esw-realisations__vide {
+	padding: 24px;
+	border: 1px dashed var( --esw-color-filet );
+	text-align: center;
+}
+
+@media ( max-width: 767px ) {
+
+	.esw-realisations {
+		--esw-realisations-d: 190px;
+	}
+
+	.esw-realisations__fenetre {
+		height: 240px;
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+
+	.esw-realisations .esw-realisations__carte,
+	.esw-realisations__cercle,
+	.esw-realisations__arc,
+	.esw-realisations__details,
+	.esw-realisations__aller span {
+		transition: none;
+	}
+}
