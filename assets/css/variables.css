@@ -1,30 +1,50 @@
 /**
  * Jetons de la charte — Esquisse Web.
  *
- * Elementor fait autorité : couleurs et polices se règlent dans Elementor >
- * Réglages du site (le kit actif), qui les expose en --e-global-color-* et
- * --e-global-typography-*. On ne les redéfinit jamais ici, on les reflète
- * avec une valeur de repli. Ce fichier ne porte en propre que ce
- * qu'Elementor ne sait pas régler : espacements, rayons, transitions, plans.
+ * Source : « Direction artistique » (tokens.json) et la maquette Accueil v5.
  *
- * Les valeurs de repli sont celles de la charte ; mesurer le contraste de
- * chaque couple texte / fond AVANT de les poser (seuil AA : 4,5:1).
+ * Elementor fait autorité : couleurs et polices se règlent dans Elementor >
+ * Réglages du site (le kit actif, posé par bin/elementor-kit-charte.php), qui
+ * les expose en --e-global-color-* et --e-global-typography-*. On ne les
+ * redéfinit jamais ici, on les reflète.
+ *
+ * Le reflet est déclaré sur body, pas sur :root : Elementor ne définit ses
+ * variables que sur la classe du kit, posée sur body. Sur :root, le var()
+ * vaudrait toujours son repli et ne suivrait plus le kit. Les replis sont
+ * les valeurs de la charte, pour un rendu juste si le kit est vide.
+ *
+ * Contrastes sur fond crème : teal 7,1:1, vert sauge 4,5:1 (14 px et plus),
+ * encre 15:1, gris texte 5,3:1. Orange, menthe et sauge pâle ne portent
+ * jamais de texte sur fond clair ; sur orange, le texte est en encre (5,6:1).
  *
  * Voir 04-css-js-conventions.md du kit.
  */
 
-:root {
+body {
 	/* --- Reflet des couleurs globales Elementor --- */
-	--esw-color-primary: var( --e-global-color-primary, #000000 );
-	--esw-color-secondary: var( --e-global-color-secondary, #555555 );
-	--esw-color-text: var( --e-global-color-text, #333333 );
-	--esw-color-accent: var( --e-global-color-accent, #ffffff );
+	--esw-color-primary: var( --e-global-color-primary, #066057 ); /* teal profond */
+	--esw-color-secondary: var( --e-global-color-secondary, #318067 ); /* vert sauge */
+	--esw-color-text: var( --e-global-color-text, #22231f ); /* encre */
+	--esw-color-accent: var( --e-global-color-accent, #e1814c ); /* orange terre */
+
+	--esw-color-creme: var( --e-global-color-creme, #faf9f5 );
+	--esw-color-fond-sauge: var( --e-global-color-fondsauge, #f4f6ef );
+	--esw-color-blanc: var( --e-global-color-blanc, #ffffff );
+	--esw-color-sauge-pale: var( --e-global-color-saugepale, #c9d1a5 );
+	--esw-color-gris: var( --e-global-color-gris, #5b6b67 );
+	--esw-color-filet: var( --e-global-color-filet, #e5e3dc );
+	--esw-color-menthe: var( --e-global-color-menthe, #4bc1a0 );
+	--esw-color-rouge: var( --e-global-color-rouge, #d05657 );
 
 	/* --- Reflet des polices globales Elementor --- */
-	--esw-font-heading: var( --e-global-typography-primary-font-family, serif );
-	--esw-font-body: var( --e-global-typography-text-font-family, sans-serif );
+	--esw-font-heading: var( --e-global-typography-primary-font-family, "EB Garamond" ), georgia, serif;
+	--esw-font-body: var( --e-global-typography-text-font-family, "EB Garamond" ), georgia, serif;
+}
 
-	/* --- Propres au thème --- */
+:root {
+	/* --- Propres au thème ---
+	   Un jeton n'entre ici qu'avec le premier composant qui le lit : une
+	   valeur sans lecteur dérive de la maquette sans que rien ne le montre. */
 	--esw-spacing-sm: 8px;
 	--esw-spacing-md: 16px;
 	--esw-spacing-lg: 32px;

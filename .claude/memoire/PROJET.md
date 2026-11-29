@@ -4,9 +4,20 @@
 
 ## Objectif
 
-Site vitrine d'Esquisse Web (en-tete de `style.css`).
+Site vitrine d'Esquisse Web, l'activite de developpement web de Geoffrey-Alexandre Contat : sites vitrines et boutiques en ligne WordPress / WooCommerce pour les TPE et les commercants, base dans le Vaucluse (Avignon, Orange). Action visee : la demande de diagnostic gratuit (reponse sous 48 h) et la prise de contact.
 
-<A completer : cible du site, ce qu'il doit declencher (prise de contact, demande de devis…), ce qui doit rester modifiable dans Elementor sans code.>
+<A completer : ce qui doit rester modifiable dans Elementor sans code.>
+
+## Sources de design
+
+Sur claude.ai, lues avec les outils `claude-artifacts` (`list_files`, `read_file`), jamais copiees dans le depot.
+
+| Source | Artefact | Role |
+|---|---|---|
+| Maquettes du site | « Esquisse web site », slug `3b943253-c95b-41dd-9bcb-66a8ecda4a4b` | Pages dans `project/*.dc.html`. **Accueil : `Accueil v5.dc.html`** (les variantes A, B, C et v2 a v4 ne font pas reference) |
+| Charte | « Esquisse Web — Direction artistique », slug `2f12a20f-76b0-46b0-8500-8b2d36e9460a` | `project/tokens.json` (couleurs, styles de texte, espacements, rayons), `project/README.md` (regles), polices woff2 |
+
+La maquette applique la charte (teal `#066057`, orange `#E1814C`, EB Garamond). Le design system « Organic » qu'elle reference (`project/_ds/`) n'y sert plus qu'aux classes `.btn` : il ne fait pas foi.
 
 ## Stack
 
@@ -28,7 +39,11 @@ Extensions actives : Simple Cloudflare Turnstile, UpdraftPlus. Must-use : `esw-s
 |---|---|---|
 | Local | http://esquisse-web.local | Local by Flywheel, WP-CLI via `bin/wp-local.mjs` |
 | Recette | <a renseigner> | |
-| Production | <a renseigner — https://esquisse-web.fr est le site de l'identite, a confirmer comme cible de ce depot> | Hebergeur : <a renseigner> |
+| Production | https://esquisse-web.fr (cible annoncee par la charte, pas encore en ligne) | Hebergeur : <a renseigner> |
+
+## Perimetre du site
+
+Pages a integrer, chacune d'apres sa maquette dans « Esquisse web site » : Accueil (`Accueil v5`), Services, Realisations, Realisation (modele de page projet), Blog, Article (modele d'article), Contact. Pages legales du pied de page : Mentions legales, Politique de confidentialite, CGV.
 
 ## Glossaire metier
 
@@ -40,9 +55,11 @@ Extensions actives : Simple Cloudflare Turnstile, UpdraftPlus. Must-use : `esw-s
 
 Le detail va en ADR dans `decisions/`.
 
-- <Aucune consignee pour l'instant>
+- Animations de la maquette en widgets Elementor maison : ADR 0001.
+- Section avis sans aucun avis invente, alimentee par la future fiche Google Business : ADR 0002.
 
 ## Contraintes
 
 - Elementor **gratuit** : pas d'Elementor Pro (header et footer produits par le theme, `src/SiteHeader.php`, `src/SiteFooter.php`).
+- Contraste : chaque couple texte / fond au moins 4,5:1 (3:1 pour un texte de 24 px, ou 18,66 px en gras). Ecart de la maquette corrige : texte creme sur pastille orange (2,68:1) passe en encre (5,61:1).
 - <A renseigner : hebergement, delais, obligations (RGPD, mentions legales)…>
