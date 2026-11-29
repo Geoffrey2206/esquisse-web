@@ -1,8 +1,10 @@
 /**
  * Widget Hero de l'accueil — carte photo plein écran et intro animée.
  *
- * Une seule chronologie : --esw-hero-t monte de 0 à 1 en 5,2 s (courbe
- * « ease-in-out quad » de la maquette). Chaque élément en tire son état par
+ * Une seule chronologie : --esw-hero-t monte de 0 à 1 en 5 s (courbe
+ * « ease-in-out quad » de la maquette, qui durait 5,2 s : ramenée sous les
+ * 5 s de WCAG 2.2.2, au-delà desquelles un mouvement automatique doit
+ * pouvoir être arrêté). Chaque élément en tire son état par
  * un calcul, sur les seuils relevés dans la maquette Accueil v5 :
  *
  *   0    → 0,8   photo qui recule, cadre tracé, compteur 0 → 90 %
@@ -46,8 +48,6 @@
 }
 
 .esw-hero {
-	/* Teal très sombre du voile, dérivé du primaire par la maquette. */
-	--esw-hero-voile: #042421;
 	--esw-hero-cadre-marge: clamp( 12px, 2vw, 28px );
 	--esw-hero-cadre-rayon: clamp( 18px, 2.4vw, 30px );
 
@@ -57,7 +57,7 @@
 	min-height: 640px;
 	padding: var( --esw-hero-marge );
 	background: var( --esw-color-creme );
-	animation: esw-hero-intro 5.2s cubic-bezier( 0.45, 0, 0.55, 1 ) both;
+	animation: esw-hero-intro 5s cubic-bezier( 0.45, 0, 0.55, 1 ) both;
 }
 
 @keyframes esw-hero-intro {
@@ -113,9 +113,9 @@
 	inset: 0;
 	background: linear-gradient(
 		90deg,
-		color-mix( in srgb, var( --esw-hero-voile ) 78%, transparent ) 0%,
-		color-mix( in srgb, var( --esw-hero-voile ) 45%, transparent ) 42%,
-		color-mix( in srgb, var( --esw-hero-voile ) 5%, transparent ) 72%
+		color-mix( in srgb, var( --esw-color-voile ) 78%, transparent ) 0%,
+		color-mix( in srgb, var( --esw-color-voile ) 45%, transparent ) 42%,
+		color-mix( in srgb, var( --esw-color-voile ) 5%, transparent ) 72%
 	);
 	opacity: clamp( 0, ( var( --esw-hero-t ) - 0.05 ) / 0.35, 1 );
 	pointer-events: none;
@@ -223,7 +223,7 @@
 }
 
 /* Graisse 400 : la 500 de la maquette n'est pas servie (charte). */
-.esw-hero em.esw-hero__mot {
+.esw-hero .esw-hero__relief {
 	color: var( --esw-color-sauge-pale );
 	font-style: italic;
 	font-weight: 400;
@@ -265,8 +265,8 @@
 	margin-inline: auto;
 	background: transparent;
 	box-shadow: none;
-	/* Inerte jusqu'à l'apparition de son fond (t = 0,935). */
-	animation: esw-hero-inerte 4.26s step-end;
+	/* Inerte jusqu'à l'apparition de son fond (t = 0,935, soit 4,1 s). */
+	animation: esw-hero-inerte 4.1s step-end;
 }
 
 @keyframes esw-hero-inerte {
@@ -282,7 +282,7 @@
 	inset: 0;
 	border-radius: inherit;
 	background: var( --esw-color-creme );
-	box-shadow: 0 14px 34px color-mix( in srgb, #000 25%, transparent );
+	box-shadow: 0 14px 34px color-mix( in srgb, var( --esw-color-text ) 25%, transparent );
 	opacity: clamp( 0, ( var( --esw-hero-t ) - 0.9 ) / 0.07, 1 );
 }
 
@@ -312,7 +312,7 @@
 
 /* La pastille fait signe après l'intro, pas pendant (bouton-appel.js). */
 .esw-hero .esw-bouton-appel--signe .esw-bouton-appel__pastille {
-	animation-delay: 5.6s;
+	animation-delay: 5.4s;
 }
 
 /* Focus crème : l'anneau teal du thème disparaît sur la photo. */
@@ -321,10 +321,12 @@
 }
 
 /* --- En-tête transparent : il entre avec l'intro (t 0,3 → 0,5) ---
+   Délai et durée = ces seuils passés par la courbe de l'intro (k tel que
+   ease(k) = t), sur 5 s : à recalculer si la durée ou la courbe change.
    Sur son contenu, pas sur <header> : ses états fixe et sortie posent
    leurs propres animations, et les rejoueraient. */
 body:has( .esw-hero ) .esw-header--sur-hero > * {
-	animation: esw-hero-entete 0.59s ease-out 2.01s backwards;
+	animation: esw-hero-entete 0.57s ease-out 1.93s backwards;
 }
 
 @keyframes esw-hero-entete {
@@ -340,10 +342,10 @@ body:has( .esw-hero ) .esw-header--sur-hero > * {
 	.esw-hero .esw-hero__voile {
 		background: linear-gradient(
 			180deg,
-			color-mix( in srgb, var( --esw-hero-voile ) 35%, transparent ) 0%,
-			color-mix( in srgb, var( --esw-hero-voile ) 20%, transparent ) 30%,
-			color-mix( in srgb, var( --esw-hero-voile ) 78%, transparent ) 58%,
-			color-mix( in srgb, var( --esw-hero-voile ) 92%, transparent ) 100%
+			color-mix( in srgb, var( --esw-color-voile ) 35%, transparent ) 0%,
+			color-mix( in srgb, var( --esw-color-voile ) 20%, transparent ) 30%,
+			color-mix( in srgb, var( --esw-color-voile ) 78%, transparent ) 58%,
+			color-mix( in srgb, var( --esw-color-voile ) 92%, transparent ) 100%
 		);
 	}
 

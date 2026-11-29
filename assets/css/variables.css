@@ -64,6 +64,11 @@ body {
 	/* Courbe des mouvements de la maquette : départ vif, arrivée douce. */
 	--esw-courbe: cubic-bezier( 0.2, 0.7, 0.2, 1 );
 
+	/* Voile des photos sous un texte crème : teal très sombre, dérivé du
+	   primaire par la maquette (hero). Pas de couleur du kit : la cliente
+	   n'a pas à le régler. */
+	--esw-color-voile: #042421;
+
 	/* Marges latérales des bandeaux pleine largeur (header, sections). */
 	--esw-gouttiere: clamp( 20px, 4vw, 48px );
 
