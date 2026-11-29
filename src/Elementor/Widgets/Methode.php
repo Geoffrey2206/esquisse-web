@@ -94,7 +94,7 @@ final class Methode extends Widget_Base {
 				'fields'      => $this->champsEtape()->get_controls(),
 				'default'     => $this->etapesParDefaut(),
 				'title_field' => '{{{ titre }}}',
-				'description' => __( 'De 3 à 6 étapes. La section reste à l\'écran le temps de les faire défiler : sa hauteur suit leur nombre.', 'esquisse-web' ),
+				'description' => __( 'De 3 à 6 étapes conseillées : la section reste à l\'écran le temps de les faire défiler, sa hauteur suit leur nombre. Le conteneur de la section ne doit pas masquer son débordement, sinon elle ne reste plus à l\'écran.', 'esquisse-web' ),
 			]
 		);
 
