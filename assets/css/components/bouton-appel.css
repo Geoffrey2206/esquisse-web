@@ -10,6 +10,9 @@
  * Écart assumé à la maquette : second texte en encre sur l'orange (5,6:1),
  * comme le survol des boutons de la charte ; en crème, il tombait à 2,7:1.
  *
+ * Mesures en propriétés --esw-appel-* : le hero en reprend une version
+ * agrandie (hero.css) sans dupliquer la mécanique.
+ *
  * `a.` devant la classe : a:hover d'Hello (0,1,1) repeindrait le texte.
  */
 
@@ -19,18 +22,24 @@ a.esw-bouton-appel {
 	box-sizing: border-box;
 	width: var( --esw-appel-largeur, 290px );
 	max-width: 100%;
-	height: 60px;
+	height: var( --esw-appel-hauteur, 60px );
 	overflow: hidden;
 	border-radius: var( --esw-radius-pilule );
 	background: var( --esw-color-creme );
 	box-shadow: 0 12px 28px color-mix( in srgb, var( --esw-color-text ) 20%, transparent );
 	color: var( --esw-color-primary );
 	font-family: var( --esw-font-body );
-	font-size: 19px;
+	font-size: var( --esw-appel-taille, 19px );
 	font-weight: 700;
 	line-height: 1.2;
 	white-space: nowrap;
 	text-decoration: none;
+}
+
+/* Enveloppe des textes et de la pastille : le hero la fait apparaître. */
+.esw-bouton-appel .esw-bouton-appel__contenu {
+	position: absolute;
+	inset: 0;
 }
 
 .esw-bouton-appel .esw-bouton-appel__texte,
@@ -52,7 +61,7 @@ a.esw-bouton-appel {
 .esw-bouton-appel .esw-bouton-appel__survol {
 	left: 0;
 	right: 0;
-	padding-right: 36px;
+	padding-right: var( --esw-appel-pastille, 36px );
 	color: var( --esw-color-text );
 	text-align: center;
 	opacity: 0;
@@ -74,9 +83,9 @@ a.esw-bouton-appel {
 .esw-bouton-appel .esw-bouton-appel__fleche {
 	position: absolute;
 	top: 50%;
-	right: 12px;
-	width: 36px;
-	height: 36px;
+	right: var( --esw-appel-pastille-marge, 12px );
+	width: var( --esw-appel-pastille, 36px );
+	height: var( --esw-appel-pastille, 36px );
 	transform: translateY( -50% );
 }
 
@@ -92,7 +101,7 @@ a.esw-bouton-appel {
 	display: grid;
 	place-items: center;
 	color: var( --esw-color-creme );
-	font-size: 18px;
+	font-size: calc( var( --esw-appel-pastille, 36px ) / 2 );
 }
 
 /* --- Survol et focus --- */
@@ -103,7 +112,7 @@ a.esw-bouton-appel {
 .esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__fond {
 	right: 6px;
 	width: calc( 100% - 12px );
-	height: 48px;
+	height: calc( var( --esw-appel-hauteur, 60px ) - 12px );
 }
 
 .esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__fleche {
@@ -137,6 +146,22 @@ a.esw-bouton-appel {
 
 	25% {
 		transform: translateX( -10px );
+	}
+}
+
+/* Versions courtes des textes, sous 480 px, quand elles sont saisies. */
+.esw-bouton-appel .esw-bouton-appel__court {
+	display: none;
+}
+
+@media ( max-width: 479px ) {
+
+	.esw-bouton-appel .esw-bouton-appel__long {
+		display: none;
+	}
+
+	.esw-bouton-appel .esw-bouton-appel__court {
+		display: inline;
 	}
 }
 
