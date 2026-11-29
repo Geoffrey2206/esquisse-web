@@ -324,7 +324,6 @@ final class Navigation extends Widget_Base {
 		echo '</div></dialog>';
 	}
 
-
 	/**
 	 * Un bouton-lien du widget, s'il a un texte et une adresse.
 	 *
@@ -351,7 +350,6 @@ final class Navigation extends Widget_Base {
 			$fleche ? ' <span aria-hidden="true">→</span>' : ''
 		);
 	}
-
 
 	private function enEdition(): bool {
 		return \Elementor\Plugin::$instance->editor->is_edit_mode();

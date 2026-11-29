@@ -13,9 +13,10 @@ use EsquisseWeb\Theme\Elementor\WidgetsManager;
  * s'élargit au survol pendant que le texte cède la place à un second.
  *
  * Le bouton natif ne sait ni superposer deux textes ni animer un fond
- * d'une pastille à toute la largeur (ADR 0001). Tout est en CSS : la
- * pastille « fait signe » en boucle, en pause au survol et au focus, figée
- * si l'utilisateur réduit les animations.
+ * d'une pastille à toute la largeur (ADR 0001). Survol et focus sont en
+ * CSS ; bouton-appel.js fait « signe » la pastille une fois à chaque entrée
+ * du bouton à l'écran (pas de boucle sans fin : WCAG 2.2.2), rien si
+ * l'utilisateur réduit les animations.
  *
  * Le second texte n'est pas masqué aux lecteurs d'écran : le nom du lien
  * est « Prendre contact — Réponse sous 48h », comme dans la maquette.
@@ -45,6 +46,10 @@ final class BoutonAppel extends Widget_Base {
 	}
 
 	public function get_style_depends(): array {
+		return [ 'esw-bouton-appel' ];
+	}
+
+	public function get_script_depends(): array {
 		return [ 'esw-bouton-appel' ];
 	}
 
