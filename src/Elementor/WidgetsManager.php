@@ -49,8 +49,8 @@ final class WidgetsManager implements Hookable {
 	public function register(): void {
 		add_action( 'elementor/elements/categories_registered', [ $this, 'registerCategory' ] );
 		add_action( 'elementor/widgets/register', [ $this, 'registerWidgets' ] );
+		// L'aperçu de l'éditeur est une page publique : wp_enqueue_scripts y suffit.
 		add_action( 'wp_enqueue_scripts', [ $this, 'registerAssets' ] );
-		add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'registerAssets' ] );
 	}
 
 	public function registerCategory( \Elementor\Elements_Manager $elements_manager ): void {

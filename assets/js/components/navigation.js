@@ -17,32 +17,35 @@
 	const LARGEUR_BARRE = 1000;
 
 	const invocationNative = 'commandForElement' in HTMLButtonElement.prototype;
-	const barreComplete = window.matchMedia( `(min-width: ${ LARGEUR_BARRE }px)` );
 
-	document.querySelectorAll( '.esw-menu-mobile' ).forEach( ( dialog ) => {
-		if ( ! invocationNative ) {
-			document.querySelectorAll( `[commandfor="${ CSS.escape( dialog.id ) }"]` ).forEach( ( bouton ) => {
-				bouton.addEventListener( 'click', () => {
-					if ( 'close' === bouton.getAttribute( 'command' ) ) {
-						dialog.close();
-					} else if ( ! dialog.open ) {
-						dialog.showModal();
-					}
-				} );
-			} );
+	// Écouteurs délégués au document : dans l'éditeur Elementor, le widget
+	// est rendu à nouveau à chaque réglage et ses nœuds sont remplacés.
+	document.addEventListener( 'click', ( event ) => {
+		const lien = event.target.closest( '.esw-menu-mobile[open] a[href]' );
+
+		if ( lien ) {
+			lien.closest( '.esw-menu-mobile' ).close();
+			return;
 		}
 
-		dialog.addEventListener( 'click', ( event ) => {
-			if ( event.target.closest( 'a[href]' ) ) {
-				dialog.close();
-			}
-		} );
+		const bouton = invocationNative ? null : event.target.closest( 'button[commandfor]' );
+		const dialog = bouton && document.getElementById( bouton.getAttribute( 'commandfor' ) );
 
-		barreComplete.addEventListener( 'change', ( event ) => {
-			if ( event.matches && dialog.open ) {
-				dialog.close();
-			}
-		} );
+		if ( ! dialog || ! dialog.classList.contains( 'esw-menu-mobile' ) ) {
+			return;
+		}
+
+		if ( 'close' === bouton.getAttribute( 'command' ) ) {
+			dialog.close();
+		} else if ( ! dialog.open ) {
+			dialog.showModal();
+		}
+	} );
+
+	window.matchMedia( `(min-width: ${ LARGEUR_BARRE }px)` ).addEventListener( 'change', ( event ) => {
+		if ( event.matches ) {
+			document.querySelectorAll( '.esw-menu-mobile[open]' ).forEach( ( dialog ) => dialog.close() );
+		}
 	} );
 
 	const header = document.querySelector( '.esw-header--sur-hero' );

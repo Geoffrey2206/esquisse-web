@@ -103,7 +103,7 @@ final class Navigation extends Widget_Base {
 				'type'        => Controls_Manager::SELECT,
 				'options'     => $options,
 				'default'     => '',
-				'description' => __( 'Les liens se modifient dans Apparence > Menus. Seul le premier niveau est affiché.', 'esquisse-web' ),
+				'description' => __( 'Les liens se modifient dans Apparence > Menus. Seul le premier niveau est affiché. Six liens courts au plus : au-delà, la barre déborde sur le logo vers 1000 px de large.', 'esquisse-web' ),
 			]
 		);
 
@@ -242,7 +242,7 @@ final class Navigation extends Widget_Base {
 		}
 
 		echo '<div class="esw-nav__actions">';
-		$this->bouton( $s, 'bouton', 'esw-nav__bouton', '' );
+		$this->bouton( $s, 'bouton', 'esw-nav__bouton', false );
 		printf(
 			'<button type="button" class="esw-nav__burger" commandfor="%1$s" command="show-modal" aria-haspopup="dialog" aria-controls="%1$s" aria-label="%2$s">%3$s</button>',
 			esc_attr( $dialog ),
@@ -267,8 +267,8 @@ final class Navigation extends Widget_Base {
 	private function renderMenuMobile( array $s, string $dialog, string $accueil, string $alt ): void {
 		printf( '<dialog id="%1$s" class="esw-menu-mobile" aria-label="%2$s">', esc_attr( $dialog ), esc_attr__( 'Menu principal', 'esquisse-web' ) );
 
-		// Décor : deux cercles et un arc orange, qui tournent à l'ouverture.
-		echo '<svg class="esw-menu-mobile__decor" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><circle cx="200" cy="200" r="198" fill="none" stroke="rgba(250,249,245,.16)" stroke-width="1.2"/><circle cx="230" cy="185" r="160" fill="none" stroke="rgba(201,209,165,.22)" stroke-width="1"/><path d="M 200 2 A 198 198 0 0 1 370 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+		// Décor : deux cercles et un arc orange, qui tournent à l'ouverture. Couleurs dans navigation.css.
+		echo '<svg class="esw-menu-mobile__decor" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><circle class="esw-menu-mobile__cercle" cx="200" cy="200" r="198" fill="none" stroke-width="1.2"/><circle class="esw-menu-mobile__cercle esw-menu-mobile__cercle--sauge" cx="230" cy="185" r="160" fill="none" stroke-width="1"/><path class="esw-menu-mobile__arc" d="M 200 2 A 198 198 0 0 1 370 100" fill="none" stroke-width="2" stroke-linecap="round"/></svg>';
 
 		printf(
 			'<div class="esw-menu-mobile__haut"><a class="esw-menu-mobile__logo" href="%1$s">%2$s</a><button type="button" class="esw-menu-mobile__fermer" commandfor="%3$s" command="close" aria-label="%4$s" autofocus>%5$s</button></div>',
@@ -297,7 +297,7 @@ final class Navigation extends Widget_Base {
 		}
 
 		echo '<div class="esw-menu-mobile__pied">';
-		$this->bouton( $s, 'mobile_bouton', 'esw-menu-mobile__bouton', ' <span aria-hidden="true">→</span>' );
+		$this->bouton( $s, 'mobile_bouton', 'esw-menu-mobile__bouton', true );
 
 		$email   = sanitize_email( (string) ( $s['mobile_email'] ?? '' ) );
 		$mention = (string) ( $s['mobile_mention'] ?? '' );
@@ -367,9 +367,9 @@ final class Navigation extends Widget_Base {
 	 * @param array<string, mixed> $s      Réglages du widget.
 	 * @param string               $cle    Préfixe des réglages : {cle}_texte, {cle}_lien.
 	 * @param string               $classe Classe du lien.
-	 * @param string               $apres  Balisage fixe ajouté après le texte.
+	 * @param bool                 $fleche Flèche décorative après le texte.
 	 */
-	private function bouton( array $s, string $cle, string $classe, string $apres ): void {
+	private function bouton( array $s, string $cle, string $classe, bool $fleche ): void {
 		$texte = (string) ( $s[ $cle . '_texte' ] ?? '' );
 		$lien  = (array) ( $s[ $cle . '_lien' ] ?? [] );
 		$url   = (string) ( $lien['url'] ?? '' );
@@ -384,7 +384,7 @@ final class Navigation extends Widget_Base {
 			esc_url( $url ),
 			$this->attributsCibleLien( $lien ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributs échappés par le trait.
 			esc_html( $texte ),
-			wp_kses( $apres, [ 'span' => [ 'aria-hidden' => true ] ] )
+			$fleche ? ' <span aria-hidden="true">→</span>' : ''
 		);
 	}
 

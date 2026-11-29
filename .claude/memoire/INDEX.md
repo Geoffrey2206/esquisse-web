@@ -4,7 +4,7 @@ Seul fichier de la memoire injecte a chaque session : il ne porte que le routage
 
 | Domaine | Mots-cles | Fiches | Etat |
 |---|---|---|---|
-| [general](domaines/general/INDEX.md) | charte, couleurs, polices, typographie, EB Garamond, kit Elementor, jetons, variables, logo, focus, boutons | 1 | fourre-tout |
+| [general](domaines/general/INDEX.md) | charte, couleurs, polices, typographie, EB Garamond, kit Elementor, jetons, variables, logo, focus, boutons, header, en-tete, navigation, menu, menu mobile, burger, dialog, hero, sticky, widget Elementor, wordmark | 2 | fourre-tout |
 
 ## Decisions structurantes
 

@@ -76,7 +76,7 @@
 	--esw-nav-bouton-fond: var( --esw-color-creme );
 	--esw-nav-bouton-texte: var( --esw-color-primary );
 	--esw-nav-burger: var( --esw-color-creme );
-	--esw-nav-burger-bord: rgba( 250, 249, 245, 0.6 );
+	--esw-nav-burger-bord: color-mix( in srgb, var( --esw-color-creme ) 60%, transparent );
 	--esw-nav-burger-survol: var( --esw-color-primary );
 	--esw-nav-logo-fonce: none;
 	--esw-nav-logo-clair: block;

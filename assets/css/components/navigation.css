@@ -72,6 +72,13 @@
 	color: var( --esw-nav-survol, var( --esw-color-primary ) );
 }
 
+/* Page en cours : un trait sous le lien, pas la couleur seule. */
+.esw-nav .esw-nav__liste a[aria-current="page"] {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 6px;
+}
+
 .esw-nav .esw-nav__vide {
 	margin: 0;
 	font-size: 14px;
@@ -90,7 +97,7 @@
 	display: inline-flex;
 	align-items: center;
 	padding: 10px 20px;
-	border-radius: 999px;
+	border-radius: var( --esw-radius-pilule );
 	background: var( --esw-nav-bouton-fond, var( --esw-color-primary ) );
 	color: var( --esw-nav-bouton-texte, var( --esw-color-creme ) );
 	font-size: 16px;
@@ -107,7 +114,7 @@
 .esw-nav .esw-nav__bouton:is( :hover, :focus-visible ) {
 	background: var( --esw-color-accent );
 	color: var( --esw-color-text );
-	box-shadow: 0 12px 26px rgba( 225, 129, 76, 0.32 );
+	box-shadow: 0 12px 26px color-mix( in srgb, var( --esw-color-accent ) 32%, transparent );
 	transform: translateY( -2px );
 }
 
@@ -198,9 +205,11 @@
 	}
 }
 
-/* La page derrière ne défile plus tant que le menu est ouvert. */
+/* La page derrière ne défile plus tant que le menu est ouvert. La place
+   de la barre de défilement reste réservée : la page ne glisse pas. */
 html:has( .esw-menu-mobile[open] ) {
 	overflow: hidden;
+	scrollbar-gutter: stable;
 }
 
 .esw-nav .esw-menu-mobile__decor {
@@ -210,10 +219,21 @@ html:has( .esw-menu-mobile[open] ) {
 	width: 110%;
 	max-width: 620px;
 	overflow: visible;
-	color: var( --esw-color-accent );
 	pointer-events: none;
 	transform: rotate( 0deg );
 	transition: transform 1.2s var( --esw-courbe );
+}
+
+.esw-nav .esw-menu-mobile__cercle {
+	stroke: color-mix( in srgb, var( --esw-color-creme ) 16%, transparent );
+}
+
+.esw-nav .esw-menu-mobile__cercle--sauge {
+	stroke: color-mix( in srgb, var( --esw-color-sauge-pale ) 22%, transparent );
+}
+
+.esw-nav .esw-menu-mobile__arc {
+	stroke: var( --esw-color-accent );
 }
 
 @starting-style {
@@ -250,7 +270,7 @@ html:has( .esw-menu-mobile[open] ) {
 	width: var( --esw-cible-tactile );
 	height: var( --esw-cible-tactile );
 	padding: 0;
-	border: 1.5px solid rgba( 250, 249, 245, 0.6 );
+	border: 1.5px solid color-mix( in srgb, var( --esw-color-creme ) 60%, transparent );
 	border-radius: 50%;
 	background: transparent;
 	color: var( --esw-color-creme );
@@ -282,7 +302,7 @@ html:has( .esw-menu-mobile[open] ) {
 }
 
 .esw-nav .esw-menu-mobile__liste > li {
-	border-bottom: 1px solid rgba( 250, 249, 245, 0.16 );
+	border-bottom: 1px solid color-mix( in srgb, var( --esw-color-creme ) 16%, transparent );
 	counter-increment: esw-menu;
 	transition: opacity 500ms ease, transform 700ms var( --esw-courbe );
 	transition-delay: calc( 120ms + var( --esw-rang, 0 ) * 70ms );
@@ -377,7 +397,7 @@ html:has( .esw-menu-mobile[open] ) {
 	justify-content: center;
 	align-items: center;
 	min-height: 58px;
-	border-radius: 999px;
+	border-radius: var( --esw-radius-pilule );
 	background: var( --esw-color-creme );
 	color: var( --esw-color-primary );
 	font-size: 19px;
@@ -407,4 +427,14 @@ html:has( .esw-menu-mobile[open] ) {
 
 .esw-nav .esw-menu-mobile__infos a:hover {
 	color: var( --esw-color-sauge-pale );
+}
+
+/* Mouvement réduit : global.css ramène les durées à presque rien, pas les
+   délais. Sans ceci, liens et pied du menu resteraient invisibles jusqu'à
+   0,4 s après l'ouverture. */
+@media ( prefers-reduced-motion: reduce ) {
+	.esw-nav .esw-menu-mobile__liste > li,
+	.esw-nav .esw-menu-mobile__pied {
+		transition-delay: 0s;
+	}
 }
