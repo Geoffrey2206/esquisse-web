@@ -13,6 +13,12 @@ namespace EsquisseWeb\Theme\Elementor\Widgets;
  * Brush ni EB Garamond, et chargés en <img> ils sortent dans une police de
  * repli. La médiathèque refuse les SVG : d'où un réglage par défaut qui
  * pointe vers le thème, que la cliente remplace au besoin par une image.
+ *
+ * fetchpriority="auto" sur chaque logo : l'optimiseur d'images d'Elementor
+ * donne sinon la priorité haute au premier <img> de plus de 50 000 px²,
+ * qui est le wordmark de l'en-tête (460 x 124), même masqué. Un attribut
+ * déjà posé le fait passer à l'image suivante : la photo de tête de page,
+ * vraie plus grande image de l'écran d'arrivée.
  */
 trait LogoTheme {
 
@@ -36,11 +42,12 @@ trait LogoTheme {
 				'medium_large',
 				false,
 				[
-					'class'    => $classe,
-					'alt'      => $alt,
-					'loading'  => '' === $loading ? false : $loading,
-					'decoding' => 'async',
-					'sizes'    => $sizes,
+					'class'         => $classe,
+					'alt'           => $alt,
+					'loading'       => '' === $loading ? false : $loading,
+					'decoding'      => 'async',
+					'fetchpriority' => 'auto',
+					'sizes'         => $sizes,
 				]
 			);
 		}
@@ -51,7 +58,7 @@ trait LogoTheme {
 		$attr_dims  = $url === $url_defaut ? sprintf( ' width="%d" height="%d"', $dims[0], $dims[1] ) : '';
 
 		return sprintf(
-			'<img class="%1$s" src="%2$s" alt="%3$s"%4$s%5$s decoding="async">',
+			'<img class="%1$s" src="%2$s" alt="%3$s"%4$s%5$s decoding="async" fetchpriority="auto">',
 			esc_attr( $classe ),
 			esc_url( $url ),
 			esc_attr( $alt ),
