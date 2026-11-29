@@ -111,9 +111,11 @@
 			survolee = null;
 			raisons.delete( 'survol' );
 
-			const dernier = originaux[ n - 1 ];
+			// Un jeu de projets fermés : la plus petite pastille est fermée,
+			// même si une autre est ouverte (survol) ou en train de s'ouvrir.
 			const ecart = parseFloat( getComputedStyle( piste ).columnGap ) || 0;
-			boucle = Math.max( 1, dernier.offsetLeft + dernier.offsetWidth + ecart - originaux[ 0 ].offsetLeft );
+			const ferme = Math.min( ...originaux.map( ( projet ) => projet.offsetWidth ) );
+			boucle = Math.max( 1, n * ( ferme + ecart ) );
 
 			// Après un jeu de décalage, il faut encore de quoi remplir la
 			// fenêtre et une carte ouverte.
@@ -185,7 +187,8 @@
 
 		piste.addEventListener( 'pointerover', ( evenement ) => {
 			const carte = evenement.target.closest( '.esw-realisations__carte' );
-			if ( ! carte || 'mouse' !== evenement.pointerType || ! ouvrable.matches ) {
+			// Souris ou stylet : ce qui ouvre la carte en CSS ((hover: hover)).
+			if ( ! carte || 'touch' === evenement.pointerType || ! ouvrable.matches ) {
 				return;
 			}
 			survolee = rangDe( carte );
@@ -219,8 +222,31 @@
 			}
 		};
 
+		let aReconstruire = false;
+		let carteSuivie = null;
+
+		/** Fin de l'ouverture de la carte focalisée (sa largeur seule) : la ramener encore une fois. */
+		const finOuverture = ( fin ) => {
+			if ( fin.target !== carteSuivie || 'width' !== fin.propertyName ) {
+				return;
+			}
+			montrer( carteSuivie, 'smooth' );
+			lacher();
+		};
+
+		const lacher = () => {
+			carteSuivie?.removeEventListener( 'transitionend', finOuverture );
+			carteSuivie = null;
+		};
+
 		piste.addEventListener( 'focusin', ( evenement ) => {
 			const carte = evenement.target.closest( '.esw-realisations__carte' );
+
+			// Focus clavier seulement : un clic, ou un Ctrl+clic qui ouvre un
+			// onglet, donne aussi le focus au lien sans l'ouvrir.
+			if ( ! carte || ! carte.matches( ':focus-visible' ) ) {
+				return;
+			}
 
 			if ( ! raisons.has( 'focus' ) ) {
 				// Le décalage passe de la piste à la fenêtre, sans bouger à l'œil.
@@ -230,24 +256,25 @@
 				fenetre.scrollLeft = px;
 			}
 
-			if ( carte ) {
-				montrer( carte, 'auto' );
-				// Ouverte, la carte s'élargit : la ramener encore une fois.
-				carte.addEventListener(
-					'transitionend',
-					( fin ) => 'width' === fin.propertyName && montrer( carte, 'smooth' ),
-					{ once: true }
-				);
-			}
+			lacher();
+			montrer( carte, 'auto' );
+			carteSuivie = carte;
+			carte.addEventListener( 'transitionend', finOuverture );
 		} );
 
 		piste.addEventListener( 'focusout', ( evenement ) => {
-			if ( piste.contains( evenement.relatedTarget ) ) {
+			if ( ! raisons.has( 'focus' ) || piste.contains( evenement.relatedTarget ) ) {
 				return;
 			}
+			lacher();
 			placer( decalage() + fenetre.scrollLeft );
 			fenetre.scrollLeft = 0;
 			retenir( 'focus', false );
+
+			if ( aReconstruire ) {
+				aReconstruire = false;
+				construire();
+			}
 		} );
 
 		bouton.addEventListener( 'click', () => {
@@ -269,7 +296,14 @@
 			}
 			largeur = fenetre.clientWidth;
 			window.clearTimeout( attente );
-			attente = window.setTimeout( () => ! raisons.has( 'focus' ) && construire(), 150 );
+			attente = window.setTimeout( () => {
+				// Pas pendant un focus (le décalage est dans la fenêtre) : au départ du focus.
+				if ( raisons.has( 'focus' ) ) {
+					aReconstruire = true;
+				} else {
+					construire();
+				}
+			}, 150 );
 		} ).observe( fenetre );
 
 		construire();

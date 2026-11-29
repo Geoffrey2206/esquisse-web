@@ -213,8 +213,9 @@ final class Realisations extends Widget_Base {
 	}
 
 	/**
-	 * Une pastille : le projet entier dans un lien. Un <a> ne contient que du
-	 * contenu « phrasé » ou des titres : les blocs sont des <span>.
+	 * Une pastille : le projet entier dans un lien. Le <a>, dans un <li>,
+	 * peut contenir des blocs : le texte est un <div>, car un <h3> n'est pas
+	 * permis dans un <span>.
 	 *
 	 * @param Realisation $projet       Le projet.
 	 * @param int         $rang         Position dans la liste, à partir de 0.
@@ -234,10 +235,12 @@ final class Realisations extends Widget_Base {
 		$technos = '' === $technos ? '' : trim( $techno_texte . ' ' . $technos );
 
 		// Décor : chaque arc part d'un angle différent, répartis sur le tour.
+		// En style en ligne avec le cadrage, qui vient du contenu : ce sont
+		// des valeurs par projet, pas des règles de mise en forme.
 		$arc = self::ARC_DEPART + (int) round( $rang * 360 / $n );
 
 		return sprintf(
-			'<li class="esw-realisations__projet" data-esw-rang="%1$d"><a class="esw-realisations__carte" href="%2$s" style="%3$s"><span class="esw-realisations__cercle">%4$s<span class="esw-realisations__photo">%5$s</span></span><span class="esw-realisations__details">%6$s<h3 class="esw-realisations__nom">%7$s</h3>%8$s%9$s%10$s%11$s</span></a></li>',
+			'<li class="esw-realisations__projet" data-esw-rang="%1$d"><a class="esw-realisations__carte" href="%2$s" style="%3$s"><span class="esw-realisations__cercle">%4$s<span class="esw-realisations__photo">%5$s</span></span><div class="esw-realisations__details">%6$s<h3 class="esw-realisations__nom">%7$s</h3>%8$s%9$s%10$s%11$s</div></a></li>',
 			(int) $rang,
 			esc_url( $projet->lien ),
 			esc_attr( sprintf( '--esw-realisations-x: %1$d%%; --esw-realisations-y: %2$d%%; --esw-realisations-arc: %3$ddeg;', $projet->cadrage_x, $projet->cadrage_y, $arc ) ),
