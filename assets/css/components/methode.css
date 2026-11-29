@@ -1,0 +1,448 @@
+/**
+ * Widget Méthode de l'accueil — étapes qui défilent devant une roue.
+ *
+ * Maquette Accueil v5, section #methode. Deux états :
+ *
+ * - à plat (sans JS, mouvement réduit, éditeur) : en-tête puis la liste des
+ *   étapes, titre et texte, devant la roue arrêtée sur la première étape ;
+ * - animé (.esw-methode--anime, posé par methode.js) : la section s'allonge,
+ *   la scène reste collée à l'écran, les titres défilent dans une fenêtre,
+ *   seul le texte de l'étape active se lit, la roue tourne d'un cran par
+ *   étape et montre sa photo.
+ *
+ * methode.js ne pose que --esw-methode-pos (0 à n − 1, l'étape lue, en
+ * fraction) et la classe est-active : rotation, défilement, opacités et
+ * progression en découlent ici. La géométrie suit la maquette, en unités de
+ * conteneur (la scène) : roue de 150vh au plus, rentrée de 30 % de sa taille
+ * à droite (22 % sur mobile), réduite pour laisser 400 px au texte.
+ */
+
+.esw-methode {
+	--esw-methode-pos: 0;
+	--esw-methode-pas: calc( 360deg / var( --esw-methode-n, 5 ) );
+	--esw-methode-rot: calc( var( --esw-methode-pos ) * var( --esw-methode-pas ) * -1 );
+	/* Hauteur d'une ligne de titre dans la fenêtre de défilement. */
+	--esw-methode-ligne: 76px;
+	/* Pastille de l'étape active. */
+	--esw-methode-pastille: 132px;
+	/* Retrait du texte d'une étape sous son titre : numéro (30) + écart (16). */
+	--esw-methode-retrait-texte: 46px;
+
+	position: relative;
+}
+
+.esw-methode__scene {
+	/* Résolues dans les enfants, en unités de la scène (cqw). */
+	--esw-methode-gauche: clamp( 24px, 6cqw, 96px );
+	--esw-methode-taille: max( 340px, min( 150vh, 1500px, 130cqw, ( 100cqw - 538px - var( --esw-methode-gauche ) ) * 1.25 ) );
+	--esw-methode-texte: clamp( 300px, 100cqw - var( --esw-methode-taille ) * 0.8 - 138px - var( --esw-methode-gauche ), 500px );
+	--esw-methode-rentree: calc( var( --esw-methode-taille ) * 0.3 );
+
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: 100vh;
+	padding-block: clamp( 72px, 12vh, 120px );
+	overflow: clip;
+	container-type: inline-size;
+}
+
+/* --- Roue --- */
+
+.esw-methode__roue {
+	position: absolute;
+	top: 50%;
+	left: calc( 100% - var( --esw-methode-rentree ) );
+	width: var( --esw-methode-taille );
+	aspect-ratio: 1;
+	translate: -50% -50%;
+	pointer-events: none;
+}
+
+.esw-methode__cercle,
+.esw-methode__traits,
+.esw-methode__traits > span,
+.esw-methode__disque,
+.esw-methode__photo {
+	position: absolute;
+	border-radius: 50%;
+}
+
+.esw-methode__cercle,
+.esw-methode__traits,
+.esw-methode__photo {
+	inset: 0;
+}
+
+.esw-methode__cercle {
+	border: 1.5px solid var( --esw-color-primary );
+}
+
+/* Trois ellipses orange, comme des traits d'esquisse repassés. */
+.esw-methode__traits {
+	rotate: var( --esw-methode-rot );
+}
+
+.esw-methode__traits > span {
+	border: 1px solid color-mix( in srgb, var( --esw-color-accent ) 45%, transparent );
+}
+
+.esw-methode__traits > span:nth-child( 1 ) {
+	top: 2%;
+	left: 4%;
+	width: 93%;
+	height: 95%;
+}
+
+.esw-methode__traits > span:nth-child( 2 ) {
+	top: 0;
+	left: 8%;
+	width: 88%;
+	height: 99%;
+	border-color: color-mix( in srgb, var( --esw-color-accent ) 30%, transparent );
+}
+
+.esw-methode__traits > span:nth-child( 3 ) {
+	top: 7%;
+	left: 1%;
+	width: 94%;
+	height: 86%;
+	border-color: color-mix( in srgb, var( --esw-color-accent ) 25%, transparent );
+}
+
+.esw-methode__disque {
+	top: 50%;
+	left: 50%;
+	width: 91%;
+	height: 91%;
+	overflow: hidden;
+	background: var( --esw-color-sauge-pale );
+	box-shadow: 0 30px 70px color-mix( in srgb, var( --esw-color-text ) 20%, transparent );
+	translate: -50% -50%;
+}
+
+.esw-methode__photo {
+	border-radius: 0;
+	opacity: 0;
+	scale: 1.12;
+	transition: opacity 0.6s ease, scale 0.9s var( --esw-courbe );
+}
+
+.esw-methode__photo.est-active {
+	opacity: 1;
+	scale: 1;
+}
+
+/* Deux classes : passer devant .elementor img { height: auto } (photo paysage écrasée). */
+.esw-methode .esw-methode__image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: var( --esw-methode-x, 50% ) var( --esw-methode-y, 50% );
+}
+
+/* Point d'ancrage sur le cercle : l'étape i à 180° + i pas, moins la
+ * rotation ; l'étape lue revient toujours à 180°, face au texte. */
+.esw-methode__pastille {
+	--esw-methode-angle: calc( 180deg + var( --esw-methode-i ) * var( --esw-methode-pas ) + var( --esw-methode-rot ) );
+
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: rotate( var( --esw-methode-angle ) ) translateX( calc( var( --esw-methode-taille ) / 2 ) ) rotate( calc( var( --esw-methode-angle ) * -1 ) );
+}
+
+.esw-methode__mot {
+	position: absolute;
+	display: grid;
+	place-items: center;
+	width: 16px;
+	height: 16px;
+	padding: 0;
+	overflow: hidden;
+	border-radius: 50%;
+	background: var( --esw-color-primary );
+	box-shadow: 0 10px 26px color-mix( in srgb, var( --esw-color-primary ) 28%, transparent );
+	color: transparent;
+	font-size: 15px;
+	letter-spacing: 0.08em;
+	line-height: 1.2;
+	text-align: center;
+	text-transform: uppercase;
+	translate: -50% -50%;
+	transition: width 0.5s var( --esw-courbe ), height 0.5s var( --esw-courbe ), color 0.3s;
+}
+
+.esw-methode__pastille.est-active .esw-methode__mot {
+	width: var( --esw-methode-pastille );
+	height: var( --esw-methode-pastille );
+	/* Au repos, sans rembourrage : il ferait du point un ovale de 20 × 16. */
+	padding: 0 10px;
+	color: var( --esw-color-creme );
+}
+
+/* Trait pointillé du texte à la pastille active, sur ordinateur. */
+.esw-methode__ligne {
+	display: none;
+}
+
+/* --- En-tête et étapes, à plat --- */
+
+.esw-methode__contenu {
+	position: relative;
+	z-index: 2;
+	width: var( --esw-methode-texte );
+	margin-left: var( --esw-methode-gauche );
+}
+
+.esw-methode__entete {
+	margin-bottom: 48px;
+}
+
+.esw-methode__surtitre {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin: 0 0 12px;
+	color: var( --esw-color-gris );
+	font-size: 15px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.esw-methode__surtitre::after {
+	content: "";
+	width: 28px;
+	height: 1.5px;
+	background: var( --esw-color-accent );
+}
+
+/* Deux classes : passer devant la typographie du kit (.elementor-kit-N h2, h3). */
+.esw-methode .esw-methode__titre {
+	margin: 0;
+	color: var( --esw-color-primary );
+	font-family: var( --esw-font-heading );
+	font-size: clamp( 28px, 3.2vw, 42px );
+	line-height: 1.08;
+	text-wrap: balance;
+}
+
+.esw-methode__etapes {
+	display: grid;
+	gap: 32px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.esw-methode .esw-methode__nom {
+	display: flex;
+	gap: 16px;
+	align-items: baseline;
+	margin: 0 0 8px;
+	color: var( --esw-color-primary );
+	font-family: var( --esw-font-heading );
+	font-size: clamp( 26px, 2.6vw, 34px );
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+.esw-methode__numero {
+	flex: none;
+	width: 30px;
+	color: var( --esw-color-accent );
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.esw-methode__detail {
+	padding-left: var( --esw-methode-retrait-texte );
+}
+
+.esw-methode__texte {
+	margin: 0;
+	color: var( --esw-color-text );
+	font-size: 20px;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+.esw-methode__progression {
+	display: none;
+}
+
+/* --- Animé : scène collante, titres qui défilent --- */
+
+.esw-methode--anime {
+	height: calc( 100vh + ( var( --esw-methode-n ) - 1 ) * 105vh );
+}
+
+.esw-methode--anime .esw-methode__scene {
+	position: sticky;
+	top: 0;
+	display: block;
+	height: 100vh;
+	min-height: 0;
+	padding: 0;
+}
+
+.esw-methode--anime .esw-methode__ligne {
+	position: absolute;
+	top: 50%;
+	left: calc( var( --esw-methode-gauche ) + min( var( --esw-methode-texte ), 420px ) + 20px );
+	display: flex;
+	align-items: center;
+	width: max( 0px, 100cqw - var( --esw-methode-gauche ) - min( var( --esw-methode-texte ), 420px ) - 20px - var( --esw-methode-rentree ) - var( --esw-methode-taille ) / 2 - var( --esw-methode-pastille ) / 2 - 12px );
+	overflow: hidden;
+	translate: 0 -50%;
+}
+
+.esw-methode--anime .esw-methode__ligne::before {
+	content: "";
+	flex: 1;
+	border-top: 1.5px dashed var( --esw-color-accent );
+}
+
+.esw-methode--anime .esw-methode__ligne::after {
+	content: "";
+	flex: none;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var( --esw-color-accent );
+}
+
+.esw-methode--anime .esw-methode__contenu {
+	position: absolute;
+	inset: 0;
+	width: auto;
+	margin: 0;
+}
+
+.esw-methode--anime .esw-methode__entete {
+	position: absolute;
+	top: clamp( 72px, 12vh, 120px );
+	left: var( --esw-methode-gauche );
+	max-width: var( --esw-methode-texte );
+	margin: 0;
+}
+
+/* Fenêtre de 3,4 lignes centrée sur la scène ; l'étape lue au milieu. */
+.esw-methode--anime .esw-methode__etapes {
+	position: absolute;
+	top: 50%;
+	left: var( --esw-methode-gauche );
+	display: block;
+	width: var( --esw-methode-texte );
+	height: calc( var( --esw-methode-ligne ) * 3.4 );
+	translate: 0 -50%;
+}
+
+.esw-methode--anime .esw-methode__etape {
+	/* Distance à l'étape lue, en lignes : |i − pos|. */
+	--esw-methode-d: max( var( --esw-methode-i ) - var( --esw-methode-pos ), var( --esw-methode-pos ) - var( --esw-methode-i ) );
+}
+
+.esw-methode--anime .esw-methode__nom {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	align-items: center;
+	height: var( --esw-methode-ligne );
+	margin: calc( var( --esw-methode-ligne ) / -2 ) 0 0;
+	color: var( --esw-color-gris );
+	font-size: clamp( 30px, 3.4vw, 48px );
+	line-height: 1;
+	white-space: nowrap;
+	/* Atténué avec la distance, et fondu aux bords de la fenêtre (1,7 ligne). */
+	opacity: calc( max( 0.12, 1 - var( --esw-methode-d ) * 0.6 ) * clamp( 0, ( 1.7 - var( --esw-methode-d ) ) / 1.088, 1 ) );
+	transform-origin: left center;
+	translate: 0 calc( ( var( --esw-methode-i ) - var( --esw-methode-pos ) ) * var( --esw-methode-ligne ) );
+	scale: max( 0.78, 1 - var( --esw-methode-d ) * 0.14 );
+	transition: color 0.3s;
+}
+
+.esw-methode--anime .est-active .esw-methode__nom {
+	color: var( --esw-color-primary );
+}
+
+/* Texte de l'étape lue, sous la fenêtre ; les autres s'effacent. */
+.esw-methode--anime .esw-methode__detail {
+	position: absolute;
+	top: calc( 100% + 8px );
+	left: 0;
+	width: 100%;
+	opacity: 0;
+	transition: opacity 0.4s ease;
+}
+
+.esw-methode--anime .est-active .esw-methode__detail {
+	opacity: 1;
+}
+
+.esw-methode--anime .esw-methode__texte {
+	min-height: 4.5em;
+	margin-bottom: 22px;
+}
+
+.esw-methode--anime .esw-methode__progression {
+	display: block;
+	width: min( 260px, 70% );
+	height: 3px;
+	overflow: hidden;
+	border-radius: var( --esw-radius-pilule );
+	background: var( --esw-color-filet );
+}
+
+.esw-methode--anime .esw-methode__progression::before {
+	content: "";
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var( --esw-color-primary );
+	transform-origin: left center;
+	scale: calc( var( --esw-methode-pos ) / ( var( --esw-methode-n ) - 1 ) ) 1;
+}
+
+/* --- Mobile : roue en fond, voilée, texte sur toute la largeur --- */
+
+@media ( max-width: 767px ) {
+
+	.esw-methode--anime {
+		height: calc( 100vh + ( var( --esw-methode-n ) - 1 ) * 80vh );
+	}
+
+	.esw-methode__scene {
+		--esw-methode-taille: min( 150vh, 1500px, 130cqw );
+		--esw-methode-texte: calc( 100cqw - var( --esw-methode-gauche ) - var( --esw-gouttiere ) );
+		--esw-methode-rentree: calc( var( --esw-methode-taille ) * 0.22 );
+	}
+
+	.esw-methode__scene::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		background: linear-gradient(
+			90deg,
+			color-mix( in srgb, var( --esw-color-creme ) 94%, transparent ) 0%,
+			color-mix( in srgb, var( --esw-color-creme ) 82%, transparent ) 55%,
+			color-mix( in srgb, var( --esw-color-creme ) 35%, transparent ) 100%
+		);
+		pointer-events: none;
+	}
+
+	.esw-methode__roue {
+		top: 64%;
+		opacity: 0.55;
+	}
+
+	.esw-methode--anime .esw-methode__ligne {
+		display: none;
+	}
+
+	.esw-methode__texte {
+		font-size: 17px;
+	}
+}
