@@ -29,6 +29,9 @@ Non specialise.
 - `assets/css/components/bouton-appel.css`, `liste-liens.css`, `logo.css` — feuilles des widgets du pied de page
 - `assets/js/components/bouton-appel.js` — signe de la pastille du bouton d'appel a l'entree a l'ecran
 - `assets/css/components/navigation.css`, `assets/js/components/navigation.js` — affichage du widget, menu mobile, barre fixe au defilement
+- `src/Elementor/Widgets/Hero.php` — widget « Hero de l'accueil » : photo et photo mobile, accroche, titre en mots, texte, bouton
+- `src/Elementor/Widgets/PiluleAppel.php` — trait : balisage du bouton d'appel, partage par Bouton d'appel et Hero
+- `assets/css/components/hero.css`, `assets/js/components/hero.js` — intro animee (`--esw-hero-t`), mise en page ; geometrie du cadre trace
 
 ## Points d'entree
 
@@ -39,6 +42,7 @@ Non specialise.
 - [Charte graphique](features/charte-graphique.md) — kit Elementor, jetons, police
 - [En-tete et menu mobile](features/en-tete-navigation.md) — widget Navigation, menu `<dialog>`, header transparent sur le hero, wordmarks vectorises
 - [Pied de page](features/pied-de-page.md) — template Footer natif, widgets Liste de liens, Bouton d'appel et Logo, reglage « Masquer l'appel », logo complet vectorise
+- [Hero de l'accueil](features/hero-accueil.md) — widget Hero, intro animee en une propriete `@property`, cadre trace, page Accueil, priorite de la photo
 
 ## Pieges connus
 
@@ -51,4 +55,6 @@ Non specialise.
 - Le pied de page depend des classes `esw-pied`, `esw-pied__appel`, `esw-pied__grille`, `esw-pied__contact` posees dans le template : les renommer retire decor, masquage ou style, sans erreur.
 - Cles a utiliser en ecrivant un template par programme : typographie de Liste de liens `typographie_*`, bordure des Icones sociales `image_border_*`, lignes de grille en `custom` `auto` (le defaut `repeat(2, 1fr)` cree une rangee vide).
 - Captures Chrome headless sous 500 px de large : fausses (largeur de fenetre minimale). Mesurer par l'agent render-inspector (emulation de largeur).
+- L'optimiseur d'images d'Elementor donne `fetchpriority=high` au premier `<img>` de plus de 50 000 px² (meme masque) et le double s'il est deja pose : `fetchpriority="auto"` sur ce qui ne doit pas l'avoir, rien sur l'image visee.
+- Une animation coupee par `animation: none` sous condition (`:has()`, `:focus-within`) **repart de zero** quand la condition tombe : passer par une classe a sens unique.
 - Un widget mis en cache (`is_dynamic_content()` a `false`) garde ses dependances d'alors : apres ajout d'un `get_script_depends()`, purger `_elementor_element_cache` du template ou de la page.
