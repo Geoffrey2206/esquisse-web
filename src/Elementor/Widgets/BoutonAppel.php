@@ -23,7 +23,7 @@ use EsquisseWeb\Theme\Elementor\WidgetsManager;
  */
 final class BoutonAppel extends Widget_Base {
 
-	use CibleLien;
+	use PiluleAppel;
 
 	public function get_name(): string {
 		return 'esw-bouton-appel';
@@ -114,21 +114,14 @@ final class BoutonAppel extends Widget_Base {
 
 	protected function render(): void {
 		$s      = $this->get_settings_for_display();
-		$texte  = (string) ( $s['texte'] ?? '' );
-		$survol = (string) ( $s['texte_survol'] ?? '' );
-		$lien   = (array) ( $s['lien'] ?? [] );
-		$url    = (string) ( $lien['url'] ?? '' );
-
-		if ( '' === $texte || '' === $url ) {
-			return;
-		}
-
-		printf(
-			'<a class="esw-bouton-appel" href="%1$s"%2$s><span class="esw-bouton-appel__texte">%3$s</span><span class="esw-bouton-appel__pastille" aria-hidden="true"><span class="esw-bouton-appel__fond"></span><span class="esw-bouton-appel__fleche">→</span></span>%4$s</a>',
-			esc_url( $url ),
-			$this->attributsCibleLien( $lien ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributs échappés par le trait.
-			esc_html( $texte ),
-			'' === $survol ? '' : sprintf( '<span class="esw-bouton-appel__survol"><span class="screen-reader-text"> — </span>%s</span>', esc_html( $survol ) )
+		$bouton = $this->piluleAppel(
+			(array) ( $s['lien'] ?? [] ),
+			[
+				'texte'  => (string) ( $s['texte'] ?? '' ),
+				'survol' => (string) ( $s['texte_survol'] ?? '' ),
+			]
 		);
+
+		echo $bouton; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- textes et attributs échappés par le trait.
 	}
 }
