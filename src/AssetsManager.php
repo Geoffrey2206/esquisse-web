@@ -34,10 +34,18 @@ final class AssetsManager implements Hookable {
 	 *
 	 * Exemple : 'esw-hero' => 'assets/css/components/hero.css',
 	 */
-	private const SECTIONS = [];
+	private const SECTIONS = [
+		'esw-entete-section' => 'assets/css/components/entete-section.css',
+	];
 
-	/** Même principe pour les scripts, chargés en pied de page. */
-	private const SCRIPTS = [];
+	/**
+	 * Même principe pour les scripts, chargés en pied de page. Le handle est
+	 * esw-{nom du fichier} : celui qu'un widget déclare pour le même script
+	 * (WidgetsManager), qui n'est alors chargé qu'une fois.
+	 */
+	private const SCRIPTS = [
+		'esw-apparition' => 'assets/js/components/apparition.js',
+	];
 
 	public function register(): void {
 		// Priorité 20 : après Hello Elementor, dont les feuilles sont des
