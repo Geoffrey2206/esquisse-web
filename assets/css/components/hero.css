@@ -1,0 +1,406 @@
+/**
+ * Widget Hero de l'accueil — carte photo plein écran et intro animée.
+ *
+ * Une seule chronologie : --esw-hero-t monte de 0 à 1 en 5,2 s (courbe
+ * « ease-in-out quad » de la maquette). Chaque élément en tire son état par
+ * un calcul, sur les seuils relevés dans la maquette Accueil v5 :
+ *
+ *   0    → 0,8   photo qui recule, cadre tracé, compteur 0 → 90 %
+ *   0,05 → 0,4   voile
+ *   0,12 → 0,25  accroche
+ *   0,2  → 0,54  mots du titre, un toutes les 0,05
+ *   0,3  → 0,5   en-tête (animation à part : il est hors du widget)
+ *   0,5  → 0,66  texte
+ *   0,8  → 0,9   contour du bouton, compteur jusqu'à 100 %
+ *   0,9  → 0,97  fond du bouton ; 0,93 → 1 son texte
+ *
+ * La valeur initiale de la propriété est 1, l'état final : sans animation
+ * (mouvement réduit, éditeur Elementor, navigateur sans @property), tout
+ * est en place. hero.js ne fait que poser la géométrie du cadre.
+ */
+
+@property --esw-hero-t {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 1;
+}
+
+/* Le compteur du bouton : un entier, que counter-reset sait lire. */
+@property --esw-hero-pct {
+	syntax: "<integer>";
+	inherits: true;
+	initial-value: 100;
+}
+
+/* Résolues en px par le navigateur : hero.js les lit pour tracer le cadre. */
+@property --esw-hero-cadre-marge {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 16px;
+}
+
+@property --esw-hero-cadre-rayon {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 24px;
+}
+
+.esw-hero {
+	/* Teal très sombre du voile, dérivé du primaire par la maquette. */
+	--esw-hero-voile: #042421;
+	--esw-hero-cadre-marge: clamp( 12px, 2vw, 28px );
+	--esw-hero-cadre-rayon: clamp( 18px, 2.4vw, 30px );
+
+	box-sizing: border-box;
+	height: 100vh;
+	height: 100svh;
+	min-height: 640px;
+	padding: var( --esw-hero-marge );
+	background: var( --esw-color-creme );
+	animation: esw-hero-intro 5.2s cubic-bezier( 0.45, 0, 0.55, 1 ) both;
+}
+
+@keyframes esw-hero-intro {
+	from {
+		--esw-hero-t: 0;
+	}
+
+	to {
+		--esw-hero-t: 1;
+	}
+}
+
+.esw-hero .esw-hero__carte {
+	position: relative;
+	height: 100%;
+	overflow: hidden;
+	border-radius: clamp( 24px, 3vw, 40px );
+	background: var( --esw-color-text );
+}
+
+/* --- Photo : recule de 1,22 à 1, puis 5 % de plus au défilement --- */
+.esw-hero .esw-hero__media {
+	position: absolute;
+	inset: 0;
+}
+
+.esw-hero .esw-hero__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	scale: calc( 1.22 - 0.22 * clamp( 0, var( --esw-hero-t ) / 0.8, 1 ) );
+}
+
+@supports ( animation-timeline: scroll() ) {
+
+	.esw-hero .esw-hero__media {
+		animation: esw-hero-recul linear both;
+		animation-timeline: scroll( root );
+		animation-range: 0 450px;
+	}
+}
+
+@keyframes esw-hero-recul {
+	to {
+		scale: 1.05;
+	}
+}
+
+.esw-hero .esw-hero__voile {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		90deg,
+		color-mix( in srgb, var( --esw-hero-voile ) 78%, transparent ) 0%,
+		color-mix( in srgb, var( --esw-hero-voile ) 45%, transparent ) 42%,
+		color-mix( in srgb, var( --esw-hero-voile ) 5%, transparent ) 72%
+	);
+	opacity: clamp( 0, ( var( --esw-hero-t ) - 0.05 ) / 0.35, 1 );
+	pointer-events: none;
+}
+
+/* --- Cadre tracé (géométrie posée par hero.js) --- */
+.esw-hero .esw-hero__trace {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	pointer-events: none;
+}
+
+.esw-hero .esw-hero__trace path {
+	fill: none;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-dasharray: 100 100;
+}
+
+.esw-hero .esw-hero__cadre {
+	--p: clamp( 0, var( --esw-hero-t ) / 0.8, 1 );
+
+	stroke: color-mix( in srgb, var( --esw-color-creme ) 85%, transparent );
+	stroke-dashoffset: calc( 100 - 100 * var( --p ) );
+}
+
+.esw-hero .esw-hero__contour {
+	stroke: var( --esw-color-creme );
+	stroke-dashoffset: calc( 100 - 100 * clamp( 0, ( var( --esw-hero-t ) - 0.8 ) / 0.1, 1 ) );
+}
+
+/* Tête orange du tracé : suit le cadre, visible pendant qu'il se dessine. */
+.esw-hero .esw-hero__tete {
+	--p: clamp( 0, var( --esw-hero-t ) / 0.8, 1 );
+
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var( --esw-color-accent );
+	offset-distance: calc( var( --p ) * 100% );
+	offset-rotate: 0deg;
+	opacity: calc( min( 1, var( --p ) * 1000 ) * min( 1, ( 1 - var( --p ) ) * 1000 ) );
+	pointer-events: none;
+}
+
+.esw-hero--trace .esw-hero__tete {
+	display: block;
+}
+
+/* --- Textes --- */
+.esw-hero .esw-hero__contenu {
+	position: absolute;
+	top: 50%;
+	right: clamp( 28px, 5vw, 76px );
+	left: clamp( 28px, 5vw, 76px );
+	max-width: 640px;
+	color: var( --esw-color-creme );
+	font-family: var( --esw-font-body );
+	transform: translateY( -50% );
+}
+
+.esw-hero .esw-hero__accroche {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 18px;
+	font-size: 15px;
+	letter-spacing: 0.14em;
+	line-height: 1.5;
+	text-transform: uppercase;
+	opacity: clamp( 0, ( var( --esw-hero-t ) - 0.12 ) / 0.13, 1 );
+}
+
+.esw-hero .esw-hero__accroche::before {
+	content: "";
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var( --esw-color-accent );
+}
+
+.esw-hero .esw-hero__titre {
+	margin: 0 0 18px;
+	color: var( --esw-color-creme );
+	font-family: var( --esw-font-heading );
+	font-size: clamp( 42px, 6.2vw, 86px );
+	font-weight: 700;
+	line-height: 1;
+}
+
+.esw-hero .esw-hero__mot {
+	--k: clamp( 0, ( var( --esw-hero-t ) - 0.2 - var( --i, 0 ) * 0.05 ) / 0.14, 1 );
+
+	display: inline-block;
+	opacity: var( --k );
+	translate: 0 calc( ( 1 - var( --k ) ) * 36px );
+}
+
+/* Graisse 400 : la 500 de la maquette n'est pas servie (charte). */
+.esw-hero em.esw-hero__mot {
+	color: var( --esw-color-sauge-pale );
+	font-style: italic;
+	font-weight: 400;
+}
+
+.esw-hero .esw-hero__texte {
+	--k: clamp( 0, ( var( --esw-hero-t ) - 0.5 ) / 0.16, 1 );
+
+	max-width: 31em;
+	margin: 0;
+	font-size: clamp( 18px, 1.6vw, 21px );
+	line-height: 1.45;
+	text-wrap: pretty;
+	opacity: var( --k );
+	translate: 0 calc( ( 1 - var( --k ) ) * 20px );
+}
+
+.esw-hero .esw-hero__mobile {
+	display: none;
+}
+
+/* --- Bouton : la pilule d'appel, agrandie (bouton-appel.css) ---
+   Centré sur le bas du cadre. Pendant l'intro, son contour se trace, le
+   compteur tourne, puis le fond crème et le texte apparaissent. */
+.esw-hero a.esw-hero__bouton {
+	--esw-appel-largeur: min( 500px, 100% - 2 * var( --esw-hero-cadre-marge ) - 40px );
+	--esw-appel-hauteur: 72px;
+	--esw-appel-pastille: 40px;
+	--esw-appel-pastille-marge: 16px;
+	--esw-appel-taille: clamp( 19px, 1.75vw, 24px );
+	--esw-appel-texte-gauche: 30px;
+	--esw-appel-texte-droite: auto;
+	--esw-hero-pct: calc( clamp( 0, var( --esw-hero-t ) / 0.9, 1 ) * 100 );
+
+	position: absolute;
+	right: 0;
+	bottom: 16px;
+	left: 0;
+	margin-inline: auto;
+	background: transparent;
+	box-shadow: none;
+	/* Inerte jusqu'à l'apparition de son fond (t = 0,935). */
+	animation: esw-hero-inerte 4.26s step-end;
+}
+
+@keyframes esw-hero-inerte {
+	from,
+	to {
+		pointer-events: none;
+	}
+}
+
+.esw-hero .esw-hero__bouton::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: var( --esw-color-creme );
+	box-shadow: 0 14px 34px color-mix( in srgb, #000 25%, transparent );
+	opacity: clamp( 0, ( var( --esw-hero-t ) - 0.9 ) / 0.07, 1 );
+}
+
+.esw-hero .esw-hero__bouton .esw-bouton-appel__contenu {
+	--k: clamp( 0, ( var( --esw-hero-t ) - 0.93 ) / 0.07, 1 );
+
+	opacity: var( --k );
+	translate: 0 calc( ( 1 - var( --k ) ) * 8px );
+}
+
+.esw-hero .esw-hero__compteur {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	color: var( --esw-color-creme );
+	font-size: 16px;
+	font-weight: 400;
+	letter-spacing: 0.14em;
+	counter-reset: esw-hero-pct var( --esw-hero-pct );
+	opacity: calc( 1 - clamp( 0, ( var( --esw-hero-t ) - 0.9 ) / 0.07, 1 ) );
+}
+
+.esw-hero .esw-hero__compteur::after {
+	content: counter( esw-hero-pct ) "%";
+}
+
+/* La pastille fait signe après l'intro, pas pendant (bouton-appel.js). */
+.esw-hero .esw-bouton-appel--signe .esw-bouton-appel__pastille {
+	animation-delay: 5.6s;
+}
+
+/* Focus crème : l'anneau teal du thème disparaît sur la photo. */
+.esw-hero a.esw-hero__bouton:focus-visible {
+	outline-color: var( --esw-color-creme );
+}
+
+/* --- En-tête transparent : il entre avec l'intro (t 0,3 → 0,5) ---
+   Sur son contenu, pas sur <header> : ses états fixe et sortie posent
+   leurs propres animations, et les rejoueraient. */
+body:has( .esw-hero ) .esw-header--sur-hero > * {
+	animation: esw-hero-entete 0.59s ease-out 2.01s backwards;
+}
+
+@keyframes esw-hero-entete {
+	from {
+		opacity: 0;
+		translate: 0 -12px;
+	}
+}
+
+/* --- Mobile (point de rupture d'Elementor) --- */
+@media ( max-width: 767px ) {
+
+	.esw-hero .esw-hero__voile {
+		background: linear-gradient(
+			180deg,
+			color-mix( in srgb, var( --esw-hero-voile ) 35%, transparent ) 0%,
+			color-mix( in srgb, var( --esw-hero-voile ) 20%, transparent ) 30%,
+			color-mix( in srgb, var( --esw-hero-voile ) 78%, transparent ) 58%,
+			color-mix( in srgb, var( --esw-hero-voile ) 92%, transparent ) 100%
+		);
+	}
+
+	.esw-hero .esw-hero__contenu {
+		top: auto;
+		bottom: 128px;
+		transform: none;
+	}
+
+	.esw-hero .esw-hero__accroche {
+		margin-bottom: 14px;
+		font-size: 13px;
+	}
+
+	.esw-hero .esw-hero__titre {
+		font-size: clamp( 46px, 13vw, 60px );
+	}
+
+	.esw-hero .esw-hero__texte {
+		font-size: 17px;
+	}
+
+	.esw-hero .esw-hero__large {
+		display: none;
+	}
+
+	.esw-hero .esw-hero__mobile {
+		display: inline;
+	}
+}
+
+@media ( max-width: 479px ) {
+
+	.esw-hero a.esw-hero__bouton {
+		--esw-appel-texte-gauche: 0;
+		--esw-appel-texte-droite: 0;
+	}
+}
+
+/* Intro achevée d'un coup : dans l'éditeur, où le widget est rendu à
+   chaque réglage ; et dès que le clavier entre dans la page pendant
+   l'intro (classe posée par hero.js), pour ne jamais donner le focus à un
+   lien encore invisible. Sans animation, --esw-hero-t vaut 1. La règle
+   de l'en-tête est en 0,2,2 pour passer devant body:has( .esw-hero ). */
+.elementor-editor-active .esw-hero,
+.esw-hero-sans-intro .esw-hero,
+.esw-hero-sans-intro .esw-hero a.esw-hero__bouton,
+html.esw-hero-sans-intro body .esw-header--sur-hero > * {
+	animation: none;
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+
+	.esw-hero,
+	.esw-hero .esw-hero__media,
+	.esw-hero a.esw-hero__bouton,
+	body:has( .esw-hero ) .esw-header--sur-hero > * {
+		animation: none;
+	}
+}
