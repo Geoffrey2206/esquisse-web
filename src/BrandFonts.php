@@ -19,7 +19,7 @@ use EsquisseWeb\Theme\Contracts\Hookable;
  */
 final class BrandFonts implements Hookable {
 
-	public const FAMILY = 'EB Garamond';
+	private const FAMILY = 'EB Garamond';
 
 	private const GROUP = 'esw';
 

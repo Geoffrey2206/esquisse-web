@@ -12,6 +12,10 @@
  *
  * Trois fichiers seulement, ceux de la charte : regular, italique, gras. Une
  * graisse 500 demandée dans Elementor retombe sur la 400.
+ *
+ * Un woff2 révisé change de nom (…-v2.woff2), ici et dans
+ * BrandFonts::PRELOAD : son URL ne porte pas de version (elle doit rester
+ * identique à celle du préchargement), un navigateur servirait l'ancien.
  */
 
 @font-face {

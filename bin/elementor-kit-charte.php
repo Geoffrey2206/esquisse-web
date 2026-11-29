@@ -11,8 +11,11 @@
  * (corps, liens, titres, boutons), largeur de contenu.
  *
  * Rejouable : les couleurs et typographies globales sont fusionnées par
- * identifiant, celles ajoutées à la main dans Elementor sont gardées. Les
- * réglages du thème (titres, boutons…) sont remis aux valeurs de la charte.
+ * identifiant. Un élément de la charte est remis exactement à ses valeurs,
+ * y compris s'il a été retouché dans Elementor ; ceux ajoutés à la main sont
+ * gardés tels quels. Les réglages du thème (titres, boutons…) : chaque clé
+ * posée ici est écrasée, les autres restent. Une clé retirée de ce script
+ * reste donc en base, à effacer dans Elementor.
  *
  * Écrit par Kit::update_settings(), jamais par la méta directe, puis purge le
  * CSS généré. --user est obligatoire : sans utilisateur courant, Elementor
@@ -313,9 +316,17 @@ function esw_charte_fusion( array $existants, array $charte ): array {
 	$liste  = [];
 
 	foreach ( $existants as $element ) {
-		$id      = $element['_id'] ?? '';
-		$liste[] = $par_id[ $id ] ?? $element;
-		unset( $par_id[ $id ] );
+		$id = $element['_id'] ?? '';
+
+		if ( isset( $par_id[ $id ] ) ) {
+			// update_settings() remplace clé par clé : une clé retouchée dans
+			// Elementor et absente de la charte (une taille tablette, un
+			// style) survivrait. La vider remet l'élément à la charte.
+			$liste[] = array_replace( array_fill_keys( array_keys( $element ), '' ), $par_id[ $id ] );
+			unset( $par_id[ $id ] );
+		} else {
+			$liste[] = $element;
+		}
 	}
 
 	return array_merge( $liste, array_values( $par_id ) );
@@ -364,7 +375,7 @@ function esw_charte_appliquer(): void {
 
 	WP_CLI::success(
 		sprintf(
-			'Kit %d : %d couleurs, %d typographies globales. CSS Elementor purgé.',
+			'Kit %d : %d couleurs, %d typographies globales. Couleurs et polices par défaut d\'Elementor désactivées. CSS Elementor purgé.',
 			$kit->get_id(),
 			count( $relu['system_colors'] ?? [] ) + count( $relu['custom_colors'] ?? [] ),
 			count( $relu['system_typography'] ?? [] ) + count( $relu['custom_typography'] ?? [] )

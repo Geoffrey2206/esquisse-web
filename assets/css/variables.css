@@ -42,32 +42,15 @@ body {
 }
 
 :root {
-	/* --- Espacements (tokens.json, en px) --- */
-	--esw-spacing-xs: 4px;
+	/* --- Propres au thème ---
+	   Un jeton n'entre ici qu'avec le premier composant qui le lit : une
+	   valeur sans lecteur dérive de la maquette sans que rien ne le montre. */
 	--esw-spacing-sm: 8px;
 	--esw-spacing-md: 16px;
 	--esw-spacing-lg: 32px;
-	--esw-spacing-xl: 48px;
+	--esw-spacing-xl: 64px;
 
-	/* Gouttière latérale et respiration verticale des sections (maquette). */
-	--esw-gouttiere: clamp( 20px, 4vw, 48px );
-	--esw-section: clamp( 72px, 10vw, 120px );
-
-	/* Largeur de contenu : la même que container_width du kit. */
-	--esw-contenu: 1240px;
-
-	/* --- Rayons ---
-	   sm / md / lg : la charte (cartes, boutons des documents). Le site
-	   arrondit plus : grands blocs (hero, avis, contact) et pilules. */
-	--esw-radius-sm: 4px;
-	--esw-radius-md: 8px;
-	--esw-radius-lg: 16px;
-	--esw-radius-bloc: clamp( 24px, 3vw, 40px );
-	--esw-radius-pilule: 999px;
-
-	/* --- Ombres : jamais de glow (charte), une ombre portée douce --- */
-	--esw-ombre: 0 12px 28px rgb( 34 35 31 / 20% );
-	--esw-ombre-accent: 0 12px 26px rgb( 225 129 76 / 32% );
+	--esw-radius: 10px;
 
 	/* Cible tactile minimale : 48 px, au-dessus des 44 du WCAG 2.5.5 (AAA)
 	   et des 24 du 2.5.8 (AA). Un seul chiffre pour tout le thème. */
@@ -75,9 +58,7 @@ body {
 
 	--esw-font-size-small: 14px;
 
-	/* --- Mouvement : la courbe de la maquette, partout --- */
-	--esw-ease: cubic-bezier( 0.2, 0.7, 0.2, 1 );
-	--esw-transition: 300ms ease;
+	--esw-transition: 300ms ease-in-out;
 
 	/* Hauteur du header collant : décale les ancres (global.css). */
 	--esw-header-hauteur: 90px;
