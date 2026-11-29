@@ -1,0 +1,212 @@
+/**
+ * Widget Services de l'accueil — cartes à photo ronde.
+ *
+ * Maquette Accueil v5, section #services. En grille : un cercle fin, la
+ * photo ronde dedans, un arc orange qui tourne de 55° au survol pendant
+ * que la photo grossit. Sous 768 px : une carte par ligne, le cercle de
+ * 250 px centré sur le bord gauche de l'écran, sa moitié droite visible.
+ *
+ * Titre et texte prennent la typographie du kit (« Titre de carte » sur
+ * h3, « Texte » sur le corps) : rien n'est redéfini ici.
+ *
+ * L'apparition au défilement est celle d'apparition.js.
+ */
+
+.esw-services {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( min( 100%, 230px ), 1fr ) );
+	gap: 48px 40px;
+}
+
+/* Deux classes : passer devant les couleurs de lien du kit (.elementor-kit-N a). */
+.esw-services .esw-services__carte {
+	/* Angle de départ de l'arc, propre à chaque carte (décor, pas un réglage). */
+	--esw-services-arc: -20deg;
+	--esw-services-tour: 0deg;
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	color: var( --esw-color-text );
+	text-decoration: none;
+}
+
+.esw-services__carte:nth-child( 4n + 2 ) {
+	--esw-services-arc: 40deg;
+}
+
+.esw-services__carte:nth-child( 4n + 3 ) {
+	--esw-services-arc: 110deg;
+}
+
+.esw-services__carte:nth-child( 4n ) {
+	--esw-services-arc: 190deg;
+}
+
+/* --- Cercle, anneau et photo --- */
+
+.esw-services__cercle {
+	position: relative;
+	display: block;
+	flex: none;
+	width: 100%;
+	aspect-ratio: 1;
+	margin-bottom: 28px;
+}
+
+.esw-services__anneau {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.esw-services__trait {
+	fill: none;
+	stroke: var( --esw-color-primary );
+	stroke-width: 0.8;
+}
+
+/* Centre du viewBox : la boîte de référence d'un élément SVG est le viewBox. */
+.esw-services__arc {
+	fill: none;
+	stroke: var( --esw-color-accent );
+	stroke-width: 1.4;
+	stroke-linecap: round;
+	transform-origin: 100px 100px;
+	rotate: calc( var( --esw-services-arc ) + var( --esw-services-tour ) );
+	transition: rotate 0.8s var( --esw-courbe );
+}
+
+.esw-services__photo {
+	position: absolute;
+	inset: 9%;
+	overflow: hidden;
+	border-radius: 50%;
+	background: var( --esw-color-sauge-pale );
+}
+
+.esw-services__photo picture {
+	display: contents;
+}
+
+/* Hello pose height: auto et max-width: 100 % sur img. */
+.esw-services .esw-services__image {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	object-fit: cover;
+	transition: scale 0.8s var( --esw-courbe );
+}
+
+/* --- Textes --- */
+
+.esw-services__mot-cle {
+	display: block;
+	margin-bottom: 8px;
+	font-size: 13px;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var( --esw-color-gris );
+}
+
+.esw-services .esw-services__titre {
+	margin: 0 0 10px;
+	color: var( --esw-color-primary );
+}
+
+/* Hauteur réservée : les pieds des cartes d'une même rangée s'alignent. */
+.esw-services__texte {
+	display: block;
+	min-height: 4.6em;
+	margin: 0 0 18px;
+	text-wrap: pretty;
+}
+
+.esw-services__pied {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding-top: 12px;
+	border-top: 1px solid var( --esw-color-sauge-pale );
+	font-size: 16px;
+}
+
+.esw-services__meta {
+	color: var( --esw-color-gris );
+}
+
+.esw-services__aller {
+	flex: none;
+	font-weight: 700;
+	color: var( --esw-color-primary );
+	transition: translate var( --esw-transition );
+}
+
+/* --- Survol et focus --- */
+
+a.esw-services__carte:is( :hover, :focus-visible ) {
+	--esw-services-tour: 55deg;
+}
+
+a.esw-services__carte:is( :hover, :focus-visible ) .esw-services__image {
+	scale: 1.07;
+}
+
+a.esw-services__carte:is( :hover, :focus-visible ) .esw-services__aller {
+	translate: 4px 0;
+}
+
+/* --- Mobile : une carte par ligne, photo à moitié sortie ---
+   La carte recule de la gouttière de la section (le rembourrage du
+   conteneur, réglé sur la même valeur) : le centre du cercle tombe sur le
+   bord de l'écran. La photo est placée par son propre point
+   (--esw-services-x / -y, réglages de la carte) au centre de la moitié
+   visible : 75 % de la largeur du disque, 50 % de sa hauteur. translate
+   en % se rapporte à la photo elle-même, quel que soit son format. */
+@media ( max-width: 767px ) {
+	.esw-services {
+		grid-template-columns: 1fr;
+		gap: 44px;
+	}
+
+	.esw-services .esw-services__carte {
+		min-height: 250px;
+		margin-left: calc( -1 * var( --esw-gouttiere ) );
+		padding: 10px 0 10px 152px;
+	}
+
+	.esw-services__cercle {
+		position: absolute;
+		top: 50%;
+		left: -125px;
+		width: 250px;
+		margin: 0;
+		translate: 0 -50%;
+	}
+
+	.esw-services__mot-cle {
+		display: none;
+	}
+
+	.esw-services__texte {
+		min-height: 0;
+		margin: 10px 0 14px;
+	}
+
+	.esw-services .esw-services__image {
+		top: 50%;
+		left: 75%;
+		width: calc( var( --esw-services-zoom, 1.25 ) * 100% );
+		height: auto;
+		object-fit: fill;
+		translate: calc( -1 * var( --esw-services-x, 50% ) ) calc( -1 * var( --esw-services-y, 50% ) );
+	}
+}
