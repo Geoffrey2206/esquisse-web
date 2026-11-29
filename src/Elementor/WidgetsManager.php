@@ -49,7 +49,8 @@ final class WidgetsManager implements Hookable {
 	 * qu'Elementor enregistre déjà (v8) : ne jamais en embarquer une copie.
 	 */
 	private const SCRIPTS = [
-		'esw-navigation' => [ 'assets/js/components/navigation.js', [] ],
+		'esw-navigation'   => [ 'assets/js/components/navigation.js', [] ],
+		'esw-bouton-appel' => [ 'assets/js/components/bouton-appel.js', [] ],
 	];
 
 	public function register(): void {

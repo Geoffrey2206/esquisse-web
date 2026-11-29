@@ -111,17 +111,19 @@ final class Logo extends Widget_Base {
 	}
 
 	protected function render(): void {
-		$s    = $this->get_settings_for_display();
-		$lien = (array) ( $s['lien'] ?? [] );
-		$url  = (string) ( $lien['url'] ?? '' );
-		$img  = $this->logo(
+		$s       = $this->get_settings_for_display();
+		$lien    = (array) ( $s['lien'] ?? [] );
+		$url     = (string) ( $lien['url'] ?? '' );
+		$largeur = absint( $s['largeur']['size'] ?? 0 );
+		$img     = $this->logo(
 			(array) ( $s['image'] ?? [] ),
 			self::LOGO_DEFAUT,
 			self::LOGO_DIMS,
 			'esw-logo__img',
 			(string) ( $s['alt'] ?? '' ),
 			'lazy',
-			'220px'
+			// Largeur réglée, pour que le srcset d'une image de la médiathèque suive.
+			( $largeur > 0 ? $largeur : 220 ) . 'px'
 		);
 
 		if ( '' === $url ) {
