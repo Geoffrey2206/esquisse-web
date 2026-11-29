@@ -1,0 +1,65 @@
+# .github/workflows/qualite.yml
+# La racine du dépôt est le thème enfant : composer.json et phpcs.xml sont à
+# la racine du checkout. Le cœur, Hello Elementor et les extensions n'y sont pas.
+name: Qualité
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qualite-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  standard:
+    name: Standard WordPress (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # 8.2 : le minimum déclaré. 8.3 : une version servie couramment.
+        php: ['8.2', '8.3']
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+
+      - name: Valider composer.json
+        run: composer validate --strict
+
+      - name: Installer les dépendances
+        run: composer install --prefer-dist --no-progress --no-interaction
+
+      - name: Audit des dépendances
+        run: composer audit
+        continue-on-error: true
+
+      - name: Syntaxe PHP
+        run: find functions.php src -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: PHPCS
+        run: composer lint
+
+  securite:
+    name: Semgrep
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Semgrep
+        run: |
+          pip install --quiet semgrep
+          semgrep scan --config=p/php --config=p/secrets \
+            --error --quiet --metrics=off \
+            functions.php src assets

@@ -1,0 +1,41 @@
+# La racine du dépôt est le thème enfant. Le cœur WordPress, Hello Elementor
+# et les extensions sont autour, hors dépôt : rien à ignorer pour eux ici.
+
+# --- Dépendances ---
+/vendor/
+/node_modules/
+
+# --- Outils ---
+/.phpcs-cache
+/.phpunit.result.cache
+*.log
+
+# --- Claude Code : seul le réglage propre à la machine est ignoré ---
+# .claude/ (mémoire, permissions) est de la connaissance de projet : versionné.
+/.claude/settings.local.json
+
+# --- Secrets — checklist points 1 et 2 ---
+.env
+*.pem
+*.key
+
+# --- Dumps de base déposés par erreur dans le thème ---
+# Un dump contient les identifiants du site et les données des contacts.
+*.sql
+*.sql.gz
+backup_*-db*
+
+# --- Fichiers de médiathèque déposés par erreur dans assets/images ---
+# Les visuels que la cliente édite vivent dans wp-content/uploads, sauvegardés
+# avec la base. WordPress suffixe ses déclinaisons : un fichier ainsi nommé
+# vient forcément des uploads. Filet partiel : un fichier légitime ainsi nommé
+# (og-1200x630.png) s'ajoute avec `git add -f`.
+assets/images/**/*-scaled.*
+assets/images/**/*-[0-9]*x[0-9]*.*
+
+# --- IDE et système ---
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+*~

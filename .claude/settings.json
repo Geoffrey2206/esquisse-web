@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(composer:*)",
+      "Bash(vendor/bin/phpcs:*)",
+      "Bash(vendor/bin/phpcbf:*)",
+      "Bash(node bin/wp-local.mjs core version:*)",
+      "Bash(node bin/wp-local.mjs core check-update:*)",
+      "Bash(node bin/wp-local.mjs plugin list:*)",
+      "Bash(node bin/wp-local.mjs theme list:*)",
+      "Bash(node bin/wp-local.mjs option get:*)",
+      "Bash(node bin/wp-local.mjs post list:*)",
+      "Bash(node bin/wp-local.mjs cache flush)",
+      "Bash(node bin/wp-local.mjs db export:*)",
+      "Bash(semgrep:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)",
+      "Bash(git show:*)",
+      "Bash(gh pr:*)",
+      "Bash(gh issue:*)",
+      "Bash(gh run list:*)",
+      "Bash(gh run view:*)",
+      "Bash(npx playwright:*)"
+    ]
+  },
+  "enabledPlugins": {
+    "web-core@geoff": true,
+    "stack-wordpress@geoff": true
+  }
+}

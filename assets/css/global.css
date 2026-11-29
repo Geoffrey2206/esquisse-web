@@ -1,0 +1,42 @@
+/**
+ * Styles globaux — Esquisse Web.
+ *
+ * Ce qui vaut pour tout le site, hors de ce qu'Elementor génère. Un style
+ * propre à une page va dans pages/{slug}.css, à un composant dans
+ * components/{composant}.css, jamais ici.
+ *
+ * Unités : en px, comme Elementor. Un navigateur réglé sur une autre taille
+ * de police agrandit les rem mais pas les px d'Elementor, et le thème
+ * décrocherait du contenu qui l'entoure.
+ *
+ * Voir 04-css-js-conventions.md du kit.
+ */
+
+/* --- Boutons : hauteur minimale de cible tactile (--esw-cible-tactile) ---
+   Un plancher, pas une taille : les marges réglées dans Elementor restent
+   modifiables. La navigation du header en est exclue. */
+.elementor-button:not( .esw-header * ),
+.wpcf7-submit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var( --esw-cible-tactile );
+}
+
+/* --- Ancres : ne pas finir sous le header collant --- */
+html {
+	scroll-padding-top: var( --esw-header-hauteur, 0px );
+}
+
+/* --- Mouvement réduit ---
+   !important : la préférence du visiteur doit l'emporter sur toute
+   animation, y compris celles qu'Elementor pose en style en ligne. */
+@media ( prefers-reduced-motion: reduce ) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

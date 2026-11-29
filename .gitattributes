@@ -1,0 +1,15 @@
+# Fins de ligne en LF, dans le dépôt comme dans la copie de travail.
+#
+# Le standard WordPress impose LF. Sans cette règle, core.autocrlf=true sous
+# Windows réécrit les fichiers en CRLF au premier checkout : PHPCS échoue en
+# local alors que la CI, sous Linux, passe.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary

@@ -1,0 +1,38 @@
+{
+    "name": "esquisse-web/esquisse-web",
+    "description": "Thème enfant Hello Elementor pour Esquisse Web.",
+    "type": "wordpress-theme",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Geoffrey Contat",
+            "email": "contact@esquisse-web.fr",
+            "homepage": "https://esquisse-web.fr"
+        }
+    ],
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "squizlabs/php_codesniffer": "^3.11",
+        "wp-coding-standards/wpcs": "^3.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "EsquisseWeb\\Theme\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "minimum-stability": "stable",
+    "scripts": {
+        "lint": "phpcs",
+        "lint-fix": "phpcbf"
+    }
+}

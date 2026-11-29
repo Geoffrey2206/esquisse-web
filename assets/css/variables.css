@@ -1,0 +1,48 @@
+/**
+ * Jetons de la charte — Esquisse Web.
+ *
+ * Elementor fait autorité : couleurs et polices se règlent dans Elementor >
+ * Réglages du site (le kit actif), qui les expose en --e-global-color-* et
+ * --e-global-typography-*. On ne les redéfinit jamais ici, on les reflète
+ * avec une valeur de repli. Ce fichier ne porte en propre que ce
+ * qu'Elementor ne sait pas régler : espacements, rayons, transitions, plans.
+ *
+ * Les valeurs de repli sont celles de la charte ; mesurer le contraste de
+ * chaque couple texte / fond AVANT de les poser (seuil AA : 4,5:1).
+ *
+ * Voir 04-css-js-conventions.md du kit.
+ */
+
+:root {
+	/* --- Reflet des couleurs globales Elementor --- */
+	--esw-color-primary: var( --e-global-color-primary, #000000 );
+	--esw-color-secondary: var( --e-global-color-secondary, #555555 );
+	--esw-color-text: var( --e-global-color-text, #333333 );
+	--esw-color-accent: var( --e-global-color-accent, #ffffff );
+
+	/* --- Reflet des polices globales Elementor --- */
+	--esw-font-heading: var( --e-global-typography-primary-font-family, serif );
+	--esw-font-body: var( --e-global-typography-text-font-family, sans-serif );
+
+	/* --- Propres au thème --- */
+	--esw-spacing-sm: 8px;
+	--esw-spacing-md: 16px;
+	--esw-spacing-lg: 32px;
+	--esw-spacing-xl: 64px;
+
+	--esw-radius: 10px;
+
+	/* Cible tactile minimale : 48 px, au-dessus des 44 du WCAG 2.5.5 (AAA)
+	   et des 24 du 2.5.8 (AA). Un seul chiffre pour tout le thème. */
+	--esw-cible-tactile: 48px;
+
+	--esw-font-size-small: 14px;
+
+	--esw-transition: 300ms ease-in-out;
+
+	/* Hauteur du header collant : décale les ancres (global.css). */
+	--esw-header-hauteur: 90px;
+
+	--esw-z-header: 100;
+	--esw-z-modal: 1000;
+}

@@ -1,0 +1,37 @@
+<?php
+
+declare( strict_types=1 );
+
+namespace EsquisseWeb\Theme;
+
+use EsquisseWeb\Theme\Contracts\Hookable;
+
+/**
+ * Orchestrateur du thème : la liste des services.
+ *
+ * Ajouter une responsabilité = une classe Hookable de plus dans boot().
+ */
+final class Theme {
+
+	/**
+	 * @param Hookable[] $services Services à brancher sur WordPress.
+	 */
+	private function __construct( private readonly array $services ) {}
+
+	public static function boot(): void {
+		( new self(
+			[
+				new AssetsManager(),
+				new Hardening(),
+				new SiteHeader(),
+				new SiteFooter(),
+			]
+		) )->registerServices();
+	}
+
+	private function registerServices(): void {
+		foreach ( $this->services as $service ) {
+			$service->register();
+		}
+	}
+}

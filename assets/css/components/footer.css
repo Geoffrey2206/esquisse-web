@@ -1,0 +1,22 @@
+/**
+ * Footer — le template Elementor « Footer », enroulé par SiteFooter dans
+ * <footer class="esw-footer">. Ce fichier ne porte que le crédit de
+ * réalisation, rendu par le shortcode [esw_credit].
+ */
+
+.esw-credit {
+	margin: 0;
+	font-size: var( --esw-font-size-small );
+}
+
+.esw-credit__lien {
+	display: inline-flex;
+	align-items: center;
+	gap: var( --esw-spacing-sm );
+	min-height: var( --esw-cible-tactile );
+	color: inherit;
+}
+
+.esw-credit__icone {
+	flex: none;
+}

@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<ruleset name="Esquisse Web — thème enfant">
+
+	<description>Standard WordPress appliqué au seul code sur mesure du thème.</description>
+
+	<!-- La racine du dépôt est le thème : périmètre explicite, jamais vendor/. -->
+	<file>functions.php</file>
+	<file>src</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="parallel" value="8"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<!-- 6.2 : $wpdb->prepare() y gagne %i pour les noms de table. Garder la
+	     même valeur que « Requires at least » dans style.css. -->
+	<config name="minimum_wp_version" value="6.2"/>
+	<config name="testVersion" value="8.2-"/>
+
+	<!-- Seules les erreurs bloquent, en local comme en CI. Les avertissements
+	     (nonce, fonction dépréciée) sont des signaux à arbitrer. -->
+	<config name="ignore_warnings_on_exit" value="1"/>
+
+	<!--
+		Le standard WordPress vise du code procédural global. Le thème est en
+		PSR-4 dans un namespace : quatre familles de règles le contredisent
+		frontalement et sont neutralisées. Tout le volet sécurité (échappement,
+		nonces, prepare, fonctions dépréciées) reste actif.
+	-->
+	<rule ref="WordPress">
+		<!-- PSR-4 : le fichier porte le nom de la classe, pas class-*.php. -->
+		<exclude name="WordPress.Files.FileName"/>
+		<!-- Syntaxe courte des tableaux. -->
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+		<!-- Méthodes en camelCase dans les classes ; les fonctions globales restent soumises à la règle. -->
+		<exclude name="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid"/>
+		<!-- Docblock obligatoire partout : contredit 10-documentation.md, pour qui un docblock
+		     qui répète la signature est du bruit. Le format des docblocks présents reste vérifié. -->
+		<exclude name="Squiz.Commenting.FileComment.Missing"/>
+		<exclude name="Squiz.Commenting.FunctionComment.Missing"/>
+		<exclude name="Generic.Commenting.DocComment.MissingShort"/>
+	</rule>
+
+	<!-- Préfixe obligatoire : voir 08-conventions-nommage.md. Le namespace compte comme préfixe.
+	     Déclaré avec son tiret bas : WPCS écarte sans le dire tout préfixe de moins de
+	     4 caractères, et « esw » seul ne protégerait donc rien. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="esw_"/>
+				<element value="EsquisseWeb"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="esquisse-web"/>
+			</property>
+		</properties>
+	</rule>
+
+</ruleset>

@@ -1,0 +1,23 @@
+/**
+ * Header — le template Elementor « Header », enroulé par SiteHeader dans
+ * <header class="esw-header">. Son contenu se règle dans Elementor ; ce
+ * fichier ne porte que ce qu'Elementor gratuit ne sait pas faire : le
+ * collage en haut de l'écran (l'effet « Sticky » est réservé à Pro).
+ */
+
+.esw-header {
+	position: sticky;
+	top: 0;
+	z-index: var( --esw-z-header );
+}
+
+/* La barre d'administration est fixe : le header se colle dessous. */
+.admin-bar .esw-header {
+	top: 32px;
+}
+
+@media ( max-width: 782px ) {
+	.admin-bar .esw-header {
+		top: 46px;
+	}
+}
