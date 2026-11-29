@@ -322,6 +322,12 @@
 	}
 }
 
+/* Le temps d'une mesure de realisations.js : la taille finale, sans transition. */
+.esw-realisations.est-en-mesure .esw-realisations__carte,
+.esw-realisations.est-en-mesure .esw-realisations__cercle {
+	transition: none;
+}
+
 @media ( prefers-reduced-motion: reduce ) {
 
 	.esw-realisations .esw-realisations__carte,

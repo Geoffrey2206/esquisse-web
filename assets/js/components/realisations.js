@@ -113,8 +113,13 @@
 
 			// Un jeu de projets fermés : la plus petite pastille est fermée,
 			// même si une autre est ouverte (survol) ou en train de s'ouvrir.
+			// Transitions coupées le temps de la lecture : la taille, en vw,
+			// transite 0,6 s après un redimensionnement ; lue en chemin, la
+			// boucle était fausse de quelques pixels par pastille.
+			racine.classList.add( 'est-en-mesure' );
 			const ecart = parseFloat( getComputedStyle( piste ).columnGap ) || 0;
 			const ferme = Math.min( ...originaux.map( ( projet ) => projet.offsetWidth ) );
+			racine.classList.remove( 'est-en-mesure' );
 			boucle = Math.max( 1, n * ( ferme + ecart ) );
 
 			// Après un jeu de décalage, il faut encore de quoi remplir la
