@@ -120,9 +120,17 @@
 	}
 
 	// Éditeur Elementor : le widget est rendu à nouveau à chaque réglage.
-	window.addEventListener( 'elementor/frontend/init', () => {
-		window.elementorFrontend?.hooks?.addAction( 'frontend/element_ready/esw-hero.default', ( $element ) => {
+	// Elementor émet son événement d'init en jQuery et en natif ; s'il est
+	// déjà passé, ses crochets existent : s'y brancher tout de suite.
+	const brancherEditeur = () => {
+		window.elementorFrontend.hooks.addAction( 'frontend/element_ready/esw-hero.default', ( $element ) => {
 			initialiser( $element[ 0 ] );
 		} );
-	} );
+	};
+
+	if ( window.elementorFrontend?.hooks ) {
+		brancherEditeur();
+	} else {
+		window.addEventListener( 'elementor/frontend/init', brancherEditeur, { once: true } );
+	}
 } )();

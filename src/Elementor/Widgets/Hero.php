@@ -240,12 +240,11 @@ final class Hero extends Widget_Base {
 			]
 		);
 
-		// Le balisage est assemblé et échappé par les méthodes ci-dessous.
-		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
+		// Chaque echo imprime un balisage assemblé et échappé par la méthode qui le produit.
 		?>
 		<div class="esw-hero">
 			<div class="esw-hero__carte">
-				<div class="esw-hero__media"><?php echo $this->photo( $s ); ?></div>
+				<div class="esw-hero__media"><?php echo $this->photo( $s ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 				<div class="esw-hero__voile"></div>
 				<svg class="esw-hero__trace" aria-hidden="true" focusable="false">
 					<path class="esw-hero__cadre" pathLength="100"></path>
@@ -253,15 +252,14 @@ final class Hero extends Widget_Base {
 				</svg>
 				<span class="esw-hero__tete" aria-hidden="true"></span>
 				<div class="esw-hero__contenu">
-					<?php echo $this->accroche( $s ); ?>
-					<h1 class="esw-hero__titre"><?php echo $this->motsDuTitre( (string) ( $s['titre'] ?? '' ) ); ?></h1>
-					<?php echo $this->paragraphe( $s ); ?>
+					<?php echo $this->accroche( $s ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<h1 class="esw-hero__titre"><?php echo $this->motsDuTitre( (string) ( $s['titre'] ?? '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h1>
+					<?php echo $this->paragraphe( $s ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
-				<?php echo $bouton; ?>
+				<?php echo $bouton; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
 		</div>
 		<?php
-		// phpcs:enable
 	}
 
 	/**
@@ -355,31 +353,38 @@ final class Hero extends Widget_Base {
 	}
 
 	/**
-	 * Un <span> par mot, numéroté pour décaler son apparition (--i) ; les
-	 * mots entre astérisques passent en <em>. Les espaces restent du texte :
-	 * le titre se lit, se copie et se coupe comme un titre ordinaire.
+	 * Un <span> par mot, numéroté pour décaler son apparition (--i). Les
+	 * passages entre astérisques passent en <em>, même collés à une lettre
+	 * ou à une ponctuation (« d'*idée*. ») : un mot qui en contient reste un
+	 * seul <span>, sans espace ajoutée. Les espaces de la saisie restent du
+	 * texte : le titre se lit, se copie et se coupe comme un titre ordinaire.
+	 * Un nombre impair d'astérisques les laisse tels quels, visibles.
 	 *
-	 * @param string $titre Titre saisi, mots en relief entre astérisques.
+	 * @param string $titre Titre saisi, passages en relief entre astérisques.
 	 */
 	private function motsDuTitre( string $titre ): string {
-		$morceaux = preg_split( '/(\*[^*]+\*)/u', trim( $titre ), -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
-		$mots     = [];
+		$titre   = trim( $titre );
+		$astres  = 0 === substr_count( $titre, '*' ) % 2;
+		$mots    = preg_split( '/\s+/u', $titre, -1, PREG_SPLIT_NO_EMPTY );
+		$relief  = false;
+		$balises = [];
 
-		foreach ( (array) $morceaux as $morceau ) {
-			$relief = 1 === preg_match( '/^\*(.+)\*$/u', $morceau, $prise );
+		foreach ( false === $mots ? [] : $mots as $i => $mot ) {
+			$html = '';
 
-			$sous_mots = preg_split( '/\s+/u', $relief ? $prise[1] : $morceau, -1, PREG_SPLIT_NO_EMPTY );
+			foreach ( $astres ? explode( '*', $mot ) : [ $mot ] as $k => $morceau ) {
+				if ( $k > 0 ) {
+					$relief = ! $relief;
+				}
 
-			foreach ( false === $sous_mots ? [] : $sous_mots as $mot ) {
-				$mots[] = sprintf(
-					'<%1$s class="esw-hero__mot" style="--i: %2$d">%3$s</%1$s>',
-					$relief ? 'em' : 'span',
-					count( $mots ),
-					esc_html( $mot )
-				);
+				if ( '' !== $morceau ) {
+					$html .= $relief ? '<em class="esw-hero__relief">' . esc_html( $morceau ) . '</em>' : esc_html( $morceau );
+				}
 			}
+
+			$balises[] = sprintf( '<span class="esw-hero__mot" style="--i: %d">%s</span>', $i, $html );
 		}
 
-		return implode( ' ', $mots );
+		return implode( ' ', $balises );
 	}
 }
