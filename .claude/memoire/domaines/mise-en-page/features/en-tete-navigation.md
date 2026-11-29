@@ -1,6 +1,6 @@
 # En-tete et menu mobile (widget Navigation)
 
-**Domaine** : general · **Creee** : 2026-11-29 · **Derniere intervention** : 2026-11-29
+**Domaine** : mise-en-page · **Creee** : 2026-11-29 · **Derniere intervention** : 2026-11-29
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
