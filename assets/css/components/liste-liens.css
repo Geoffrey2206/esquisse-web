@@ -1,0 +1,40 @@
+/**
+ * Widget Liste de liens — colonne de liens d'un menu WordPress.
+ *
+ * Couleur héritée du bloc (crème dans le pied de page teal), sauge pâle au
+ * survol ; les deux se règlent dans l'onglet Style du widget, qui publie
+ * --esw-liens-couleur et --esw-liens-survol.
+ */
+
+.esw-liens .esw-liens__liste {
+	display: flex;
+	flex-direction: column;
+	gap: var( --esw-liens-ecart, 8px );
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Deux classes et a : a:hover d'Hello est en 0,1,1. */
+.esw-liens .esw-liens__liste a {
+	color: var( --esw-liens-couleur, inherit );
+	text-decoration: none;
+	transition: color var( --esw-transition );
+}
+
+.esw-liens .esw-liens__liste a:hover {
+	color: var( --esw-liens-survol, var( --esw-color-sauge-pale ) );
+}
+
+/* La page en cours, que la couleur seule ne distinguerait pas. */
+.esw-liens .esw-liens__liste a[aria-current="page"] {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 4px;
+}
+
+.esw-liens__vide {
+	margin: 0;
+	font-size: var( --esw-font-size-small );
+	opacity: 0.8;
+}

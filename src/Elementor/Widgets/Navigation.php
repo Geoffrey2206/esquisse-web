@@ -29,6 +29,8 @@ use EsquisseWeb\Theme\Elementor\WidgetsManager;
 final class Navigation extends Widget_Base {
 
 	use CibleLien;
+	use LogoTheme;
+	use MenuWordPress;
 
 	/** Emplacement de menu d'Hello Elementor, libellé « Header ». */
 	private const EMPLACEMENT = 'menu-1';
@@ -42,6 +44,7 @@ final class Navigation extends Widget_Base {
 	private const LOGO_FONCE = 'assets/images/logo-assets/wordmark-teal-vectorise.svg';
 	private const LOGO_CLAIR = 'assets/images/logo-assets/wordmark-blanc-vectorise.svg';
 	private const LOGO_DIMS  = [ 460, 124 ];
+	private const LOGO_SIZES = '150px';
 
 	public function get_name(): string {
 		return 'esw-navigation';
@@ -90,18 +93,12 @@ final class Navigation extends Widget_Base {
 	private function registerMenuControls(): void {
 		$this->start_controls_section( 'section_menu', [ 'label' => __( 'Menu', 'esquisse-web' ) ] );
 
-		$options = [ '' => __( 'Emplacement « Header »', 'esquisse-web' ) ];
-
-		foreach ( wp_get_nav_menus() as $menu ) {
-			$options[ (string) $menu->term_id ] = $menu->name;
-		}
-
 		$this->add_control(
 			'menu',
 			[
 				'label'       => __( 'Menu affiché', 'esquisse-web' ),
 				'type'        => Controls_Manager::SELECT,
-				'options'     => $options,
+				'options'     => $this->optionsMenu( __( 'Emplacement « Header »', 'esquisse-web' ) ),
 				'default'     => '',
 				'description' => __( 'Les liens se modifient dans Apparence > Menus. Seul le premier niveau est affiché. Six liens courts au plus : au-delà, la barre déborde sur le logo vers 1000 px de large.', 'esquisse-web' ),
 			]
@@ -217,15 +214,15 @@ final class Navigation extends Widget_Base {
 		$dialog  = 'esw-menu-mobile-' . $this->get_id();
 		$alt     = (string) ( $s['logo_alt'] ?? '' );
 		$accueil = home_url( '/' );
-		$liens   = $this->menu( $s, '<ul class="esw-nav__liste">%3$s</ul>' );
+		$liens   = $this->menuWordPress( $s, self::EMPLACEMENT, '<ul class="esw-nav__liste">%3$s</ul>' );
 
 		echo '<div class="esw-nav">';
 
 		printf(
 			'<a class="esw-nav__logo" href="%1$s">%2$s%3$s</a>',
 			esc_url( $accueil ),
-			$this->logo( (array) ( $s['logo'] ?? [] ), self::LOGO_FONCE, 'esw-nav__logo-img esw-nav__logo-img--fonce', $alt, 'eager' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- balise échappée par logo().
-			$this->logo( (array) ( $s['logo_clair'] ?? [] ), self::LOGO_CLAIR, 'esw-nav__logo-img esw-nav__logo-img--clair', $alt, 'eager' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- balise échappée par logo().
+			$this->logo( (array) ( $s['logo'] ?? [] ), self::LOGO_FONCE, self::LOGO_DIMS, 'esw-nav__logo-img esw-nav__logo-img--fonce', $alt, 'eager', self::LOGO_SIZES ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- balise échappée par logo().
+			$this->logo( (array) ( $s['logo_clair'] ?? [] ), self::LOGO_CLAIR, self::LOGO_DIMS, 'esw-nav__logo-img esw-nav__logo-img--clair', $alt, 'eager', self::LOGO_SIZES ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- balise échappée par logo().
 		);
 
 		if ( '' !== $liens ) {
@@ -273,14 +270,15 @@ final class Navigation extends Widget_Base {
 		printf(
 			'<div class="esw-menu-mobile__haut"><a class="esw-menu-mobile__logo" href="%1$s">%2$s</a><button type="button" class="esw-menu-mobile__fermer" commandfor="%3$s" command="close" aria-label="%4$s" autofocus>%5$s</button></div>',
 			esc_url( $accueil ),
-			$this->logo( (array) ( $s['logo_clair'] ?? [] ), self::LOGO_CLAIR, 'esw-menu-mobile__logo-img', $alt, '' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- balise échappée par logo().
+			$this->logo( (array) ( $s['logo_clair'] ?? [] ), self::LOGO_CLAIR, self::LOGO_DIMS, 'esw-menu-mobile__logo-img', $alt, '', self::LOGO_SIZES ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- balise échappée par logo().
 			esc_attr( $dialog ),
 			esc_attr__( 'Fermer le menu', 'esquisse-web' ),
 			'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
 		);
 
-		$liens = $this->menu(
+		$liens = $this->menuWordPress(
 			$s,
+			self::EMPLACEMENT,
 			'<ol class="esw-menu-mobile__liste">%3$s</ol>',
 			[
 				'link_before' => '<span class="esw-menu-mobile__libelle">',
@@ -326,40 +324,6 @@ final class Navigation extends Widget_Base {
 		echo '</div></dialog>';
 	}
 
-	/**
-	 * Le menu WordPress choisi, ou celui de l'emplacement « Header », au
-	 * premier niveau. Chaîne vide s'il n'y en a pas.
-	 *
-	 * Le même menu est rendu deux fois (barre et menu mobile) : les
-	 * identifiants menu-item-{ID} de ses <li> seraient en double, on les retire.
-	 *
-	 * @param array<string, mixed> $s          Réglages du widget.
-	 * @param string               $items_wrap Balise enveloppe, %3$s pour les éléments.
-	 * @param array<string, mixed> $extra      Arguments de wp_nav_menu() en plus.
-	 */
-	private function menu( array $s, string $items_wrap, array $extra = [] ): string {
-		$args = [
-			'container'   => false,
-			'depth'       => 1,
-			'fallback_cb' => false,
-			'echo'        => false,
-			'items_wrap'  => $items_wrap,
-		] + $extra;
-
-		$menu = absint( $s['menu'] ?? 0 );
-
-		if ( $menu > 0 ) {
-			$args['menu'] = $menu;
-		} else {
-			$args['theme_location'] = self::EMPLACEMENT;
-		}
-
-		add_filter( 'nav_menu_item_id', '__return_empty_string' );
-		$html = wp_nav_menu( $args );
-		remove_filter( 'nav_menu_item_id', '__return_empty_string' );
-
-		return is_string( $html ) ? $html : '';
-	}
 
 	/**
 	 * Un bouton-lien du widget, s'il a un texte et une adresse.
@@ -388,51 +352,6 @@ final class Navigation extends Widget_Base {
 		);
 	}
 
-	/**
-	 * Balise <img> d'un logo : image de la médiathèque (avec srcset), ou
-	 * fichier du thème par défaut, dimensions connues pour ne rien décaler.
-	 *
-	 * @param array<string, mixed> $media   Valeur du contrôle MEDIA.
-	 * @param string               $defaut  Chemin du logo par défaut dans le thème.
-	 * @param string               $classe  Classe de l'image.
-	 * @param string               $alt     Texte alternatif.
-	 * @param string               $loading eager pour les logos de la barre, visibles
-	 *                                      dès l'arrivée ; vide pour celui du menu
-	 *                                      mobile (un loading posé ici, l'optimiseur
-	 *                                      d'images en ajoutait un second).
-	 */
-	private function logo( array $media, string $defaut, string $classe, string $alt, string $loading ): string {
-		$id = absint( $media['id'] ?? 0 );
-
-		if ( $id > 0 ) {
-			return wp_get_attachment_image(
-				$id,
-				'medium_large',
-				false,
-				[
-					'class'    => $classe,
-					'alt'      => $alt,
-					'loading'  => '' === $loading ? false : $loading,
-					'decoding' => 'async',
-					'sizes'    => '150px',
-				]
-			);
-		}
-
-		$url_defaut = get_stylesheet_directory_uri() . '/' . $defaut;
-		$url        = (string) ( $media['url'] ?? '' );
-		$url        = '' === $url ? $url_defaut : $url;
-		$dims       = $url === $url_defaut ? sprintf( ' width="%d" height="%d"', self::LOGO_DIMS[0], self::LOGO_DIMS[1] ) : '';
-
-		return sprintf(
-			'<img class="%1$s" src="%2$s" alt="%3$s"%4$s%5$s decoding="async">',
-			esc_attr( $classe ),
-			esc_url( $url ),
-			esc_attr( $alt ),
-			$dims,
-			'' === $loading ? '' : ' loading="' . esc_attr( $loading ) . '"'
-		);
-	}
 
 	private function enEdition(): bool {
 		return \Elementor\Plugin::$instance->editor->is_edit_mode();

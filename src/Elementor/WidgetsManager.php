@@ -28,6 +28,9 @@ final class WidgetsManager implements Hookable {
 	 */
 	private const WIDGETS = [
 		Widgets\Navigation::class,
+		Widgets\ListeLiens::class,
+		Widgets\BoutonAppel::class,
+		Widgets\Logo::class,
 	];
 
 	/**
@@ -35,7 +38,10 @@ final class WidgetsManager implements Hookable {
 	 * déclaré ici n'est chargé que si un widget le demande.
 	 */
 	private const STYLES = [
-		'esw-navigation' => 'assets/css/components/navigation.css',
+		'esw-navigation'   => 'assets/css/components/navigation.css',
+		'esw-liste-liens'  => 'assets/css/components/liste-liens.css',
+		'esw-bouton-appel' => 'assets/css/components/bouton-appel.css',
+		'esw-logo'         => 'assets/css/components/logo.css',
 	];
 
 	/**
