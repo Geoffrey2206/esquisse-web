@@ -1,17 +1,45 @@
 /**
  * Header — le template Elementor « Header », enroulé par SiteHeader dans
- * <header class="esw-header">. Son contenu se règle dans Elementor ; ce
- * fichier ne porte que ce qu'Elementor gratuit ne sait pas faire : le
- * collage en haut de l'écran (l'effet « Sticky » est réservé à Pro).
+ * <header class="esw-header">. Son contenu se règle dans Elementor (widget
+ * Navigation) ; ce fichier porte ce qu'Elementor gratuit ne sait pas faire :
+ * le collage en haut de l'écran (l'effet « Sticky » est réservé à Pro) et
+ * les états du header.
+ *
+ * Deux modes, choisis par page (Elementor > Réglages de la page > En-tête) :
+ *
+ * - par défaut, une barre crème collée en haut ;
+ * - « transparent sur le hero » (.esw-header--sur-hero) : logo et liens
+ *   clairs posés sur la photo, qui défilent avec elle ; passé 85 % de la
+ *   hauteur d'écran, navigation.js pose .esw-header--fixe et la barre crème
+ *   descend, puis remonte (.esw-header--sortie) quand on revient en haut.
+ *
+ * Les couleurs de la navigation sont des propriétés --esw-nav-* lues par
+ * navigation.css : ce fichier dit l'état, le widget dit comment il s'affiche.
  */
 
 .esw-header {
 	position: sticky;
 	top: 0;
 	z-index: var( --esw-z-header );
+	background: var( --esw-color-creme );
+	border-bottom: 1px solid var( --esw-color-filet );
+
+	--esw-nav-largeur: 1240px;
+	--esw-nav-padding: 12px var( --esw-gouttiere );
+	--esw-nav-texte: var( --esw-color-text );
+	--esw-nav-survol: var( --esw-color-primary );
+	--esw-nav-focus: var( --esw-color-primary );
+	--esw-nav-bouton-fond: var( --esw-color-primary );
+	--esw-nav-bouton-texte: var( --esw-color-creme );
+	--esw-nav-burger: var( --esw-color-primary );
+	--esw-nav-burger-bord: var( --esw-color-primary );
+	--esw-nav-burger-survol: var( --esw-color-creme );
+	--esw-nav-logo-fonce: block;
+	--esw-nav-logo-clair: none;
 }
 
-/* La barre d'administration est fixe : le header se colle dessous. */
+/* La barre d'administration est fixe : le header se colle dessous. Sous
+   600 px, elle défile avec la page : le header se colle tout en haut. */
 .admin-bar .esw-header {
 	top: 32px;
 }
@@ -20,4 +48,84 @@
 	.admin-bar .esw-header {
 		top: 46px;
 	}
+}
+
+@media ( max-width: 600px ) {
+	.admin-bar .esw-header {
+		top: 0;
+	}
+}
+
+/* --- Transparent sur le hero ---
+   Posé dans la carte du hero, en retrait de --esw-hero-marge. Absolu par
+   rapport à la page : il défile avec la photo. Crème sur la photo assombrie
+   du hero ; le contraste dépend du voile que le hero pose. */
+.esw-header--sur-hero:not( .esw-header--fixe ) {
+	position: absolute;
+	top: var( --esw-hero-marge );
+	right: var( --esw-hero-marge );
+	left: var( --esw-hero-marge );
+	background: transparent;
+	border-bottom-color: transparent;
+
+	--esw-nav-largeur: none;
+	--esw-nav-padding: clamp( 26px, 3.4vw, 48px ) clamp( 28px, 4vw, 60px ) 0;
+	--esw-nav-texte: var( --esw-color-creme );
+	--esw-nav-survol: var( --esw-color-sauge-pale );
+	--esw-nav-focus: var( --esw-color-creme );
+	--esw-nav-bouton-fond: var( --esw-color-creme );
+	--esw-nav-bouton-texte: var( --esw-color-primary );
+	--esw-nav-burger: var( --esw-color-creme );
+	--esw-nav-burger-bord: rgba( 250, 249, 245, 0.6 );
+	--esw-nav-burger-survol: var( --esw-color-primary );
+	--esw-nav-logo-fonce: none;
+	--esw-nav-logo-clair: block;
+}
+
+/* Absolu : top se compte depuis le haut du document, au-dessus de la marge
+   que WordPress réserve à la barre d'administration. */
+.admin-bar .esw-header--sur-hero:not( .esw-header--fixe ) {
+	top: calc( 32px + var( --esw-hero-marge ) );
+}
+
+@media ( max-width: 782px ) {
+	.admin-bar .esw-header--sur-hero:not( .esw-header--fixe ) {
+		top: calc( 46px + var( --esw-hero-marge ) );
+	}
+}
+
+/* --- Barre fixe, au-delà du hero --- */
+.esw-header--sur-hero.esw-header--fixe {
+	position: fixed;
+	right: 0;
+	left: 0;
+	animation: esw-header-entree 450ms var( --esw-courbe );
+}
+
+.esw-header--sur-hero.esw-header--sortie {
+	animation: esw-header-sortie 450ms var( --esw-courbe ) forwards;
+}
+
+@keyframes esw-header-entree {
+	from {
+		transform: translateY( -110% );
+	}
+}
+
+@keyframes esw-header-sortie {
+	to {
+		transform: translateY( -110% );
+	}
+}
+
+/* Repère posé par navigation.js : quand il sort de l'écran par le haut, la
+   barre fixe descend. Pas d'effet visuel. */
+.esw-header-repere {
+	position: absolute;
+	top: 85vh;
+	left: 0;
+	width: 1px;
+	height: 1px;
+	pointer-events: none;
+	visibility: hidden;
 }

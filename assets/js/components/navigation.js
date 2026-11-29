@@ -1,0 +1,78 @@
+/**
+ * Widget Navigation — menu mobile et header au défilement.
+ *
+ * Le menu mobile est un <dialog> que les boutons ouvrent et ferment sans JS
+ * (commandfor / command). Ce script ne fait que compléter :
+ *
+ * - ouverture et fermeture là où les commandes d'invocation manquent ;
+ * - fermeture au clic sur un lien (une ancre de la page défilerait sous le
+ *   menu) et quand l'écran s'élargit au-delà de la barre complète ;
+ * - en mode « transparent sur le hero », la barre crème fixe passé 85 % de
+ *   la hauteur d'écran (header.css).
+ */
+( () => {
+	'use strict';
+
+	/** Largeur où la barre affiche ses liens : même valeur que navigation.css. */
+	const LARGEUR_BARRE = 1000;
+
+	const invocationNative = 'commandForElement' in HTMLButtonElement.prototype;
+	const barreComplete = window.matchMedia( `(min-width: ${ LARGEUR_BARRE }px)` );
+
+	document.querySelectorAll( '.esw-menu-mobile' ).forEach( ( dialog ) => {
+		if ( ! invocationNative ) {
+			document.querySelectorAll( `[commandfor="${ CSS.escape( dialog.id ) }"]` ).forEach( ( bouton ) => {
+				bouton.addEventListener( 'click', () => {
+					if ( 'close' === bouton.getAttribute( 'command' ) ) {
+						dialog.close();
+					} else if ( ! dialog.open ) {
+						dialog.showModal();
+					}
+				} );
+			} );
+		}
+
+		dialog.addEventListener( 'click', ( event ) => {
+			if ( event.target.closest( 'a[href]' ) ) {
+				dialog.close();
+			}
+		} );
+
+		barreComplete.addEventListener( 'change', ( event ) => {
+			if ( event.matches && dialog.open ) {
+				dialog.close();
+			}
+		} );
+	} );
+
+	const header = document.querySelector( '.esw-header--sur-hero' );
+
+	if ( ! header || ! ( 'IntersectionObserver' in window ) ) {
+		return;
+	}
+
+	// La sortie s'anime avant que la barre ne reprenne sa place sur le hero.
+	header.addEventListener( 'animationend', ( event ) => {
+		if ( 'esw-header-sortie' === event.animationName ) {
+			header.classList.remove( 'esw-header--fixe', 'esw-header--sortie' );
+		}
+	} );
+
+	const basculer = ( fixe ) => {
+		if ( fixe ) {
+			header.classList.remove( 'esw-header--sortie' );
+			header.classList.add( 'esw-header--fixe' );
+		} else if ( header.classList.contains( 'esw-header--fixe' ) ) {
+			header.classList.add( 'esw-header--sortie' );
+		}
+	};
+
+	const repere = document.createElement( 'div' );
+	repere.className = 'esw-header-repere';
+	repere.setAttribute( 'aria-hidden', 'true' );
+	document.body.prepend( repere );
+
+	new IntersectionObserver( ( [ entree ] ) => {
+		basculer( ! entree.isIntersecting && entree.boundingClientRect.top < 0 );
+	} ).observe( repere );
+} )();

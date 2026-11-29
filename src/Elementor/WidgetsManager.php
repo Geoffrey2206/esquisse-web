@@ -1,0 +1,104 @@
+<?php
+
+declare( strict_types=1 );
+
+namespace EsquisseWeb\Theme\Elementor;
+
+use EsquisseWeb\Theme\Contracts\Hookable;
+
+/**
+ * Enregistre la catégorie et les widgets Elementor sur mesure du thème.
+ *
+ * Un widget sur mesure comble un manque précis d'Elementor gratuit : une
+ * structure qu'il ne sait pas produire. Tout le reste se fait en widgets
+ * natifs, pour que la cliente garde la main (ADR 0001).
+ *
+ * Les fichiers CSS et JS ne sont pas mis en file ici : chaque widget les
+ * déclare par get_style_depends() / get_script_depends(), ce qui les charge
+ * uniquement sur les pages où le widget est réellement présent.
+ */
+final class WidgetsManager implements Hookable {
+
+	public const CATEGORIE = 'esw';
+
+	/**
+	 * Widgets du thème : une ligne par classe.
+	 *
+	 * @var array<int, class-string<\Elementor\Widget_Base>>
+	 */
+	private const WIDGETS = [
+		Widgets\Navigation::class,
+	];
+
+	/**
+	 * Feuilles des widgets : handle => chemin depuis le thème. Un handle
+	 * déclaré ici n'est chargé que si un widget le demande.
+	 */
+	private const STYLES = [
+		'esw-navigation' => 'assets/css/components/navigation.css',
+	];
+
+	/**
+	 * Scripts : handle => [ chemin, dépendances ]. `swiper` est celui
+	 * qu'Elementor enregistre déjà (v8) : ne jamais en embarquer une copie.
+	 */
+	private const SCRIPTS = [
+		'esw-navigation' => [ 'assets/js/components/navigation.js', [] ],
+	];
+
+	public function register(): void {
+		add_action( 'elementor/elements/categories_registered', [ $this, 'registerCategory' ] );
+		add_action( 'elementor/widgets/register', [ $this, 'registerWidgets' ] );
+		add_action( 'wp_enqueue_scripts', [ $this, 'registerAssets' ] );
+		add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'registerAssets' ] );
+	}
+
+	public function registerCategory( \Elementor\Elements_Manager $elements_manager ): void {
+		$elements_manager->add_category(
+			self::CATEGORIE,
+			[
+				'title' => __( 'Widgets du site', 'esquisse-web' ),
+				'icon'  => 'eicon-star',
+			]
+		);
+	}
+
+	public function registerWidgets( \Elementor\Widgets_Manager $widgets_manager ): void {
+		foreach ( self::WIDGETS as $classe ) {
+			$widgets_manager->register( new $classe() );
+		}
+	}
+
+	/**
+	 * Déclare — sans les mettre en file — les assets des widgets.
+	 *
+	 * Les feuilles dépendent de esw-global : elles passent après reset.css
+	 * d'Hello et les règles globales du thème, enregistrées à la priorité 20.
+	 * Versionnés par filemtime() : un fichier modifié invalide le cache.
+	 */
+	public function registerAssets(): void {
+		$dir = get_stylesheet_directory();
+		$uri = get_stylesheet_directory_uri();
+
+		foreach ( self::STYLES as $handle => $chemin ) {
+			if ( file_exists( $dir . '/' . $chemin ) ) {
+				wp_register_style( $handle, $uri . '/' . $chemin, [ 'esw-global' ], (string) filemtime( $dir . '/' . $chemin ) );
+			}
+		}
+
+		foreach ( self::SCRIPTS as $handle => [ $chemin, $dependances ] ) {
+			if ( file_exists( $dir . '/' . $chemin ) ) {
+				wp_register_script(
+					$handle,
+					$uri . '/' . $chemin,
+					$dependances,
+					(string) filemtime( $dir . '/' . $chemin ),
+					[
+						'in_footer' => true,
+						'strategy'  => 'defer',
+					]
+				);
+			}
+		}
+	}
+}
