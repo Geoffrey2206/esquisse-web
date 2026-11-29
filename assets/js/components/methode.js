@@ -35,9 +35,10 @@
 		const etapes = racine.querySelectorAll( '.esw-methode__etape' );
 		const photos = racine.querySelectorAll( '.esw-methode__photo' );
 		const pastilles = racine.querySelectorAll( '.esw-methode__pastille' );
+		const scene = racine.querySelector( '.esw-methode__scene' );
 		const n = etapes.length;
 
-		if ( n < 2 ) {
+		if ( n < 2 || ! scene ) {
 			return;
 		}
 
@@ -57,8 +58,10 @@
 		const mesurer = () => {
 			demande = 0;
 
+			// Course de la scène collante : section moins scène (100vh). Pas
+			// innerHeight, qui varie avec la barre d'adresse sur mobile.
 			const boite = racine.getBoundingClientRect();
-			const course = Math.max( 1, boite.height - window.innerHeight );
+			const course = Math.max( 1, boite.height - scene.offsetHeight );
 			const pos = borner( -boite.top / course ) * ( n - 1 );
 			const rang = Math.round( pos );
 
