@@ -121,9 +121,12 @@
 	color: var( --esw-color-primary );
 }
 
-/* Hauteur réservée : les pieds des cartes d'une même rangée s'alignent. */
+/* Le texte prend la place libre de la carte (étirée à la hauteur de sa
+   rangée) : les pieds d'une même rangée s'alignent, quelle que soit la
+   longueur des textes. 4.6em : trois lignes au moins, comme la maquette. */
 .esw-services__texte {
 	display: block;
+	flex: 1 0 auto;
 	min-height: 4.6em;
 	margin: 0 0 18px;
 	text-wrap: pretty;
@@ -197,16 +200,25 @@ a.esw-services__carte:is( :hover, :focus-visible ) .esw-services__aller {
 	}
 
 	.esw-services__texte {
+		flex: none;
 		min-height: 0;
 		margin: 10px 0 14px;
 	}
 
+	/* Photo principale : un carré agrandi, rogné en cover (une photo
+	   paysage laisserait sinon le fond à nu). */
 	.esw-services .esw-services__image {
 		top: 50%;
 		left: 75%;
 		width: calc( var( --esw-services-zoom, 1.25 ) * 100% );
+		height: calc( var( --esw-services-zoom, 1.25 ) * 100% );
+		translate: calc( -1 * var( --esw-services-x, 50% ) ) calc( -1 * var( --esw-services-y, 50% ) );
+	}
+
+	/* Photo mobile (présente seulement dans un <picture>) : son format
+	   propre, cadré pour ce disque — un portrait en général. */
+	.esw-services .esw-services__photo picture .esw-services__image {
 		height: auto;
 		object-fit: fill;
-		translate: calc( -1 * var( --esw-services-x, 50% ) ) calc( -1 * var( --esw-services-y, 50% ) );
 	}
 }

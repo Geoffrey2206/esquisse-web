@@ -175,6 +175,13 @@ final class AssetsManager implements Hookable {
 	 * @param string $chemin Chemin relatif au thème.
 	 */
 	private function script( string $handle, string $chemin ): void {
+		// Déjà enregistré par un widget (WidgetsManager) : sa déclaration
+		// fait foi, une seconde serait ignorée sans erreur par WordPress.
+		if ( wp_script_is( $handle, 'registered' ) ) {
+			wp_enqueue_script( $handle );
+			return;
+		}
+
 		$fichier = get_stylesheet_directory() . '/' . $chemin;
 
 		if ( file_exists( $fichier ) ) {
