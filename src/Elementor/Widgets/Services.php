@@ -79,6 +79,7 @@ final class Services extends Widget_Base {
 				'fields'      => $this->champsCarte()->get_controls(),
 				'default'     => $this->cartesParDefaut(),
 				'title_field' => '{{{ titre }}}',
+				'description' => __( 'Sur mobile, le cercle se cale sur le bord de l\'écran en reculant du rembourrage latéral de la section : le laisser à var(--esw-gouttiere).', 'esquisse-web' ),
 			]
 		);
 
@@ -149,7 +150,7 @@ final class Services extends Widget_Base {
 				'label'       => __( 'Photo', 'esquisse-web' ),
 				'type'        => Controls_Manager::MEDIA,
 				'default'     => [ 'url' => Utils::get_placeholder_image_src() ],
-				'description' => __( 'Carrée, 800 px environ. Le texte alternatif vient de la médiathèque.', 'esquisse-web' ),
+				'description' => __( 'Carrée, 800 px environ. Sans texte alternatif : le titre de la carte, dans le même lien, la nomme déjà.', 'esquisse-web' ),
 				'separator'   => 'before',
 			]
 		);
@@ -244,7 +245,7 @@ final class Services extends Widget_Base {
 
 	protected function render(): void {
 		$s      = $this->get_settings_for_display();
-		$cartes = array_values( array_filter( (array) ( $s['cartes'] ?? [] ), 'is_array' ) );
+		$cartes = array_values( (array) ( $s['cartes'] ?? [] ) );
 
 		if ( [] === $cartes ) {
 			return;
@@ -288,17 +289,13 @@ final class Services extends Widget_Base {
 		$texte   = trim( (string) ( $carte['texte'] ?? '' ) );
 		$meta    = trim( (string) ( $carte['meta'] ?? '' ) );
 
-		$pied = '';
+		$aller = 'a' === $balise && '' !== $lien_texte
+			? '<span class="esw-services__aller">' . esc_html( $lien_texte ) . ' <span aria-hidden="true">→</span></span>'
+			: '';
 
-		if ( '' !== $meta || ( 'a' === $balise && '' !== $lien_texte ) ) {
-			$pied = sprintf(
-				'<span class="esw-services__pied"><span class="esw-services__meta">%1$s</span>%2$s</span>',
-				esc_html( $meta ),
-				'a' === $balise && '' !== $lien_texte
-					? '<span class="esw-services__aller">' . esc_html( $lien_texte ) . ' <span aria-hidden="true">→</span></span>'
-					: ''
-			);
-		}
+		$pied = '' === $meta && '' === $aller
+			? ''
+			: sprintf( '<span class="esw-services__pied"><span class="esw-services__meta">%1$s</span>%2$s</span>', esc_html( $meta ), $aller );
 
 		// Un <a> ne contient que du contenu « phrasé » ou des titres : les
 		// blocs sont des <span> mis en forme, pas des <div> ni des <p>.
@@ -325,7 +322,7 @@ final class Services extends Widget_Base {
 
 	/**
 	 * Photo de la carte, et sa version mobile en <source>. Sous la ligne de
-	 * flottaison : chargement différé, celui de WordPress par défaut.
+	 * flottaison : chargement différé, forcé.
 	 *
 	 * @param array<string, mixed> $carte Réglages de la carte.
 	 */
@@ -343,8 +340,13 @@ final class Services extends Widget_Base {
 				'medium_large',
 				false,
 				[
-					'class' => 'esw-services__image',
-					'sizes' => $tailles,
+					'class'   => 'esw-services__image',
+					'sizes'   => $tailles,
+					// Décorative : le lecteur d'écran lirait le service deux fois.
+					'alt'     => '',
+					// Toujours sous le hero plein écran : WordPress épargnerait
+					// la première, la prenant pour une image de tête.
+					'loading' => 'lazy',
 				]
 			)
 			: sprintf( '<img class="esw-services__image" src="%s" alt="" loading="lazy">', esc_url( (string) ( $image['url'] ?? '' ) ) );
