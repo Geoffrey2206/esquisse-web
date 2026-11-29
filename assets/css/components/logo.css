@@ -1,0 +1,16 @@
+/**
+ * Widget Logo — largeur réglée sur .esw-logo (contrôle « Largeur »), image
+ * à pleine largeur. Deux classes : `.elementor img` est en 0,1,1.
+ */
+
+.esw-logo {
+	display: block;
+	max-width: 100%;
+	line-height: 0;
+}
+
+.esw-logo .esw-logo__img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
