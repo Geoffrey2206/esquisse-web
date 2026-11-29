@@ -4,7 +4,7 @@ En-tete, pied de page et sections de l'accueil : ce que le visiteur voit autour 
 
 ## Perimetre
 
-Templates « Header » et « Footer », widgets maison et leurs traits partages, hero et futures sections de l'accueil (methode, realisations, portrait, avis). La charte (kit, jetons, police) reste dans `general`.
+Templates « Header » et « Footer », widgets maison et leurs traits partages, hero, services et futures sections de l'accueil (methode, realisations, portrait, avis), en-tete de section et apparition au defilement partages. La charte (kit, jetons, police) reste dans `general`.
 
 ## Fichiers
 
@@ -24,16 +24,22 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `assets/css/components/bouton-appel.css`, `assets/js/components/bouton-appel.js` — pilule d'appel, mesures `--esw-appel-*`, signe
 - `assets/css/components/liste-liens.css`, `logo.css` — feuilles des widgets Liste de liens et Logo
 - `assets/css/components/hero.css`, `assets/js/components/hero.js` — intro animee (`--esw-hero-t`), geometrie du cadre trace
+- `src/Elementor/Widgets/Services.php`, `assets/css/components/services.css` — widget « Services de l'accueil » : cartes a photo ronde, arc au survol, cadrage mobile par carte
+- `assets/css/components/entete-section.css` — en-tete de section en widgets natifs (marqueur `esw-entete-section`) : trait du surtitre `esw-surtitre`, `<em>` du titre
+- `assets/js/components/apparition.js` — apparition au defilement de toute classe `esw-apparition` (`data-esw-delai`)
+- `src/AssetsManager.php` — marqueurs de section (`SECTIONS`, `SCRIPTS`) : feuille ou script charge si la classe est dans la page
 
 ## Points d'entree
 
 - Aucun script : les templates et la page Accueil se modifient dans Elementor.
+- Nouvelle section de l'accueil : en-tete = conteneur `esw-entete-section` (surtitre `esw-surtitre`, titre avec `<em>`), bloc a faire apparaitre = classe `esw-apparition`.
 
 ## Fiches
 
 - [En-tete et menu mobile](features/en-tete-navigation.md) — widget Navigation, menu `<dialog>`, header transparent sur le hero, wordmarks vectorises
 - [Pied de page](features/pied-de-page.md) — template Footer natif, widgets Liste de liens, Bouton d'appel et Logo, reglage « Masquer l'appel »
 - [Hero de l'accueil](features/hero-accueil.md) — widget Hero, intro animee en une propriete `@property`, cadre trace, page Accueil, priorite de la photo
+- [Services de l'accueil](features/services-accueil.md) — widget Services, en-tete de section par marqueur, apparition au defilement partagee, cadrage mobile par carte
 
 ## Pieges connus
 
@@ -43,4 +49,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - Un widget mis en cache (`is_dynamic_content()` a `false`) garde ses dependances d'alors : apres ajout d'un `get_script_depends()`, purger `_elementor_element_cache` du template ou de la page.
 - L'optimiseur d'images d'Elementor donne `fetchpriority=high` au premier `<img>` de plus de 50 000 px² (meme masque) et le double s'il est deja pose : `fetchpriority="auto"` sur ce qui ne doit pas l'avoir, rien sur l'image visee.
 - Une animation coupee par `animation: none` sous condition (`:has()`, `:focus-within`) **repart de zero** quand la condition tombe : passer par une classe a sens unique.
+- Un widget mis en cache rend aussi l'ancien HTML apres une modification de son `render()` : purger `_elementor_element_cache` de la page avant de mesurer.
+- `esw-apparition` laisse hors ecran a `opacity: 0` ce qui n'a pas defile : une mesure headless sans defilement reel lit des elements invisibles.
+- WordPress ne pose pas `loading="lazy"` sur les premieres images du contenu, meme sous un hero plein ecran : le forcer dans un widget sous la ligne de flottaison.
 - Le projet n'a pas d'analyse JS : `node --check` sur chaque script modifie (une IIFE mal fermee a deja ete livree).
