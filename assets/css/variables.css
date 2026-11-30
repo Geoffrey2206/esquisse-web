@@ -80,6 +80,19 @@ body {
 	   Décale les ancres (global.css). */
 	--esw-header-hauteur: 69px;
 
+	/* Initiales des avis (fond, encre), une paire par avis, en boucle de
+	   cinq : décor de la maquette, hors kit. Encre sur fond 5,9:1 au moins. */
+	--esw-initiale-1-fond: #dce6dc;
+	--esw-initiale-1-encre: #066057;
+	--esw-initiale-2-fond: #f1dccd;
+	--esw-initiale-2-encre: #8a4a24;
+	--esw-initiale-3-fond: #e4e8cf;
+	--esw-initiale-3-encre: #4f5a26;
+	--esw-initiale-4-fond: #d5e5e1;
+	--esw-initiale-4-encre: #0b4f47;
+	--esw-initiale-5-fond: #ede3d3;
+	--esw-initiale-5-encre: #6b5330;
+
 	--esw-z-header: 100;
 	--esw-z-modal: 1000;
 }
