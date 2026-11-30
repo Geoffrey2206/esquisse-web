@@ -1,0 +1,448 @@
+/**
+ * Liste des services et leurs raccourcis — page Services.
+ *
+ * Maquette « Services ». Un article par service : photo ronde dans un
+ * anneau (cercle teal, arc orange), à gauche puis à droite en alternance ;
+ * de l'autre côté, mot-clé, nom, accroche, formules en cartes sauge,
+ * remarques, ce qui est inclus, appel et lien vers la page du service. Au
+ * survol de l'article, l'arc tourne de 60° et la photo grossit.
+ *
+ * Sous 768 px : chaque article devient une carte sauge, photo en bandeau
+ * 16/10 sans anneau, formules en cartes blanches, appel en bouton pleine
+ * largeur. Les raccourcis (pastilles de l'en-tête) sont masqués.
+ *
+ * Les marges de la section sont celles du conteneur Elementor.
+ */
+
+.esw-services-liste {
+	display: flex;
+	flex-direction: column;
+	gap: clamp( 88px, 10vw, 140px );
+}
+
+.esw-services-liste__service {
+	/* Angle de départ de l'arc, propre à chaque article (décor). */
+	--esw-services-liste-arc: -30deg;
+	--esw-services-liste-tour: 0deg;
+
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: clamp( 40px, 6vw, 96px );
+	/* Sous le header collant, à l'arrivée par un raccourci. */
+	scroll-margin-top: calc( var( --esw-header-hauteur ) + 32px );
+}
+
+.esw-services-liste__service:nth-child( even ) {
+	flex-direction: row-reverse;
+}
+
+.esw-services-liste__service:nth-child( 4n + 2 ) {
+	--esw-services-liste-arc: 60deg;
+}
+
+.esw-services-liste__service:nth-child( 4n + 3 ) {
+	--esw-services-liste-arc: 150deg;
+}
+
+.esw-services-liste__service:nth-child( 4n ) {
+	--esw-services-liste-arc: 240deg;
+}
+
+.esw-services-liste__service:is( :hover, :focus-within ) {
+	--esw-services-liste-tour: 60deg;
+}
+
+/* --- Photo dans son anneau --- */
+
+.esw-services-liste__visuel {
+	position: relative;
+	flex: 1 1 300px;
+	max-width: min( 440px, 82vw );
+	aspect-ratio: 1;
+}
+
+.esw-services-liste__anneau {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.esw-services-liste__trait {
+	fill: none;
+	stroke: var( --esw-color-primary );
+	stroke-width: 0.8;
+}
+
+/* Centre du viewBox : la boîte de référence d'un élément SVG est le viewBox. */
+.esw-services-liste__arc {
+	fill: none;
+	stroke: var( --esw-color-accent );
+	stroke-width: 1.4;
+	stroke-linecap: round;
+	transform-origin: 100px 100px;
+	rotate: calc( var( --esw-services-liste-arc ) + var( --esw-services-liste-tour ) );
+	transition: rotate 0.9s var( --esw-courbe );
+}
+
+.esw-services-liste__photo {
+	position: absolute;
+	inset: 8%;
+	overflow: hidden;
+	border-radius: 50%;
+	background: var( --esw-color-sauge-pale );
+}
+
+/* Deux classes : .elementor img (0,1,1) pose height: auto. */
+.esw-services-liste .esw-services-liste__image {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	object-fit: cover;
+	transition: scale 0.9s var( --esw-courbe );
+}
+
+.esw-services-liste__service:is( :hover, :focus-within ) .esw-services-liste__image {
+	scale: 1.06;
+}
+
+/* --- Textes --- */
+
+.esw-services-liste__corps {
+	flex: 1 1 420px;
+	min-width: 0;
+	max-width: 620px;
+}
+
+.esw-services-liste .esw-services-liste__mot-cle {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 10px;
+	color: var( --esw-color-gris );
+	font-size: 14px;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.esw-services-liste__mot-cle::after {
+	content: "";
+	flex: none;
+	width: 28px;
+	height: 1.5px;
+	background: var( --esw-color-accent );
+}
+
+/* Le kit pose sa typographie sur h2 / h3 (0,1,1) : deux classes. */
+.esw-services-liste .esw-services-liste__nom {
+	margin: 0 0 18px;
+	color: var( --esw-color-primary );
+	font-size: clamp( 34px, 4vw, 52px );
+	line-height: 1.05;
+}
+
+.esw-services-liste .esw-services-liste__accroche {
+	margin: 0 0 28px;
+	font-size: 20px;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+/* --- Formules --- */
+
+.esw-services-liste .esw-services-liste__formules {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( min( 100%, 180px ), 1fr ) );
+	gap: 14px;
+	margin: 0 0 28px;
+	padding: 0;
+	list-style: none;
+}
+
+.esw-services-liste__formule {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 20px 22px;
+	border-radius: 24px;
+	background: var( --esw-color-fond-sauge );
+}
+
+.esw-services-liste .esw-services-liste__formule-nom {
+	margin: 0;
+	color: var( --esw-color-primary );
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.15;
+}
+
+.esw-services-liste .esw-services-liste__formule-texte {
+	flex: 1;
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.45;
+}
+
+.esw-services-liste .esw-services-liste__formule-pied {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 8px 0 0;
+	padding-top: 10px;
+	border-top: 1px solid var( --esw-color-sauge-pale );
+	color: var( --esw-color-gris );
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.esw-services-liste__formule-pied strong {
+	color: var( --esw-color-primary );
+}
+
+.esw-services-liste .esw-services-liste__remarques {
+	margin: -14px 0 28px;
+	color: var( --esw-color-gris );
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+/* --- Ce qui est inclus --- */
+
+.esw-services-liste .esw-services-liste__inclus-titre {
+	margin: 0 0 12px;
+	color: var( --esw-color-gris );
+	font-size: 14px;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.esw-services-liste .esw-services-liste__inclus {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( min( 100%, 240px ), 1fr ) );
+	gap: 10px 24px;
+	margin: 0 0 30px;
+	padding: 0;
+	list-style: none;
+}
+
+.esw-services-liste__inclus li {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	font-size: 17px;
+	line-height: 1.4;
+}
+
+/* La puce : un petit cercle teal, décor. */
+.esw-services-liste__inclus li::before {
+	content: "";
+	flex: none;
+	width: 8px;
+	height: 8px;
+	box-sizing: border-box;
+	border: 1.5px solid var( --esw-color-primary );
+	border-radius: 50%;
+	translate: 0 -1px;
+}
+
+/* --- Appel et lien vers la page du service --- */
+
+.esw-services-liste .esw-services-liste__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 32px;
+	margin: 0;
+}
+
+/* Trois classes : .elementor-kit-N a:hover (0,2,1) repeindrait en sauge.
+   Orange foncé au survol : l'orange de la charte ne porte pas de texte
+   sur fond clair. */
+.esw-services-liste .esw-services-liste__appel,
+.esw-services-liste .esw-services-liste__appel:hover {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: var( --esw-cible-tactile );
+	color: var( --esw-color-primary );
+	font-size: 19px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: color var( --esw-transition );
+}
+
+.esw-services-liste .esw-services-liste__appel:hover {
+	color: var( --esw-color-orange-texte );
+}
+
+.esw-services-liste__appel [aria-hidden] {
+	transition: translate var( --esw-transition );
+}
+
+.esw-services-liste__service:is( :hover, :focus-within ) .esw-services-liste__appel [aria-hidden] {
+	translate: 5px 0;
+}
+
+.esw-services-liste .esw-services-liste__detail,
+.esw-services-liste .esw-services-liste__detail:hover {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: var( --esw-cible-tactile );
+	color: var( --esw-color-primary );
+	font-size: 17px;
+	text-decoration: underline;
+	text-decoration-color: var( --esw-color-sauge-pale );
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 5px;
+	transition: text-decoration-color var( --esw-transition );
+}
+
+.esw-services-liste .esw-services-liste__detail:hover {
+	text-decoration-color: var( --esw-color-primary );
+}
+
+/* --- Raccourcis de l'en-tête --- */
+
+.esw-services-raccourcis ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.esw-services-raccourcis .esw-services-raccourcis__lien,
+.esw-services-raccourcis .esw-services-raccourcis__lien:hover {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: var( --esw-cible-tactile );
+	padding: 10px 18px;
+	border: 1.5px solid var( --esw-color-sauge-pale );
+	border-radius: var( --esw-radius-pilule );
+	color: var( --esw-color-primary );
+	font-size: 17px;
+	text-decoration: none;
+	transition: border-color var( --esw-transition ), background-color var( --esw-transition );
+}
+
+.esw-services-raccourcis .esw-services-raccourcis__lien:hover {
+	border-color: var( --esw-color-primary );
+	background: var( --esw-color-fond-sauge );
+}
+
+/* --- Mobile : un article = une carte --- */
+
+@media ( max-width: 767px ) {
+	.esw-services-liste {
+		gap: 28px;
+	}
+
+	.esw-services-liste__service,
+	.esw-services-liste__service:nth-child( even ) {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		overflow: hidden;
+		padding: 12px 12px 22px;
+		border-radius: 28px;
+		background: var( --esw-color-fond-sauge );
+	}
+
+	.esw-services-liste__visuel {
+		flex: none;
+		max-width: none;
+		aspect-ratio: 16 / 10;
+	}
+
+	.esw-services-liste__anneau {
+		display: none;
+	}
+
+	.esw-services-liste__photo {
+		inset: 0;
+		border-radius: 18px;
+	}
+
+	.esw-services-liste__corps {
+		flex: none;
+		max-width: none;
+		padding: 20px 8px 0;
+	}
+
+	.esw-services-liste .esw-services-liste__mot-cle {
+		font-size: 12px;
+	}
+
+	.esw-services-liste .esw-services-liste__nom {
+		margin-bottom: 10px;
+		font-size: 30px;
+	}
+
+	.esw-services-liste .esw-services-liste__accroche {
+		margin-bottom: 18px;
+		font-size: 17px;
+	}
+
+	.esw-services-liste .esw-services-liste__formules {
+		gap: 10px;
+		margin-bottom: 20px;
+	}
+
+	.esw-services-liste__formule {
+		padding: 16px 18px;
+		border-radius: 18px;
+		background: var( --esw-color-blanc );
+	}
+
+	.esw-services-liste .esw-services-liste__inclus {
+		margin-bottom: 22px;
+	}
+
+	.esw-services-liste .esw-services-liste__actions {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 8px;
+	}
+
+	/* L'appel devient le bouton principal : teal plein, pilule ; au
+	   survol, orange et encre (5,6:1), comme les boutons du kit. */
+	.esw-services-liste .esw-services-liste__appel,
+	.esw-services-liste .esw-services-liste__appel:hover {
+		justify-content: center;
+		min-height: 56px;
+		padding: 16px 20px;
+		border-radius: var( --esw-radius-pilule );
+		background: var( --esw-color-primary );
+		color: var( --esw-color-creme );
+		font-size: 18px;
+		text-align: center;
+		transition: background-color var( --esw-transition ), color var( --esw-transition );
+	}
+
+	.esw-services-liste .esw-services-liste__appel:hover {
+		background: var( --esw-color-accent );
+		color: var( --esw-color-text );
+	}
+
+	.esw-services-liste .esw-services-liste__detail {
+		justify-content: center;
+	}
+
+	.esw-services-raccourcis {
+		display: none;
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.esw-services-liste__arc,
+	.esw-services-liste .esw-services-liste__image,
+	.esw-services-liste__appel [aria-hidden] {
+		transition: none;
+	}
+}

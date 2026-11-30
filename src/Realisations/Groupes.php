@@ -65,13 +65,15 @@ final class Groupes {
 	}
 
 	/**
-	 * Le favori, puis les suivants dans l'ordre de la page.
+	 * Le favori, puis les suivants dans l'ordre de la page. Aussi pour les
+	 * projets d'un type sur la page d'un service.
 	 *
-	 * @param \WP_Term $type Type de projet.
+	 * @param \WP_Term $type   Type de projet.
+	 * @param int      $autres Projets après le favori (un de plus sans favori).
 	 *
 	 * @return \WP_Post[]
 	 */
-	private static function projets( \WP_Term $type ): array {
+	public static function projets( \WP_Term $type, int $autres = self::AUTRES ): array {
 		$favori = Favori::de( $type );
 
 		$autres = get_posts(
@@ -79,7 +81,7 @@ final class Groupes {
 				'post_type'        => TypeRealisation::TYPE,
 				'post_status'      => 'publish',
 				'has_password'     => false,
-				'posts_per_page'   => 0 === $favori ? self::AUTRES + 1 : self::AUTRES,
+				'posts_per_page'   => 0 === $favori ? $autres + 1 : $autres,
 				'post__not_in'     => [ $favori ], // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- un seul identifiant.
 				'tax_query'        => self::filtre( $type ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- requête bornée, une par type.
 				'orderby'          => [
