@@ -28,6 +28,9 @@ final class Theme {
 				new SiteFooter(),
 				new Realisations\TypeRealisation(),
 				new Realisations\Champs(),
+				new Realisations\Favori(),
+				new Realisations\MenusParType(),
+				new Realisations\Gabarits(),
 				new Elementor\WidgetsManager(),
 			]
 		) )->registerServices();

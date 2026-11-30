@@ -1,0 +1,780 @@
+/**
+ * Réalisations en grandes rangées — archive d'un type et groupes de la
+ * page Réalisations.
+ *
+ * Maquette « Réalisations » : une rangée par projet, capture dans un cadre
+ * de navigateur entourée de trois anneaux, texte à côté ; une rangée sur
+ * deux inversée (.est-inverse, posée par le serveur). Sous 760 px : une
+ * carte fond sauge, capture au-dessus, étiquettes masquées, lien en bouton.
+ *
+ * Page Réalisations : un groupe par type, en damier, chacun un carrousel
+ * (.est-carrousel, posé par le script). Les diapositives sont superposées
+ * dans une grille ; au-dessous, le décor (.esw-projets__decor), une rangée
+ * vide aux mêmes classes, donc à la même géométrie, porte les anneaux, qui
+ * restent fixes pendant que le contenu glisse en fondu, dans le sens du
+ * damier (--esw-sens).
+ *
+ * Anneaux : pathLength="1" sur chaque cercle, le tracé est une affaire de
+ * stroke-dashoffset entre 1 (rien) et 1 − --esw-trace. Ils sont tracés par
+ * défaut (sans JS) ; le script pose .est-anime sur la liste, qui les efface,
+ * puis .est-trace sur chaque rangée qui entre à l'écran.
+ *
+ * Kit : titres et liens du kit se battent à 0,1,1 et 0,2,1 : deux classes
+ * au moins partout où une couleur ou une taille est posée.
+ */
+
+.esw-projets {
+	display: flex;
+	flex-direction: column;
+	gap: clamp( 56px, 7vw, 96px );
+}
+
+.esw-projets__liste {
+	display: flex;
+	flex-direction: column;
+	gap: clamp( 72px, 9vw, 120px );
+}
+
+/* --- Bandeau du nombre de projets --- */
+
+/* Fond crème au-dessus des anneaux du premier groupe, qui sinon le
+   traversent (maquette : z-index 2 sur fond crème). */
+.esw-projets .esw-projets__bandeau {
+	position: relative;
+	z-index: 2;
+	padding: 22px 0;
+	border-block: 1px solid var( --esw-color-filet );
+	background: var( --esw-color-creme );
+}
+
+.esw-projets .esw-projets__compte {
+	margin: 0;
+	color: var( --esw-color-gris );
+	font-size: 15px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.esw-projets .esw-projets__vide {
+	margin: 0;
+	color: var( --esw-color-gris );
+	font-size: 20px;
+	text-align: center;
+}
+
+/* --- Rangée --- */
+
+.esw-projets .esw-projets__projet {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: clamp( 56px, 7vw, 110px );
+}
+
+.esw-projets .esw-projets__projet.est-inverse {
+	flex-direction: row-reverse;
+}
+
+.esw-projets .esw-projets__visuel {
+	position: relative;
+	display: block;
+	flex: 1 1 420px;
+	max-width: 640px;
+	margin-bottom: clamp( 60px, 8vw, 110px );
+	color: inherit;
+}
+
+.esw-projets__anneaux {
+	position: absolute;
+	top: 50%;
+	left: -14%;
+	z-index: 0;
+	width: 128%;
+	aspect-ratio: 1;
+	pointer-events: none;
+	transition: scale 1.2s var( --esw-courbe );
+	translate: 0 -50%;
+}
+
+/* La composition est retournée sur les rangées inversées : les anneaux
+   débordent du côté du texte, comme dans la maquette. */
+.est-inverse .esw-projets__anneaux {
+	transform: scaleX( -1 );
+}
+
+.esw-projets__svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.esw-projets__anneau {
+	fill: none;
+	stroke-dasharray: 1;
+	stroke-dashoffset: calc( 1 - var( --esw-trace, 1 ) );
+	stroke-linecap: round;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+.esw-projets__anneau--accent {
+	stroke: var( --esw-color-accent );
+}
+
+.esw-projets__anneau--sauge {
+	stroke: var( --esw-color-sauge-pale );
+}
+
+.esw-projets__anneau--eau {
+	stroke: var( --esw-color-eau );
+}
+
+/* Effacés par le script, puis tracés en entrant à l'écran : chaque cercle
+   l'un après l'autre (--esw-i), comme la maquette. */
+.esw-projets.est-anime .esw-projets__anneau {
+	stroke-dashoffset: 1;
+	transition: stroke-dashoffset 1.8s cubic-bezier( 0.65, 0, 0.35, 1 );
+	transition-delay: calc( 250ms + var( --esw-i ) * 220ms );
+}
+
+.esw-projets.est-anime .est-trace .esw-projets__anneau {
+	stroke-dashoffset: calc( 1 - var( --esw-trace, 1 ) );
+}
+
+/* Mouvements continus, une fois tracés. */
+.esw-projets.est-anime .est-trace .esw-projets__svg--orbite {
+	animation: esw-projets-tour 110s linear infinite;
+}
+
+.esw-projets.est-anime .est-trace .esw-projets__svg--contraire .esw-projets__anneau {
+	animation: esw-projets-tour 140s linear infinite;
+}
+
+.esw-projets.est-anime .est-trace .esw-projets__svg--contraire .esw-projets__anneau:nth-child( 2 ) {
+	animation-duration: 70s;
+	animation-direction: reverse;
+}
+
+.esw-projets.est-anime .est-trace .esw-projets__svg--contraire .esw-projets__anneau:nth-child( 3 ) {
+	animation-duration: 95s;
+}
+
+.esw-projets.est-anime .est-trace .esw-projets__svg--derive .esw-projets__anneau {
+	--esw-derive: -14px 10px;
+
+	animation: esw-projets-derive 13s ease-in-out 2.6s infinite alternate;
+}
+
+.esw-projets.est-anime .est-trace .esw-projets__svg--derive .esw-projets__anneau:nth-child( 2 ) {
+	--esw-derive: 16px -12px;
+
+	animation-duration: 17s;
+}
+
+.esw-projets.est-anime .est-trace .esw-projets__svg--derive .esw-projets__anneau:nth-child( 3 ) {
+	--esw-derive: -22px -18px;
+
+	animation-duration: 9s;
+}
+
+@keyframes esw-projets-tour {
+	to {
+		rotate: 360deg;
+	}
+}
+
+@keyframes esw-projets-derive {
+	to {
+		translate: var( --esw-derive );
+	}
+}
+
+/* Capture dans un cadre de navigateur. */
+.esw-projets__ecran {
+	position: relative;
+	z-index: 1;
+	display: block;
+	overflow: hidden;
+	border: 1px solid var( --esw-color-filet );
+	border-radius: 28px;
+	background: var( --esw-color-blanc );
+	box-shadow: 0 24px 60px rgb( 34 35 31 / 12% );
+}
+
+.esw-projets__barre {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	height: 30px;
+	padding: 0 16px;
+	border-bottom: 1px solid var( --esw-color-filet );
+	background: var( --esw-color-fond-sauge );
+}
+
+.esw-projets__barre span {
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: var( --esw-color-sauge-pale );
+}
+
+/* Hauteur fixe, recadrée depuis le haut : des captures de pages entières
+   n'allongent pas la rangée. Deux classes : .elementor img pose
+   height: auto et max-width à 0,1,1. */
+.esw-projets .esw-projets__image {
+	display: block;
+	width: 100%;
+	height: 360px;
+	object-fit: cover;
+	object-position: top;
+}
+
+/* Dernière diapositive d'un groupe : le nombre de projets restants à la
+   place de la capture. */
+.esw-projets .esw-projets__reste {
+	display: grid;
+	place-items: center;
+	background: var( --esw-color-fond-sauge );
+	color: var( --esw-color-primary );
+	font-size: clamp( 64px, 8vw, 110px );
+	line-height: 1;
+}
+
+/* --- Texte --- */
+
+.esw-projets__texte {
+	position: relative;
+	z-index: 1;
+	flex: 1 1 340px;
+	min-width: 0;
+	max-width: 500px;
+}
+
+.esw-projets .esw-projets__surtitre {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 12px;
+	margin: 0 0 16px;
+	color: var( --esw-color-gris );
+	font-size: 14px;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.esw-projets__badge {
+	padding: 5px 14px;
+	border: 1px solid var( --esw-color-primary );
+	border-radius: var( --esw-radius-pilule );
+	color: var( --esw-color-primary );
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: none;
+	white-space: nowrap;
+}
+
+.esw-projets__badge--client {
+	background: var( --esw-color-primary );
+	color: var( --esw-color-creme );
+}
+
+.esw-projets__type {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	white-space: nowrap;
+}
+
+.esw-projets__type::before {
+	content: "";
+	width: 28px;
+	height: 1.5px;
+	background: var( --esw-color-sauge-pale );
+}
+
+.esw-projets .esw-projets__nom {
+	margin: 0 0 18px;
+	color: var( --esw-color-primary );
+	font-size: clamp( 34px, 4vw, 50px );
+	line-height: 1.05;
+}
+
+.esw-projets .esw-projets__resume {
+	margin: 0 0 24px;
+	font-size: 20px;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+.esw-projets .esw-projets__infos {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 10px 22px;
+	margin: 0 0 26px;
+	font-size: 17px;
+}
+
+/* Le <div> de chaque ligne s'efface dans la grille. */
+.esw-projets__info {
+	display: contents;
+}
+
+.esw-projets__info dt {
+	color: var( --esw-color-gris );
+	white-space: nowrap;
+}
+
+.esw-projets__info dd {
+	margin: 0;
+}
+
+.esw-projets .esw-projets__etiquettes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 30px;
+	padding: 0;
+	list-style: none;
+}
+
+.esw-projets__etiquette {
+	padding: 6px 14px;
+	border: 1px solid var( --esw-color-sauge-pale );
+	border-radius: var( --esw-radius-pilule );
+	background: var( --esw-color-fond-sauge );
+	color: var( --esw-color-primary );
+	font-size: 15px;
+}
+
+.esw-projets .esw-projets__lien {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: var( --esw-color-primary );
+	font-size: 19px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: color 0.25s;
+}
+
+.esw-projets__fleche {
+	display: inline-block;
+	transition: translate 0.3s;
+}
+
+/* Survol de la rangée : anneaux qui s'ouvrent, flèche qui avance. */
+@media ( hover: hover ) and ( pointer: fine ) {
+	.esw-projets__projet:hover .esw-projets__anneaux {
+		scale: 1.04;
+	}
+
+	.esw-projets__projet:hover .esw-projets__fleche {
+		translate: 5px 0;
+	}
+
+	.esw-projets .esw-projets__lien:hover {
+		color: var( --esw-color-accent );
+	}
+}
+
+/* --- Groupes de la page Réalisations --- */
+
+.esw-projets__groupe {
+	--esw-sens: 1;
+}
+
+.esw-projets__groupe.est-inverse {
+	--esw-sens: -1;
+}
+
+.esw-projets .esw-projets__groupe-titre {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 8px 16px;
+	margin: 0 0 clamp( 28px, 4vw, 48px );
+	color: var( --esw-color-primary );
+	font-size: clamp( 28px, 3vw, 38px );
+	line-height: 1.1;
+}
+
+.esw-projets .est-inverse .esw-projets__groupe-titre {
+	justify-content: flex-end;
+}
+
+.esw-projets__groupe-compte {
+	color: var( --esw-color-gris );
+	font-size: 15px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.esw-projets__scene {
+	position: relative;
+	display: grid;
+}
+
+/* Sans le script : diapositives les unes sous les autres, sans décor. */
+.esw-projets__diapos {
+	display: flex;
+	flex-direction: column;
+	gap: clamp( 56px, 7vw, 96px );
+}
+
+/* Deux classes : le décor est aussi un .esw-projets__projet. */
+.esw-projets .esw-projets__decor {
+	display: none;
+}
+
+/* Carrousel : décor et diapositives dans la même case, diapositives
+   superposées ; la plus haute fixe la hauteur, toutes s'y étirent, et le
+   visuel, centré, tombe au même endroit dans chacune et dans le décor. */
+.est-carrousel .esw-projets__decor,
+.est-carrousel .esw-projets__diapos {
+	grid-area: 1 / 1;
+}
+
+.esw-projets .est-carrousel .esw-projets__decor {
+	display: flex;
+}
+
+.esw-projets__ecran--fantome {
+	visibility: hidden;
+}
+
+.est-carrousel .esw-projets__diapos {
+	position: relative;
+	z-index: 1;
+	display: grid;
+}
+
+.esw-projets__diapo {
+	display: grid;
+}
+
+/* Entrée depuis le côté de la capture, sortie vers celui du texte. */
+.est-carrousel .esw-projets__diapo {
+	grid-area: 1 / 1;
+	opacity: 0;
+	visibility: hidden;
+	translate: calc( var( --esw-sens ) * -48px ) 0;
+	transition:
+		opacity 0.5s ease,
+		translate 0.7s var( --esw-courbe ),
+		visibility 0s linear 0.7s;
+}
+
+.est-carrousel .esw-projets__diapo.est-sortant {
+	translate: calc( var( --esw-sens ) * 48px ) 0;
+}
+
+.est-carrousel .esw-projets__diapo.est-actif {
+	opacity: 1;
+	visibility: visible;
+	translate: 0 0;
+	transition:
+		opacity 0.6s ease 0.15s,
+		translate 0.8s var( --esw-courbe ) 0.15s,
+		visibility 0s;
+}
+
+@media ( hover: hover ) and ( pointer: fine ) {
+	.esw-projets__scene:hover .esw-projets__decor .esw-projets__anneaux {
+		scale: 1.04;
+	}
+}
+
+/* Flèches et position, sous le texte. */
+.esw-projets__navigation:not( [hidden] ) {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 14px;
+	margin-top: 8px;
+}
+
+.est-inverse .esw-projets__navigation:not( [hidden] ) {
+	justify-content: flex-start;
+}
+
+.esw-projets__position {
+	min-width: 64px;
+	color: var( --esw-color-gris );
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.14em;
+	text-align: center;
+}
+
+/* Le kit style tout bouton, survol et focus compris : deux classes. */
+.esw-projets .esw-projets__bouton {
+	display: grid;
+	place-items: center;
+	width: var( --esw-cible-tactile );
+	height: var( --esw-cible-tactile );
+	padding: 0;
+	border: 1px solid var( --esw-color-filet );
+	border-radius: 50%;
+	background: transparent;
+	color: var( --esw-color-primary );
+	font: inherit;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+	transition-property: border-color, background-color;
+	transition-duration: 0.25s;
+}
+
+.esw-projets .esw-projets__bouton:is( :hover, :focus ) {
+	border-color: var( --esw-color-primary );
+	background: var( --esw-color-blanc );
+	color: var( --esw-color-primary );
+}
+
+/* --- Archive : marges de page autour de l'en-tête et de la liste --- */
+
+/* Les anneaux débordent de leur rangée et, en tournant, de l'écran (5 px
+   mesurés à 1440) : coupés au bord de la page, pas de la liste, qui les
+   rognerait à sa largeur de 1240 px. */
+.esw-archive-realisations {
+	overflow-x: clip;
+}
+
+/* Même coupe dans une page Elementor (26 px mesurés à 1024) : sur le
+   conteneur de premier niveau, pleine largeur, jamais sur son contenu
+   encadré, qui rognerait les anneaux à 1144 px. clip ne casse pas sticky. */
+.elementor > .e-con:has( .esw-projets ) {
+	overflow-x: clip;
+}
+
+.esw-archive-realisations__liste {
+	box-sizing: border-box;
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: 0 var( --esw-gouttiere ) clamp( 80px, 9vw, 130px );
+}
+
+/* En-tête : nom et description du type, aux mesures de l'en-tête des
+   pages Elementor (surtitre, titre, introduction). */
+.esw-archive-realisations__entete {
+	box-sizing: border-box;
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: clamp( 96px, 11vw, 124px ) var( --esw-gouttiere ) clamp( 36px, 4vw, 56px );
+}
+
+.esw-archive-realisations .esw-archive-realisations__retour {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: clamp( 28px, 4vw, 44px );
+	color: var( --esw-color-primary );
+	font-size: 17px;
+	text-decoration: none;
+}
+
+.esw-archive-realisations .esw-archive-realisations__surtitre {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 16px;
+	color: var( --esw-color-gris );
+	font-size: 14px;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.esw-archive-realisations__surtitre::after {
+	content: "";
+	width: 28px;
+	height: 1.5px;
+	background: var( --esw-color-accent );
+}
+
+.esw-archive-realisations .esw-archive-realisations__titre {
+	margin: 0 0 20px;
+	color: var( --esw-color-primary );
+	font-size: clamp( 40px, 5.2vw, 70px );
+	line-height: 1.04;
+	text-wrap: balance;
+}
+
+.esw-archive-realisations__intro {
+	max-width: 720px;
+	font-size: 20px;
+	line-height: 1.5;
+}
+
+.esw-archive-realisations__intro p {
+	margin: 0;
+	text-wrap: pretty;
+}
+
+.esw-archive-realisations__pages {
+	margin-top: clamp( 56px, 7vw, 96px );
+	text-align: center;
+}
+
+.esw-archive-realisations__pages .nav-links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+}
+
+.esw-archive-realisations__pages .page-numbers {
+	display: inline-grid;
+	place-items: center;
+	min-width: var( --esw-cible-tactile );
+	min-height: var( --esw-cible-tactile );
+	padding: 0 14px;
+	border-radius: var( --esw-radius-pilule );
+	color: var( --esw-color-primary );
+}
+
+.esw-archive-realisations__pages .page-numbers.current {
+	background: var( --esw-color-primary );
+	color: var( --esw-color-creme );
+}
+
+/* --- Mobile : une carte par projet --- */
+
+@media ( max-width: 759px ) {
+	.esw-projets__liste {
+		gap: 28px;
+	}
+
+	.esw-projets .esw-projets__projet,
+	.esw-projets .esw-projets__projet.est-inverse {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		overflow: hidden;
+		padding: 12px 12px 20px;
+		border-radius: 28px;
+		background: var( --esw-color-fond-sauge );
+	}
+
+	.esw-projets .esw-projets__visuel {
+		flex: none;
+		max-width: none;
+		margin-bottom: 0;
+	}
+
+	.esw-projets__anneaux {
+		left: -20%;
+		width: 140%;
+		opacity: 0.7;
+	}
+
+	.esw-projets__ecran {
+		border-radius: 18px;
+		box-shadow: 0 10px 24px rgb( 34 35 31 / 10% );
+	}
+
+	.esw-projets__texte {
+		flex: none;
+		max-width: none;
+		padding: 20px 8px 0;
+	}
+
+	.esw-projets .esw-projets__surtitre {
+		margin-bottom: 12px;
+		font-size: 12px;
+	}
+
+	.esw-projets__badge {
+		font-size: 14px;
+	}
+
+	.esw-projets .esw-projets__nom {
+		margin-bottom: 10px;
+		font-size: 30px;
+	}
+
+	.esw-projets .esw-projets__resume {
+		margin-bottom: 16px;
+		font-size: 17px;
+	}
+
+	.esw-projets .esw-projets__infos {
+		gap: 6px 16px;
+		margin-bottom: 20px;
+		padding: 12px 0;
+		border-block: 1px solid var( --esw-color-filet );
+		font-size: 15px;
+	}
+
+	.esw-projets .esw-projets__etiquettes {
+		display: none;
+	}
+
+	/* Le lien devient un bouton pleine largeur. */
+	.esw-projets .esw-projets__lien {
+		display: flex;
+		justify-content: center;
+		width: 100%;
+		min-height: var( --esw-cible-tactile );
+		padding: 13px 20px;
+		border-radius: var( --esw-radius-pilule );
+		background: var( --esw-color-primary );
+		color: var( --esw-color-creme );
+		font-size: 17px;
+	}
+
+	/* .elementor-kit-N a:hover (0,2,1) le passerait en sauge sur le teal. */
+	.esw-projets .esw-projets__lien:is( :hover, :focus ) {
+		color: var( --esw-color-creme );
+	}
+
+	.esw-projets .esw-projets__image {
+		height: 220px;
+	}
+
+	.esw-projets--groupes .esw-projets__liste {
+		gap: 56px;
+	}
+
+	.esw-projets .esw-projets__groupe-titre,
+	.esw-projets .est-inverse .esw-projets__groupe-titre {
+		justify-content: flex-start;
+		font-size: 26px;
+	}
+
+	/* La carte sauge est celle du décor : les diapositives, transparentes
+	   au-dessus, laissent voir ses anneaux. */
+	.esw-projets .est-carrousel .esw-projets__diapo .esw-projets__projet {
+		background: transparent;
+	}
+
+	.esw-projets__navigation:not( [hidden] ),
+	.est-inverse .esw-projets__navigation:not( [hidden] ) {
+		justify-content: center;
+		margin-top: 16px;
+	}
+
+	.esw-archive-realisations__intro {
+		font-size: 18px;
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.est-carrousel .esw-projets__diapo,
+	.est-carrousel .esw-projets__diapo.est-sortant,
+	.est-carrousel .esw-projets__diapo.est-actif {
+		translate: none;
+		transition: none;
+	}
+
+	.esw-projets .esw-projets__anneau,
+	.esw-projets .esw-projets__svg,
+	.esw-projets__anneaux,
+	.esw-projets__fleche {
+		animation: none !important;
+		transition: none !important;
+	}
+}

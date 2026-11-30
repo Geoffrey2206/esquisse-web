@@ -93,6 +93,14 @@ body {
 	--esw-initiale-5-fond: #ede3d3;
 	--esw-initiale-5-encre: #6b5330;
 
+	/* Troisième couleur des anneaux des réalisations (avec l'orange et la
+	   sauge pâle) : teal pâle de la maquette, décor seul, jamais de texte. */
+	--esw-color-eau: #9fc3bb;
+
+	/* Orange foncé de la maquette, pour du texte : l'orange de la charte
+	   n'en porte pas sur fond clair (2,6:1) ; celui-ci tient 4,9:1 sur crème. */
+	--esw-color-orange-texte: #a9572a;
+
 	--esw-z-header: 100;
 	--esw-z-modal: 1000;
 }

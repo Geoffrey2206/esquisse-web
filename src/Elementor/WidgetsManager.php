@@ -35,6 +35,7 @@ final class WidgetsManager implements Hookable {
 		Widgets\Services::class,
 		Widgets\Methode::class,
 		Widgets\Realisations::class,
+		Widgets\RealisationsGroupes::class,
 		Widgets\Avis::class,
 	];
 
@@ -43,15 +44,17 @@ final class WidgetsManager implements Hookable {
 	 * déclaré ici n'est chargé que si un widget le demande.
 	 */
 	private const STYLES = [
-		'esw-navigation'   => 'assets/css/components/navigation.css',
-		'esw-liste-liens'  => 'assets/css/components/liste-liens.css',
-		'esw-bouton-appel' => 'assets/css/components/bouton-appel.css',
-		'esw-logo'         => 'assets/css/components/logo.css',
-		'esw-hero'         => 'assets/css/components/hero.css',
-		'esw-services'     => 'assets/css/components/services.css',
-		'esw-methode'      => 'assets/css/components/methode.css',
-		'esw-realisations' => 'assets/css/components/realisations.css',
-		'esw-avis'         => 'assets/css/components/avis.css',
+		'esw-navigation'         => 'assets/css/components/navigation.css',
+		'esw-liste-liens'        => 'assets/css/components/liste-liens.css',
+		'esw-bouton-appel'       => 'assets/css/components/bouton-appel.css',
+		'esw-logo'               => 'assets/css/components/logo.css',
+		'esw-hero'               => 'assets/css/components/hero.css',
+		'esw-services'           => 'assets/css/components/services.css',
+		'esw-methode'            => 'assets/css/components/methode.css',
+		'esw-realisations'       => 'assets/css/components/realisations.css',
+		'esw-realisations-liste' => 'assets/css/components/realisations-liste.css',
+		'esw-realisation'        => 'assets/css/components/realisation.css',
+		'esw-avis'               => 'assets/css/components/avis.css',
 	];
 
 	/**
@@ -59,13 +62,15 @@ final class WidgetsManager implements Hookable {
 	 * qu'Elementor enregistre déjà (v8) : ne jamais en embarquer une copie.
 	 */
 	private const SCRIPTS = [
-		'esw-navigation'   => [ 'assets/js/components/navigation.js', [] ],
-		'esw-bouton-appel' => [ 'assets/js/components/bouton-appel.js', [] ],
-		'esw-hero'         => [ 'assets/js/components/hero.js', [] ],
-		'esw-apparition'   => [ 'assets/js/components/apparition.js', [] ],
-		'esw-methode'      => [ 'assets/js/components/methode.js', [] ],
-		'esw-realisations' => [ 'assets/js/components/realisations.js', [] ],
-		'esw-avis'         => [ 'assets/js/components/avis.js', [] ],
+		'esw-navigation'         => [ 'assets/js/components/navigation.js', [] ],
+		'esw-bouton-appel'       => [ 'assets/js/components/bouton-appel.js', [] ],
+		'esw-hero'               => [ 'assets/js/components/hero.js', [] ],
+		'esw-apparition'         => [ 'assets/js/components/apparition.js', [] ],
+		'esw-methode'            => [ 'assets/js/components/methode.js', [] ],
+		'esw-realisations'       => [ 'assets/js/components/realisations.js', [] ],
+		'esw-realisations-liste' => [ 'assets/js/components/realisations-liste.js', [] ],
+		'esw-realisation'        => [ 'assets/js/components/realisation.js', [] ],
+		'esw-avis'               => [ 'assets/js/components/avis.js', [] ],
 	];
 
 	public function register(): void {
