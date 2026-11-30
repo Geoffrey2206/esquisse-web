@@ -5,12 +5,13 @@ Seul fichier de la memoire injecte a chaque session : il ne porte que le routage
 | Domaine | Mots-cles | Fiches | Etat |
 |---|---|---|---|
 | [general](domaines/general/INDEX.md) | charte, charte graphique, couleurs, polices, typographie, EB Garamond, kit Elementor, jetons, variables, logo, logos, wordmark, monogramme, focus, styles globaux, securite, durcissement, XML-RPC, en-tetes de securite | 1 | fourre-tout |
-| [mise-en-page](domaines/mise-en-page/INDEX.md) | header, en-tete, haut de page, navigation, menu, menu mobile, burger, dialog, sticky, barre fixe, pied de page, footer, bas de page, appel, bouton d'appel, bouton contact, diagnostic gratuit, reseaux sociaux, copyright, mentions legales, accueil, page d'accueil, hero, bandeau, banniere, titre principal, photo d'accueil, intro animee, animation, @property, cadre trace, compteur, LCP, fetchpriority, widget Elementor, widgets maison, template, sections, services, prestations, cartes, offres, en-tete de section, surtitre, apparition, defilement, reveal, scroll, methode, etapes, processus, roue, scene collante, sticky, progression, realisations, projets, portfolio, ruban, carrousel, defilement en boucle, marquee, pause, type de contenu, CPT, ACF, champs, taxonomie, technologies | 6 | actif |
+| [mise-en-page](domaines/mise-en-page/INDEX.md) | header, en-tete, haut de page, navigation, menu, menu mobile, burger, dialog, sticky, barre fixe, pied de page, footer, bas de page, appel, bouton d'appel, bouton contact, diagnostic gratuit, reseaux sociaux, copyright, mentions legales, accueil, page d'accueil, hero, bandeau, banniere, titre principal, photo d'accueil, intro animee, animation, @property, cadre trace, compteur, LCP, fetchpriority, widget Elementor, widgets maison, template, sections, services, prestations, cartes, offres, en-tete de section, surtitre, apparition, defilement, reveal, scroll, methode, etapes, processus, roue, scene collante, sticky, progression, realisations, projets, portfolio, ruban, carrousel, defilement en boucle, marquee, pause, type de contenu, CPT, ACF, champs, taxonomie, technologies, avis, avis Google, temoignages, note, etoiles, citations, avis a venir | 7 | actif |
 
 ## Decisions structurantes
 
 | # | Titre | Date |
 |---|---|---|
 | [0001](decisions/0001-animations-widgets-maison.md) | Animations de la maquette en widgets Elementor maison | 2026-11-29 |
-| [0002](decisions/0002-avis-sans-contenu-invente.md) | Section avis construite, sans aucun avis invente | 2026-11-29 |
+| [0002](decisions/0002-avis-sans-contenu-invente.md) | Section avis construite, sans aucun avis invente (remplace par 0004) | 2026-11-29 |
 | [0003](decisions/0003-realisations-type-de-contenu.md) | Realisations en type de contenu, champs en ACF declares dans le code | 2026-11-29 |
+| [0004](decisions/0004-avis-section-visible-texte-attente.md) | Section avis visible sans avis, avec un texte d'attente (remplace 0002) | 2026-11-30 |
