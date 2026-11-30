@@ -1,0 +1,615 @@
+/**
+ * Widget Formulaire de contact — maquette Contact.
+ *
+ * À partir de 1025 px : un cercle teal de diamètre --esw-contact-d, qui
+ * déborde à droite de 10 % (la section coupe au bord, contact.css),
+ * entouré de trois anneaux tracés à l'arrivée. En dessous : une carte
+ * arrondie, l'anneau de la charte en coin sous 768 px. Points de rupture
+ * d'Elementor (la maquette coupait à 1000 et 760).
+ *
+ * Les champs sont ceux du gabarit Contact Form 7 (classes esw-form*) ;
+ * plusieurs règles doublent une classe ou un élément pour passer devant
+ * le kit Elementor (`.elementor-kit-N button`, (0,1,1) et (0,2,1) au
+ * survol), reset.css d'Hello et la feuille de CF7.
+ *
+ * Écart assumé à la maquette : les anneaux ne tournent pas sans fin
+ * (WCAG 2.2.2), le bouton fait signe une fois à l'arrivée (bouton-appel.js)
+ * et le focus des champs garde l'anneau crème du site en plus du bord orange.
+ */
+
+/* Sous 1025 px, la carte prend toute la ligne du conteneur, qu'il soit
+   en pleine largeur (.e-con) ou en boîte (.e-con-inner). */
+:is( .e-con, .e-con-inner ) > .elementor-widget.elementor-widget-esw-contact-formulaire {
+	flex: 1 1 100%;
+	width: 100%;
+}
+
+.esw-contact-formulaire {
+	position: relative;
+	color: var( --esw-color-creme );
+}
+
+.esw-contact-formulaire .esw-contact-formulaire__cercle {
+	position: relative;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: clamp( 28px, 6vw, 48px ) clamp( 22px, 5vw, 40px );
+	border-radius: 40px;
+	background: var( --esw-color-primary );
+	animation: esw-contact-cercle 1.1s var( --esw-courbe ) 0.2s both;
+}
+
+.esw-contact-formulaire .esw-contact-formulaire__contenu {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+}
+
+/* --- Anneaux tracés (grand écran) --- */
+.esw-contact-formulaire .esw-contact-formulaire__traces {
+	display: none;
+	position: absolute;
+	left: -8%;
+	top: -6%;
+	width: 116%;
+	height: 112%;
+	overflow: visible;
+	pointer-events: none;
+}
+
+.esw-contact-formulaire .esw-contact-formulaire__trace {
+	fill: none;
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	animation: esw-contact-trace 1.8s cubic-bezier( 0.65, 0, 0.35, 1 ) 0.3s forwards;
+}
+
+.esw-contact-formulaire .esw-contact-formulaire__trace:nth-child( 1 ) {
+	stroke: var( --esw-color-accent );
+	stroke-width: 2;
+}
+
+.esw-contact-formulaire .esw-contact-formulaire__trace:nth-child( 2 ) {
+	stroke: var( --esw-color-sauge-pale );
+	stroke-width: 1.6;
+	animation-delay: 0.52s;
+}
+
+.esw-contact-formulaire .esw-contact-formulaire__trace:nth-child( 3 ) {
+	stroke: var( --esw-color-eau );
+	stroke-width: 1.2;
+	animation-delay: 0.74s;
+}
+
+/* --- Anneau de la charte en coin (mobile) --- */
+.esw-contact-formulaire .esw-contact-formulaire__anneau {
+	display: none;
+	position: absolute;
+	right: -70px;
+	top: -70px;
+	width: 220px;
+	height: 220px;
+	overflow: visible;
+	pointer-events: none;
+}
+
+.esw-contact-formulaire .esw-contact-formulaire__trait {
+	fill: none;
+	stroke: color-mix( in srgb, var( --esw-color-creme ) 16%, transparent );
+	stroke-width: 1.2;
+}
+
+.esw-contact-formulaire .esw-contact-formulaire__arc {
+	fill: none;
+	stroke: var( --esw-color-accent );
+	stroke-width: 2;
+	stroke-linecap: round;
+	transform: rotate( 150deg );
+	transform-origin: 100px 100px;
+}
+
+/* --- Titre --- */
+.esw-contact-formulaire .esw-contact-formulaire__titre {
+	margin: 0 0 16px;
+	color: var( --esw-color-creme );
+	font-size: clamp( 28px, 2.6vw, 36px );
+	line-height: 1.08;
+	text-wrap: balance;
+}
+
+.esw-contact-formulaire .esw-contact-formulaire__titre:focus {
+	outline: none;
+}
+
+/* --- Champs (gabarit CF7) --- */
+.esw-contact-formulaire .esw-form {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.esw-contact-formulaire .esw-form__grille {
+	display: grid;
+	grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+	gap: 14px;
+}
+
+.esw-contact-formulaire .esw-form__champ {
+	display: block;
+	min-width: 0;
+	margin: 0;
+}
+
+.esw-contact-formulaire .esw-form__libelle {
+	display: block;
+	margin: 0 0 7px;
+	padding: 0;
+	color: var( --esw-color-creme );
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.esw-contact-formulaire .esw-form__precision {
+	color: var( --esw-color-sauge-pale );
+	font-weight: 400;
+}
+
+.esw-contact-formulaire .wpcf7-form-control-wrap {
+	display: block;
+}
+
+.esw-contact-formulaire :is( input.wpcf7-form-control, textarea.wpcf7-form-control ),
+.esw-contact-formulaire .esw-form__choix-bouton.esw-form__choix-bouton {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	min-height: 50px;
+	margin: 0;
+	padding: 11px 20px;
+	border: 2px solid transparent;
+	border-radius: var( --esw-radius-pilule );
+	background: var( --esw-color-creme );
+	box-shadow: none;
+	color: var( --esw-color-text );
+	font-family: var( --esw-font-body );
+	font-size: 17px;
+	font-weight: 400;
+	line-height: 1.45;
+	transition:
+		border-color 0.25s ease,
+		box-shadow 0.25s ease;
+}
+
+.esw-contact-formulaire textarea.wpcf7-form-control {
+	/* Hauteur de la maquette, pas celle de rows="4" (125 px) : le formulaire
+	   et ses messages d'erreur doivent tenir dans le cercle. */
+	height: 110px;
+	min-height: 110px;
+	border-radius: 24px;
+	resize: vertical;
+}
+
+.esw-contact-formulaire :is( input, textarea )::placeholder {
+	color: var( --esw-color-gris );
+	opacity: 1;
+}
+
+/* Bord orange et halo de la maquette, plus l'anneau crème du site : le
+   halo seul (2,7:1 sur le teal) ne suffirait pas à repérer le focus. */
+.esw-contact-formulaire :is( input.wpcf7-form-control, textarea.wpcf7-form-control ):focus,
+.esw-contact-formulaire .esw-form__choix-bouton.esw-form__choix-bouton:focus {
+	border-color: var( --esw-color-accent );
+	box-shadow: 0 0 0 4px color-mix( in srgb, var( --esw-color-accent ) 25%, transparent );
+	outline: none;
+}
+
+.esw-contact-formulaire :is( input.wpcf7-form-control, textarea.wpcf7-form-control ):focus-visible,
+.esw-contact-formulaire .esw-form__choix-bouton.esw-form__choix-bouton:focus-visible {
+	outline: 2px solid var( --esw-color-creme );
+	outline-offset: 6px;
+}
+
+.esw-contact-formulaire .wpcf7-form-control.wpcf7-not-valid {
+	border-color: var( --esw-color-accent );
+}
+
+.esw-contact-formulaire .wpcf7-form-control-wrap .wpcf7-not-valid-tip {
+	margin-top: 4px;
+	color: #f8e6da;
+	font-size: 14px;
+	line-height: 1.25;
+}
+
+/* --- Services : liste de cases à cocher, déroulante une fois le script lancé --- */
+.esw-contact-formulaire .esw-form__choix {
+	position: relative;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.esw-contact-formulaire .esw-form__choix .wpcf7-checkbox {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 8px;
+	border-radius: 24px;
+	background: var( --esw-color-creme );
+}
+
+.esw-contact-formulaire .esw-form__choix .wpcf7-list-item {
+	display: block;
+	margin: 0;
+}
+
+.esw-contact-formulaire .esw-form__choix .wpcf7-list-item label {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 44px;
+	padding: 10px 14px;
+	box-sizing: border-box;
+	border-radius: 16px;
+	color: var( --esw-color-text );
+	font-size: 17px;
+	line-height: 1.3;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+}
+
+.esw-contact-formulaire .esw-form__choix .wpcf7-list-item label:hover {
+	background: #f2f3ec;
+}
+
+.esw-contact-formulaire .esw-form__choix .wpcf7-list-item label:has( :checked ) {
+	background: #e8eee6;
+}
+
+.esw-contact-formulaire .esw-form__choix input[type="checkbox"] {
+	appearance: none;
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 22px;
+	height: 22px;
+	margin: 0;
+	border: 2px solid var( --esw-color-primary );
+	border-radius: 7px;
+	background: transparent;
+	transition: background-color 0.2s ease;
+}
+
+.esw-contact-formulaire .esw-form__choix input[type="checkbox"]:checked {
+	background: var( --esw-color-primary );
+}
+
+.esw-contact-formulaire .esw-form__choix input[type="checkbox"]:checked::before {
+	content: "";
+	width: 10px;
+	height: 5px;
+	margin-top: -3px;
+	border: solid var( --esw-color-creme );
+	border-width: 0 0 2px 2px;
+	transform: rotate( -45deg );
+}
+
+.esw-contact-formulaire .esw-form__choix input[type="checkbox"]:focus-visible {
+	outline: 2px solid var( --esw-color-primary );
+	outline-offset: 2px;
+}
+
+/* Déroulante : le bouton résume la sélection, la liste s'ouvre par-dessus. */
+.esw-contact-formulaire .esw-form__choix-bouton.esw-form__choix-bouton {
+	position: relative;
+	overflow: hidden;
+	padding-right: 50px;
+	text-align: left;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.esw-contact-formulaire .esw-form__choix-bouton.esw-form__choix-bouton:hover {
+	background: var( --esw-color-creme );
+	color: var( --esw-color-text );
+}
+
+.esw-contact-formulaire .esw-form__choix-bouton[aria-expanded="true"] {
+	border-color: var( --esw-color-accent );
+}
+
+.esw-contact-formulaire .esw-form__choix-bouton--vide {
+	color: var( --esw-color-gris );
+}
+
+.esw-contact-formulaire .esw-form__choix-bouton::after {
+	content: "";
+	position: absolute;
+	right: 22px;
+	top: 50%;
+	width: 8px;
+	height: 8px;
+	margin-top: -6px;
+	border: solid var( --esw-color-primary );
+	border-width: 0 2px 2px 0;
+	transform: rotate( 45deg );
+	transition: transform 0.3s ease;
+}
+
+.esw-contact-formulaire .esw-form__choix-bouton[aria-expanded="true"]::after {
+	margin-top: -2px;
+	transform: rotate( -135deg );
+}
+
+.esw-contact-formulaire .esw-form__choix--deroulant .wpcf7-checkbox {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: calc( 100% + 8px );
+	z-index: 5;
+	box-shadow: 0 18px 40px rgb( 0 0 0 / 25% );
+}
+
+.esw-contact-formulaire .esw-form__choix--deroulant .wpcf7-checkbox[hidden] {
+	display: none;
+}
+
+/* --- Message de CF7 (erreurs, échec d'envoi) --- */
+.esw-contact-formulaire .wpcf7 form.wpcf7-form .wpcf7-response-output {
+	margin: 0;
+	padding: 10px 16px;
+	border: 0;
+	border-radius: 16px;
+	background: #f8e6da;
+	color: var( --esw-color-text );
+	font-size: 16px;
+	line-height: 1.4;
+}
+
+.esw-contact-formulaire .wpcf7 form.wpcf7-form.init .wpcf7-response-output,
+.esw-contact-formulaire .wpcf7 form.wpcf7-form.submitting .wpcf7-response-output,
+.esw-contact-formulaire .wpcf7 form.wpcf7-form.resetting .wpcf7-response-output {
+	display: none;
+}
+
+/* Champs invalides : chaque champ porte son message, le résumé de CF7 ferait
+   doublon et allongerait le formulaire hors du cercle. Il reste affiché pour
+   un échec d'envoi. Les lecteurs d'écran ont leur propre résumé
+   (.screen-reader-response), non touché. */
+.esw-contact-formulaire .wpcf7 form.wpcf7-form.invalid .wpcf7-response-output {
+	display: none;
+}
+
+/* --- Envoi --- */
+.esw-contact-formulaire .esw-form__envoi {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	margin-top: 4px;
+	text-align: center;
+}
+
+.esw-contact-formulaire button.esw-bouton-appel {
+	--esw-appel-largeur: 340px;
+	--esw-appel-hauteur: 62px;
+	--esw-appel-pastille: 38px;
+
+	padding: 0;
+	border: 0;
+	border-radius: var( --esw-radius-pilule );
+	background: var( --esw-color-creme );
+	box-shadow: none;
+	cursor: pointer;
+}
+
+.esw-contact-formulaire button.esw-bouton-appel:is( :hover, :focus ) {
+	background: var( --esw-color-creme );
+	color: var( --esw-color-primary );
+}
+
+.esw-contact-formulaire button.esw-bouton-appel:focus-visible {
+	outline: 2px solid var( --esw-color-creme );
+	outline-offset: 3px;
+}
+
+.esw-contact-formulaire .wpcf7-form.submitting button.esw-bouton-appel {
+	cursor: progress;
+	opacity: 0.75;
+}
+
+.esw-contact-formulaire .esw-form__note {
+	margin: 0;
+	color: var( --esw-color-sauge-pale );
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+/* --- Remerciement --- */
+.esw-contact-formulaire .esw-contact-formulaire__merci {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 16px;
+}
+
+.esw-contact-formulaire .esw-contact-formulaire__merci[hidden] {
+	display: none;
+}
+
+.esw-contact-formulaire .esw-contact-formulaire__merci .esw-contact-formulaire__titre {
+	margin: 0;
+	font-size: clamp( 30px, 3vw, 40px );
+	line-height: 1.1;
+}
+
+.esw-contact-formulaire .esw-contact-formulaire__coche svg {
+	display: block;
+	width: 76px;
+	height: 76px;
+	overflow: visible;
+	fill: none;
+}
+
+.esw-contact-formulaire .esw-contact-formulaire__coche-trait {
+	stroke: var( --esw-color-creme );
+	stroke-width: 1.2;
+}
+
+.esw-contact-formulaire .esw-contact-formulaire__coche-arc {
+	stroke: var( --esw-color-accent );
+	stroke-width: 2.2;
+	stroke-linecap: round;
+}
+
+.esw-contact-formulaire .esw-contact-formulaire__coche-signe {
+	stroke: var( --esw-color-creme );
+	stroke-width: 3.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.esw-contact-formulaire .esw-contact-formulaire__texte {
+	max-width: 24em;
+	margin: 0;
+	font-size: 19px;
+	line-height: 1.5;
+}
+
+.esw-contact-formulaire a.esw-contact-formulaire__lien {
+	color: var( --esw-color-creme );
+	font-size: 19px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: color 0.25s ease;
+}
+
+.esw-contact-formulaire a.esw-contact-formulaire__lien:is( :hover, :focus ) {
+	color: var( --esw-color-accent );
+}
+
+.esw-contact-formulaire a.esw-contact-formulaire__lien:focus-visible {
+	outline-color: var( --esw-color-creme );
+}
+
+/* --- Apparition --- */
+.esw-contact-formulaire .esw-contact-formulaire__demande > .esw-contact-formulaire__titre,
+.esw-contact-formulaire .esw-form > * {
+	animation: esw-contact-champ 0.7s var( --esw-courbe ) 0.7s backwards;
+}
+
+.esw-contact-formulaire .esw-form > :nth-child( 2 ) {
+	animation-delay: 0.81s;
+}
+
+.esw-contact-formulaire .esw-form > :nth-child( 3 ) {
+	animation-delay: 0.92s;
+}
+
+.esw-contact-formulaire .esw-form > :nth-child( n + 4 ) {
+	animation-delay: 1.03s;
+}
+
+@keyframes esw-contact-cercle {
+	from {
+		opacity: 0;
+		transform: scale( 0.82 );
+	}
+}
+
+@keyframes esw-contact-trace {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes esw-contact-champ {
+	from {
+		opacity: 0;
+		transform: translateY( 16px );
+	}
+}
+
+/* --- Grand écran : le cercle --- */
+@media ( min-width: 1025px ) {
+
+	/* Le widget occupe 90 % du diamètre ; le cercle déborde des 10 % restants. */
+	:is( .e-con, .e-con-inner ) > .elementor-widget.elementor-widget-esw-contact-formulaire {
+		--esw-contact-d: clamp( 800px, 60vw, 940px );
+
+		flex: 0 0 auto;
+		width: calc( var( --esw-contact-d ) * 0.9 );
+		max-width: none;
+	}
+
+	.esw-contact-formulaire {
+		width: var( --esw-contact-d );
+		height: var( --esw-contact-d );
+	}
+
+	.esw-contact-formulaire .esw-contact-formulaire__cercle {
+		position: absolute;
+		inset: 0;
+		justify-content: flex-start;
+		padding: 0 calc( var( --esw-contact-d ) * 0.17 ) 0 calc( var( --esw-contact-d ) * 0.2 );
+		border-radius: 50%;
+	}
+
+	.esw-contact-formulaire .esw-contact-formulaire__contenu {
+		width: calc( var( --esw-contact-d ) * 0.6 );
+	}
+
+	.esw-contact-formulaire .esw-contact-formulaire__traces {
+		display: block;
+	}
+}
+
+/* --- Mobile --- */
+@media ( max-width: 767px ) {
+
+	.esw-contact-formulaire .esw-contact-formulaire__cercle {
+		overflow: hidden;
+		padding: 30px 20px 26px;
+		border-radius: 28px;
+	}
+
+	.esw-contact-formulaire .esw-contact-formulaire__anneau {
+		display: block;
+	}
+
+	.esw-contact-formulaire .esw-contact-formulaire__titre {
+		font-size: 27px;
+	}
+
+	.esw-contact-formulaire .esw-form__grille {
+		grid-template-columns: minmax( 0, 1fr );
+	}
+
+	.esw-contact-formulaire :is( input.wpcf7-form-control, textarea.wpcf7-form-control ),
+	.esw-contact-formulaire .esw-form__choix-bouton.esw-form__choix-bouton {
+		min-height: 52px;
+		border-radius: 16px;
+	}
+
+	.esw-contact-formulaire .esw-form__envoi {
+		align-items: stretch;
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+
+	.esw-contact-formulaire .esw-contact-formulaire__cercle,
+	.esw-contact-formulaire .esw-contact-formulaire__demande > .esw-contact-formulaire__titre,
+	.esw-contact-formulaire .esw-form > *,
+	.esw-contact-formulaire .esw-contact-formulaire__trace {
+		animation: none;
+	}
+
+	.esw-contact-formulaire .esw-contact-formulaire__trace {
+		stroke-dashoffset: 0;
+	}
+}

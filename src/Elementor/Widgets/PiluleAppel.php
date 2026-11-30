@@ -4,12 +4,15 @@ declare( strict_types=1 );
 
 namespace EsquisseWeb\Theme\Elementor\Widgets;
 
+use EsquisseWeb\Theme\Support\Pilule;
+
 /**
  * Balisage de la pilule d'appel (bouton-appel.css) : texte, pastille orange
  * fléchée, second texte révélé au survol.
  *
  * Partagé par le widget Bouton d'appel et le hero, qui en reprend une
- * version agrandie : un seul balisage, une seule feuille.
+ * version agrandie : un seul balisage, une seule feuille. L'intérieur
+ * (Support\Pilule) sert aussi au bouton d'envoi du formulaire de contact.
  *
  * Texte et second texte peuvent avoir une version courte, affichée sous
  * 480 px à la place de la longue (bouton-appel.css) : l'autre est masquée
@@ -40,13 +43,12 @@ trait PiluleAppel {
 		$survol = $this->variantesTexte( $options['survol'] ?? '', $options['survol_court'] ?? '' );
 
 		return sprintf(
-			'<a class="%1$s" href="%2$s"%3$s>%4$s<span class="esw-bouton-appel__contenu"><span class="esw-bouton-appel__texte">%5$s</span><span class="esw-bouton-appel__pastille" aria-hidden="true"><span class="esw-bouton-appel__fond"></span><span class="esw-bouton-appel__fleche">→</span></span>%6$s</span></a>',
+			'<a class="%1$s" href="%2$s"%3$s>%4$s%5$s</a>',
 			esc_attr( trim( 'esw-bouton-appel ' . ( $options['classes'] ?? '' ) ) ),
 			esc_url( $url ),
 			$this->attributsCibleLien( $lien ),
 			$options['avant'] ?? '',
-			$texte,
-			'' === $survol ? '' : sprintf( '<span class="esw-bouton-appel__survol"><span class="screen-reader-text"> — </span>%s</span>', $survol )
+			Pilule::contenu( $texte, $survol )
 		);
 	}
 
