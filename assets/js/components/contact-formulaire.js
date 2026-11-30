@@ -78,11 +78,20 @@
 			}
 		} );
 
-		document.addEventListener( 'pointerdown', ( evenement ) => {
+		// Dans l'éditeur, le widget est rendu à nouveau : l'écouteur d'un
+		// rendu retiré du DOM se retire lui-même.
+		const horsListe = ( evenement ) => {
+			if ( ! choix.isConnected ) {
+				document.removeEventListener( 'pointerdown', horsListe );
+				return;
+			}
+
 			if ( ouvert() && ! choix.contains( evenement.target ) ) {
 				ouvrir( false );
 			}
-		} );
+		};
+
+		document.addEventListener( 'pointerdown', horsListe );
 
 		// reset() du formulaire rétablit les cases après coup.
 		const formulaire = choix.closest( 'form' );
@@ -111,7 +120,7 @@
 				const modele = titre.dataset.eswModele || '';
 
 				titre.textContent = prenom
-					? modele.replace( PRENOM, prenom )
+					? modele.split( PRENOM ).join( prenom )
 					: modele.replace( /\s*\{prenom\}/, '' );
 			}
 

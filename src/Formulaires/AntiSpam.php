@@ -87,9 +87,11 @@ final class AntiSpam implements Hookable {
 	/**
 	 * Marque l'envoi comme indésirable si le leurre a été rempli.
 	 *
-	 * On ne renvoie jamais d'erreur au visiteur : CF7 range l'envoi en
-	 * indésirable et affiche une confirmation normale. Un robot informé de
-	 * son échec réessaie autrement.
+	 * CF7 range l'envoi en indésirable, n'envoie aucun courriel et répond
+	 * par son statut `spam` et le message « spam » du formulaire : aucun
+	 * champ n'est désigné, rien ne dit au robot quel champ l'a trahi. Un
+	 * visiteur dont le navigateur aurait rempli le leurre lit ce message,
+	 * qui doit l'inviter à réessayer ou à écrire directement.
 	 *
 	 * @param bool                   $spam       Verdict des filtres précédents.
 	 * @param WPCF7_Submission|mixed $submission Envoi en cours.
@@ -109,7 +111,7 @@ final class AntiSpam implements Hookable {
 
 		// Le champ n'est pas déclaré dans le formulaire, il n'apparaît donc
 		// pas dans get_posted_data() : on lit la requête brute, assainie.
-		$valeur = isset( $_POST[ self::CHAMP ] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- CF7 vérifie son propre nonce en amont ; ce filtre ne fait qu'inspecter le leurre.
+		$valeur = isset( $_POST[ self::CHAMP ] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- filtre appelé par CF7 pendant le traitement d'un envoi ; rien n'est enregistré ici, le leurre est seulement lu.
 			? sanitize_text_field( wp_unslash( $_POST[ self::CHAMP ] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- idem.
 			: '';
 

@@ -59,7 +59,12 @@ final class ChoixServices implements Hookable {
 
 		$rang = array_search( self::demande(), array_column( $services, 'slug' ), true );
 
+		// Le service demandé remplace un choix par défaut écrit dans le gabarit :
+		// deux options default: se cumuleraient.
 		if ( false !== $rang ) {
+			$balise['options']   = array_values(
+				array_filter( $balise['options'], static fn( $option ): bool => ! str_starts_with( (string) $option, 'default:' ) )
+			);
 			$balise['options'][] = 'default:' . ( $rang + 1 );
 		}
 
