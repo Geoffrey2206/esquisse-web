@@ -35,6 +35,7 @@ final class WidgetsManager implements Hookable {
 		Widgets\Services::class,
 		Widgets\Methode::class,
 		Widgets\Realisations::class,
+		Widgets\Avis::class,
 	];
 
 	/**
@@ -50,6 +51,7 @@ final class WidgetsManager implements Hookable {
 		'esw-services'     => 'assets/css/components/services.css',
 		'esw-methode'      => 'assets/css/components/methode.css',
 		'esw-realisations' => 'assets/css/components/realisations.css',
+		'esw-avis'         => 'assets/css/components/avis.css',
 	];
 
 	/**
@@ -63,6 +65,7 @@ final class WidgetsManager implements Hookable {
 		'esw-apparition'   => [ 'assets/js/components/apparition.js', [] ],
 		'esw-methode'      => [ 'assets/js/components/methode.js', [] ],
 		'esw-realisations' => [ 'assets/js/components/realisations.js', [] ],
+		'esw-avis'         => [ 'assets/js/components/avis.js', [] ],
 	];
 
 	public function register(): void {
