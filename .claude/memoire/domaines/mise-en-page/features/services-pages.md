@@ -51,7 +51,7 @@ Presenter les prestations d'Esquisse Web au-dela des cartes de l'accueil (fiche 
 - Les questions propres et le texte libre des services sont **vides** : aucun contenu invente ; les sections correspondantes ne s'affichent pas tant que la cliente ne les remplit pas.
 - **Suite prevue** : feuille d'anneau commune (`.esw-anneau`, `__trait`, `__arc`) emise par `Support\Anneau` ; aujourd'hui la geometrie de l'anneau est repetee dans `services.css`, `services-liste.css` et `service.css` (seuls `inset` de la photo et rotation different), et Engagements dessine son propre anneau 56 × 56.
 - Les ancres de la page Services sont les slugs nus (`#site-vitrine`) : un service nomme comme un identifiant de la page entrerait en collision (identifiants Elementor haches, risque faible).
-- Le lien « Posez-la-moi directement » de la FAQ et l'appel de la liste pointent vers `/contact/`, page qui n'existe pas encore.
+- Le lien « Posez-la-moi directement » de la FAQ et l'appel de la liste pointent vers `/contact/` (page 125) ; les liens d'appel de la liste et du template « Service — appel » recoivent `?service=<slug>` (`Formulaires\LienService`), qui coche le service dans le formulaire (fiche [Page Contact](page-contact.md)).
 
 ## Tests
 
