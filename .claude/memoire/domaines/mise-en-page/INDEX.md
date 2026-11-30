@@ -4,7 +4,7 @@ En-tete, pied de page et sections de l'accueil : ce que le visiteur voit autour 
 
 ## Perimetre
 
-Templates « Header » et « Footer », widgets maison et leurs traits partages, hero, services et futures sections de l'accueil (methode, realisations, portrait, avis), en-tete de section et apparition au defilement partages. La charte (kit, jetons, police) reste dans `general`.
+Templates « Header » et « Footer », widgets maison et leurs traits partages, hero, services et futures sections de l'accueil (methode, realisations, portrait, avis), en-tete de section et apparition au defilement partages ; pages Realisations et Services, et les types de contenu qui les nourrissent. La charte (kit, jetons, police) reste dans `general`.
 
 ## Fichiers
 
@@ -37,12 +37,20 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `taxonomy-esw_type_realisation.php` — archive d'un type `/realisations/categorie/{type}/`, en-tete depuis le terme
 - `single-esw_realisation.php`, `src/Realisations/Page.php`, `Fiche.php`, `assets/css/components/realisation.css`, `assets/js/components/realisation.js` — page projet
 - `src/Realisations/Gabarits.php` — assets des gabarits archive et page projet (pas de Theme Builder)
-- `src/AssetsManager.php` — marqueurs de section (`SECTIONS`, `SCRIPTS`) : feuille ou script charge si la classe est dans la page
+- `src/AssetsManager.php` — marqueurs de section (`SECTIONS`, `SCRIPTS`) : feuille ou script charge si la classe est dans la page ; lit aussi les templates d'appel des pages projet et service
+- `src/Services/TypeService.php`, `Champs.php`, `Service.php` — type de contenu `esw_service`, groupe ACF declare en PHP (prefixe `esw_service_`), lecture d'un service (ADR 0005)
+- `src/Services/Cartes.php`, `Blocs.php` — cartes de l'accueil (aussi « autres services »), formules / remarques / inclus partages liste et page
+- `src/Elementor/Widgets/ServicesListe.php`, `ServicesRaccourcis.php`, `assets/css/components/services-liste.css` — page Services : un article par service, pastilles vers les ancres
+- `src/Elementor/Widgets/Engagements.php`, `assets/css/components/engagements.css` — engagements numerotes en anneaux, defilement horizontal
+- `src/Elementor/Widgets/Faq.php`, `src/Support/Accordeon.php`, `assets/css/components/faq.css`, `assets/js/components/faq.js` — questions frequentes en accordeon (widget et page d'un service)
+- `single-esw_service.php`, `src/Services/Page.php`, `Gabarits.php`, `assets/css/components/service.css` — page d'un service (sans maquette), ses assets
+- `src/Support/ChampsAcf.php`, `Anneau.php` — briques des groupes ACF, SVG de l'anneau de la charte
 
 ## Points d'entree
 
 - Aucun script : les templates et la page Accueil se modifient dans Elementor.
 - Projets du ruban : menu **Realisations** du tableau de bord (attribut « Ordre » = rang) ; le widget n'en regle que le nombre.
+- Services : menu **Services** du tableau de bord (textes, formules, inclus, questions, photo et cadrage mobile ; « Ordre » = rang sur la page Services) ; cartes de l'accueil : selection et ordre dans le widget « Services de l'accueil ».
 - Page Realisations : favori par type (colonne « Favori », sous-menus par type), ordre des groupes (champ « Rang » du type), textes des archives (nom et description du type).
 - Avis : widget « Avis de l'accueil » de la section `#avis` (repeteur, note Google, adresses de la fiche).
 - Nouvelle section de l'accueil : en-tete = conteneur `esw-entete-section` (surtitre `esw-surtitre`, titre avec `<em>`), bloc a faire apparaitre = classe `esw-apparition`.
@@ -56,6 +64,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - [Methode de l'accueil](features/methode-accueil.md) — widget Methode, scene collante, roue et titres pilotes par une seule propriete CSS, geometrie en `cqw`
 - [Realisations de l'accueil](features/realisations-accueil.md) — type de contenu et champs ACF, widget Realisations, ruban en boucle, focus clavier ramene dans la fenetre, bouton pause
 - [Pages Realisations](features/realisations-pages.md) — page par type en carrousels (favori, decor fixe), archives par type, page projet, sous-menus et colonne « Favori »
+- [Pages Services](features/services-pages.md) — type de contenu `esw_service`, page Services en widgets (liste, raccourcis, engagements, FAQ), page d'un service sans maquette, template « Service — appel »
 - [Avis de l'accueil](features/avis-accueil.md) — widget Avis en `display: contents` dans la grille du conteneur, note Google saisie, carrousel, « Avis a venir. » sans avis
 
 ## Pieges connus
@@ -75,4 +84,6 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - Un element `opacity: 0` decale (`translate`) reste dans le debordement : sous 768 px, la marge d'une section ne contient plus 24 px de decalage. Couper au bord de la section (`overflow-x: clip`), pas du composant.
 - Adresses sous `/realisations/` : la taxonomie `esw_type_realisation` doit etre enregistree **avant** le type de contenu, sinon la regle des fichiers joints des projets capte `/realisations/categorie/{type}/`. Tester avec `MSYS_NO_PATHCONV=1 node bin/wp-local.mjs rewrite list --match=/…/` (Git Bash convertit le chemin).
 - `elementor_library` n'a pas de corbeille : `wp post delete` exige `--force`, suppression definitive.
+- Un enfant a `aspect-ratio` dans un flex **en colonne et `flex-wrap: wrap`** n'a pas de hauteur (largeur etiree non definie hors conteneur d'une ligne) : mesure 326 × 0. `flex-wrap: nowrap` et `width: 100%` explicite.
+- Cles ACF derivees des noms : un champ d'un nouveau type de contenu garde son prefixe (`esw_service_`), sinon il partage la cle d'un champ de realisation.
 - Le projet n'a pas d'analyse JS : `node --check` sur chaque script modifie (une IIFE mal fermee a deja ete livree).

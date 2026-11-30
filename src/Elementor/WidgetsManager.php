@@ -33,6 +33,10 @@ final class WidgetsManager implements Hookable {
 		Widgets\Logo::class,
 		Widgets\Hero::class,
 		Widgets\Services::class,
+		Widgets\ServicesListe::class,
+		Widgets\ServicesRaccourcis::class,
+		Widgets\Engagements::class,
+		Widgets\Faq::class,
 		Widgets\Methode::class,
 		Widgets\Realisations::class,
 		Widgets\RealisationsGroupes::class,
@@ -50,6 +54,10 @@ final class WidgetsManager implements Hookable {
 		'esw-logo'               => 'assets/css/components/logo.css',
 		'esw-hero'               => 'assets/css/components/hero.css',
 		'esw-services'           => 'assets/css/components/services.css',
+		'esw-services-liste'     => 'assets/css/components/services-liste.css',
+		'esw-service'            => 'assets/css/components/service.css',
+		'esw-engagements'        => 'assets/css/components/engagements.css',
+		'esw-faq'                => 'assets/css/components/faq.css',
 		'esw-methode'            => 'assets/css/components/methode.css',
 		'esw-realisations'       => 'assets/css/components/realisations.css',
 		'esw-realisations-liste' => 'assets/css/components/realisations-liste.css',
@@ -71,6 +79,7 @@ final class WidgetsManager implements Hookable {
 		'esw-realisations-liste' => [ 'assets/js/components/realisations-liste.js', [] ],
 		'esw-realisation'        => [ 'assets/js/components/realisation.js', [] ],
 		'esw-avis'               => [ 'assets/js/components/avis.js', [] ],
+		'esw-faq'                => [ 'assets/js/components/faq.js', [] ],
 	];
 
 	public function register(): void {

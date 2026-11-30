@@ -1,0 +1,343 @@
+/**
+ * Page d'un service — gabarit single-esw_service.php.
+ *
+ * Sans maquette propre : elle reprend les mesures de la maquette
+ * « Services » (en-tête de page, article d'un service, questions) et de la
+ * page projet (retour, appel). De haut en bas : en-tête et photo dans son
+ * anneau, formules et ce qui est inclus, texte libre, projets du type,
+ * questions, appel (template Elementor), autres services.
+ *
+ * Le gabarit n'est pas un document Elementor : rien n'y pose de marges de
+ * section, elles sont toutes ici (largeur 1240 px, gouttière du thème).
+ * Les blocs empruntés ont leur feuille : services.css (autres services),
+ * realisations-liste.css (projets), faq.css (questions).
+ */
+
+.esw-service {
+	--esw-service-largeur: 1240px;
+	--esw-service-espace: clamp( 88px, 10vw, 140px );
+
+	padding-bottom: clamp( 96px, 11vw, 150px );
+}
+
+/* Les blocs de largeur courante, centrés, aux marges du site. */
+.esw-service__entete,
+.esw-service__offre,
+.esw-service__detail,
+.esw-service__realisations,
+.esw-service__questions,
+.esw-service__appel,
+.esw-service__autres {
+	box-sizing: border-box;
+	max-width: var( --esw-service-largeur );
+	margin-inline: auto;
+	padding-inline: var( --esw-gouttiere );
+}
+
+.esw-service__offre,
+.esw-service__detail,
+.esw-service__realisations,
+.esw-service__questions,
+.esw-service__appel,
+.esw-service__autres {
+	margin-top: var( --esw-service-espace );
+}
+
+/* Sous le header collant, à l'arrivée par le bouton de l'en-tête. */
+.esw-service__appel {
+	scroll-margin-top: calc( var( --esw-header-hauteur ) + 32px );
+}
+
+.esw-service .esw-service__surtitre {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 16px;
+	color: var( --esw-color-gris );
+	font-size: 14px;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.esw-service__surtitre::after {
+	content: "";
+	flex: none;
+	width: 28px;
+	height: 1.5px;
+	background: var( --esw-color-accent );
+}
+
+/* Le kit pose sa typographie sur h1…h3 (0,1,1) : deux classes. */
+.esw-service .esw-service__titre {
+	margin: 0;
+	color: var( --esw-color-primary );
+	font-size: clamp( 32px, 4vw, 48px );
+	line-height: 1.06;
+	text-wrap: balance;
+}
+
+.esw-service__titre em {
+	font-style: italic;
+	/* 400 : la seule graisse italique servie. */
+	font-weight: 400;
+	color: var( --esw-color-secondary );
+}
+
+.esw-service__tete {
+	max-width: 620px;
+	margin-bottom: 44px;
+}
+
+/* --- En-tête --- */
+
+.esw-service__entete {
+	padding-top: clamp( 96px, 11vw, 124px );
+}
+
+.esw-service .esw-service__retour {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: var( --esw-cible-tactile );
+	margin-bottom: clamp( 12px, 2vw, 24px );
+	color: var( --esw-color-primary );
+	font-size: 17px;
+	text-decoration: none;
+}
+
+.esw-service__titraille {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( min( 100%, 400px ), 1fr ) );
+	align-items: center;
+	gap: clamp( 32px, 5vw, 72px );
+}
+
+.esw-service__intro {
+	max-width: 580px;
+}
+
+.esw-service .esw-service__nom {
+	margin: 0 0 20px;
+	color: var( --esw-color-primary );
+	font-size: clamp( 40px, 5.2vw, 70px );
+	line-height: 1.02;
+	text-wrap: balance;
+}
+
+.esw-service .esw-service__accroche {
+	max-width: 28em;
+	margin: 0 0 28px;
+	font-size: 20px;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+.esw-service .esw-service__boutons {
+	margin: 0;
+}
+
+.esw-service__visuel {
+	position: relative;
+	justify-self: center;
+	width: min( 100%, 460px );
+	aspect-ratio: 1;
+}
+
+.esw-service__anneau {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.esw-service__trait {
+	fill: none;
+	stroke: var( --esw-color-primary );
+	stroke-width: 0.8;
+}
+
+.esw-service__arc {
+	fill: none;
+	stroke: var( --esw-color-accent );
+	stroke-width: 1.4;
+	stroke-linecap: round;
+	transform-origin: 100px 100px;
+	rotate: -30deg;
+}
+
+.esw-service__photo {
+	position: absolute;
+	inset: 8%;
+	overflow: hidden;
+	border-radius: 50%;
+	background: var( --esw-color-sauge-pale );
+}
+
+/* Deux classes : .elementor img (0,1,1) pose height: auto. */
+.esw-service .esw-service__image {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* --- Formules et ce qui est inclus --- */
+
+.esw-service .esw-service__formules {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( min( 100%, 220px ), 1fr ) );
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.esw-service__formule {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 24px 26px;
+	border-radius: 24px;
+	background: var( --esw-color-fond-sauge );
+}
+
+.esw-service .esw-service__formule-nom {
+	margin: 0;
+	color: var( --esw-color-primary );
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.15;
+}
+
+.esw-service .esw-service__formule-texte {
+	flex: 1;
+	margin: 0;
+	font-size: 17px;
+	line-height: 1.45;
+}
+
+.esw-service .esw-service__formule-pied {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 10px 0 0;
+	padding-top: 12px;
+	border-top: 1px solid var( --esw-color-sauge-pale );
+	color: var( --esw-color-gris );
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.esw-service__formule-pied strong {
+	color: var( --esw-color-primary );
+}
+
+.esw-service .esw-service__remarques {
+	margin: 16px 0 0;
+	color: var( --esw-color-gris );
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.esw-service__inclus-bloc {
+	margin-top: 48px;
+}
+
+.esw-service .esw-service__inclus-titre {
+	margin: 0 0 14px;
+	color: var( --esw-color-gris );
+	font-size: 14px;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.esw-service .esw-service__inclus {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( min( 100%, 260px ), 1fr ) );
+	gap: 12px 32px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.esw-service__inclus li {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	font-size: 18px;
+	line-height: 1.4;
+}
+
+.esw-service__inclus li::before {
+	content: "";
+	flex: none;
+	width: 8px;
+	height: 8px;
+	box-sizing: border-box;
+	border: 1.5px solid var( --esw-color-primary );
+	border-radius: 50%;
+	translate: 0 -1px;
+}
+
+/* --- Texte libre --- */
+
+.esw-service__detail {
+	max-width: calc( 760px + 2 * var( --esw-gouttiere ) );
+	font-size: 19px;
+	line-height: 1.6;
+}
+
+.esw-service__detail > :first-child {
+	margin-top: 0;
+}
+
+.esw-service__detail > :last-child {
+	margin-bottom: 0;
+}
+
+.esw-service .esw-service__detail :is( h2, h3 ) {
+	margin: 40px 0 12px;
+	color: var( --esw-color-primary );
+	line-height: 1.15;
+}
+
+/* --- Projets du type --- */
+
+.esw-service .esw-service__tous {
+	margin: 40px 0 0;
+	text-align: center;
+}
+
+/* Trois classes : .elementor-kit-N a:hover (0,2,1). */
+.esw-service .esw-service__lien,
+.esw-service .esw-service__lien:hover {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: var( --esw-cible-tactile );
+	color: var( --esw-color-primary );
+	font-size: 19px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: color var( --esw-transition );
+}
+
+.esw-service .esw-service__lien:hover {
+	color: var( --esw-color-orange-texte );
+}
+
+/* --- Questions : en-tête à gauche, réponses à droite --- */
+
+.esw-service__questions {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( min( 100%, 340px ), 1fr ) );
+	align-items: start;
+	gap: clamp( 32px, 5vw, 80px );
+}
+
+.esw-service__questions .esw-service__tete {
+	max-width: 420px;
+	margin-bottom: 0;
+}
