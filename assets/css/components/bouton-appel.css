@@ -13,10 +13,11 @@
  * Mesures en propriétés --esw-appel-* : le hero en reprend une version
  * agrandie (hero.css) sans dupliquer la mécanique.
  *
- * `a.` devant la classe : a:hover d'Hello (0,1,1) repeindrait le texte.
+ * `a.` ou `button.` devant la classe : a:hover d'Hello (0,1,1) repeindrait
+ * le texte. Le bouton d'envoi du formulaire de contact reprend la pilule.
  */
 
-a.esw-bouton-appel {
+:is( a, button ).esw-bouton-appel {
 	position: relative;
 	display: block;
 	box-sizing: border-box;
@@ -174,7 +175,7 @@ a.esw-bouton-appel {
 		flex: 1 1 100%;
 	}
 
-	a.esw-bouton-appel {
+	:is( a, button ).esw-bouton-appel {
 		--esw-appel-largeur: 100%;
 		--esw-appel-texte-gauche: 0;
 		--esw-appel-texte-droite: 0;

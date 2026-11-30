@@ -34,6 +34,10 @@ final class Theme {
 				new Services\TypeService(),
 				new Services\Champs(),
 				new Services\Gabarits(),
+				new Formulaires\BalisageManuel(),
+				new Formulaires\AntiSpam(),
+				new Formulaires\ChoixServices(),
+				new Formulaires\BoutonEnvoi(),
 				new Elementor\WidgetsManager(),
 			]
 		) )->registerServices();
