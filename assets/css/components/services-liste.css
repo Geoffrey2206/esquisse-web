@@ -343,9 +343,13 @@
 		gap: 28px;
 	}
 
+	/* Une seule ligne : dans un conteneur flex à plusieurs lignes, la
+	   largeur étirée n'est pas définie, et l'aspect-ratio du visuel ne
+	   donnerait aucune hauteur (mesuré : 326 × 0). */
 	.esw-services-liste__service,
 	.esw-services-liste__service:nth-child( even ) {
 		flex-direction: column;
+		flex-wrap: nowrap;
 		align-items: stretch;
 		gap: 0;
 		overflow: hidden;
@@ -356,6 +360,7 @@
 
 	.esw-services-liste__visuel {
 		flex: none;
+		width: 100%;
 		max-width: none;
 		aspect-ratio: 16 / 10;
 	}

@@ -29,7 +29,7 @@ final class TypeService implements Hookable {
 	private const SLUG = 'services';
 
 	/** Plafond des services lus : quatre attendus. */
-	public const PLAFOND = 20;
+	private const PLAFOND = 20;
 
 	/**
 	 * À incrémenter quand les règles de réécriture changent (slug, type) :
@@ -131,10 +131,13 @@ final class TypeService implements Hookable {
 	public static function choix(): array {
 		$posts = get_posts(
 			[
-				'post_type'      => self::TYPE,
-				'post_status'    => [ 'publish', 'draft', 'future', 'private' ],
-				'posts_per_page' => self::PLAFOND,
-				'orderby'        => [
+				'post_type'              => self::TYPE,
+				'post_status'            => [ 'publish', 'draft', 'future', 'private' ],
+				'posts_per_page'         => self::PLAFOND,
+				'no_found_rows'          => true,
+				'update_post_term_cache' => false,
+				'update_post_meta_cache' => false,
+				'orderby'                => [
 					'menu_order' => 'ASC',
 					'title'      => 'ASC',
 				],

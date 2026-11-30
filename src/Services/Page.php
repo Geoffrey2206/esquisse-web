@@ -8,9 +8,9 @@ use EsquisseWeb\Theme\Realisations\Groupes;
 use EsquisseWeb\Theme\Realisations\Liste;
 use EsquisseWeb\Theme\Realisations\Realisation;
 use EsquisseWeb\Theme\Realisations\TypeRealisation;
+use EsquisseWeb\Theme\Support\Accordeon;
 use EsquisseWeb\Theme\Support\Anneau;
 use EsquisseWeb\Theme\Support\ElementorTemplate;
-use EsquisseWeb\Theme\Support\Faq;
 
 /**
  * La page d'un service, rendue par single-esw_service.php : un seul
@@ -101,8 +101,10 @@ final class Page {
 					'medium_large',
 					false,
 					[
-						'class' => 'esw-service__image',
-						'sizes' => '(max-width: 759px) 80vw, 460px',
+						'class'         => 'esw-service__image',
+						'sizes'         => '(max-width: 759px) 80vw, 460px',
+						'loading'       => 'eager',
+						'fetchpriority' => 'high',
 					]
 				)
 			)
@@ -149,13 +151,14 @@ final class Page {
 	 * @param \WP_Post $post Le service.
 	 */
 	private static function detail( \WP_Post $post ): string {
-		if ( '' === trim( wp_strip_all_tags( $post->post_content ) ) ) {
+		// Contenu brut : une image ou une vidéo seule, sans texte, compte.
+		if ( '' === trim( $post->post_content ) ) {
 			return '';
 		}
 
-		return '<div class="esw-service__detail esw-apparition">'
-			. apply_filters( 'the_content', get_the_content( null, false, $post ) ) // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- filtre du cœur.
-			. '</div>';
+		$html = apply_filters( 'the_content', get_the_content( null, false, $post ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- filtre du cœur.
+
+		return '' === trim( (string) $html ) ? '' : '<div class="esw-service__detail esw-apparition">' . $html . '</div>';
 	}
 
 	/**
@@ -209,7 +212,7 @@ final class Page {
 	 * @param Service $service Le service.
 	 */
 	private static function questions( Service $service ): string {
-		$faq = Faq::rendre( $service->questions, 'esw-service-faq' );
+		$faq = Accordeon::rendre( $service->questions, 'esw-service-faq' );
 
 		if ( '' === $faq ) {
 			return '';
