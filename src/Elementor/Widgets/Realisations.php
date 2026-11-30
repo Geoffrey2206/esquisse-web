@@ -184,6 +184,7 @@ final class Realisations extends Widget_Base {
 			[
 				'post_type'           => TypeRealisation::TYPE,
 				'post_status'         => 'publish',
+				'has_password'        => false,
 				'posts_per_page'      => max( 1, min( self::NOMBRE_MAX, $nombre ) ),
 				'orderby'             => [
 					'menu_order' => 'ASC',
