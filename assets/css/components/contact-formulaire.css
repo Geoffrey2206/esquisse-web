@@ -218,7 +218,7 @@
 
 .esw-contact-formulaire .wpcf7-form-control-wrap .wpcf7-not-valid-tip {
 	margin-top: 4px;
-	color: #f8e6da;
+	color: var( --esw-color-erreur-pale );
 	font-size: 14px;
 	line-height: 1.25;
 }
@@ -262,11 +262,11 @@
 }
 
 .esw-contact-formulaire .esw-form__choix .wpcf7-list-item label:hover {
-	background: #f2f3ec;
+	background: var( --esw-color-option-survol );
 }
 
 .esw-contact-formulaire .esw-form__choix .wpcf7-list-item label:has( :checked ) {
-	background: #e8eee6;
+	background: var( --esw-color-option-cochee );
 }
 
 .esw-contact-formulaire .esw-form__choix input[type="checkbox"] {
@@ -364,7 +364,7 @@
 	padding: 10px 16px;
 	border: 0;
 	border-radius: 16px;
-	background: #f8e6da;
+	background: var( --esw-color-erreur-pale );
 	color: var( --esw-color-text );
 	font-size: 16px;
 	line-height: 1.4;

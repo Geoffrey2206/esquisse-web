@@ -52,7 +52,8 @@ final class LienService {
 			$href = $balisage->get_attribute( 'href' );
 
 			if ( is_string( $href ) && self::versContact( $href ) ) {
-				$balisage->set_attribute( 'href', esc_url( self::pourService( $href, $slug ) ) );
+				// set_attribute() échappe la valeur : esc_url() la doublerait (&#038; → &amp;#038;).
+				$balisage->set_attribute( 'href', self::pourService( $href, $slug ) );
 			}
 		}
 

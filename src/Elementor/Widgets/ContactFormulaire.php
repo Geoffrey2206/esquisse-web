@@ -33,6 +33,9 @@ final class ContactFormulaire extends Widget_Base {
 	/** Formulaires proposés dans le réglage. */
 	private const PLAFOND = 20;
 
+	/** @var array<string, string>|null Formulaires lus une fois par requête : Elementor déclare les contrôles au rendu aussi. */
+	private static ?array $formulaires = null;
+
 	public function get_name(): string {
 		return 'esw-contact-formulaire';
 	}
@@ -121,7 +124,7 @@ final class ContactFormulaire extends Widget_Base {
 				'type'        => Controls_Manager::TEXT,
 				'default'     => __( 'Merci {prenom}, c\'est bien reçu.', 'esquisse-web' ),
 				'label_block' => true,
-				'description' => __( '{prenom} est remplacé par le prénom saisi.', 'esquisse-web' ),
+				'description' => __( '{prenom} est remplacé par le champ « prenom » du formulaire Contact Form 7 (à garder sous ce nom).', 'esquisse-web' ),
 			]
 		);
 
@@ -163,6 +166,10 @@ final class ContactFormulaire extends Widget_Base {
 	 * @return array<string, string>
 	 */
 	private static function formulaires(): array {
+		if ( null !== self::$formulaires ) {
+			return self::$formulaires;
+		}
+
 		if ( ! post_type_exists( 'wpcf7_contact_form' ) ) {
 			return [];
 		}
@@ -183,6 +190,8 @@ final class ContactFormulaire extends Widget_Base {
 		foreach ( $requete->posts as $post ) {
 			$choix[ (string) $post->ID ] = get_the_title( $post );
 		}
+
+		self::$formulaires = $choix;
 
 		return $choix;
 	}
