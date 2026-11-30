@@ -41,7 +41,7 @@ Le pied de page de la maquette `Accueil v5`, present sur toutes les pages : une 
 ## Points de vigilance
 
 - **Icones sociales sans adresse** au 2026-11-29 : rendues en `<a>` sans `href`, ni cliquables ni atteignables au clavier. A remplir dans le template (adresses LinkedIn et Instagram a demander).
-- **Reglage « Masquer l'appel » non essaye** : pas encore de page Contact.
+- **Reglage « Masquer l'appel »** active sur la page Contact (125) le 2026-11-30 : `esw-footer--sans-appel` pose, appel masque a 1440, 1100, 800 et 390 (fiche [Page Contact](page-contact.md)).
 - `.elementor-widget-esw-bouton-appel { flex: 1 1 100% }` en mobile dans `bouton-appel.css` : sans largeur propre (textes en position absolue), le widget retombe a 0 px dans un conteneur en ligne. La largeur reglee dans le widget en desktop est heritee en mobile par Elementor : la laisser vide pour garder la pleine largeur.
 - Cles des controles a utiliser en ecrivant le template : typographie de Liste de liens = groupe `typographie_*` (pas `typography_*`) ; bordure des Icones sociales = `image_border_*` (nom historique d'Elementor) ; lignes de grille en unite `custom` `auto`, sinon `repeat(2, 1fr)` par defaut cree une seconde rangee vide de meme hauteur.
 - **Cache d'element d'Elementor** : Bouton d'appel et Logo sont mis en cache (`is_dynamic_content()` a `false`), dependances comprises. Un `get_script_depends()` ou `get_style_depends()` ajoute apres coup n'est pas charge tant que `_elementor_element_cache` du template n'est pas purge (constate avec `bouton-appel.js`). Meme cache : l'URL absolue du logo par defaut et du lien par defaut reste celle de l'ancien domaine apres une mise en ligne, jusqu'a la purge (`wp elementor flush-css` et purge du cache d'element a la mise en ligne).

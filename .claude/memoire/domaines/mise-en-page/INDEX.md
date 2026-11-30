@@ -45,6 +45,11 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `src/Elementor/Widgets/Faq.php`, `src/Support/Accordeon.php`, `assets/css/components/faq.css`, `assets/js/components/faq.js` — questions frequentes en accordeon (widget et page d'un service)
 - `single-esw_service.php`, `src/Services/Page.php`, `Gabarits.php`, `assets/css/components/service.css` — page d'un service (sans maquette), ses assets
 - `src/Support/ChampsAcf.php`, `Anneau.php` — briques des groupes ACF, SVG de l'anneau de la charte
+- `src/Elementor/Widgets/ContactFormulaire.php`, `assets/css/components/contact-formulaire.css`, `assets/js/components/contact-formulaire.js` — widget « Formulaire de contact » : formulaire CF7 dans le cercle (carte sous 1025), anneaux traces, liste des services deroulante, remerciement apres `wpcf7mailsent` (ADR 0006)
+- `src/Formulaires/ChoixServices.php`, `LienService.php`, `BoutonEnvoi.php` — cases CF7 `data:esw_services` remplies et cochees par `?service=`, liens d'appel vers Contact, balise `[esw_envoi]` en pilule
+- `src/Formulaires/BalisageManuel.php`, `AntiSpam.php`, `assets/css/components/anti-spam.css` — bibliotheque : autop coupe sur `esw-form`, pot de miel
+- `src/Support/Pilule.php` — interieur de la pilule d'appel (lien des widgets, bouton d'envoi)
+- `assets/css/components/contact.css` — section Contact (marqueur `esw-contact`) : coupe au bord, colonne devant les anneaux, photo, pastille
 
 ## Points d'entree
 
@@ -53,6 +58,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - Services : menu **Services** du tableau de bord (textes, formules, inclus, questions, photo et cadrage mobile ; « Ordre » = rang sur la page Services) ; cartes de l'accueil : selection et ordre dans le widget « Services de l'accueil ».
 - Page Realisations : favori par type (colonne « Favori », sous-menus par type), ordre des groupes (champ « Rang » du type), textes des archives (nom et description du type).
 - Avis : widget « Avis de l'accueil » de la section `#avis` (repeteur, note Google, adresses de la fiche).
+- Contact : champs, courriels et messages dans le menu **Contact** (formulaire 72) ; habillage et remerciement dans le widget « Formulaire de contact » de la page Contact (125).
 - Nouvelle section de l'accueil : en-tete = conteneur `esw-entete-section` (surtitre `esw-surtitre`, titre avec `<em>`), bloc a faire apparaitre = classe `esw-apparition`.
 
 ## Fiches
@@ -65,6 +71,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - [Realisations de l'accueil](features/realisations-accueil.md) — type de contenu et champs ACF, widget Realisations, ruban en boucle, focus clavier ramene dans la fenetre, bouton pause
 - [Pages Realisations](features/realisations-pages.md) — page par type en carrousels (favori, decor fixe), archives par type, page projet, sous-menus et colonne « Favori »
 - [Pages Services](features/services-pages.md) — type de contenu `esw_service`, page Services en widgets (liste, raccourcis, engagements, FAQ), page d'un service sans maquette, template « Service — appel »
+- [Page Contact](features/page-contact.md) — formulaire CF7 dans un cercle, services coches depuis les liens d'appel, bouton en pilule, remerciement au prenom, pot de miel
 - [Avis de l'accueil](features/avis-accueil.md) — widget Avis en `display: contents` dans la grille du conteneur, note Google saisie, carrousel, « Avis a venir. » sans avis
 
 ## Pieges connus
@@ -87,3 +94,5 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - Un enfant a `aspect-ratio` dans un flex **en colonne et `flex-wrap: wrap`** n'a pas de hauteur (largeur etiree non definie hors conteneur d'une ligne) : mesure 326 × 0. `flex-wrap: nowrap` et `width: 100%` explicite.
 - Cles ACF derivees des noms : un champ d'un nouveau type de contenu garde son prefixe (`esw_service_`), sinon il partage la cle d'un champ de realisation.
 - Le projet n'a pas d'analyse JS : `node --check` sur chaque script modifie (une IIFE mal fermee a deja ete livree).
+- Un widget dans un conteneur **boxed** est enfant de `.e-con-inner`, pas de `.e-con` : viser `:is( .e-con, .e-con-inner ) > .elementor-widget…`, sinon la regle ne s'applique pas, sans erreur.
+- PHPCS ne detecte pas une classe introuvable (`use` manquant) : apres une modification PHP, verifier les pages en HTTP. Python sous Windows reecrit en CRLF (`newline=''` pour l'eviter), et un `sed` ancre sur `$` echoue alors en silence.
