@@ -31,6 +31,9 @@ final class Theme {
 				new Realisations\Favori(),
 				new Realisations\MenusParType(),
 				new Realisations\Gabarits(),
+				new Services\TypeService(),
+				new Services\Champs(),
+				new Services\Gabarits(),
 				new Elementor\WidgetsManager(),
 			]
 		) )->registerServices();

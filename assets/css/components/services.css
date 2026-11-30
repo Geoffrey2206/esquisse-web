@@ -174,7 +174,7 @@ a.esw-services__carte:is( :hover, :focus-visible ) .esw-services__aller {
    La carte recule de la gouttière de la section (le rembourrage du
    conteneur, réglé sur la même valeur) : le centre du cercle tombe sur le
    bord de l'écran. La photo est placée par son propre point
-   (--esw-services-x / -y, réglages de la carte) au centre de la moitié
+   (--esw-services-x / -y, champs du service, posés sur la carte) au centre de la moitié
    visible : 75 % de la largeur du disque, 50 % de sa hauteur. translate
    en % se rapporte à la photo elle-même, quel que soit son format. */
 @media ( max-width: 767px ) {

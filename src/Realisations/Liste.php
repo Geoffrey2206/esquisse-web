@@ -115,8 +115,9 @@ final class Liste {
 	 * @param Realisation $projet   Le projet.
 	 * @param int         $rang     Position, à partir de 0 : alterne le sens.
 	 * @param bool        $en_diapo Rangée d'un carrousel de la page.
+	 * @param string      $titre    Balise du nom, si la page la fixe : h3 sous un h2 de section.
 	 */
-	public static function rangee( Realisation $projet, int $rang, bool $en_diapo = false ): string {
+	public static function rangee( Realisation $projet, int $rang, bool $en_diapo = false, string $titre = '' ): string {
 		$lien = $projet->demo ? __( 'Voir la démo', 'esquisse-web' ) : __( 'Voir le projet', 'esquisse-web' );
 
 		$infos = '';
@@ -151,7 +152,7 @@ final class Liste {
 			'' === $infos ? '' : '<dl class="esw-projets__infos">' . $infos . '</dl>',
 			$etiquettes,
 			esc_html( $lien ),
-			$en_diapo ? 'h3' : 'h2'
+			'' !== $titre ? tag_escape( $titre ) : ( $en_diapo ? 'h3' : 'h2' )
 		);
 	}
 
