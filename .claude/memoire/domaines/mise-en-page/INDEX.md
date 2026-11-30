@@ -31,12 +31,19 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `src/Realisations/TypeRealisation.php`, `Champs.php`, `Realisation.php` — type de contenu `esw_realisation` et taxonomies, groupe ACF declare en PHP, lecture d'un projet par `get_post_meta()` (ADR 0003)
 - `src/Elementor/Widgets/Realisations.php`, `assets/css/components/realisations.css`, `assets/js/components/realisations.js` — widget « Realisations de l'accueil » : ruban en boucle (WAAPI, copies `aria-hidden`), pastille ouverte en carte par `--esw-realisations-o`, pause (bouton, survol, focus, hors ecran)
 - `src/Elementor/Widgets/Avis.php`, `assets/css/components/avis.css`, `assets/js/components/avis.js` — widget « Avis de l'accueil » : note Google saisie, carrousel de citations (pause, fleches, balayage), liens vers la fiche ; efface en `display: contents` dans la grille du conteneur `esw-avis` ; « Avis a venir. » sans avis (ADR 0004)
+- `src/Realisations/Favori.php`, `MenusParType.php`, `assets/js/admin/favori.js` — admin : colonne « Favori » (meta de terme `esw_favori`, AJAX), un sous-menu par type de projet
+- `src/Realisations/Liste.php`, `Groupes.php`, `src/Elementor/Widgets/RealisationsGroupes.php` — page Realisations : compteur, un carrousel par type en damier (decor fixe des anneaux), rangees partagees avec l'archive
+- `assets/css/components/realisations-liste.css`, `assets/js/components/realisations-liste.js` — rangees, groupes, carrousel, trace des anneaux
+- `taxonomy-esw_type_realisation.php` — archive d'un type `/realisations/categorie/{type}/`, en-tete depuis le terme
+- `single-esw_realisation.php`, `src/Realisations/Page.php`, `Fiche.php`, `assets/css/components/realisation.css`, `assets/js/components/realisation.js` — page projet
+- `src/Realisations/Gabarits.php` — assets des gabarits archive et page projet (pas de Theme Builder)
 - `src/AssetsManager.php` — marqueurs de section (`SECTIONS`, `SCRIPTS`) : feuille ou script charge si la classe est dans la page
 
 ## Points d'entree
 
 - Aucun script : les templates et la page Accueil se modifient dans Elementor.
 - Projets du ruban : menu **Realisations** du tableau de bord (attribut « Ordre » = rang) ; le widget n'en regle que le nombre.
+- Page Realisations : favori par type (colonne « Favori », sous-menus par type), ordre des groupes (champ « Rang » du type), textes des archives (nom et description du type).
 - Avis : widget « Avis de l'accueil » de la section `#avis` (repeteur, note Google, adresses de la fiche).
 - Nouvelle section de l'accueil : en-tete = conteneur `esw-entete-section` (surtitre `esw-surtitre`, titre avec `<em>`), bloc a faire apparaitre = classe `esw-apparition`.
 
@@ -48,6 +55,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - [Services de l'accueil](features/services-accueil.md) — widget Services, en-tete de section par marqueur, apparition au defilement partagee, cadrage mobile par carte
 - [Methode de l'accueil](features/methode-accueil.md) — widget Methode, scene collante, roue et titres pilotes par une seule propriete CSS, geometrie en `cqw`
 - [Realisations de l'accueil](features/realisations-accueil.md) — type de contenu et champs ACF, widget Realisations, ruban en boucle, focus clavier ramene dans la fenetre, bouton pause
+- [Pages Realisations](features/realisations-pages.md) — page par type en carrousels (favori, decor fixe), archives par type, page projet, sous-menus et colonne « Favori »
 - [Avis de l'accueil](features/avis-accueil.md) — widget Avis en `display: contents` dans la grille du conteneur, note Google saisie, carrousel, « Avis a venir. » sans avis
 
 ## Pieges connus
@@ -65,4 +73,6 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - Le kit pose `.elementor-kit-N a:hover { color: secondary }` (0,2,1) : dans une carte entiere en `<a>`, tout texte qui herite sa couleur du lien passe en sauge au survol (illisible sur le teal des realisations). Poser la couleur sur les enfants du lien, jamais sur le lien seul.
 - `position: sticky` casse sous un ancetre en `overflow: hidden / auto`, `transform`, `filter` ou `contain` : garder le conteneur Elementor de la section sans debordement masque (`clip` est sans effet).
 - Un element `opacity: 0` decale (`translate`) reste dans le debordement : sous 768 px, la marge d'une section ne contient plus 24 px de decalage. Couper au bord de la section (`overflow-x: clip`), pas du composant.
+- Adresses sous `/realisations/` : la taxonomie `esw_type_realisation` doit etre enregistree **avant** le type de contenu, sinon la regle des fichiers joints des projets capte `/realisations/categorie/{type}/`. Tester avec `MSYS_NO_PATHCONV=1 node bin/wp-local.mjs rewrite list --match=/…/` (Git Bash convertit le chemin).
+- `elementor_library` n'a pas de corbeille : `wp post delete` exige `--force`, suppression definitive.
 - Le projet n'a pas d'analyse JS : `node --check` sur chaque script modifie (une IIFE mal fermee a deja ete livree).
