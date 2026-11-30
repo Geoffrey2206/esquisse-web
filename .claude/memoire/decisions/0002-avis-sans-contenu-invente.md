@@ -1,6 +1,6 @@
 # 0002 — Section avis construite, sans aucun avis invente
 
-**Statut** : accepte · **Date** : 2026-11-29
+**Statut** : remplace par 0004 · **Date** : 2026-11-29
 
 > Un ADR **ne s'enrichit pas**. S'il est remis en cause, en ecrire un nouveau et passer
 > celui-ci en `**Statut** : remplace par NNNN`.
