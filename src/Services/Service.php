@@ -89,7 +89,8 @@ final class Service {
 
 		return new self(
 			$id,
-			get_the_title( $post ),
+			// Sans « Protégé : » ni « Privé : » : le titre seul, typographié.
+			wptexturize( $post->post_title ),
 			$post->post_name,
 			(string) get_permalink( $post ),
 			// L'extrait saisi seulement : un extrait tiré du texte libre

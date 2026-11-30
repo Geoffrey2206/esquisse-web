@@ -6,8 +6,9 @@ namespace EsquisseWeb\Theme\Services;
 
 use EsquisseWeb\Theme\Contracts\Hookable;
 use EsquisseWeb\Theme\Realisations\Liste;
+use EsquisseWeb\Theme\Realisations\TypeRealisation;
 use EsquisseWeb\Theme\Support\ElementorTemplate;
-use EsquisseWeb\Theme\Support\Faq;
+use EsquisseWeb\Theme\Support\Accordeon;
 
 /**
  * Feuilles et scripts de la page d'un service (single-esw_service.php).
@@ -28,7 +29,8 @@ final class Gabarits implements Hookable {
 	public function enqueue(): void {
 		$post = is_singular( TypeService::TYPE ) ? get_queried_object() : null;
 
-		if ( ! $post instanceof \WP_Post ) {
+		// Protégée par mot de passe : la page n'affiche que le formulaire.
+		if ( ! $post instanceof \WP_Post || post_password_required( $post ) ) {
 			return;
 		}
 
@@ -40,14 +42,14 @@ final class Gabarits implements Hookable {
 		// Lu une fois ici, une seconde au rendu : métadonnées en cache.
 		$service = Service::depuis( $post );
 
-		if ( $service->type_projet ) {
+		if ( $service->type_projet && get_term( $service->type_projet, TypeRealisation::TAXONOMIE_TYPE ) instanceof \WP_Term ) {
 			wp_enqueue_style( Liste::STYLE );
 			wp_enqueue_script( Liste::SCRIPT );
 		}
 
 		if ( [] !== $service->questions ) {
-			wp_enqueue_style( Faq::STYLE );
-			wp_enqueue_script( Faq::SCRIPT );
+			wp_enqueue_style( Accordeon::STYLE );
+			wp_enqueue_script( Accordeon::SCRIPT );
 		}
 	}
 }

@@ -1,10 +1,12 @@
 /**
  * Engagements numérotés — widget Engagements (page Services).
  *
- * Maquette « Services », « Ce qui est compris » : des colonnes de 190 px
- * au moins, chacune avec son numéro dans un anneau de 56 px (cercle teal,
- * arc orange tourné de --esw-engagements-arc). Quand elles ne tiennent
- * pas, elles défilent à l'horizontale, calées colonne par colonne.
+ * Maquette « Services », « Ce qui est compris » : des colonnes de 170 px
+ * au moins (190 dans la maquette, qui débordait de 46 px à 1440 ; à 170,
+ * les cinq tiennent dans la carte), chacune avec son numéro dans un
+ * anneau de 56 px (cercle teal, arc orange tourné de
+ * --esw-engagements-arc). Quand elles ne tiennent pas, elles défilent à
+ * l'horizontale, calées colonne par colonne.
  *
  * Fond, rayon et marges de la carte sauge : réglages du conteneur
  * Elementor.
@@ -22,7 +24,7 @@
 
 .esw-engagements .esw-engagements__liste {
 	display: grid;
-	grid-auto-columns: minmax( 190px, 1fr );
+	grid-auto-columns: minmax( 170px, 1fr );
 	grid-auto-flow: column;
 	gap: 28px;
 	margin: 0;

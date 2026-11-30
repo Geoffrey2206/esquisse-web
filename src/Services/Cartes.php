@@ -31,18 +31,16 @@ final class Cartes {
 	/**
 	 * @param Service[] $services   Services, dans l'ordre.
 	 * @param string    $lien_texte Texte du lien, suivi d'une flèche ; vide pour aucun.
-	 * @param string    $titre      Balise du nom : h3 sous un h2 de section.
 	 */
-	public static function rendre( array $services, string $lien_texte, string $titre = 'h3' ): string {
+	public static function rendre( array $services, string $lien_texte ): string {
 		if ( [] === $services ) {
 			return '';
 		}
 
-		$titre  = in_array( $titre, [ 'h2', 'h3', 'h4' ], true ) ? $titre : 'h3';
 		$cartes = '';
 
 		foreach ( array_values( $services ) as $rang => $service ) {
-			$cartes .= self::carte( $service, $rang, $lien_texte, $titre );
+			$cartes .= self::carte( $service, $rang, $lien_texte );
 		}
 
 		return '<div class="esw-services">' . $cartes . '</div>';
@@ -54,9 +52,8 @@ final class Cartes {
 	 * @param Service $service    Le service.
 	 * @param int     $rang       Position dans la grille, à partir de 0.
 	 * @param string  $lien_texte Texte du lien.
-	 * @param string  $titre      Balise du nom.
 	 */
-	private static function carte( Service $service, int $rang, string $lien_texte, string $titre ): string {
+	private static function carte( Service $service, int $rang, string $lien_texte ): string {
 		$cadrage = sprintf(
 			'--esw-services-x: %1$s%%; --esw-services-y: %2$s%%; --esw-services-zoom: %3$s;',
 			self::nombre( $service->mobile_x ),
@@ -75,14 +72,13 @@ final class Cartes {
 		// Un <a> ne contient que du contenu « phrasé » ou des titres : les
 		// blocs sont des <span> mis en forme, pas des <div> ni des <p>.
 		return sprintf(
-			'<a class="esw-services__carte esw-apparition" href="%1$s" style="%2$s" data-esw-delai="%3$d"><span class="esw-services__cercle">%4$s<span class="esw-services__photo">%5$s</span></span>%6$s<%7$s class="esw-services__titre">%8$s</%7$s>%9$s%10$s</a>',
+			'<a class="esw-services__carte esw-apparition" href="%1$s" style="%2$s" data-esw-delai="%3$d"><span class="esw-services__cercle">%4$s<span class="esw-services__photo">%5$s</span></span>%6$s<h3 class="esw-services__titre">%7$s</h3>%8$s%9$s</a>',
 			esc_url( $service->lien ),
 			esc_attr( $cadrage ),
 			$rang * self::DECALAGE,
 			Anneau::svg( 'esw-services' ),
 			self::photo( $service ),
 			'' === $service->mot_cle ? '' : '<span class="esw-services__mot-cle">' . esc_html( $service->mot_cle ) . '</span>',
-			$titre,
 			esc_html( $service->nom ),
 			'' === $service->resume ? '' : '<span class="esw-services__texte">' . esc_html( $service->resume ) . '</span>',
 			$pied

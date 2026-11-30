@@ -8,7 +8,7 @@ use Elementor\Controls_Manager;
 use Elementor\Repeater;
 use Elementor\Widget_Base;
 use EsquisseWeb\Theme\Elementor\WidgetsManager;
-use EsquisseWeb\Theme\Support\Faq as Accordeon;
+use EsquisseWeb\Theme\Support\Accordeon;
 
 /**
  * Questions fréquentes en accordéon (maquette Services) : une question par
@@ -18,7 +18,7 @@ use EsquisseWeb\Theme\Support\Faq as Accordeon;
  * L'accordéon natif d'Elementor rend un <details> à icônes de police : ni
  * le cercle qui se remplit, ni l'ouverture une à une sans saut, ni le même
  * balisage que les questions d'un service, rendues par le thème
- * (Support\Faq). L'en-tête de la section reste en widgets natifs.
+ * (Support\Accordeon). L'en-tête de la section reste en widgets natifs.
  */
 final class Faq extends Widget_Base {
 
@@ -138,6 +138,6 @@ final class Faq extends Widget_Base {
 			(string) ( $s['balise'] ?? 'h3' )
 		);
 
-		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- assemblé et échappé par Support\Faq.
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- assemblé et échappé par Support\Accordeon.
 	}
 }
