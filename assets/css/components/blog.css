@@ -135,7 +135,8 @@
 }
 
 .esw-blog__intro p {
-	max-width: 34em;
+	/* 34 em de la maquette, à 21 px. */
+	max-width: 714px;
 	margin: 0;
 	font-size: 21px;
 	line-height: 1.5;
@@ -198,7 +199,7 @@
 	overflow: visible;
 	pointer-events: none;
 	fill: none;
-	stroke: rgb( 250 249 245 / 0.16 );
+	stroke: color-mix( in srgb, var( --esw-color-creme ) 16%, transparent );
 	stroke-width: 1;
 }
 
@@ -273,7 +274,7 @@
 
 .esw-une .esw-une__extrait {
 	margin: 0;
-	color: #e8ecdd;
+	color: var( --esw-color-creme-texte );
 	font-size: 19px;
 	line-height: 1.5;
 	text-wrap: pretty;

@@ -10,7 +10,8 @@ namespace EsquisseWeb\Theme\Blog;
  * L'article est écrit dans Elementor (widgets Titre ou Éditeur de texte) :
  * le sommaire se lit sur le HTML rendu, pas sur les données, pour suivre
  * tout widget qui rend un <h2>. Chaque <h2> sans identifiant en reçoit un,
- * tiré de son texte ; un identifiant posé à la main est gardé.
+ * tiré de son texte ; un identifiant posé à la main est gardé (en double,
+ * le titre n'entre pas au sommaire).
  */
 final class Sommaire {
 
@@ -42,8 +43,14 @@ final class Sommaire {
 
 				$attributs = $m[1];
 
-				if ( preg_match( '#\bid\s*=\s*(["\'])(.*?)\1#i', $attributs, $id ) ) {
-					$ancre = $id[2];
+				// « id » seul, pas data-id ni aria-… ; avec ou sans guillemets.
+				if ( preg_match( '#(?<![\w-])id\s*=\s*(?:(["\'])(.*?)\1|([^\s"\'>]+))#i', $attributs, $id ) ) {
+					$ancre = '' !== ( $id[3] ?? '' ) ? $id[3] : $id[2];
+
+					// Un identifiant posé à la main deux fois : la seconde entrée mènerait à la première.
+					if ( isset( $pris[ $ancre ] ) ) {
+						return $m[0];
+					}
 				} else {
 					$base  = sanitize_title( $titre );
 					$base  = '' === $base ? 'section' : $base;

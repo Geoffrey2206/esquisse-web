@@ -40,6 +40,18 @@ final class Requetes implements Hookable {
 
 	public function register(): void {
 		add_action( 'pre_get_posts', [ $this, 'ajuster' ] );
+		add_action( 'template_redirect', [ $this, 'rechercheVide' ] );
+	}
+
+	/**
+	 * Le champ de recherche envoyé vide (/?s=) : WordPress listerait tout
+	 * sous un titre « Résultats pour «  » ». Retour à la page Blog.
+	 */
+	public function rechercheVide(): void {
+		if ( is_search() && ! is_feed() && '' === trim( get_search_query( false ) ) ) {
+			wp_safe_redirect( self::lienBlog() );
+			exit;
+		}
 	}
 
 	public function ajuster( \WP_Query $query ): void {
@@ -64,7 +76,7 @@ final class Requetes implements Hookable {
 		$une = $query->is_home() ? self::une() : null;
 
 		if ( $une instanceof \WP_Post ) {
-			$query->set( 'post__not_in', [ $une->ID ] );
+			$query->set( 'post__not_in', array_merge( array_map( 'intval', (array) $query->get( 'post__not_in' ) ), [ $une->ID ] ) );
 		}
 	}
 

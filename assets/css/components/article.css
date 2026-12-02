@@ -220,7 +220,7 @@
 	color: var( --esw-color-primary );
 }
 
-.esw-article .esw-sommaire__lien[aria-current="true"] {
+.esw-article .esw-sommaire__lien[aria-current="location"] {
 	border-left-color: var( --esw-color-accent );
 	color: var( --esw-color-primary );
 	font-weight: 700;
@@ -504,7 +504,7 @@
 	right: -18%;
 	width: 60%;
 	aspect-ratio: 1;
-	border: 1px solid rgb( 225 129 76 / 0.45 );
+	border: 1px solid color-mix( in srgb, var( --esw-color-accent ) 45%, transparent );
 	border-radius: 50%;
 	pointer-events: none;
 }
@@ -512,6 +512,23 @@
 .esw-article__appel .esw-appel-anneau > * {
 	position: relative;
 	z-index: 1;
+}
+
+/* --- Article protégé par mot de passe --- */
+
+.esw-article-protege {
+	box-sizing: border-box;
+	max-width: 760px;
+	margin-inline: auto;
+	padding: clamp( 110px, 12vw, 140px ) var( --esw-gouttiere ) clamp( 72px, 8vw, 112px );
+}
+
+.esw-article-protege .esw-article-protege__titre {
+	margin: 0 0 22px;
+	color: var( --esw-color-primary );
+	font-size: clamp( 40px, 5.2vw, 68px );
+	line-height: 1.04;
+	text-wrap: balance;
 }
 
 /* --- Écrit par --- */
