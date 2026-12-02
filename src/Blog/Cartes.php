@@ -73,7 +73,7 @@ final class Cartes {
 		}
 
 		return sprintf(
-			'<article class="esw-carte-article esw-apparition"%1$s><div class="esw-carte-article__visuel">%2$s%3$s</div><div class="esw-carte-article__texte"><p class="esw-carte-article__meta">%4$s</p><%5$s class="esw-carte-article__titre"><a class="esw-carte-article__lien" href="%6$s">%7$s</a></%5$s><p class="esw-carte-article__extrait">%8$s</p><p class="esw-carte-article__suite" aria-hidden="true">%9$s <span class="esw-carte-article__fleche">→</span></p></div></article>',
+			'<article class="esw-carte-article esw-apparition"%1$s><div class="esw-carte-article__visuel">%2$s%3$s</div><div class="esw-carte-article__texte"><p class="esw-carte-article__meta">%4$s</p><%5$s class="esw-carte-article__titre"><a class="esw-carte-article__lien" href="%6$s">%7$s</a></%5$s>%8$s<p class="esw-carte-article__suite" aria-hidden="true">%9$s <span class="esw-carte-article__fleche">→</span></p></div></article>',
 			$delai ? ' data-esw-delai="' . esc_attr( (string) $delai ) . '"' : '',
 			$image,
 			$article->theme ? '<span class="esw-carte-article__theme">' . esc_html( $article->theme->name ) . '</span>' : '',
@@ -81,7 +81,7 @@ final class Cartes {
 			$titre,
 			esc_url( $article->lien ),
 			esc_html( $article->titre ),
-			esc_html( $article->extrait ),
+			'' === $article->extrait ? '' : '<p class="esw-carte-article__extrait">' . esc_html( $article->extrait ) . '</p>',
 			esc_html__( 'Lire l\'article', 'esquisse-web' )
 		);
 	}
@@ -107,13 +107,13 @@ final class Cartes {
 			: '';
 
 		return sprintf(
-			'<article class="esw-une esw-apparition" data-esw-delai="120"><div class="esw-une__visuel">%1$s</div><div class="esw-une__texte"><svg class="esw-une__anneau" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="99"/><path class="esw-une__arc" d="M 100 1 A 99 99 0 0 1 186 51"/></svg><p class="esw-une__surtitre"><span class="esw-une__badge">%2$s</span>%3$s</p><h2 class="esw-une__titre"><a class="esw-une__lien" href="%4$s">%5$s</a></h2><p class="esw-une__extrait">%6$s</p><p class="esw-une__pied"><span class="esw-une__meta">%7$s</span><span class="esw-une__suite" aria-hidden="true">%8$s <span class="esw-une__fleche">→</span></span></p></div></article>',
+			'<article class="esw-une esw-apparition" data-esw-delai="120"><div class="esw-une__visuel">%1$s</div><div class="esw-une__texte"><svg class="esw-une__anneau" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="99"/><path class="esw-une__arc" d="M 100 1 A 99 99 0 0 1 186 51"/></svg><p class="esw-une__surtitre"><span class="esw-une__badge">%2$s</span>%3$s</p><h2 class="esw-une__titre"><a class="esw-une__lien" href="%4$s">%5$s</a></h2>%6$s<p class="esw-une__pied"><span class="esw-une__meta">%7$s</span><span class="esw-une__suite" aria-hidden="true">%8$s <span class="esw-une__fleche">→</span></span></p></div></article>',
 			$image,
 			esc_html__( 'À la une', 'esquisse-web' ),
 			$article->theme ? ' ' . esc_html( $article->theme->name ) : '',
 			esc_url( $article->lien ),
 			esc_html( $article->titre ),
-			esc_html( $article->extrait ),
+			'' === $article->extrait ? '' : '<p class="esw-une__extrait">' . esc_html( $article->extrait ) . '</p>',
 			$article->meta(),
 			esc_html__( 'Lire l\'article', 'esquisse-web' )
 		);

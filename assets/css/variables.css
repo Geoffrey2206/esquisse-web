@@ -101,6 +101,10 @@ body {
 	   n'en porte pas sur fond clair (2,6:1) ; celui-ci tient 4,9:1 sur crème. */
 	--esw-color-orange-texte: #a9572a;
 
+	/* Crème adouci des textes secondaires sur le teal (maquette : extrait de
+	   la carte « À la une », d'une réalisation). */
+	--esw-color-creme-texte: #e8ecdd;
+
 	/* Formulaire de contact (maquette) : pêche pâle des messages d'erreur,
 	   en texte sur le teal (8,1:1) comme en fond sous l'encre ; options
 	   survolée et cochée de la liste des services. */

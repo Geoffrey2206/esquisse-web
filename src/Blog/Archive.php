@@ -29,7 +29,8 @@ final class Archive {
 	private function __construct() {}
 
 	public static function rendre( \WP_Query $query ): string {
-		// Les images de la liste ne passent plus par l'optimiseur d'Elementor.
+		// Les images de la liste ne passent plus par l'optimiseur d'Elementor,
+		// même sans photo de tête (ImagePrioritaire::rendre() vide aussi).
 		ImagePrioritaire::vider();
 
 		$premiere = max( 1, (int) $query->get( 'paged' ) ) === 1;
@@ -157,12 +158,13 @@ final class Archive {
 	private static function pages( \WP_Query $query ): string {
 		$liens = paginate_links(
 			[
-				'total'     => (int) $query->max_num_pages,
-				'current'   => max( 1, (int) $query->get( 'paged' ) ),
-				'type'      => 'array',
-				'mid_size'  => 1,
-				'prev_text' => '<span aria-hidden="true">←</span> ' . esc_html__( 'Précédent', 'esquisse-web' ),
-				'next_text' => esc_html__( 'Suivant', 'esquisse-web' ) . ' <span aria-hidden="true">→</span>',
+				'total'              => (int) $query->max_num_pages,
+				'current'            => max( 1, (int) $query->get( 'paged' ) ),
+				'type'               => 'array',
+				'mid_size'           => 1,
+				'before_page_number' => '<span class="screen-reader-text">' . esc_html__( 'Page', 'esquisse-web' ) . ' </span>',
+				'prev_text'          => '<span aria-hidden="true">←</span> ' . esc_html__( 'Précédent', 'esquisse-web' ),
+				'next_text'          => esc_html__( 'Suivant', 'esquisse-web' ) . ' <span aria-hidden="true">→</span>',
 			]
 		);
 

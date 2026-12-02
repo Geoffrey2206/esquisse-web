@@ -3,7 +3,8 @@
  *
  * - Progression : la barre orange du haut suit la lecture du corps
  *   (--esw-lecture, de 0 à 1).
- * - Sommaire : le titre dépassé le plus bas est marqué (aria-current) ;
+ * - Sommaire : le titre dépassé le plus bas est marqué
+ *   (aria-current="location") ;
  *   sous 900 px, la liste se replie derrière un bouton. Sans script, elle
  *   reste ouverte et le bouton caché.
  * - Partage : « Copier le lien », montré seulement si le presse-papiers
@@ -23,8 +24,10 @@
 	const corps = article.querySelector( '.esw-article__corps' );
 	const barre = article.querySelector( '.esw-article__progression' );
 	const liens = Array.from( article.querySelectorAll( '.esw-sommaire__lien' ) );
+	// L'identifiant tel qu'écrit dans href : sanitize_title() peut y laisser
+	// des « %xx » littéraux, qu'un décodage ferait manquer.
 	const cibles = liens.map( function ( lien ) {
-		return document.getElementById( decodeURIComponent( lien.hash.slice( 1 ) ) );
+		return document.getElementById( ( lien.getAttribute( 'href' ) || '' ).slice( 1 ) );
 	} );
 
 	/* --- Progression et titre courant --- */
@@ -42,7 +45,7 @@
 		courant = rang;
 		liens.forEach( function ( lien, i ) {
 			if ( i === rang ) {
-				lien.setAttribute( 'aria-current', 'true' );
+				lien.setAttribute( 'aria-current', 'location' );
 			} else {
 				lien.removeAttribute( 'aria-current' );
 			}
@@ -129,21 +132,30 @@
 	const etat = article.querySelector( '.esw-partage__etat' );
 	let effacer = 0;
 
+	function annoncer( texte ) {
+		if ( ! etat ) {
+			return;
+		}
+
+		etat.textContent = texte || '';
+		window.clearTimeout( effacer );
+		effacer = window.setTimeout( function () {
+			etat.textContent = '';
+		}, 2400 );
+	}
+
 	if ( copier && navigator.clipboard && window.isSecureContext ) {
 		copier.hidden = false;
 
 		copier.addEventListener( 'click', function () {
-			navigator.clipboard.writeText( copier.dataset.eswLien || window.location.href ).then( function () {
-				if ( ! etat ) {
-					return;
+			navigator.clipboard.writeText( copier.dataset.eswLien || window.location.href ).then(
+				function () {
+					annoncer( copier.dataset.eswCopie );
+				},
+				function () {
+					annoncer( copier.dataset.eswErreur );
 				}
-
-				etat.textContent = copier.dataset.eswCopie || '';
-				window.clearTimeout( effacer );
-				effacer = window.setTimeout( function () {
-					etat.textContent = '';
-				}, 2400 );
-			} );
+			);
 		} );
 	}
 }() );

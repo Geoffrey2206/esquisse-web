@@ -17,7 +17,11 @@ final class Themes {
 	/** Méta de terme du rang, saisie par le champ ACF « Rang » (Champs). */
 	public const ORDRE = 'esw_ordre';
 
-	/** Plafond de la requête : bien plus que les pastilles qu'une ligne montre. */
+	/**
+	 * Plafond de la requête, appliqué avant le tri par rang : au-delà de 20
+	 * thèmes, le rang ne décide plus lesquels restent. Un thème dont tous les
+	 * articles sont protégés par mot de passe compte comme non vide.
+	 */
 	private const PLAFOND = 20;
 
 	private function __construct() {}

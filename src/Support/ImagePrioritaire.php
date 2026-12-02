@@ -20,6 +20,10 @@ namespace EsquisseWeb\Theme\Support;
  * tête passe par le filtre (rendre()) : l'optimiseur la voit la première,
  * lui donne la priorité et n'en donne plus ensuite (le corps d'un article
  * vient après). Les autres sont différées par le thème, sans lui.
+ *
+ * S'appuie sur le module image-loading-optimization d'Elementor (testé en
+ * 4.4.2) : à chaque mise à jour, compter les fetchpriority="high" de la page
+ * Blog et d'un article (un seul, sur la photo de tête).
  */
 final class ImagePrioritaire {
 

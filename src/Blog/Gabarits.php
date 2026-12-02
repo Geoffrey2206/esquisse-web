@@ -34,8 +34,13 @@ final class Gabarits implements Hookable {
 
 		$post = is_singular( 'post' ) ? get_queried_object() : null;
 
-		// Protégé par mot de passe : la page n'affiche que le formulaire.
-		if ( ! $post instanceof \WP_Post || post_password_required( $post ) ) {
+		if ( ! $post instanceof \WP_Post ) {
+			return;
+		}
+
+		// Protégé par mot de passe : le titre et le formulaire, rien d'autre.
+		if ( post_password_required( $post ) ) {
+			wp_enqueue_style( Page::STYLE );
 			return;
 		}
 

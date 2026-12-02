@@ -160,14 +160,15 @@ final class Page {
 		);
 
 		return sprintf(
-			'<div class="esw-partage"><p class="esw-partage__titre">%1$s</p><div class="esw-partage__boutons">%2$s%3$s<button class="esw-partage__bouton esw-partage__copier" type="button" data-esw-lien="%4$s" data-esw-copie="%5$s" hidden>%6$s<span class="screen-reader-text">%7$s</span></button></div><p class="esw-partage__etat" role="status"></p></div>',
+			'<div class="esw-partage"><p class="esw-partage__titre">%1$s</p><div class="esw-partage__boutons">%2$s%3$s<button class="esw-partage__bouton esw-partage__copier" type="button" data-esw-lien="%4$s" data-esw-copie="%5$s" data-esw-erreur="%8$s" hidden>%6$s<span class="screen-reader-text">%7$s</span></button></div><p class="esw-partage__etat" role="status"></p></div>',
 			esc_html__( 'Partager', 'esquisse-web' ),
 			$reseau( 'linkedin', 'https://www.linkedin.com/sharing/share-offsite/?url=' . $url, __( 'Partager sur LinkedIn (nouvelle fenêtre)', 'esquisse-web' ) ),
 			$reseau( 'facebook', 'https://www.facebook.com/sharer/sharer.php?u=' . $url, __( 'Partager sur Facebook (nouvelle fenêtre)', 'esquisse-web' ) ),
 			esc_url( $article->lien ),
 			esc_attr__( 'Lien copié.', 'esquisse-web' ),
 			$svg( 'lien' ),
-			esc_html__( 'Copier le lien de l\'article', 'esquisse-web' )
+			esc_html__( 'Copier le lien de l\'article', 'esquisse-web' ),
+			esc_attr__( 'Copie impossible : copiez l\'adresse de la page.', 'esquisse-web' )
 		);
 	}
 

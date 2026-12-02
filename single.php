@@ -20,6 +20,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Gabarit de repli de tout contenu sans single-{type}.php (pièce jointe,
+// type ajouté par une extension) : la mise en page d'article n'est que pour
+// les articles, les autres gardent celle du thème parent.
+if ( ! is_singular( 'post' ) ) {
+	get_template_part( 'index' );
+	return;
+}
+
 get_header();
 ?>
 <main class="esw-page-article">
@@ -28,7 +36,11 @@ get_header();
 		the_post();
 
 		if ( post_password_required() ) {
-			echo get_the_password_form(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- formulaire du cœur, échappé par WordPress.
+			printf(
+				'<div class="esw-article-protege"><h1 class="esw-article-protege__titre">%1$s</h1>%2$s</div>',
+				esc_html( get_the_title() ),
+				get_the_password_form() // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- formulaire du cœur, échappé par WordPress.
+			);
 			continue;
 		}
 
