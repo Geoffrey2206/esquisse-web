@@ -42,6 +42,7 @@ final class WidgetsManager implements Hookable {
 		Widgets\RealisationsGroupes::class,
 		Widgets\Avis::class,
 		Widgets\ContactFormulaire::class,
+		Widgets\Encadre::class,
 	];
 
 	/**
@@ -65,6 +66,9 @@ final class WidgetsManager implements Hookable {
 		'esw-realisation'        => 'assets/css/components/realisation.css',
 		'esw-avis'               => 'assets/css/components/avis.css',
 		'esw-contact-formulaire' => 'assets/css/components/contact-formulaire.css',
+		'esw-blog'               => 'assets/css/components/blog.css',
+		'esw-article'            => 'assets/css/components/article.css',
+		'esw-encadre'            => 'assets/css/components/encadre.css',
 	];
 
 	/**
@@ -83,6 +87,7 @@ final class WidgetsManager implements Hookable {
 		'esw-avis'               => [ 'assets/js/components/avis.js', [] ],
 		'esw-faq'                => [ 'assets/js/components/faq.js', [] ],
 		'esw-contact-formulaire' => [ 'assets/js/components/contact-formulaire.js', [] ],
+		'esw-article'            => [ 'assets/js/components/article.js', [] ],
 	];
 
 	public function register(): void {
