@@ -37,6 +37,7 @@ final class AssetsManager implements Hookable {
 	private const SECTIONS = [
 		'esw-entete-section' => 'assets/css/components/entete-section.css',
 		'esw-contact'        => 'assets/css/components/contact.css',
+		'esw-texte-legal'    => 'assets/css/components/texte-legal.css',
 	];
 
 	/**

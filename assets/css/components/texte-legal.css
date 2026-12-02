@@ -1,0 +1,111 @@
+/**
+ * Texte légal — mentions légales, politique de confidentialité, CGV.
+ *
+ * Marqueur esw-texte-legal, posé sur le conteneur du texte (Avancé > Classes
+ * CSS) : AssetsManager ne charge cette feuille que là. Chaque section est un
+ * widget Éditeur de texte dont l'intertitre est un h2 saisi dans l'éditeur :
+ * la cliente écrit, la feuille met en page, sans réglage à reprendre.
+ *
+ * Repère à compléter : texte surligné dans l'éditeur (balise <mark>,
+ * « [À compléter : …] »), visible tant qu'il n'est pas remplacé.
+ *
+ * Deux classes partout : le kit pose .elementor-kit-N h2 et a (0,1,1).
+ */
+
+.esw-texte-legal .elementor-widget-text-editor {
+	color: var( --esw-color-text );
+	font-size: 19px;
+	line-height: 1.7;
+}
+
+.esw-texte-legal .elementor-widget-text-editor p {
+	margin: 0 0 16px;
+	text-wrap: pretty;
+}
+
+.esw-texte-legal .elementor-widget-text-editor > :last-child,
+.esw-texte-legal .elementor-widget-text-editor > .elementor-widget-container > :last-child {
+	margin-bottom: 0;
+}
+
+.esw-texte-legal .elementor-widget-text-editor h2 {
+	margin: 0 0 16px;
+	color: var( --esw-color-primary );
+	font-size: clamp( 26px, 2.6vw, 34px );
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+.esw-texte-legal .elementor-widget-text-editor h3 {
+	margin: 28px 0 8px;
+	color: var( --esw-color-primary );
+	font-size: 22px;
+	line-height: 1.25;
+}
+
+.esw-texte-legal .elementor-widget-text-editor :is( ul, ol ) {
+	margin: 0 0 16px;
+	padding-left: 24px;
+}
+
+.esw-texte-legal .elementor-widget-text-editor li {
+	margin-bottom: 6px;
+	padding-left: 4px;
+}
+
+.esw-texte-legal .elementor-widget-text-editor li::marker {
+	color: var( --esw-color-secondary );
+}
+
+.esw-texte-legal .elementor-widget-text-editor a {
+	color: var( --esw-color-primary );
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	overflow-wrap: anywhere;
+}
+
+.esw-texte-legal .elementor-widget-text-editor a:hover {
+	color: var( --esw-color-secondary );
+}
+
+.esw-texte-legal .elementor-widget-text-editor mark {
+	padding: 1px 6px;
+	border-radius: 4px;
+	background: var( --esw-color-sauge-pale );
+	color: var( --esw-color-text );
+}
+
+/* Échéancier des CGV : texte court, tient en quatre colonnes jusqu'en mobile. */
+.esw-texte-legal .elementor-widget-text-editor table {
+	width: 100%;
+	margin: 0 0 16px;
+	border-collapse: collapse;
+	font-size: 17px;
+	line-height: 1.35;
+}
+
+.esw-texte-legal .elementor-widget-text-editor :is( th, td ) {
+	padding: 10px 12px 10px 0;
+	border: 0;
+	border-bottom: 1px solid var( --esw-color-filet );
+	background: none;
+	text-align: left;
+	vertical-align: top;
+}
+
+.esw-texte-legal .elementor-widget-text-editor th {
+	color: var( --esw-color-primary );
+	/* 700 : seules 400 et 700 sont servies (fonts.css). */
+	font-weight: 700;
+}
+
+@media ( max-width: 767px ) {
+	.esw-texte-legal .elementor-widget-text-editor {
+		font-size: 18px;
+	}
+
+	.esw-texte-legal .elementor-widget-text-editor table {
+		font-size: 15px;
+	}
+}
