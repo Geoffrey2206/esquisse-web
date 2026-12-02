@@ -43,6 +43,10 @@
 	line-height: 1.25;
 }
 
+.esw-texte-legal .elementor-widget-text-editor :is( h2, h3 ):first-child {
+	margin-top: 0;
+}
+
 .esw-texte-legal .elementor-widget-text-editor :is( ul, ol ) {
 	margin: 0 0 16px;
 	padding-left: 24px;
@@ -65,8 +69,10 @@
 	overflow-wrap: anywhere;
 }
 
+/* Teal gardé au survol : le sauge du kit (a:hover) passe sous 4,5:1 sur le crème. */
 .esw-texte-legal .elementor-widget-text-editor a:hover {
-	color: var( --esw-color-secondary );
+	color: var( --esw-color-primary );
+	text-decoration-thickness: 2px;
 }
 
 .esw-texte-legal .elementor-widget-text-editor mark {
@@ -92,6 +98,7 @@
 	background: none;
 	text-align: left;
 	vertical-align: top;
+	overflow-wrap: anywhere;
 }
 
 .esw-texte-legal .elementor-widget-text-editor th {

@@ -443,7 +443,7 @@
 
 .esw-contact-formulaire .esw-form__note a:focus-visible {
 	outline: 2px solid var( --esw-color-creme );
-	outline-offset: 2px;
+	outline-offset: 3px;
 }
 
 /* --- Remerciement --- */
