@@ -4,7 +4,7 @@ En-tete, pied de page et sections de l'accueil : ce que le visiteur voit autour 
 
 ## Perimetre
 
-Templates « Header » et « Footer », widgets maison et leurs traits partages, hero, services et futures sections de l'accueil (methode, realisations, portrait, avis), en-tete de section et apparition au defilement partages ; pages Realisations et Services, et les types de contenu qui les nourrissent. La charte (kit, jetons, police) reste dans `general`.
+Templates « Header » et « Footer », widgets maison et leurs traits partages, hero, services et futures sections de l'accueil (methode, realisations, portrait, avis), en-tete de section et apparition au defilement partages ; pages Realisations, Services, Contact et Blog, et les types de contenu qui les nourrissent. La charte (kit, jetons, police) reste dans `general`.
 
 ## Fichiers
 
@@ -50,6 +50,12 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `src/Formulaires/BalisageManuel.php`, `AntiSpam.php`, `assets/css/components/anti-spam.css` — bibliotheque : autop coupe sur `esw-form`, pot de miel
 - `src/Support/Pilule.php` — interieur de la pilule d'appel (lien des widgets, bouton d'envoi)
 - `assets/css/components/contact.css` — section Contact (marqueur `esw-contact`) : coupe au bord, colonne devant les anneaux, photo, pastille
+- `home.php`, `category.php`, `search.php`, `src/Blog/Archive.php`, `Requetes.php` — listes du blog : en-tete (template « Blog — en-tete »), « A la une », themes et recherche cote serveur, grille, pages ; `pre_get_posts` (9 par page, « A la une » hors grille)
+- `single.php`, `src/Blog/Page.php`, `Sommaire.php` — page d'un article : corps Elementor encadre par le theme, ancres et sommaire des `h2`, partage, appel (template « Article — appel »), « Ecrit par », articles lies (ADR 0007)
+- `src/Blog/Article.php`, `Themes.php`, `Cartes.php`, `FilAriane.php`, `Champs.php`, `Gabarits.php` — lecture d'un article (temps de lecture), categories par rang, cartes, fil d'Ariane, ACF (rang du theme, photo de l'auteur), assets
+- `assets/css/components/blog.css`, `article.css`, `assets/js/components/article.js` — listes et cartes ; page d'un article, progression, sommaire actif et replie
+- `src/Elementor/Widgets/Encadre.php`, `assets/css/components/encadre.css` — widget « Encadre « A retenir » » des articles
+- `src/Support/ImagePrioritaire.php` — vide le tampon de l'optimiseur d'images d'Elementor, photo de tete prioritaire sans attribut double
 
 ## Points d'entree
 
@@ -59,6 +65,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - Page Realisations : favori par type (colonne « Favori », sous-menus par type), ordre des groupes (champ « Rang » du type), textes des archives (nom et description du type).
 - Avis : widget « Avis de l'accueil » de la section `#avis` (repeteur, note Google, adresses de la fiche).
 - Contact : champs, courriels et messages dans le menu **Contact** (formulaire 72) ; habillage et remerciement dans le widget « Formulaire de contact » de la page Contact (125).
+- Blog : articles ecrits dans Elementor (corps seul) ; theme, extrait (chapo), image et « Mettre en avant » (= « A la une ») dans l'ecran d'edition WordPress ; rang des pastilles dans Articles > Categories ; photo et biographie de l'auteur dans le Profil ; en-tete de la page Blog et appel sous les articles dans les templates « Blog — en-tete » (144) et « Article — appel » (146).
 - Nouvelle section de l'accueil : en-tete = conteneur `esw-entete-section` (surtitre `esw-surtitre`, titre avec `<em>`), bloc a faire apparaitre = classe `esw-apparition`.
 
 ## Fiches
@@ -72,6 +79,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - [Pages Realisations](features/realisations-pages.md) — page par type en carrousels (favori, decor fixe), archives par type, page projet, sous-menus et colonne « Favori »
 - [Pages Services](features/services-pages.md) — type de contenu `esw_service`, page Services en widgets (liste, raccourcis, engagements, FAQ), page d'un service sans maquette, template « Service — appel »
 - [Page Contact](features/page-contact.md) — formulaire CF7 dans un cercle, services coches depuis les liens d'appel, bouton en pilule, remerciement au prenom, pot de miel
+- [Pages Blog](features/blog-pages.md) — page Blog, archives par theme, recherche, page d'un article ecrit dans Elementor (sommaire, progression, partage), widget Encadre, priorite des images face a l'optimiseur d'Elementor
 - [Avis de l'accueil](features/avis-accueil.md) — widget Avis en `display: contents` dans la grille du conteneur, note Google saisie, carrousel, « Avis a venir. » sans avis
 
 ## Pieges connus
@@ -96,3 +104,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - Le projet n'a pas d'analyse JS : `node --check` sur chaque script modifie (une IIFE mal fermee a deja ete livree).
 - Un widget dans un conteneur **boxed** est enfant de `.e-con-inner`, pas de `.e-con` : viser `:is( .e-con, .e-con-inner ) > .elementor-widget…`, sinon la regle ne s'applique pas, sans erreur.
 - PHPCS ne detecte pas une classe introuvable (`use` manquant) : apres une modification PHP, verifier les pages en HTTP. Python sous Windows reecrit en CRLF (`newline=''` pour l'eviter), et un `sed` ancre sur `$` echoue alors en silence.
+- L'optimiseur d'images d'Elementor met le haut de page en tampon jusqu'au premier `the_content` : une image rendue par un gabarit du theme apres ce point lui echappe, et un `ob_start()` du theme par-dessus son tampon l'empeche de le vider. Dans un gabarit, passer par `Support\ImagePrioritaire` (`vider()`, puis `rendre()` pour la photo de tete).
+- Base de categories personnalisee : WordPress l'enregistre `with_front` a false, le prefixe de la structure (`/blog/`) ne s'y ajoute pas — l'ecrire en entier (`blog/categorie`). Apres un changement de structure, flusher dans un autre processus (`node bin/wp-local.mjs rewrite flush`).
+- `aspect-ratio` + `min-height` sur un bloc reporte la hauteur minimale sur la largeur (debordement en mobile), meme avec `min-width: 0` : passer a une hauteur fixe sous le seuil.
+- `scroll-margin-top` d'une cible s'ajoute au `scroll-padding-top` du document (hauteur du header, `global.css`) : n'y mettre que l'air voulu.
