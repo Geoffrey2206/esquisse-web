@@ -1,0 +1,30 @@
+/**
+ * Encadré « À retenir » — widget Encadre (maquette Article) : fond sauge,
+ * filet orange à gauche, surtitre, phrase en relief.
+ */
+
+.esw-encadre {
+	box-sizing: border-box;
+	margin: 12px 0;
+	padding: clamp( 22px, 3vw, 32px );
+	border-left: 4px solid var( --esw-color-accent );
+	border-radius: 24px;
+	background: var( --esw-color-fond-sauge );
+}
+
+.esw-encadre .esw-encadre__surtitre {
+	margin: 0 0 8px;
+	color: var( --esw-color-gris );
+	font-size: 14px;
+	letter-spacing: 0.2em;
+	line-height: 1.5;
+	text-transform: uppercase;
+}
+
+.esw-encadre .esw-encadre__texte {
+	margin: 0;
+	color: var( --esw-color-primary );
+	font-size: 19px;
+	font-weight: 700;
+	line-height: 1.45;
+}

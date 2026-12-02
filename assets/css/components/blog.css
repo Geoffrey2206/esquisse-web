@@ -1,0 +1,722 @@
+/**
+ * Blog — listes (home.php, category.php, search.php) et cartes d'article,
+ * reprises sous un article (« Dans le même esprit »). Maquette « Blog ».
+ *
+ * Les gabarits ne sont pas des documents Elementor : rien n'y pose de
+ * marges de section, elles sont toutes ici (largeur 1240 px, gouttière du
+ * thème). L'en-tête de la page Blog est un template Elementor (widgets
+ * natifs, marqueur esw-entete-section) : ses tailles se règlent dans
+ * Elementor ; celles d'un thème ou d'une recherche, ici, à l'identique.
+ *
+ * Le kit pose sa typographie sur h1…h3 et la couleur des liens survolés
+ * (0,1,1 et 0,2,1) : deux classes partout, couleurs sur les enfants des
+ * liens.
+ */
+
+/* Coupé au bord de l'écran, pas de la section : les anneaux de l'en-tête
+   dépassent la colonne de 1240 px, mais pas la fenêtre. */
+.esw-blog {
+	--esw-blog-largeur: 1240px;
+
+	overflow-x: clip;
+}
+
+.esw-blog__entete,
+.esw-blog__une,
+.esw-blog__filtres,
+.esw-blog__liste,
+.esw-article-suite {
+	box-sizing: border-box;
+	max-width: var( --esw-blog-largeur, 1240px );
+	margin-inline: auto;
+	padding-inline: var( --esw-gouttiere );
+}
+
+/* --- Fil d'Ariane (listes et article) --- */
+
+.esw-fil {
+	margin-bottom: clamp( 24px, 3vw, 36px );
+	color: var( --esw-color-gris );
+	font-size: 16px;
+}
+
+.esw-fil .esw-fil__liste {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.esw-fil__etape + .esw-fil__etape::before {
+	content: "/";
+	margin: 0 8px;
+	color: var( --esw-color-sauge-pale );
+}
+
+.esw-fil .esw-fil__lien {
+	color: var( --esw-color-gris );
+	text-decoration: none;
+	transition: color var( --esw-transition );
+}
+
+.esw-fil .esw-fil__lien:hover {
+	color: var( --esw-color-primary );
+}
+
+.esw-fil [aria-current="page"] {
+	color: var( --esw-color-text );
+}
+
+/* --- En-tête --- */
+
+.esw-blog__entete {
+	position: relative;
+	padding-top: clamp( 110px, 12vw, 140px );
+	padding-bottom: clamp( 36px, 4vw, 56px );
+}
+
+.esw-blog .esw-blog__anneaux {
+	position: absolute;
+	top: 40px;
+	right: clamp( -160px, -8vw, -60px );
+	width: clamp( 260px, 32vw, 440px );
+	overflow: visible;
+	pointer-events: none;
+	fill: none;
+}
+
+.esw-blog__anneau-1 {
+	stroke: var( --esw-color-sauge-pale );
+	stroke-width: 1.2;
+}
+
+.esw-blog__anneau-2 {
+	stroke: var( --esw-color-eau );
+	stroke-width: 1;
+}
+
+.esw-blog__arc {
+	stroke: var( --esw-color-accent );
+	stroke-width: 2;
+	stroke-linecap: round;
+}
+
+.esw-blog__titraille {
+	position: relative;
+	max-width: 760px;
+}
+
+.esw-blog .esw-blog__surtitre {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 16px;
+	color: var( --esw-color-gris );
+	font-size: 14px;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.esw-blog__surtitre::after {
+	content: "";
+	flex: none;
+	width: 28px;
+	height: 1.5px;
+	background: var( --esw-color-accent );
+}
+
+.esw-blog .esw-blog__titre {
+	margin: 0 0 22px;
+	color: var( --esw-color-primary );
+	font-size: clamp( 42px, 5.6vw, 74px );
+	line-height: 1.02;
+	text-wrap: balance;
+}
+
+.esw-blog__intro p {
+	max-width: 34em;
+	margin: 0;
+	font-size: 21px;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+/* --- À la une --- */
+
+.esw-blog__une {
+	padding-bottom: clamp( 64px, 8vw, 104px );
+}
+
+/* Le lien du titre s'étend à toute la carte : seule la carte est
+   positionnée parmi ses ancêtres. L'anneau passe sous le texte par un
+   z-index négatif, dans le contexte d'empilement de la carte. */
+.esw-une {
+	position: relative;
+	isolation: isolate;
+	container-type: inline-size;
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( min( 100%, 420px ), 1fr ) );
+	overflow: hidden;
+	border-radius: clamp( 28px, 3.4vw, 44px );
+	background: var( --esw-color-primary );
+	color: var( --esw-color-creme );
+}
+
+.esw-une__visuel {
+	position: relative;
+	min-height: clamp( 260px, 32vw, 460px );
+	overflow: hidden;
+	background: var( --esw-color-voile );
+}
+
+.esw-une .esw-une__image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: scale 1.1s var( --esw-courbe );
+}
+
+.esw-une__texte {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 16px;
+	padding: clamp( 32px, 5vw, 64px );
+}
+
+/* Placé sur la carte : en deux colonnes, la colonne de texte en est la
+   moitié droite (maquette : 70 % de sa largeur, -22 % à droite). */
+.esw-une .esw-une__anneau {
+	position: absolute;
+	z-index: -1;
+	right: -22%;
+	bottom: -20%;
+	width: 70%;
+	overflow: visible;
+	pointer-events: none;
+	fill: none;
+	stroke: rgb( 250 249 245 / 0.16 );
+	stroke-width: 1;
+}
+
+@container ( min-width: 840px ) {
+	.esw-une .esw-une__anneau {
+		right: -11%;
+		bottom: -40%;
+		width: 35%;
+	}
+}
+
+.esw-une__arc {
+	stroke: var( --esw-color-accent );
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	transform-origin: 100px 100px;
+	transition: rotate 1.1s var( --esw-courbe );
+}
+
+.esw-une .esw-une__surtitre {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+	color: var( --esw-color-sauge-pale );
+	font-size: 14px;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.esw-une__badge {
+	padding: 5px 14px;
+	border-radius: var( --esw-radius-pilule );
+	background: var( --esw-color-accent );
+	color: var( --esw-color-text );
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: none;
+}
+
+.esw-une .esw-une__titre {
+	margin: 0;
+	color: var( --esw-color-creme );
+	font-size: clamp( 30px, 3.4vw, 46px );
+	line-height: 1.06;
+	text-wrap: balance;
+}
+
+/* Le lien du titre couvre la carte : toute la carte est cliquable. */
+.esw-une .esw-une__lien {
+	color: var( --esw-color-creme );
+	text-decoration: none;
+}
+
+.esw-une__lien::after {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	inset: 0;
+}
+
+.esw-une .esw-une__lien:focus-visible {
+	outline: none;
+}
+
+.esw-une:has( .esw-une__lien:focus-visible ) {
+	outline: 2px solid var( --esw-color-primary );
+	outline-offset: 4px;
+}
+
+.esw-une .esw-une__extrait {
+	margin: 0;
+	color: #e8ecdd;
+	font-size: 19px;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+.esw-une .esw-une__pied {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	margin: 8px 0 0;
+}
+
+.esw-une__meta {
+	color: var( --esw-color-sauge-pale );
+	font-size: 16px;
+}
+
+.esw-une__suite {
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.esw-une__fleche,
+.esw-carte-article__fleche {
+	display: inline-block;
+	transition: translate 0.3s;
+}
+
+.esw-une:is( :hover, :focus-within ) .esw-une__image {
+	scale: 1.05;
+}
+
+.esw-une:is( :hover, :focus-within ) .esw-une__arc {
+	rotate: 80deg;
+}
+
+.esw-une:is( :hover, :focus-within ) .esw-une__fleche {
+	translate: 6px 0;
+}
+
+/* --- Thèmes, recherche, nombre --- */
+
+.esw-blog__filtres {
+	position: relative;
+	z-index: 2;
+}
+
+.esw-blog__barre {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 18px 24px;
+	padding: 22px 0;
+	border-block: 1px solid var( --esw-color-filet );
+}
+
+.esw-blog__themes {
+	min-width: 0;
+}
+
+.esw-blog .esw-blog__pastilles {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.esw-blog .esw-blog__theme {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 44px;
+	padding: 10px 20px;
+	border: 1.5px solid var( --esw-color-sauge-pale );
+	border-radius: var( --esw-radius-pilule );
+	color: var( --esw-color-primary );
+	font-size: 17px;
+	line-height: 1.2;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.esw-blog .esw-blog__theme:hover {
+	border-color: var( --esw-color-primary );
+	color: var( --esw-color-primary );
+}
+
+.esw-blog .esw-blog__theme[aria-current="page"] {
+	border-color: var( --esw-color-primary );
+	background: var( --esw-color-primary );
+	color: var( --esw-color-creme );
+}
+
+.esw-blog__recherche {
+	position: relative;
+	flex: 1 1 300px;
+	min-width: 220px;
+	max-width: 420px;
+	margin: 0;
+}
+
+.esw-blog .esw-blog__loupe {
+	position: absolute;
+	top: 50%;
+	left: 18px;
+	width: 18px;
+	height: 18px;
+	translate: 0 -50%;
+	pointer-events: none;
+	fill: none;
+	stroke: var( --esw-color-primary );
+	stroke-width: 1.8;
+	stroke-linecap: round;
+}
+
+/* Deux classes : le reset d'Hello cible input[type="search"] (0,1,1). */
+.esw-blog .esw-blog__champ {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: var( --esw-cible-tactile );
+	padding: 11px 18px 11px 46px;
+	border: 1.5px solid var( --esw-color-sauge-pale );
+	border-radius: var( --esw-radius-pilule );
+	background: var( --esw-color-blanc );
+	color: var( --esw-color-text );
+	font: inherit;
+	font-size: 17px;
+	transition: border-color 0.3s;
+}
+
+.esw-blog .esw-blog__champ:hover {
+	border-color: var( --esw-color-primary );
+}
+
+.esw-blog .esw-blog__champ::placeholder {
+	color: var( --esw-color-gris );
+	opacity: 1;
+}
+
+/* Le bouton d'envoi, masqué, reçoit le focus quand on tabule : il se montre. */
+.esw-blog .esw-blog__chercher:focus {
+	top: 50%;
+	right: 6px;
+	left: auto;
+	width: auto;
+	height: auto;
+	clip-path: none;
+	translate: 0 -50%;
+	padding: 6px 14px;
+	border-radius: var( --esw-radius-pilule );
+	background: var( --esw-color-primary );
+	color: var( --esw-color-creme );
+	font-size: 15px;
+}
+
+.esw-blog .esw-blog__compte {
+	margin: 18px 0 0;
+	color: var( --esw-color-gris );
+	font-size: 15px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+@media ( max-width: 699px ) {
+	/* Les pastilles défilent sur une ligne, d'un bord à l'autre de l'écran. */
+	.esw-blog__themes {
+		flex: 1 1 100%;
+		margin-inline: calc( -1 * var( --esw-gouttiere ) );
+	}
+
+	.esw-blog .esw-blog__pastilles {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		padding: 0 var( --esw-gouttiere ) 4px;
+		scrollbar-width: none;
+	}
+
+	.esw-blog__pastilles::-webkit-scrollbar {
+		display: none;
+	}
+
+	.esw-blog__pastilles > li {
+		flex: none;
+	}
+
+	.esw-blog__recherche {
+		max-width: none;
+	}
+}
+
+/* --- Grille et cartes --- */
+
+.esw-blog__liste {
+	padding-top: clamp( 32px, 4vw, 48px );
+	padding-bottom: clamp( 72px, 8vw, 112px );
+}
+
+.esw-blog-grille {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( min( 100%, 330px ), 1fr ) );
+	gap: clamp( 40px, 4vw, 56px ) clamp( 24px, 3vw, 40px );
+}
+
+.esw-carte-article {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	min-width: 0;
+}
+
+.esw-carte-article__visuel {
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: 4 / 3;
+	border-radius: 28px;
+	background: var( --esw-color-fond-sauge );
+}
+
+/* Deux classes : .elementor img impose height: auto. */
+.esw-carte-article .esw-carte-article__image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: scale 0.9s var( --esw-courbe );
+}
+
+.esw-carte-article__theme {
+	position: absolute;
+	top: 16px;
+	left: 16px;
+	padding: 6px 14px;
+	border-radius: var( --esw-radius-pilule );
+	background: var( --esw-color-creme );
+	color: var( --esw-color-primary );
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.esw-carte-article__texte {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.esw-carte-article .esw-carte-article__meta {
+	margin: 0;
+	color: var( --esw-color-gris );
+	font-size: 15px;
+}
+
+.esw-carte-article .esw-carte-article__titre {
+	margin: 0;
+	font-size: clamp( 23px, 2vw, 27px );
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+.esw-carte-article .esw-carte-article__lien {
+	color: var( --esw-color-primary );
+	text-decoration: none;
+	transition: color 0.3s;
+}
+
+.esw-carte-article__lien::after {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	inset: 0;
+}
+
+.esw-carte-article .esw-carte-article__lien:focus-visible {
+	outline: none;
+}
+
+.esw-carte-article:has( .esw-carte-article__lien:focus-visible ) {
+	border-radius: 28px;
+	outline: 2px solid var( --esw-color-primary );
+	outline-offset: 8px;
+}
+
+.esw-carte-article .esw-carte-article__extrait {
+	margin: 0;
+	color: var( --esw-color-text );
+	font-size: 17px;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+.esw-carte-article .esw-carte-article__suite {
+	margin: auto 0 0;
+	padding-top: 6px;
+	color: var( --esw-color-primary );
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.esw-carte-article:is( :hover, :focus-within ) .esw-carte-article__image {
+	scale: 1.05;
+}
+
+.esw-carte-article:is( :hover, :focus-within ) .esw-carte-article__lien {
+	color: var( --esw-color-secondary );
+}
+
+.esw-carte-article:is( :hover, :focus-within ) .esw-carte-article__fleche {
+	translate: 6px 0;
+}
+
+.esw-blog .esw-blog__vide {
+	margin: 24px 0 0;
+	color: var( --esw-color-gris );
+	font-size: 20px;
+	text-align: center;
+}
+
+/* --- Pages --- */
+
+.esw-blog__pages {
+	margin-top: clamp( 56px, 6vw, 80px );
+}
+
+.esw-blog .esw-blog__pages-liste {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 17px;
+}
+
+.esw-blog .esw-blog__pages .page-numbers {
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: var( --esw-cible-tactile );
+	height: var( --esw-cible-tactile );
+	border: 1.5px solid var( --esw-color-sauge-pale );
+	border-radius: 50%;
+	color: var( --esw-color-primary );
+	text-decoration: none;
+	transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.esw-blog .esw-blog__pages a.page-numbers:hover {
+	border-color: var( --esw-color-primary );
+	color: var( --esw-color-primary );
+}
+
+.esw-blog .esw-blog__pages .page-numbers.current {
+	border-color: var( --esw-color-primary );
+	background: var( --esw-color-primary );
+	color: var( --esw-color-creme );
+	font-weight: 700;
+}
+
+.esw-blog .esw-blog__pages .page-numbers.dots {
+	border-color: transparent;
+}
+
+.esw-blog .esw-blog__pages :is( .prev, .next ).page-numbers {
+	display: inline-flex;
+	gap: 8px;
+	width: auto;
+	padding: 0 22px;
+	border-color: var( --esw-color-primary );
+	border-radius: var( --esw-radius-pilule );
+	font-weight: 700;
+}
+
+.esw-blog .esw-blog__pages .next.page-numbers {
+	margin-left: 6px;
+}
+
+.esw-blog .esw-blog__pages .prev.page-numbers {
+	margin-right: 6px;
+}
+
+.esw-blog .esw-blog__pages :is( .prev, .next ).page-numbers:hover {
+	background: var( --esw-color-primary );
+	color: var( --esw-color-creme );
+}
+
+/* --- Dans le même esprit (sous un article) --- */
+
+.esw-article-suite {
+	padding-bottom: clamp( 88px, 10vw, 140px );
+}
+
+.esw-article-suite__tete {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 20px;
+	margin-bottom: clamp( 32px, 4vw, 48px );
+}
+
+.esw-article-suite .esw-article-suite__surtitre {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 16px;
+	color: var( --esw-color-gris );
+	font-size: 14px;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.esw-article-suite__surtitre::after {
+	content: "";
+	flex: none;
+	width: 28px;
+	height: 1.5px;
+	background: var( --esw-color-accent );
+}
+
+.esw-article-suite .esw-article-suite__titre {
+	margin: 0;
+	color: var( --esw-color-primary );
+	font-size: clamp( 32px, 3.6vw, 46px );
+	line-height: 1.08;
+}
+
+.esw-article-suite .esw-article-suite__tous {
+	color: var( --esw-color-primary );
+	font-size: 18px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: color 0.3s;
+}
+
+.esw-article-suite .esw-article-suite__tous:hover {
+	color: var( --esw-color-orange-texte );
+}

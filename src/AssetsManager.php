@@ -108,7 +108,7 @@ final class AssetsManager implements Hookable {
 		}
 	}
 
-	/** Les données Elementor de la page affichée, des templates Header et Footer, et de l'appel des pages projet et service. */
+	/** Les données Elementor de la page affichée, des templates Header et Footer, et des templates des gabarits (appels, en-tête du blog). */
 	private function donneesElementor(): string {
 		$ids = [
 			ElementorTemplate::findIdByTitle( SiteHeader::TEMPLATE_TITLE ),
@@ -127,6 +127,15 @@ final class AssetsManager implements Hookable {
 
 		if ( is_singular( Services\TypeService::TYPE ) ) {
 			$ids[] = ElementorTemplate::findIdByTitle( Services\Page::TEMPLATE_APPEL );
+		}
+
+		// Blog : en-tête de la page Blog, appel sous un article.
+		if ( is_home() ) {
+			$ids[] = ElementorTemplate::findIdByTitle( Blog\Archive::TEMPLATE_ENTETE );
+		}
+
+		if ( is_singular( 'post' ) ) {
+			$ids[] = ElementorTemplate::findIdByTitle( Blog\Page::TEMPLATE_APPEL );
 		}
 
 		$donnees = '';
