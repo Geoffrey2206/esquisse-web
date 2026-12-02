@@ -4,7 +4,7 @@ En-tete, pied de page et sections de l'accueil : ce que le visiteur voit autour 
 
 ## Perimetre
 
-Templates « Header » et « Footer », widgets maison et leurs traits partages, hero, services et futures sections de l'accueil (methode, realisations, portrait, avis), en-tete de section et apparition au defilement partages ; pages Realisations, Services, Contact et Blog, et les types de contenu qui les nourrissent. La charte (kit, jetons, police) reste dans `general`.
+Templates « Header » et « Footer », widgets maison et leurs traits partages, hero, services et futures sections de l'accueil (methode, realisations, portrait, avis), en-tete de section et apparition au defilement partages ; pages Realisations, Services, Contact et Blog, pages legales, et les types de contenu qui les nourrissent. La charte (kit, jetons, police) reste dans `general`.
 
 ## Fichiers
 
@@ -56,6 +56,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `assets/css/components/blog.css`, `article.css`, `assets/js/components/article.js` — listes et cartes ; page d'un article, progression, sommaire actif et replie
 - `src/Elementor/Widgets/Encadre.php`, `assets/css/components/encadre.css` — widget « Encadre « A retenir » » des articles
 - `src/Support/ImagePrioritaire.php` — vide le tampon de l'optimiseur d'images d'Elementor, photo de tete prioritaire sans attribut double
+- `assets/css/components/texte-legal.css` — texte des pages legales (marqueur `esw-texte-legal`) : typographie de lecture, `h2` saisis dans l'editeur, tableau, repere `mark` « A completer »
 
 ## Points d'entree
 
@@ -66,6 +67,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - Avis : widget « Avis de l'accueil » de la section `#avis` (repeteur, note Google, adresses de la fiche).
 - Contact : champs, courriels et messages dans le menu **Contact** (formulaire 72) ; habillage et remerciement dans le widget « Formulaire de contact » de la page Contact (125).
 - Blog : articles ecrits dans Elementor (corps seul) ; theme, extrait (chapo), image et « Mettre en avant » (= « A la une ») dans l'ecran d'edition WordPress ; rang des pastilles dans Articles > Categories ; photo et biographie de l'auteur dans le Profil ; en-tete de la page Blog et appel sous les articles dans les templates « Blog — en-tete » (144) et « Article — appel » (146).
+- Pages legales : un widget Editeur de texte par section dans le conteneur `esw-texte-legal` des pages 148 (mentions legales), 3 (confidentialite) et 155 (CGV) ; les CGV se reportent a la main depuis le document de reference (skill `esquisse-web-devis`).
 - Nouvelle section de l'accueil : en-tete = conteneur `esw-entete-section` (surtitre `esw-surtitre`, titre avec `<em>`), bloc a faire apparaitre = classe `esw-apparition`.
 
 ## Fiches
@@ -80,6 +82,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - [Pages Services](features/services-pages.md) — type de contenu `esw_service`, page Services en widgets (liste, raccourcis, engagements, FAQ), page d'un service sans maquette, template « Service — appel »
 - [Page Contact](features/page-contact.md) — formulaire CF7 dans un cercle, services coches depuis les liens d'appel, bouton en pilule, remerciement au prenom, pot de miel
 - [Pages Blog](features/blog-pages.md) — page Blog, archives par theme, recherche, page d'un article ecrit dans Elementor (sommaire, progression, partage), widget Encadre, priorite des images face a l'optimiseur d'Elementor
+- [Pages legales](features/pages-legales.md) — mentions legales, politique de confidentialite, CGV en Elementor, feuille par marqueur, pas de bandeau cookies (ADR 0008), reste a faire avant mise en ligne (hebergeur, Turnstile, HTTPS)
 - [Avis de l'accueil](features/avis-accueil.md) — widget Avis en `display: contents` dans la grille du conteneur, note Google saisie, carrousel, « Avis a venir. » sans avis
 
 ## Pieges connus
@@ -108,3 +111,4 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - Base de categories personnalisee : WordPress l'enregistre `with_front` a false, le prefixe de la structure (`/blog/`) ne s'y ajoute pas — l'ecrire en entier (`blog/categorie`). Apres un changement de structure, flusher dans un autre processus (`node bin/wp-local.mjs rewrite flush`).
 - `aspect-ratio` + `min-height` sur un bloc reporte la hauteur minimale sur la largeur (debordement en mobile), meme avec `min-width: 0` : passer a une hauteur fixe sous le seuil.
 - `scroll-margin-top` d'une cible s'ajoute au `scroll-padding-top` du document (hauteur du header, `global.css`) : n'y mettre que l'air voulu.
+- Pas de bandeau cookies tant qu'aucun tiers n'est charge (ADR 0008) : une mesure d'audience, une video, une carte ou le widget Trustindex (extension active, posable sans code) rend la politique de confidentialite fausse, sans erreur.
