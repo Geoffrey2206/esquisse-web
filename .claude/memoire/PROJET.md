@@ -62,4 +62,5 @@ Le detail va en ADR dans `decisions/`.
 
 - Elementor **gratuit** : pas d'Elementor Pro (header et footer produits par le theme, `src/SiteHeader.php`, `src/SiteFooter.php`).
 - Contraste : chaque couple texte / fond au moins 4,5:1 (3:1 pour un texte de 24 px, ou 18,66 px en gras). Ecart de la maquette corrige : texte creme sur pastille orange (2,68:1) passe en encre (5,61:1).
-- <A renseigner : hebergement, delais, obligations (RGPD, mentions legales)…>
+- Pages legales publiees (mentions legales, politique de confidentialite, CGV) ; pas de bandeau cookies tant qu'aucun traceur n'est charge (ADR 0008). Avant la mise en ligne : hebergeur a renseigner, Turnstile a brancher ou a retirer de la politique.
+- <A renseigner : hebergement, delais…>
