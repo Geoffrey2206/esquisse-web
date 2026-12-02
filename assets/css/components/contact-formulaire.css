@@ -429,6 +429,23 @@
 	line-height: 1.4;
 }
 
+/* Lien vers la politique de confidentialité, saisi dans la note du gabarit
+   CF7 : le teal des liens du kit disparaîtrait sur le cercle. */
+.esw-contact-formulaire .esw-form__note a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.esw-contact-formulaire .esw-form__note a:hover {
+	color: var( --esw-color-creme );
+}
+
+.esw-contact-formulaire .esw-form__note a:focus-visible {
+	outline: 2px solid var( --esw-color-creme );
+	outline-offset: 2px;
+}
+
 /* --- Remerciement --- */
 .esw-contact-formulaire .esw-contact-formulaire__merci {
 	display: flex;
