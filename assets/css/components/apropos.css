@@ -1,0 +1,349 @@
+/**
+ * Widget À propos de l'accueil — portrait révélé au défilement.
+ *
+ * Maquette Accueil v5, section #apropos. Trois états :
+ *
+ * - à plat (sans JS, mouvement réduit, éditeur) : portrait rond et textes
+ *   côte à côte (l'un sous l'autre en mobile), dans leur état final ;
+ * - animé sur ordinateur (.esw-apropos--anime, 768 px et plus) : section
+ *   de 240vh, scène collée à l'écran ; le cercle du portrait s'ouvre, la
+ *   photo passe du gris à la couleur, l'anneau orange se trace, puis les
+ *   textes montent l'un après l'autre ;
+ * - animé sur mobile : la photo, collée en plein écran, s'ouvre en disque,
+ *   s'agrandit jusqu'à couvrir l'écran puis se voile de crème ; le texte
+ *   défile par-dessus, chaque bloc apparaissant en entrant à l'écran.
+ *
+ * apropos.js ne pose que la progression : --esw-apropos-p (0 à 1, part de
+ * la section défilée, ordinateur) et --esw-apropos-t (0 à 3, position du
+ * haut de la section en hauteurs d'écran, mobile). Les formules sont celles
+ * de la maquette ; c(x, y) y est écrit clamp( 0, ( v − x ) / ( y − x ), 1 ).
+ * Les valeurs par défaut (p = 1) donnent l'état final : l'état à plat.
+ */
+
+.esw-apropos {
+	--esw-apropos-p: 1;
+	--esw-apropos-x: 50%;
+	--esw-apropos-y: 20%;
+	/* Le même point, sans unité : centre du disque sur mobile. */
+	--esw-apropos-yn: 20;
+
+	/* Ouverture du cercle, passage à la couleur, tracé de l'anneau. */
+	--esw-apropos-e: clamp( 0, var( --esw-apropos-p ) / 0.55, 1 );
+	--esw-apropos-c: clamp( 0, ( var( --esw-apropos-p ) - 0.3 ) / 0.45, 1 );
+	--esw-apropos-a: clamp( 0, ( var( --esw-apropos-p ) - 0.1 ) / 0.6, 1 );
+
+	position: relative;
+	/* Fond sauge agrandi au-delà du portrait : coupé au bord, sans casser la scène collante. */
+	overflow-x: clip;
+}
+
+.esw-apropos__scene {
+	box-sizing: border-box;
+	padding-block: clamp( 64px, 9vw, 120px );
+}
+
+.esw-apropos__grille {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( min( 100%, 380px ), 1fr ) );
+	gap: clamp( 32px, 5vw, 80px );
+	align-items: center;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1240px;
+	margin-inline: auto;
+	padding-inline: var( --esw-gouttiere );
+}
+
+/* --- Portrait --- */
+
+.esw-apropos__portrait {
+	position: relative;
+	justify-self: center;
+	width: min( 100%, 480px, 62vh );
+	aspect-ratio: 1;
+}
+
+.esw-apropos__fond {
+	position: absolute;
+	inset: -6%;
+	border-radius: 50%;
+	background: var( --esw-color-fond-sauge );
+	scale: calc( 0.6 + 0.4 * var( --esw-apropos-e ) );
+}
+
+.esw-apropos__cadre {
+	position: absolute;
+	inset: 0;
+	clip-path: circle( calc( 12% + 38% * var( --esw-apropos-e ) ) at 50% 50% );
+	filter: grayscale( calc( 1 - var( --esw-apropos-c ) ) ) contrast( calc( 1.25 - 0.25 * var( --esw-apropos-c ) ) );
+	scale: calc( 1.15 - 0.15 * var( --esw-apropos-e ) );
+}
+
+/* Deux classes : passer devant .elementor img { height: auto }. */
+.esw-apropos .esw-apropos__image {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	object-fit: cover;
+	object-position: var( --esw-apropos-x ) var( --esw-apropos-y );
+}
+
+.esw-apropos__anneau {
+	position: absolute;
+	inset: -4%;
+	width: 108%;
+	height: 108%;
+	overflow: visible;
+	rotate: calc( -120deg + 60deg * var( --esw-apropos-p ) );
+	pointer-events: none;
+}
+
+.esw-apropos__anneau circle {
+	fill: none;
+	stroke: var( --esw-color-accent );
+	stroke-width: 0.7;
+	stroke-linecap: round;
+	stroke-dasharray: calc( 92 * var( --esw-apropos-a ) ) 100;
+}
+
+/* Voile crème : mobile animé seulement. */
+.esw-apropos__voile {
+	display: none;
+}
+
+/* --- Textes --- */
+
+.esw-apropos__surtitre {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin: 0 0 12px;
+	color: var( --esw-color-gris );
+	font-size: 15px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.esw-apropos__surtitre::after {
+	content: "";
+	flex: none;
+	width: 28px;
+	height: 1.5px;
+	background: var( --esw-color-accent );
+}
+
+/* Deux classes : passer devant la typographie du kit (.elementor-kit-N h2). */
+.esw-apropos .esw-apropos__titre {
+	margin: 0 0 14px;
+	color: var( --esw-color-primary );
+	font-family: var( --esw-font-heading );
+	font-size: clamp( 32px, 3.8vw, 50px );
+	line-height: 1.04;
+	text-wrap: balance;
+}
+
+.esw-apropos__texte > * {
+	margin: 0 0 10px;
+	font-size: clamp( 16px, 1.25vw + 0.4vh, 18px );
+	line-height: 1.45;
+	text-wrap: pretty;
+}
+
+.esw-apropos__texte > :last-child {
+	margin-bottom: 20px;
+}
+
+.esw-apropos__citation {
+	margin: 0;
+	padding-left: 20px;
+	border-left: 3px solid var( --esw-color-accent );
+	color: var( --esw-color-primary );
+	font-size: clamp( 20px, 1.7vw, 24px );
+	font-style: italic;
+	/* 400 : la seule graisse italique servie. */
+	font-weight: 400;
+	line-height: 1.4;
+	text-wrap: pretty;
+}
+
+/* --- Animé, ordinateur --- */
+
+@media ( min-width: 768px ) {
+
+	.esw-apropos--anime {
+		height: 240vh;
+	}
+
+	.esw-apropos--anime .esw-apropos__scene {
+		position: sticky;
+		top: 0;
+		display: flex;
+		align-items: center;
+		min-height: 100vh;
+		/* Haut : place du header, qui reste au-dessus de la scène. */
+		padding-block: calc( var( --esw-header-hauteur ) + 16px ) clamp( 24px, 5vh, 56px );
+	}
+
+	/* Toujours deux colonnes : en une seule, portrait et textes dépasseraient l'écran d'une tablette. */
+	.esw-apropos--anime .esw-apropos__grille {
+		grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+	}
+
+	/* Rang k de chaque bloc : il monte de 24 px en apparaissant, entre p = 0,25 + 0,1k et 0,45 + 0,1k. */
+	.esw-apropos--anime .esw-apropos__titre {
+		--esw-apropos-k: 0;
+	}
+
+	.esw-apropos--anime .esw-apropos__texte > * {
+		--esw-apropos-k: 2;
+	}
+
+	.esw-apropos--anime .esw-apropos__texte > :nth-child( -n + 2 ) {
+		--esw-apropos-k: 1;
+	}
+
+	.esw-apropos--anime .esw-apropos__citation {
+		--esw-apropos-k: 3;
+	}
+
+	.esw-apropos--anime :is( .esw-apropos__titre, .esw-apropos__texte > *, .esw-apropos__citation ) {
+		--esw-apropos-l: clamp( 0, ( var( --esw-apropos-p ) - 0.25 - 0.1 * var( --esw-apropos-k ) ) / 0.2, 1 );
+		opacity: var( --esw-apropos-l );
+		translate: 0 calc( ( 1 - var( --esw-apropos-l ) ) * 24px );
+	}
+
+	.esw-apropos--anime .esw-apropos__surtitre {
+		opacity: clamp( 0, ( var( --esw-apropos-p ) - 0.15 ) / 0.15, 1 );
+	}
+}
+
+/* --- Mobile --- */
+
+@media ( max-width: 767px ) {
+
+	.esw-apropos__scene {
+		padding-block: clamp( 56px, 12vw, 88px );
+	}
+
+	.esw-apropos__portrait {
+		width: min( 78%, 320px );
+	}
+
+	.esw-apropos__surtitre {
+		font-size: 14px;
+		letter-spacing: 0.2em;
+	}
+
+	.esw-apropos .esw-apropos__titre {
+		margin-bottom: 18px;
+		font-size: 34px;
+		line-height: 1.05;
+		text-wrap: wrap;
+	}
+
+	.esw-apropos__texte > * {
+		margin-bottom: 14px;
+		color: var( --esw-color-text );
+		font-size: 17px;
+		line-height: 1.55;
+	}
+
+	.esw-apropos__texte > :last-child {
+		margin-bottom: 14px;
+	}
+
+	.esw-apropos__citation {
+		margin-top: 10px;
+		padding-left: 18px;
+		font-size: 21px;
+	}
+
+	/*
+	 * Animé : t = 0 quand le haut de la section entre en bas de l'écran,
+	 * 1 quand il atteint le haut. Disque ouvert de 0,15 à 1 (sortie
+	 * cubique), agrandi jusqu'aux coins de 1 à 1,6 (smoothstep), voilé de
+	 * 1,3 à 1,7. La photo remplit l'écran en hauteur : son point visible
+	 * vertical y est à la même hauteur, le disque s'y centre (cy), sans
+	 * passer sous le header ni sortir par le bas (la maquette le fixait à
+	 * 46 %, ce qui coupait le visage). r0 = rayon du disque, rF = distance
+	 * de son centre au coin le plus loin : il couvre l'écran.
+	 */
+	.esw-apropos--anime {
+		--esw-apropos-t: 0;
+		--esw-apropos-o: clamp( 0, ( var( --esw-apropos-t ) - 0.15 ) / 0.85, 1 );
+		--esw-apropos-ouvert: calc( 1 - ( 1 - var( --esw-apropos-o ) ) * ( 1 - var( --esw-apropos-o ) ) * ( 1 - var( --esw-apropos-o ) ) );
+		--esw-apropos-g: clamp( 0, ( var( --esw-apropos-t ) - 1 ) / 0.6, 1 );
+		--esw-apropos-plein: calc( var( --esw-apropos-g ) * var( --esw-apropos-g ) * ( 3 - 2 * var( --esw-apropos-g ) ) );
+		--esw-apropos-r0: min( 39vw, 170px );
+		--esw-apropos-cy: clamp( var( --esw-header-hauteur ) + var( --esw-apropos-r0 ) + 24px, var( --esw-apropos-yn ) * 1vh, 100vh - var( --esw-apropos-r0 ) - 24px );
+		--esw-apropos-rf: calc( hypot( 50vw, max( var( --esw-apropos-cy ), 100vh - var( --esw-apropos-cy ) ) ) + 20px );
+
+		padding-bottom: clamp( 56px, 14vw, 88px );
+	}
+
+	/* La scène et la grille s'effacent : le portrait colle seul, le texte défile dessus. */
+	.esw-apropos--anime :is( .esw-apropos__scene, .esw-apropos__grille ) {
+		display: contents;
+	}
+
+	.esw-apropos--anime .esw-apropos__portrait {
+		position: sticky;
+		top: 0;
+		width: 100%;
+		height: 100vh;
+		aspect-ratio: auto;
+		overflow: hidden;
+	}
+
+	.esw-apropos--anime .esw-apropos__fond {
+		display: none;
+	}
+
+	.esw-apropos--anime .esw-apropos__cadre {
+		clip-path: circle( calc( var( --esw-apropos-r0 ) * var( --esw-apropos-ouvert ) + ( var( --esw-apropos-rf ) - var( --esw-apropos-r0 ) ) * var( --esw-apropos-plein ) ) at 50% var( --esw-apropos-cy ) );
+		filter: grayscale( calc( 1 - clamp( 0, ( var( --esw-apropos-t ) - 0.5 ) / 0.5, 1 ) ) );
+		scale: calc( 1.12 - 0.12 * var( --esw-apropos-ouvert ) );
+		transform-origin: 50% var( --esw-apropos-cy );
+	}
+
+	.esw-apropos--anime .esw-apropos__anneau {
+		inset: var( --esw-apropos-cy ) auto auto 50%;
+		width: calc( 2 * var( --esw-apropos-r0 ) + 22px );
+		height: auto;
+		aspect-ratio: 1;
+		translate: -50% -50%;
+		rotate: calc( -120deg + 90deg * var( --esw-apropos-ouvert ) );
+		scale: calc( 1 + 0.6 * var( --esw-apropos-plein ) );
+		opacity: calc( 1 - var( --esw-apropos-plein ) );
+	}
+
+	.esw-apropos--anime .esw-apropos__anneau circle {
+		stroke-width: 0.9;
+		stroke-dasharray: calc( 94 * clamp( 0, ( var( --esw-apropos-t ) - 0.3 ) / 0.7, 1 ) ) 100;
+	}
+
+	.esw-apropos--anime .esw-apropos__voile {
+		position: absolute;
+		inset: 0;
+		display: block;
+		background: var( --esw-color-creme );
+		opacity: calc( 0.9 * clamp( 0, ( var( --esw-apropos-t ) - 1.3 ) / 0.4, 1 ) );
+	}
+
+	.esw-apropos--anime .esw-apropos__contenu {
+		position: relative;
+		margin-top: 60vh;
+		padding: 0 clamp( 20px, 6vw, 32px ) clamp( 64px, 14vw, 96px );
+	}
+
+	/* Chaque bloc apparaît en entrant à l'écran (classe est-vue, posée par apropos.js). */
+	.esw-apropos--anime .esw-apropos__ligne {
+		transition: opacity 0.9s var( --esw-courbe ), translate 0.9s var( --esw-courbe );
+	}
+
+	.esw-apropos--anime .esw-apropos__ligne:not( .est-vue ) {
+		opacity: 0;
+		translate: 0 32px;
+	}
+}

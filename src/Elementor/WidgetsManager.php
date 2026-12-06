@@ -41,6 +41,7 @@ final class WidgetsManager implements Hookable {
 		Widgets\Realisations::class,
 		Widgets\RealisationsGroupes::class,
 		Widgets\Avis::class,
+		Widgets\APropos::class,
 		Widgets\ContactFormulaire::class,
 		Widgets\Encadre::class,
 	];
@@ -65,6 +66,7 @@ final class WidgetsManager implements Hookable {
 		'esw-realisations-liste' => 'assets/css/components/realisations-liste.css',
 		'esw-realisation'        => 'assets/css/components/realisation.css',
 		'esw-avis'               => 'assets/css/components/avis.css',
+		'esw-apropos'            => 'assets/css/components/apropos.css',
 		'esw-contact-formulaire' => 'assets/css/components/contact-formulaire.css',
 		'esw-blog'               => 'assets/css/components/blog.css',
 		'esw-article'            => 'assets/css/components/article.css',
@@ -85,6 +87,7 @@ final class WidgetsManager implements Hookable {
 		'esw-realisations-liste' => [ 'assets/js/components/realisations-liste.js', [] ],
 		'esw-realisation'        => [ 'assets/js/components/realisation.js', [] ],
 		'esw-avis'               => [ 'assets/js/components/avis.js', [] ],
+		'esw-apropos'            => [ 'assets/js/components/apropos.js', [] ],
 		'esw-faq'                => [ 'assets/js/components/faq.js', [] ],
 		'esw-contact-formulaire' => [ 'assets/js/components/contact-formulaire.js', [] ],
 		'esw-article'            => [ 'assets/js/components/article.js', [] ],
