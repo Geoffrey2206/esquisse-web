@@ -305,6 +305,132 @@
 	will-change: transform;
 }
 
+/* Un ou deux projets (esw-realisations--fixe) : pas de ruban, cartes
+   ouvertes en permanence. En colonne (photo, puis texte centré) : les deux
+   projets côte à côte, ou le projet seul sous 1025 px ; au-delà, le projet
+   seul reprend la carte large de la maquette. */
+
+.esw-realisations--fixe {
+	--esw-realisations-o: 1;
+}
+
+.esw-realisations--fixe .esw-realisations__fenetre {
+	display: block;
+	height: auto;
+	overflow: visible;
+}
+
+/* La section est pleine largeur pour le ruban : les cartes fixes reprennent
+   la gouttière du site. Étirées (le ruban les centre) : même hauteur. */
+.esw-realisations--fixe .esw-realisations__piste {
+	display: grid;
+	grid-template-columns: minmax( 0, 440px );
+	gap: 36px;
+	align-items: stretch;
+	justify-content: center;
+	width: auto;
+	padding: 0 var( --esw-gouttiere );
+}
+
+.esw-realisations--fixe .esw-realisations__carte {
+	--esw-realisations-taille: clamp( 180px, 18vw, 240px );
+	flex-direction: column;
+	width: auto;
+	height: 100%;
+	padding: 32px 28px 36px;
+	border-radius: 28px;
+	text-align: center;
+}
+
+/* Largeur de la carte : centré par la carte, le bloc prendrait celle de son
+   plus long enfant (380 px) et déborderait. Sans effet sur la carte large,
+   où flex: 1 décide. */
+.esw-realisations--fixe .esw-realisations__details {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+	padding: 24px 0 0;
+}
+
+/* Pas d'ouverture qui transite : le texte peut passer à la ligne, et ses
+   largeurs fixes cèdent à une carte plus étroite. */
+.esw-realisations--fixe .esw-realisations__badge,
+.esw-realisations--fixe .esw-realisations__technos,
+.esw-realisations--fixe .esw-realisations__details .esw-realisations__nom {
+	white-space: normal;
+}
+
+.esw-realisations--fixe .esw-realisations__resume,
+.esw-realisations--fixe .esw-realisations__etiquettes {
+	max-width: 100%;
+}
+
+.esw-realisations--fixe .esw-realisations__etiquettes {
+	justify-content: center;
+}
+
+/* Le lien au bas de la carte : les deux cartes ont la hauteur de la plus haute. */
+.esw-realisations--fixe .esw-realisations__aller {
+	margin-top: auto;
+}
+
+/* Ouvertes d'emblée : la flèche ne répond qu'au survol et au focus. */
+.esw-realisations--fixe .esw-realisations__aller span {
+	translate: 0 0;
+	transition-delay: 0s;
+}
+
+.esw-realisations--fixe .esw-realisations__carte:focus-visible .esw-realisations__aller span {
+	translate: 6px 0;
+}
+
+@media ( hover: hover ) and ( pointer: fine ) {
+
+	.esw-realisations--fixe .esw-realisations__carte:hover .esw-realisations__aller span {
+		translate: 6px 0;
+	}
+}
+
+@media ( min-width: 768px ) {
+
+	.esw-realisations--duo .esw-realisations__piste {
+		grid-template-columns: repeat( 2, minmax( 0, 440px ) );
+	}
+}
+
+@media ( min-width: 1025px ) {
+
+	.esw-realisations--seul .esw-realisations__piste {
+		grid-template-columns: auto;
+	}
+
+	.esw-realisations--seul .esw-realisations__carte {
+		--esw-realisations-taille: var( --esw-realisations-d1 );
+		flex-direction: row;
+		width: calc( var( --esw-realisations-d1 ) + var( --esw-realisations-texte ) );
+		height: var( --esw-realisations-d1 );
+		padding: 0;
+		border-radius: var( --esw-radius-pilule );
+		text-align: start;
+	}
+
+	.esw-realisations--seul .esw-realisations__details {
+		display: block;
+		padding: 0 40px 0 30px;
+	}
+
+	.esw-realisations--seul .esw-realisations__etiquettes {
+		justify-content: start;
+	}
+}
+
+/* Aucun projet publié : la section de premier niveau qui porte le widget
+   disparaît, en-tête et boutons compris (marqueur rendu par le widget). */
+.e-con.e-parent:has( .esw-realisations-absentes ) {
+	display: none;
+}
+
 .esw-realisations__vide {
 	padding: 24px;
 	border: 1px dashed var( --esw-color-filet );

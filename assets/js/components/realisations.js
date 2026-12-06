@@ -18,6 +18,9 @@
  *
  * Sans JS, en mouvement réduit ou dans l'éditeur : la rangée reste à plat
  * et se fait défiler à la main.
+ *
+ * Avec un ou deux projets, le widget ne rend pas le suivi (points, compteur,
+ * pause) : rien n'est lancé, les cartes restent fixes et ouvertes.
  */
 ( () => {
 	'use strict';
