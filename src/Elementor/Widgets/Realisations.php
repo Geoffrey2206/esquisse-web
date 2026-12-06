@@ -25,6 +25,11 @@ use EsquisseWeb\Theme\Realisations\TypeRealisation;
  * d'assistance) et ajoute points, compteur et bouton de pause. Sans JS, en
  * mouvement réduit ou dans l'éditeur, la liste se fait défiler à la main.
  *
+ * Sous SEUIL_RUBAN projets, le ruban répéterait le même projet côte à
+ * côte : ils restent fixes et ouverts (esw-realisations--fixe), un seul en
+ * carte large (--seul), deux en colonnes (--duo). Sans aucun projet, la
+ * section entière est masquée sur le site (rendreVide()).
+ *
  * is_dynamic_content() n'est pas surchargé (vrai par défaut) : le rendu
  * vient des réalisations, pas des réglages du widget. Mis en cache, il ne
  * suivrait pas une réalisation modifiée ou ajoutée.
@@ -33,6 +38,9 @@ final class Realisations extends Widget_Base {
 
 	/** Plafond du nombre de projets : la requête reste bornée. */
 	private const NOMBRE_MAX = 9;
+
+	/** Nombre de projets à partir duquel ils défilent en ruban. */
+	private const SEUIL_RUBAN = 3;
 
 	/** Angle de départ du premier arc, en degrés ; les suivants se répartissent sur le tour. */
 	private const ARC_DEPART = -20;
@@ -80,7 +88,7 @@ final class Realisations extends Widget_Base {
 				'min'         => 1,
 				'max'         => self::NOMBRE_MAX,
 				'default'     => 3,
-				'description' => __( 'Les réalisations publiées, dans l\'ordre de leur attribut « Ordre » (menu Réalisations), puis les plus récentes. Chacune y a son titre, son extrait, sa photo mise en avant, son type, ses technologies et ses détails.', 'esquisse-web' ),
+				'description' => __( 'Les réalisations publiées, dans l\'ordre de leur attribut « Ordre » (menu Réalisations), puis les plus récentes. Chacune y a son titre, son extrait, sa photo mise en avant, son type, ses technologies et ses détails. Selon le nombre affiché : une, carte ouverte ; deux, deux cartes ; trois et plus, ruban qui défile. Aucune réalisation publiée : sur le site, tout le conteneur de premier niveau qui porte ce widget est masqué, avec ce qu\'il contient d\'autre.', 'esquisse-web' ),
 			]
 		);
 
@@ -114,7 +122,7 @@ final class Realisations extends Widget_Base {
 				'max'         => 20,
 				'step'        => 1,
 				'default'     => 7,
-				'description' => __( 'Temps que met un projet à défiler de sa largeur et de l\'espace qui le suit. Plus la valeur est grande, plus le ruban est lent.', 'esquisse-web' ),
+				'description' => __( 'À partir de trois réalisations. Temps que met un projet à défiler de sa largeur et de l\'espace qui le suit. Plus la valeur est grande, plus le ruban est lent.', 'esquisse-web' ),
 				'separator'   => 'before',
 			]
 		);
@@ -136,8 +144,17 @@ final class Realisations extends Widget_Base {
 		$lien_texte   = trim( (string) ( $s['lien_texte'] ?? '' ) );
 		$secondes     = max( 3, min( 20, (int) ( $s['secondes'] ?? 7 ) ) );
 
+		$ruban   = $n >= self::SEUIL_RUBAN;
+		$classes = 'esw-realisations';
+
+		if ( ! $ruban ) {
+			$classes .= ' esw-realisations--fixe';
+			$classes .= 1 === $n ? ' esw-realisations--seul' : ' esw-realisations--duo';
+		}
+
 		printf(
-			'<div class="esw-realisations" data-esw-secondes="%d"><div class="esw-realisations__fenetre"><ul class="esw-realisations__piste" role="list">',
+			'<div class="%1$s" data-esw-secondes="%2$d"><div class="esw-realisations__fenetre"><ul class="esw-realisations__piste" role="list">',
+			esc_attr( $classes ),
 			(int) $secondes
 		);
 
@@ -146,7 +163,12 @@ final class Realisations extends Widget_Base {
 		}
 
 		echo '</ul></div>';
-		echo $this->suivi( $n ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- assemblé et échappé par suivi().
+
+		// Sans suivi, realisations.js ne lance rien : les projets restent fixes.
+		if ( $ruban ) {
+			echo $this->suivi( $n ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- assemblé et échappé par suivi().
+		}
+
 		echo '</div>';
 	}
 
@@ -201,9 +223,15 @@ final class Realisations extends Widget_Base {
 		return array_map( [ Realisation::class, 'depuis' ], $requete->posts );
 	}
 
-	/** Dans l'éditeur seulement : sur le site, une section vide ne dit rien. */
+	/**
+	 * Dans l'éditeur, quoi faire. Sur le site, un marqueur vide : la feuille
+	 * masque la section qui le contient (en-tête et boutons annonceraient un
+	 * ruban absent). Pas de filtre côté serveur sur le conteneur : Elementor
+	 * met la page en cache, seul ce widget dynamique est rendu à chaque vue.
+	 */
 	private function rendreVide(): void {
 		if ( ! \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+			echo '<div class="esw-realisations-absentes" hidden></div>';
 			return;
 		}
 
