@@ -1,0 +1,106 @@
+/**
+ * Section Contact (maquette Contact) — en widgets natifs autour du widget
+ * Formulaire de contact.
+ *
+ * Marqueur esw-contact, posé sur le conteneur de la section : AssetsManager
+ * ne charge cette feuille que là. Textes, tailles, couleurs, rayon et ombre
+ * de la photo se règlent dans Elementor ; restent ici :
+ *
+ * - la coupe au bord de la section : le cercle du formulaire déborde à
+ *   droite (contact-formulaire.css) ;
+ * - la largeur de la colonne de gauche (esw-contact__infos), qui passe sous
+ *   le cercle quand il ne reste pas 360 px à côté, et sa place devant les
+ *   anneaux tracés du cercle ;
+ * - le cadrage de la photo (esw-contact__photo), qu'Elementor ne règle pas
+ *   en proportion ;
+ * - la pastille « Réponse sous 48h » posée sur la photo (esw-contact__badge,
+ *   widget Titre masqué en ordinateur et tablette dans Elementor) ;
+ * - les liens des coordonnées (esw-contact__coordonnees).
+ */
+
+.esw-contact {
+	overflow-x: clip;
+}
+
+.esw-contact > .e-con-inner > .esw-contact__infos,
+.esw-contact > .esw-contact__infos {
+	/* Devant les anneaux tracés autour du cercle, qui débordent sur la photo. */
+	position: relative;
+	z-index: 1;
+	flex: 1 1 360px;
+	width: auto;
+	min-width: 0;
+	max-width: 600px;
+}
+
+/* Photo : 5/4, 16/10 sur mobile. Deux classes contre `.elementor img`. */
+.esw-contact .esw-contact__photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 5 / 4;
+	object-fit: cover;
+	object-position: 50% 38%;
+}
+
+.esw-contact .esw-contact__photo {
+	position: relative;
+}
+
+.esw-contact .esw-contact__badge {
+	position: absolute;
+	left: 14px;
+	bottom: 14px;
+	z-index: 1;
+	width: auto;
+}
+
+.esw-contact .esw-contact__badge .elementor-heading-title {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 14px;
+	border-radius: var( --esw-radius-pilule );
+	background: var( --esw-color-creme );
+	box-shadow: 0 8px 20px color-mix( in srgb, var( --esw-color-text ) 18%, transparent );
+}
+
+.esw-contact .esw-contact__badge .elementor-heading-title::before {
+	content: "";
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var( --esw-color-accent );
+}
+
+.esw-contact .esw-contact__coordonnees p {
+	margin: 0;
+}
+
+.esw-contact .esw-contact__coordonnees a {
+	color: var( --esw-color-primary );
+	font-weight: 700;
+	text-decoration: none;
+	transition: color 0.25s ease;
+}
+
+/* Trois classes : le kit pose a:hover en sauge (0,2,1). */
+.esw-contact .esw-contact__coordonnees a:is( :hover, :focus ) {
+	color: var( --esw-color-orange-texte );
+}
+
+@media ( max-width: 1024px ) {
+
+	.esw-contact > .e-con-inner > .esw-contact__infos,
+	.esw-contact > .esw-contact__infos {
+		max-width: 100%;
+	}
+}
+
+@media ( max-width: 767px ) {
+
+	.esw-contact .esw-contact__photo img {
+		aspect-ratio: 16 / 10;
+	}
+}

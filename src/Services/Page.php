@@ -4,6 +4,7 @@ declare( strict_types=1 );
 
 namespace EsquisseWeb\Theme\Services;
 
+use EsquisseWeb\Theme\Formulaires\LienService;
 use EsquisseWeb\Theme\Realisations\Groupes;
 use EsquisseWeb\Theme\Realisations\Liste;
 use EsquisseWeb\Theme\Realisations\Realisation;
@@ -40,7 +41,11 @@ final class Page {
 
 	public static function rendre( \WP_Post $post ): string {
 		$service = Service::depuis( $post );
-		$appel   = ElementorTemplate::wrapped( self::TEMPLATE_APPEL, 'div', 'esw-service__appel', self::ANCRE_APPEL );
+		// Les liens de l'appel vers la page Contact emportent le service : il y est coché d'avance.
+		$appel = LienService::dansHtml(
+			ElementorTemplate::wrapped( self::TEMPLATE_APPEL, 'div', 'esw-service__appel', self::ANCRE_APPEL ),
+			$service->slug
+		);
 
 		return '<div class="esw-service">'
 			. self::entete( $service, '' !== $appel )

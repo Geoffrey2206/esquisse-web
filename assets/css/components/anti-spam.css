@@ -1,0 +1,22 @@
+/**
+ * Pot de miel des formulaires Contact Form 7.
+ *
+ * Une seule règle, mais elle est indispensable : sans elle le champ leurre
+ * injecté par `Formulaires\AntiSpam` s'affiche, et le visiteur le remplit.
+ *
+ * Mise en file par `AntiSpam` lui-même, en même temps que les styles de CF7.
+ *
+ * Voir 04-css-js-conventions.md du socle web-core
+ */
+
+/* Hors écran, mais toujours dans le DOM : les robots les plus récents ne
+   remplissent pas un champ en `display: none`, et c'est précisément ce
+   qu'on attend d'eux. */
+.esw-pot-de-miel {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset( 50% );
+	white-space: nowrap;
+}

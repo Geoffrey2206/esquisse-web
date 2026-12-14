@@ -101,6 +101,13 @@ body {
 	   n'en porte pas sur fond clair (2,6:1) ; celui-ci tient 4,9:1 sur crème. */
 	--esw-color-orange-texte: #a9572a;
 
+	/* Formulaire de contact (maquette) : pêche pâle des messages d'erreur,
+	   en texte sur le teal (8,1:1) comme en fond sous l'encre ; options
+	   survolée et cochée de la liste des services. */
+	--esw-color-erreur-pale: #f8e6da;
+	--esw-color-option-survol: #f2f3ec;
+	--esw-color-option-cochee: #e8eee6;
+
 	--esw-z-header: 100;
 	--esw-z-modal: 1000;
 }

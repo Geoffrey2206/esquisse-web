@@ -47,7 +47,7 @@ Un en-tete fidele a la maquette `Accueil v5`, que la cliente modifie sans code :
 - `--esw-header-hauteur` (ancres) suit la hauteur reelle de la barre : a remesurer si le bouton ou le rembourrage changent.
 - Le `<dialog>` est dans le top layer : il echappe au `transform` du header fixe. Ne pas le sortir du widget.
 - Les logos de barre sont `loading="eager"` ; celui du menu mobile n'a pas d'attribut — un `loading` pose par le widget, l'optimiseur d'images en ajoutait un second.
-- Menu local « Menu principal » : Realisations, Services, Contact en **liens personnalises** vers `/realisations/`, `/services/`, `/contact/` (pages pas encore creees). A remplacer par les pages quand elles existeront.
+- Menu local « Menu principal » : Contact pointe sur la page 125 (comme dans « Pied de page ») ; Realisations et Services restent des **liens personnalises** vers `/realisations/` et `/services/`, a remplacer par les pages 99 et 119.
 - Wordmarks vectorises regeneres par un script Python (fontTools + uharfbuzz) non conserve dans le depot ; a refaire si la charte change le wordmark.
 
 ## Tests

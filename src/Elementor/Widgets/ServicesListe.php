@@ -7,6 +7,7 @@ namespace EsquisseWeb\Theme\Elementor\Widgets;
 use Elementor\Controls_Manager;
 use Elementor\Widget_Base;
 use EsquisseWeb\Theme\Elementor\WidgetsManager;
+use EsquisseWeb\Theme\Formulaires\LienService;
 use EsquisseWeb\Theme\Services\Blocs;
 use EsquisseWeb\Theme\Services\Service;
 use EsquisseWeb\Theme\Services\TypeService;
@@ -179,7 +180,7 @@ final class ServicesListe extends Widget_Base {
 			? ''
 			: sprintf(
 				'<a class="esw-services-liste__appel" href="%1$s"%2$s>%3$s <span aria-hidden="true">→</span></a>',
-				esc_url( $liens['appel'] ),
+				esc_url( LienService::pourService( $liens['appel'], $service->slug ) ),
 				$liens['cible'],
 				esc_html( $liens['texte'] )
 			);
