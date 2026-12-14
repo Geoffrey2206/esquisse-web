@@ -4,7 +4,8 @@ Seul fichier de la memoire injecte a chaque session : il ne porte que le routage
 
 | Domaine | Mots-cles | Fiches | Etat |
 |---|---|---|---|
-| [general](domaines/general/INDEX.md) | charte, couleurs, polices, typographie, EB Garamond, kit Elementor, jetons, variables, logo, focus, boutons, header, en-tete, navigation, menu, menu mobile, burger, dialog, hero, sticky, widget Elementor, wordmark, pied de page, footer, appel, bouton d'appel, reseaux sociaux, copyright, mentions legales, logo complet, monogramme | 3 | fourre-tout — promotion a proposer |
+| [general](domaines/general/INDEX.md) | charte, charte graphique, couleurs, polices, typographie, EB Garamond, kit Elementor, jetons, variables, logo, logos, wordmark, monogramme, focus, styles globaux, securite, durcissement, XML-RPC, en-tetes de securite | 1 | fourre-tout |
+| [mise-en-page](domaines/mise-en-page/INDEX.md) | header, en-tete, haut de page, navigation, menu, menu mobile, burger, dialog, sticky, barre fixe, pied de page, footer, bas de page, appel, bouton d'appel, bouton contact, diagnostic gratuit, reseaux sociaux, copyright, mentions legales, accueil, page d'accueil, hero, bandeau, banniere, titre principal, photo d'accueil, intro animee, animation, @property, cadre trace, compteur, LCP, fetchpriority, widget Elementor, widgets maison, template, sections | 3 | actif |
 
 ## Decisions structurantes
 
