@@ -5,6 +5,7 @@ declare( strict_types=1 );
 namespace EsquisseWeb\Theme\Realisations;
 
 use EsquisseWeb\Theme\Contracts\Hookable;
+use EsquisseWeb\Theme\Support\ChampsAcf;
 
 /**
  * Champs propres à une réalisation, en groupe ACF déclaré dans le code :
@@ -21,6 +22,8 @@ use EsquisseWeb\Theme\Contracts\Hookable;
  * esw_etape_2_titre. Un emplacement vide est ignoré à l'affichage.
  */
 final class Champs implements Hookable {
+
+	use ChampsAcf;
 
 	public const NATURE = 'esw_nature';
 
@@ -397,119 +400,5 @@ final class Champs implements Hookable {
 			self::texte( self::TEMOIGNAGE_ROLE, __( 'Rôle', 'esquisse-web' ), __( '« Fondatrice, Vision d\'un Jour »', 'esquisse-web' ), '33' ),
 			self::texte( self::TEMOIGNAGE_SOURCE, __( 'Source', 'esquisse-web' ), __( '« Avis Google »', 'esquisse-web' ), '33' ),
 		];
-	}
-
-	/**
-	 * Un onglet : ACF range les champs qui le suivent dessous.
-	 *
-	 * @param string $id    Suffixe de la clé.
-	 * @param string $label Libellé.
-	 *
-	 * @return array<string, mixed>
-	 */
-	private static function onglet( string $id, string $label ): array {
-		return [
-			'key'       => 'field_esw_onglet_' . $id,
-			'label'     => $label,
-			'type'      => 'tab',
-			'placement' => 'top',
-		];
-	}
-
-	/**
-	 * Un texte d'aide sans saisie.
-	 *
-	 * @param string $id    Suffixe de la clé.
-	 * @param string $texte Aide.
-	 *
-	 * @return array<string, mixed>
-	 */
-	private static function message( string $id, string $texte ): array {
-		return [
-			'key'     => 'field_esw_message_' . $id,
-			'label'   => '',
-			'type'    => 'message',
-			'message' => $texte,
-		];
-	}
-
-	/**
-	 * Un champ texte d'une ligne.
-	 *
-	 * @param string $name         Nom (méta, ou sous-champ d'un groupe).
-	 * @param string $label        Libellé.
-	 * @param string $instructions Aide.
-	 * @param string $largeur      Largeur en %, vide pour toute la ligne.
-	 * @param string $groupe_parent Groupe parent, pour une clé unique.
-	 *
-	 * @return array<string, mixed>
-	 */
-	private static function texte( string $name, string $label, string $instructions = '', string $largeur = '', string $groupe_parent = '' ): array {
-		$champ = [
-			'key'          => 'field_' . ( '' === $groupe_parent ? '' : $groupe_parent . '_' ) . $name,
-			'name'         => $name,
-			'label'        => $label,
-			'type'         => 'text',
-			'instructions' => $instructions,
-		];
-
-		if ( '' !== $largeur ) {
-			$champ['wrapper'] = [ 'width' => $largeur ];
-		}
-
-		return $champ;
-	}
-
-	/**
-	 * Un groupe « titre, texte » : constat ou étape.
-	 *
-	 * @param string $name  Nom du groupe.
-	 * @param string $label Libellé.
-	 *
-	 * @return array<string, mixed>
-	 */
-	private static function titreTexte( string $name, string $label ): array {
-		return self::groupe(
-			$name,
-			$label,
-			[
-				self::texte( 'titre', __( 'Titre', 'esquisse-web' ), '', '', $name ),
-				[
-					'key'       => 'field_' . $name . '_texte',
-					'name'      => 'texte',
-					'label'     => __( 'Texte', 'esquisse-web' ),
-					'type'      => 'textarea',
-					'rows'      => 2,
-					'new_lines' => '',
-				],
-			]
-		);
-	}
-
-	/**
-	 * Un groupe ACF : ses sous-champs sont enregistrés en « {name}_{sous-champ} ».
-	 *
-	 * @param string                           $name       Nom du groupe.
-	 * @param string                           $label      Libellé.
-	 * @param array<int, array<string, mixed>> $sous_champs Sous-champs.
-	 * @param string                           $largeur    Largeur en %.
-	 *
-	 * @return array<string, mixed>
-	 */
-	private static function groupe( string $name, string $label, array $sous_champs, string $largeur = '' ): array {
-		$groupe = [
-			'key'        => 'field_' . $name,
-			'name'       => $name,
-			'label'      => $label,
-			'type'       => 'group',
-			'layout'     => 'block',
-			'sub_fields' => $sous_champs,
-		];
-
-		if ( '' !== $largeur ) {
-			$groupe['wrapper'] = [ 'width' => $largeur ];
-		}
-
-		return $groupe;
 	}
 }

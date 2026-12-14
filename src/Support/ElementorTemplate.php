@@ -48,8 +48,9 @@ final class ElementorTemplate {
 	 * @param string $title Titre exact du template dans Elementor.
 	 * @param string $tag   Balise de repère : header ou footer.
 	 * @param string $classe Classe CSS de la balise.
+	 * @param string $id     Identifiant de la balise, cible d'une ancre ; vide pour aucun.
 	 */
-	public static function wrapped( string $title, string $tag, string $classe ): string {
+	public static function wrapped( string $title, string $tag, string $classe, string $id = '' ): string {
 		ob_start();
 		self::render( $title );
 		$contenu = (string) ob_get_clean();
@@ -58,7 +59,13 @@ final class ElementorTemplate {
 			return '';
 		}
 
-		return sprintf( '<%1$s class="%2$s">%3$s</%1$s>', tag_escape( $tag ), esc_attr( $classe ), $contenu );
+		return sprintf(
+			'<%1$s%2$s class="%3$s">%4$s</%1$s>',
+			tag_escape( $tag ),
+			'' === $id ? '' : ' id="' . esc_attr( $id ) . '"',
+			esc_attr( $classe ),
+			$contenu
+		);
 	}
 
 	/**
