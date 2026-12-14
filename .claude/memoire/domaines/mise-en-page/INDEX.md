@@ -4,7 +4,7 @@ En-tete, pied de page et sections de l'accueil : ce que le visiteur voit autour 
 
 ## Perimetre
 
-Templates « Header » et « Footer », widgets maison et leurs traits partages, hero, services et futures sections de l'accueil (methode, realisations, portrait, avis), en-tete de section et apparition au defilement partages ; pages Realisations, Services, Contact et Blog, pages legales, et les types de contenu qui les nourrissent. La charte (kit, jetons, police) reste dans `general`.
+Templates « Header » et « Footer », widgets maison et leurs traits partages, hero, services et sections de l'accueil (methode, realisations, avis, a propos), en-tete de section et apparition au defilement partages ; pages Realisations, Services, Contact et Blog, pages legales, et les types de contenu qui les nourrissent. La charte (kit, jetons, police) reste dans `general`.
 
 ## Fichiers
 
@@ -31,6 +31,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `src/Realisations/TypeRealisation.php`, `Champs.php`, `Realisation.php` — type de contenu `esw_realisation` et taxonomies, groupe ACF declare en PHP, lecture d'un projet par `get_post_meta()` (ADR 0003)
 - `src/Elementor/Widgets/Realisations.php`, `assets/css/components/realisations.css`, `assets/js/components/realisations.js` — widget « Realisations de l'accueil » : ruban en boucle (WAAPI, copies `aria-hidden`), pastille ouverte en carte par `--esw-realisations-o`, pause ; 1 ou 2 projets en cartes fixes, 0 : section masquee
 - `src/Elementor/Widgets/Avis.php`, `assets/css/components/avis.css`, `assets/js/components/avis.js` — widget « Avis de l'accueil » : note Google saisie, carrousel de citations (pause, fleches, balayage), liens vers la fiche ; efface en `display: contents` dans la grille du conteneur `esw-avis` ; « Avis a venir. » sans avis (ADR 0004)
+- `src/Elementor/Widgets/APropos.php`, `assets/css/components/apropos.css`, `assets/js/components/apropos.js` — widget « A propos de l'accueil » : portrait revele au defilement (scene collante, `--esw-apropos-p` / `-t`), plein ecran sur mobile, disque centre sur le point visible
 - `src/Realisations/Favori.php`, `MenusParType.php`, `assets/js/admin/favori.js` — admin : colonne « Favori » (meta de terme `esw_favori`, AJAX), un sous-menu par type de projet
 - `src/Realisations/Liste.php`, `Groupes.php`, `src/Elementor/Widgets/RealisationsGroupes.php` — page Realisations : compteur, un carrousel par type en damier (decor fixe des anneaux), rangees partagees avec l'archive
 - `assets/css/components/realisations-liste.css`, `assets/js/components/realisations-liste.js` — rangees, groupes, carrousel, trace des anneaux
@@ -64,6 +65,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - Projets du ruban : menu **Realisations** du tableau de bord (attribut « Ordre » = rang) ; le widget n'en regle que le nombre.
 - Services : menu **Services** du tableau de bord (textes, formules, inclus, questions, photo et cadrage mobile ; « Ordre » = rang sur la page Services) ; cartes de l'accueil : selection et ordre dans le widget « Services de l'accueil ».
 - Page Realisations : favori par type (colonne « Favori », sous-menus par type), ordre des groupes (champ « Rang » du type), textes des archives (nom et description du type).
+- A propos : widget « A propos de l'accueil » de la section `#apropos` (textes, citation, photo, point visible = hauteur du visage).
 - Avis : widget « Avis de l'accueil » de la section `#avis` (repeteur, note Google, adresses de la fiche).
 - Contact : champs, courriels et messages dans le menu **Contact** (formulaire 72) ; habillage et remerciement dans le widget « Formulaire de contact » de la page Contact (125).
 - Blog : articles ecrits dans Elementor (corps seul) ; theme, extrait (chapo), image et « Mettre en avant » (= « A la une ») dans l'ecran d'edition WordPress ; rang des pastilles dans Articles > Categories ; photo et biographie de l'auteur dans le Profil ; en-tete de la page Blog et appel sous les articles dans les templates « Blog — en-tete » (144) et « Article — appel » (146).
@@ -84,6 +86,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - [Pages Blog](features/blog-pages.md) — page Blog, archives par theme, recherche, page d'un article ecrit dans Elementor (sommaire, progression, partage), widget Encadre, priorite des images face a l'optimiseur d'Elementor
 - [Pages legales](features/pages-legales.md) — mentions legales, politique de confidentialite, CGV en Elementor, feuille par marqueur, pas de bandeau cookies (ADR 0008), reste a faire avant mise en ligne (hebergeur, Turnstile, HTTPS)
 - [Avis de l'accueil](features/avis-accueil.md) — widget Avis en `display: contents` dans la grille du conteneur, note Google saisie, carrousel, « Avis a venir. » sans avis
+- [A propos de l'accueil](features/apropos-accueil.md) — widget A propos, portrait revele au defilement, scene collante, plein ecran voile sur mobile, disque centre sur le visage
 
 ## Pieges connus
 
