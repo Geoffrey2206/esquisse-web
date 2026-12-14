@@ -51,6 +51,7 @@ body {
 	--esw-spacing-xl: 64px;
 
 	--esw-radius: 10px;
+	--esw-radius-pilule: 999px;
 
 	/* Cible tactile minimale : 48 px, au-dessus des 44 du WCAG 2.5.5 (AAA)
 	   et des 24 du 2.5.8 (AA). Un seul chiffre pour tout le thème. */
@@ -60,8 +61,19 @@ body {
 
 	--esw-transition: 300ms ease-in-out;
 
-	/* Hauteur du header collant : décale les ancres (global.css). */
-	--esw-header-hauteur: 90px;
+	/* Courbe des mouvements de la maquette : départ vif, arrivée douce. */
+	--esw-courbe: cubic-bezier( 0.2, 0.7, 0.2, 1 );
+
+	/* Marges latérales des bandeaux pleine largeur (header, sections). */
+	--esw-gouttiere: clamp( 20px, 4vw, 48px );
+
+	/* Retrait de la carte du hero sur les bords de l'écran : le header
+	   transparent s'y aligne. */
+	--esw-hero-marge: clamp( 8px, 1.2vw, 16px );
+
+	/* Hauteur de la barre du header, mesurée : 12 + bouton 44 + 12 + filet.
+	   Décale les ancres (global.css). */
+	--esw-header-hauteur: 69px;
 
 	--esw-z-header: 100;
 	--esw-z-modal: 1000;
