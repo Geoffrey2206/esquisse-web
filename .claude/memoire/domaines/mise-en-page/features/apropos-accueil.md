@@ -1,6 +1,6 @@
 # A propos de l'accueil (widget A propos, portrait revele au defilement)
 
-**Domaine** : mise-en-page · **Creee** : 2026-12-06 · **Derniere intervention** : 2026-12-06
+**Domaine** : mise-en-page · **Creee** : 2026-12-06 · **Derniere intervention** : 2026-12-14
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -33,7 +33,7 @@ La section `#apropos` de la maquette `Accueil v5`, entre les avis et le pied de 
 
 - **Sticky** : aucun ancetre du portrait (mobile) ou de la scene (ordinateur) en `overflow: hidden / auto`, `transform`, `filter` ou `contain`. Le conteneur Elementor `#apropos` : pleine largeur, rembourrage 0, fond global `creme`, sans debordement masque. `.esw-apropos` est en `overflow-x: clip` (sans effet sur le collage).
 - Le « point visible vertical » doit viser le **visage** : sur mobile il place le disque, pas seulement le recadrage.
-- Texte : quatre paragraphes courts tiennent a l'ecran a 1024 × 768 (bas de la citation a 674). Au-dela, le bas de la scene sort de l'ecran sur ordinateur portable.
+- Texte : **enregistre dans la page** depuis le 2026-12-14 (le defaut du widget reste celui de la maquette). Les quatre paragraphes actuels tiennent a l'ecran a 1024 × 768 (bas de la citation a 697, 71 px de marge ; 674 avec le texte de la maquette) : peu de place pour allonger.
 - Widget mis en cache (`is_dynamic_content()` a `false`) : apres modification du rendu ou des `selectors`, purger `_elementor_element_cache` et `_elementor_css` de la page 62.
 - Section posee par un script jetable non conserve (`Document::save()`, `--user=1`) apres `.esw-avis` ; photo : media 12 (« Portrait chaleureux dans une bibliotheque cosy »), texte alternatif « Portrait de Geoffrey-Alexandre Contat » saisi a cette occasion. A refaire en preprod (ou exporter la page).
 - L'optimiseur d'images d'Elementor ajoute son propre `loading="lazy"` : l'attribut est double dans le HTML (meme cas sur la Methode), sans effet.
@@ -48,6 +48,13 @@ La section `#apropos` de la maquette `Accueil v5`, entre les avis et le pied de 
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-14 — evolution (texte)
+
+Texte reecrit et valide dans Notion (fiche [[seo-referencement]]) : experience terrain reliee au quotidien des clients, plus d'« Apres… », cible et zone citees une fois ; seuls les faits de la maquette sont repris. Ecrit dans le reglage `texte` de la page 62.
+
+**Difficulte** : aucune ; texte 15 % plus long, verifie a l'ecran (render-inspector : 1440 / 1024 / 820, bas de citation 823 / 697 / 956 ; mobile, tous les blocs a l'opacite 1).
+**Solution** : —
 
 ### 2026-12-06 — creation
 

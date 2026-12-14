@@ -20,8 +20,9 @@ use EsquisseWeb\Theme\Elementor\WidgetsManager;
  * grille du conteneur, à côté de l'en-tête.
  *
  * Aucun avis ni note par défaut (ADR 0002) : tout est saisi d'après la
- * fiche Google. Sans avis, la section montre le texte d'attente ; sans
- * note ou sans adresse, le bloc correspondant n'est pas rendu.
+ * fiche Google. Sans avis valide, la section entière est masquée sur le
+ * site (ADR 0009, rendreVide()) ; sans note ou sans adresse, le bloc
+ * correspondant n'est pas rendu.
  *
  * Le HTML porte tous les avis à la suite : avis.js les superpose en
  * carrousel et ajoute compteur, barre et boutons. Sans JS ou dans
@@ -137,17 +138,7 @@ final class Avis extends Widget_Base {
 				'fields'      => $repeteur->get_controls(),
 				'default'     => [],
 				'title_field' => '{{{ nom || "—" }}}',
-				'description' => __( 'Un avis sans citation, sans nom ou sans note n\'est pas affiché.', 'esquisse-web' ),
-			]
-		);
-
-		$this->add_control(
-			'texte_vide',
-			[
-				'label'       => __( 'Texte sans avis', 'esquisse-web' ),
-				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Avis à venir.', 'esquisse-web' ),
-				'label_block' => true,
+				'description' => __( 'Un avis sans citation, sans nom ou sans note n\'est pas affiché. Aucun avis affiché : sur le site, tout le conteneur de premier niveau qui porte ce widget est masqué, en-tête compris.', 'esquisse-web' ),
 			]
 		);
 
@@ -250,19 +241,34 @@ final class Avis extends Widget_Base {
 		$s    = $this->get_settings_for_display();
 		$avis = $this->avisValides( is_array( $s['avis'] ?? null ) ? $s['avis'] : [] );
 
-		echo $this->note( $s['moyenne'] ?? '', $s['nombre'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- assemblé et échappé par note().
-
 		if ( [] === $avis ) {
-			printf(
-				// Sans guillemet : il n'y a encore rien à citer.
-				'<div class="esw-avis__carrousel esw-avis__carrousel--vide esw-apparition" data-esw-delai="120"><p class="esw-avis__vide">%s</p></div>',
-				esc_html( (string) ( $s['texte_vide'] ?? '' ) )
-			);
-		} else {
-			echo $this->carrousel( $avis, (int) ( $s['secondes'] ?? 8 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- assemblé et échappé par carrousel().
+			$this->rendreVide();
+			return;
 		}
 
+		echo $this->note( $s['moyenne'] ?? '', $s['nombre'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- assemblé et échappé par note().
+		echo $this->carrousel( $avis, (int) ( $s['secondes'] ?? 8 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- assemblé et échappé par carrousel().
 		echo $this->liens( $s ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- assemblé et échappé par liens().
+	}
+
+	/**
+	 * Dans l'éditeur, quoi faire. Sur le site, un marqueur vide : la feuille
+	 * masque la section qui le contient (un en-tête « Ce que mes clients en
+	 * disent » sans aucun avis n'a rien à montrer). Pas de filtre côté
+	 * serveur sur le conteneur : Elementor met la page en cache, seul ce
+	 * widget dynamique est rendu à chaque vue — le premier avis saisi
+	 * réaffiche la section sans purge.
+	 */
+	private function rendreVide(): void {
+		if ( ! \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+			echo '<div class="esw-avis-absents" hidden></div>';
+			return;
+		}
+
+		printf(
+			'<p class="esw-avis__vide">%s</p>',
+			esc_html__( 'Aucun avis complet (citation, nom et note) : la section est masquée sur le site. Ajoutez un avis de la fiche Google dans ce widget.', 'esquisse-web' )
+		);
 	}
 
 	/**

@@ -1,6 +1,6 @@
 # Pied de page (template Footer, widgets Liste de liens, Bouton d'appel, Logo)
 
-**Domaine** : mise-en-page · **Creee** : 2026-11-29 · **Derniere intervention** : 2026-11-29
+**Domaine** : mise-en-page · **Creee** : 2026-11-29 · **Derniere intervention** : 2026-12-14
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -17,6 +17,7 @@ Le pied de page de la maquette `Accueil v5`, present sur toutes les pages : une 
   - **Bouton d'appel** (`esw-bouton-appel`) : pilule creme, pastille orange flechee qui s'elargit au survol et au focus pendant que « Reponse sous 48h » remplace « Prendre contact ». Survol et focus en CSS. La pastille « fait signe » **une fois a chaque entree du bouton a l'ecran** (`bouton-appel.js`, IntersectionObserver a 60 %, classe `esw-bouton-appel--signe`), coupee au survol et sous `prefers-reduced-motion`. La maquette la faisait tourner sans fin : WCAG 2.2.2 / RGAA 13.8 interdisent un mouvement de plus de 5 s sans moyen de l'arreter, et lancee au chargement elle se serait jouee hors de l'ecran. Le second texte reste lu : nom du lien « Prendre contact — Reponse sous 48h ».
   - **Logo** (`esw-logo`) : par defaut `logo-complet-negatif-vectorise.svg` du theme. Le widget Image ecrirait l'URL absolue du fichier en base (casse a la mise en ligne) et la mediatheque refuse les SVG.
 - **Menus** : « Pied de page » a l'emplacement Footer (Accueil, Realisations, Services, Contact, Blog) et « Informations legales » (Mentions legales, Politique de confidentialite, CGV), choisi dans le widget. Liens personnalises vers des pages pas encore creees, comme le menu du header.
+- **Appel « Parlons de votre projet. »** (2026-12-14) : texte « Un premier echange, sans engagement. Je vous reponds personnellement, avec mon diagnostic et mes recommandations. », bouton « Diagnostic gratuit » (meme nom que le bouton de l'en-tete ; « Demander mon diagnostic gratuit » ne tient pas dans les 290 px du Bouton d'appel, sans texte court). **Colonne de texte de l'appel : largeur 50 % + taille flex « Agrandir »** (`_flex_size: grow`) : le texte remplit la place laissee par le groupe bouton + reseaux et passe sur deux lignes ; en largeur `auto`, un texte long poussait le groupe sous lui des 1440 px. Sous ~1100 px, le groupe passe dessous (deja le cas avant).
 - **Menu et logo partages avec le widget Navigation** par les traits `MenuWordPress` et `LogoTheme` (refactorisation a comportement constant).
 - **Reglage de page « Masquer l'appel a prendre contact »** (`esw_footer_sans_appel`, Reglages de la page > Pied de page), lu par `SiteFooter` qui pose `esw-footer--sans-appel` sur le `<footer>` ; `footer.css` masque `.esw-pied__appel` et annule le retrait haut de la grille. Meme schema que `esw_header_sur_hero`.
 - **Annee du copyright par `[esw_annee]`** dans un widget Texte (les balises dynamiques sont Pro, le widget Texte execute les shortcodes).
@@ -57,6 +58,13 @@ Le pied de page de la maquette `Accueil v5`, present sur toutes les pages : une 
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-14 — evolution (contenu de l'appel)
+
+Texte et bouton de l'appel revus avec le SEO de l'accueil (fiche [[seo-referencement]]), en base (template 6, `Document::save()`), cache d'elements de toutes les pages purge.
+
+**Difficulte** : le texte allonge faisait passer le bouton et les reseaux sous le texte a 1440.
+**Solution** : colonne de texte en 50 % + « Agrandir » dans Elementor, sans code. Mesure (render-inspector) : 2 lignes et groupe a droite a 1440 et 1280 ; dessous a 1024, 800, 390 ; pas de debordement.
 
 ### 2026-11-29 — creation
 

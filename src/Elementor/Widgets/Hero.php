@@ -10,9 +10,10 @@ use Elementor\Widget_Base;
 use EsquisseWeb\Theme\Elementor\WidgetsManager;
 
 /**
- * Hero de l'accueil : carte photo plein écran, titre, et l'intro animée de
- * la maquette (photo qui recule, cadre tracé jusqu'au bouton, compteur,
- * mots du titre qui montent un à un).
+ * Hero de l'accueil : carte photo plein écran, accroche (h1 de la page),
+ * grande phrase décorative, et l'intro animée de la maquette (photo qui
+ * recule, cadre tracé jusqu'au bouton, compteur, mots de la grande phrase
+ * qui montent un à un).
  *
  * Elementor gratuit ne sait ni tracer un contour, ni enchaîner une
  * chronologie, ni découper un titre en mots (ADR 0001). Tout le texte est
@@ -120,9 +121,11 @@ final class Hero extends Widget_Base {
 		$this->add_control(
 			'accroche',
 			[
-				'label'   => __( 'Accroche', 'esquisse-web' ),
-				'type'    => Controls_Manager::TEXT,
-				'default' => __( 'Développeur web · Avignon, Orange, Vaucluse', 'esquisse-web' ),
+				'label'       => __( 'Accroche (titre de la page)', 'esquisse-web' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => __( 'Création de sites internet à Avignon et dans le Vaucluse', 'esquisse-web' ),
+				'description' => __( 'Titre principal de la page (h1), lu en premier par Google : le métier et la ville, comme on les cherche. Vide : la grande phrase devient le h1.', 'esquisse-web' ),
+				'label_block' => true,
 			]
 		);
 
@@ -131,18 +134,18 @@ final class Hero extends Widget_Base {
 			[
 				'label'       => __( 'Accroche sur mobile', 'esquisse-web' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Développeur web · Vaucluse', 'esquisse-web' ),
-				'description' => __( 'Facultative, sous 768 px. Vide : l\'accroche.', 'esquisse-web' ),
+				'default'     => '',
+				'description' => __( 'Facultative, sous 768 px. Vide : l\'accroche. Google lit la page en version mobile : y garder le métier et la ville.', 'esquisse-web' ),
 			]
 		);
 
 		$this->add_control(
 			'titre',
 			[
-				'label'       => __( 'Titre', 'esquisse-web' ),
+				'label'       => __( 'Grande phrase', 'esquisse-web' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => __( 'De *l\'idée* à la réalité.', 'esquisse-web' ),
-				'description' => __( 'Titre principal de la page (h1). Entourez d\'astérisques les mots en italique vert : De *l\'idée* à la réalité.', 'esquisse-web' ),
+				'description' => __( 'Phrase animée mot à mot, décorative : ce n\'est pas le titre de la page. Entourez d\'astérisques les mots en italique vert : De *l\'idée* à la réalité.', 'esquisse-web' ),
 				'label_block' => true,
 			]
 		);
@@ -153,7 +156,7 @@ final class Hero extends Widget_Base {
 				'label'   => __( 'Texte', 'esquisse-web' ),
 				'type'    => Controls_Manager::TEXTAREA,
 				'rows'    => 4,
-				'default' => __( 'Un développeur près de chez vous, qui prend le temps de comprendre votre métier. Je crée votre site ou votre boutique en ligne, je vous apprends à le faire vivre et je reste à vos côtés après la mise en ligne.', 'esquisse-web' ),
+				'default' => __( 'Je crée votre site, votre boutique ou votre outil en ligne en prenant le temps de comprendre votre métier, et je vous apprends à le faire vivre. Votre site ne s\'arrête pas à sa mise en ligne : je le fais évoluer avec vous.', 'esquisse-web' ),
 			]
 		);
 
@@ -163,8 +166,30 @@ final class Hero extends Widget_Base {
 				'label'       => __( 'Texte sur mobile', 'esquisse-web' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'rows'        => 3,
-				'default'     => __( 'Un développeur près de chez vous, qui prend le temps de comprendre votre métier et vous accompagne.', 'esquisse-web' ),
+				'default'     => __( 'Je crée votre site en prenant le temps de comprendre votre métier, puis je le fais évoluer avec vous.', 'esquisse-web' ),
 				'description' => __( 'Facultatif, sous 768 px : deux lignes de moins laissent la photo respirer. Vide : le texte.', 'esquisse-web' ),
+			]
+		);
+
+		$this->add_control(
+			'localite',
+			[
+				'label'       => __( 'Ligne de présentation', 'esquisse-web' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'rows'        => 2,
+				'default'     => __( 'Développeur web indépendant entre Avignon et Orange, pour artisans, commerçants et entreprises, et partout en France à distance.', 'esquisse-web' ),
+				'description' => __( 'Sous le texte, plus discrète. Vide : masquée.', 'esquisse-web' ),
+				'separator'   => 'before',
+			]
+		);
+
+		$this->add_control(
+			'localite_mobile',
+			[
+				'label'       => __( 'Ligne de présentation sur mobile', 'esquisse-web' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => __( 'Développeur web indépendant · Vaucluse et à distance', 'esquisse-web' ),
+				'description' => __( 'Facultative, sous 768 px. Vide : la ligne de présentation.', 'esquisse-web' ),
 			]
 		);
 
@@ -222,6 +247,28 @@ final class Hero extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'mention',
+			[
+				'label'       => __( 'Mention sous le bouton', 'esquisse-web' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => __( 'Diagnostic sous 48h · Gratuit et sans engagement, que vous ayez déjà un site ou non.', 'esquisse-web' ),
+				'description' => __( 'Une ligne courte : la place sous le bouton n\'en prévoit qu\'une. Vide : masquée, et le bouton redescend au bas de la carte.', 'esquisse-web' ),
+				'label_block' => true,
+				'separator'   => 'before',
+			]
+		);
+
+		$this->add_control(
+			'mention_mobile',
+			[
+				'label'       => __( 'Mention sur mobile', 'esquisse-web' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => __( 'Diagnostic sous 48h · Sans engagement', 'esquisse-web' ),
+				'description' => __( 'Facultative, sous 768 px. Vide : la mention.', 'esquisse-web' ),
+			]
+		);
+
 		$this->end_controls_section();
 	}
 
@@ -240,6 +287,11 @@ final class Hero extends Widget_Base {
 			]
 		);
 
+		// L'accroche est le h1 ; vidée, la grande phrase reprend ce rôle pour
+		// que la page garde un titre principal.
+		$accroche = $this->accroche( $s );
+		$balise   = '' === $accroche ? 'h1' : 'p';
+
 		// Chaque echo imprime un balisage assemblé et échappé par la méthode qui le produit.
 		?>
 		<div class="esw-hero">
@@ -252,11 +304,13 @@ final class Hero extends Widget_Base {
 				</svg>
 				<span class="esw-hero__tete" aria-hidden="true"></span>
 				<div class="esw-hero__contenu">
-					<?php echo $this->accroche( $s ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					<h1 class="esw-hero__titre"><?php echo $this->motsDuTitre( (string) ( $s['titre'] ?? '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h1>
-					<?php echo $this->paragraphe( $s ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo $accroche; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<<?php echo $balise; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="esw-hero__titre"><?php echo $this->motsDuTitre( (string) ( $s['titre'] ?? '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></<?php echo $balise; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<?php echo $this->paragraphe( $s, 'texte', 'esw-hero__texte' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo $this->paragraphe( $s, 'localite', 'esw-hero__localite' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
 				<?php echo $bouton; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo $this->paragraphe( $s, 'mention', 'esw-hero__mention' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
 		</div>
 		<?php
@@ -305,25 +359,30 @@ final class Hero extends Widget_Base {
 	}
 
 	/**
-	 * Accroche au-dessus du titre, précédée d'un point orange (CSS).
+	 * Accroche au-dessus de la grande phrase, précédée d'un point orange
+	 * (CSS). C'est le h1 de la page : petit à l'écran, mais il porte le
+	 * métier et la ville. La grande phrase, décorative, n'est pas un titre.
 	 *
 	 * @param array<string, mixed> $s Réglages du widget.
 	 */
 	private function accroche( array $s ): string {
 		$texte = $this->variantesMobile( (string) ( $s['accroche'] ?? '' ), (string) ( $s['accroche_mobile'] ?? '' ) );
 
-		return '' === $texte ? '' : '<p class="esw-hero__accroche">' . $texte . '</p>';
+		return '' === $texte ? '' : '<h1 class="esw-hero__accroche">' . $texte . '</h1>';
 	}
 
 	/**
-	 * Texte sous le titre.
+	 * Paragraphe d'un réglage et de sa version mobile (`{$cle}_mobile`) :
+	 * texte, ligne de présentation, mention sous le bouton. Vide : rien.
 	 *
-	 * @param array<string, mixed> $s Réglages du widget.
+	 * @param array<string, mixed> $s      Réglages du widget.
+	 * @param string               $cle    Clé du réglage.
+	 * @param string               $classe Classe du paragraphe.
 	 */
-	private function paragraphe( array $s ): string {
-		$texte = $this->variantesMobile( (string) ( $s['texte'] ?? '' ), (string) ( $s['texte_mobile'] ?? '' ) );
+	private function paragraphe( array $s, string $cle, string $classe ): string {
+		$texte = $this->variantesMobile( (string) ( $s[ $cle ] ?? '' ), (string) ( $s[ $cle . '_mobile' ] ?? '' ) );
 
-		return '' === $texte ? '' : '<p class="esw-hero__texte">' . $texte . '</p>';
+		return '' === $texte ? '' : sprintf( '<p class="%s">%s</p>', esc_attr( $classe ), $texte );
 	}
 
 	/**

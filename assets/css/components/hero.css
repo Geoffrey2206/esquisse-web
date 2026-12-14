@@ -184,15 +184,22 @@
 	transform: translateY( -50% );
 }
 
+/* L'accroche est le h1 de la page : elle reprend le texte courant, pas le
+   style des titres du kit (.elementor-kit-N h1, couleur et police). */
 .esw-hero .esw-hero__accroche {
 	display: flex;
 	align-items: center;
 	gap: 10px;
 	margin: 0 0 18px;
+	color: inherit;
+	font-family: inherit;
 	font-size: 15px;
+	font-style: normal;
+	font-weight: inherit;
 	letter-spacing: 0.14em;
 	line-height: 1.5;
 	text-transform: uppercase;
+	text-wrap: balance;
 	opacity: clamp( 0, ( var( --esw-hero-t ) - 0.12 ) / 0.13, 1 );
 }
 
@@ -239,6 +246,41 @@
 	text-wrap: pretty;
 	opacity: var( --k );
 	translate: 0 calc( ( 1 - var( --k ) ) * 20px );
+}
+
+/* Ligne de présentation : sous le texte, plus petite, juste après lui. */
+.esw-hero .esw-hero__localite {
+	--k: clamp( 0, ( var( --esw-hero-t ) - 0.56 ) / 0.16, 1 );
+
+	max-width: 34em;
+	margin: 16px 0 0;
+	font-size: 15px;
+	line-height: 1.5;
+	text-wrap: pretty;
+	opacity: var( --k );
+	translate: 0 calc( ( 1 - var( --k ) ) * 20px );
+}
+
+/* Mention sous le bouton : le bouton remonte pour lui faire place, et le
+   cadre suit (hero.js lit la position du bouton). Elle apparaît avec le
+   texte du bouton. */
+.esw-hero:has( .esw-hero__mention ) a.esw-hero__bouton {
+	bottom: 48px;
+}
+
+.esw-hero .esw-hero__mention {
+	position: absolute;
+	right: 0;
+	bottom: 16px;
+	left: 0;
+	margin: 0;
+	padding-inline: 24px;
+	color: var( --esw-color-creme );
+	font-family: var( --esw-font-body );
+	font-size: 14px;
+	line-height: 1.4;
+	text-align: center;
+	opacity: clamp( 0, ( var( --esw-hero-t ) - 0.93 ) / 0.07, 1 );
 }
 
 .esw-hero .esw-hero__mobile {
@@ -366,6 +408,20 @@ body:has( .esw-hero ) .esw-header--sur-hero > * {
 
 	.esw-hero .esw-hero__texte {
 		font-size: 17px;
+	}
+
+	.esw-hero .esw-hero__localite {
+		margin-top: 12px;
+		font-size: 14px;
+	}
+
+	/* 128 px sans mention + 32 px dont le bouton remonte (48 au lieu de 16). */
+	.esw-hero:has( .esw-hero__mention ) .esw-hero__contenu {
+		bottom: 160px;
+	}
+
+	.esw-hero .esw-hero__mention {
+		font-size: 13px;
 	}
 
 	.esw-hero .esw-hero__large {
