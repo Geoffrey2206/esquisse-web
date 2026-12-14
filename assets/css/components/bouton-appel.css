@@ -1,0 +1,168 @@
+/**
+ * Widget Bouton d'appel — pilule crème, pastille orange fléchée.
+ *
+ * Au survol et au focus, la pastille s'élargit à toute la pilule et le
+ * second texte remplace le premier. Elle « fait signe » une fois chaque
+ * fois que le bouton entre à l'écran (classe posée par bouton-appel.js) ;
+ * la maquette la faisait tourner sans fin, ce que WCAG 2.2.2 interdit sans
+ * moyen de l'arrêter. Courbes et durées relevées sur la maquette Accueil v5.
+ *
+ * Écart assumé à la maquette : second texte en encre sur l'orange (5,6:1),
+ * comme le survol des boutons de la charte ; en crème, il tombait à 2,7:1.
+ *
+ * `a.` devant la classe : a:hover d'Hello (0,1,1) repeindrait le texte.
+ */
+
+a.esw-bouton-appel {
+	position: relative;
+	display: block;
+	box-sizing: border-box;
+	width: var( --esw-appel-largeur, 290px );
+	max-width: 100%;
+	height: 60px;
+	overflow: hidden;
+	border-radius: var( --esw-radius-pilule );
+	background: var( --esw-color-creme );
+	box-shadow: 0 12px 28px color-mix( in srgb, var( --esw-color-text ) 20%, transparent );
+	color: var( --esw-color-primary );
+	font-family: var( --esw-font-body );
+	font-size: 19px;
+	font-weight: 700;
+	line-height: 1.2;
+	white-space: nowrap;
+	text-decoration: none;
+}
+
+.esw-bouton-appel .esw-bouton-appel__texte,
+.esw-bouton-appel .esw-bouton-appel__survol {
+	position: absolute;
+	top: 50%;
+	transition:
+		opacity 0.3s ease,
+		transform 0.45s var( --esw-courbe );
+}
+
+.esw-bouton-appel .esw-bouton-appel__texte {
+	left: var( --esw-appel-texte-gauche, 26px );
+	right: var( --esw-appel-texte-droite, auto );
+	text-align: center;
+	transform: translateY( -50% );
+}
+
+.esw-bouton-appel .esw-bouton-appel__survol {
+	left: 0;
+	right: 0;
+	padding-right: 36px;
+	color: var( --esw-color-text );
+	text-align: center;
+	opacity: 0;
+	transform: translate( 12px, -50% );
+	transition-delay: 0.15s, 0.1s;
+}
+
+.esw-bouton-appel .esw-bouton-appel__pastille {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.esw-bouton-appel--signe .esw-bouton-appel__pastille {
+	animation: esw-appel-signe 3.6s ease-in-out 0.6s;
+}
+
+.esw-bouton-appel .esw-bouton-appel__fond,
+.esw-bouton-appel .esw-bouton-appel__fleche {
+	position: absolute;
+	top: 50%;
+	right: 12px;
+	width: 36px;
+	height: 36px;
+	transform: translateY( -50% );
+}
+
+.esw-bouton-appel .esw-bouton-appel__fond {
+	border-radius: var( --esw-radius-pilule );
+	background: var( --esw-color-accent );
+	transition-property: width, height, right;
+	transition-duration: 0.55s;
+	transition-timing-function: cubic-bezier( 0.65, 0, 0.25, 1 );
+}
+
+.esw-bouton-appel .esw-bouton-appel__fleche {
+	display: grid;
+	place-items: center;
+	color: var( --esw-color-creme );
+	font-size: 18px;
+}
+
+/* --- Survol et focus --- */
+.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__pastille {
+	animation: none;
+}
+
+.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__fond {
+	right: 6px;
+	width: calc( 100% - 12px );
+	height: 48px;
+}
+
+.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__fleche {
+	color: var( --esw-color-text );
+}
+
+.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__texte {
+	opacity: 0;
+	transform: translate( -16px, -50% );
+}
+
+.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__survol {
+	opacity: 1;
+	transform: translate( 0, -50% );
+}
+
+@keyframes esw-appel-signe {
+	0%,
+	32%,
+	100% {
+		transform: none;
+	}
+
+	10% {
+		transform: translateX( -22px );
+	}
+
+	18% {
+		transform: translateX( 4px );
+	}
+
+	25% {
+		transform: translateX( -10px );
+	}
+}
+
+/* Mobile : pleine largeur, texte centré (maquette, sous 760 px). Le
+   conteneur du widget prend toute la ligne : sans largeur propre (textes
+   en position absolue), il retomberait à 0 px dans un conteneur en ligne. */
+@media ( max-width: 767px ) {
+
+	.elementor-widget-esw-bouton-appel {
+		flex: 1 1 100%;
+	}
+
+	a.esw-bouton-appel {
+		--esw-appel-largeur: 100%;
+		--esw-appel-texte-gauche: 0;
+		--esw-appel-texte-droite: 0;
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+
+	.esw-bouton-appel .esw-bouton-appel__pastille {
+		animation: none;
+	}
+
+	.esw-bouton-appel :is( .esw-bouton-appel__texte, .esw-bouton-appel__survol, .esw-bouton-appel__fond ) {
+		transition: none;
+	}
+}

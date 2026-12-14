@@ -1,8 +1,87 @@
 /**
  * Footer — le template Elementor « Footer », enroulé par SiteFooter dans
- * <footer class="esw-footer">. Ce fichier ne porte que le crédit de
- * réalisation, rendu par le shortcode [esw_credit].
+ * <footer class="esw-footer">.
+ *
+ * La composition, les couleurs et les textes sont réglés dans Elementor ;
+ * ce fichier ne porte que ce qu'il ne sait pas faire : les deux cercles
+ * décoratifs de la carte teal (classe `esw-pied` du conteneur), le texte
+ * crème hérité par ses widgets, le retrait de l'appel sur une page qui le
+ * masque (réglage de page, classe `esw-footer--sans-appel`), et le crédit
+ * de réalisation rendu par le shortcode [esw_credit].
  */
+
+/* --- Carte teal --- */
+
+/* isolation : les cercles en z-index -1 passent sous le contenu, pas sous
+   le fond de la carte. */
+.esw-pied.e-con {
+	isolation: isolate;
+	overflow: hidden;
+	color: var( --esw-color-creme );
+}
+
+/* Classe doublée et position complète : `.e-con::before` d'Elementor y met
+   la superposition d'arrière-plan, en pleine taille, avec la bordure et le
+   rayon du conteneur. */
+.esw-pied.esw-pied::before,
+.esw-pied.esw-pied::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	left: auto;
+	bottom: auto;
+	height: auto;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: none;
+	opacity: 1;
+	pointer-events: none;
+}
+
+.esw-pied.esw-pied::before {
+	top: -40%;
+	right: -8%;
+	width: 52%;
+	border: 1.5px solid color-mix( in srgb, var( --esw-color-creme ) 14%, transparent );
+}
+
+.esw-pied.esw-pied::after {
+	top: -20%;
+	right: 2%;
+	width: 40%;
+	border: 1px solid color-mix( in srgb, var( --esw-color-accent ) 35%, transparent );
+}
+
+/* Anneau de focus crème : celui du thème est teal, invisible sur la carte.
+   0,2,1 contre 0,1,1 pour les sélecteurs de global.css. */
+.esw-pied :is( a, button, [tabindex] ):focus-visible {
+	outline-color: var( --esw-color-creme );
+}
+
+/* Liens du bloc Contact (widget Texte) : crème, sauge pâle au survol. */
+.esw-pied .esw-pied__contact a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	transition: color var( --esw-transition );
+}
+
+.esw-pied .esw-pied__contact a:hover {
+	color: var( --esw-color-sauge-pale );
+}
+
+/* --- Page sans appel (Contact) --- */
+.esw-footer--sans-appel .esw-pied__appel {
+	display: none;
+}
+
+/* Quatre classes : le rembourrage d'Elementor est en 0,3,0, chargé après. */
+.esw-footer.esw-footer--sans-appel .esw-pied__grille.e-con {
+	--padding-top: 0px;
+}
+
+/* --- Crédit [esw_credit] --- */
 
 .esw-credit {
 	margin: 0;
