@@ -124,7 +124,7 @@ final class Hero extends Widget_Base {
 				'label'       => __( 'Accroche (titre de la page)', 'esquisse-web' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => __( 'Création de sites internet à Avignon et dans le Vaucluse', 'esquisse-web' ),
-				'description' => __( 'Titre principal de la page (h1), lu en premier par Google : le métier et la ville, comme on les cherche.', 'esquisse-web' ),
+				'description' => __( 'Titre principal de la page (h1), lu en premier par Google : le métier et la ville, comme on les cherche. Vide : la grande phrase devient le h1.', 'esquisse-web' ),
 				'label_block' => true,
 			]
 		);
@@ -253,7 +253,7 @@ final class Hero extends Widget_Base {
 				'label'       => __( 'Mention sous le bouton', 'esquisse-web' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => __( 'Diagnostic sous 48h · Gratuit et sans engagement, que vous ayez déjà un site ou non.', 'esquisse-web' ),
-				'description' => __( 'Vide : masquée, et le bouton redescend au bas de la carte.', 'esquisse-web' ),
+				'description' => __( 'Une ligne courte : la place sous le bouton n\'en prévoit qu\'une. Vide : masquée, et le bouton redescend au bas de la carte.', 'esquisse-web' ),
 				'label_block' => true,
 				'separator'   => 'before',
 			]
@@ -287,6 +287,11 @@ final class Hero extends Widget_Base {
 			]
 		);
 
+		// L'accroche est le h1 ; vidée, la grande phrase reprend ce rôle pour
+		// que la page garde un titre principal.
+		$accroche = $this->accroche( $s );
+		$balise   = '' === $accroche ? 'h1' : 'p';
+
 		// Chaque echo imprime un balisage assemblé et échappé par la méthode qui le produit.
 		?>
 		<div class="esw-hero">
@@ -299,8 +304,8 @@ final class Hero extends Widget_Base {
 				</svg>
 				<span class="esw-hero__tete" aria-hidden="true"></span>
 				<div class="esw-hero__contenu">
-					<?php echo $this->accroche( $s ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					<p class="esw-hero__titre"><?php echo $this->motsDuTitre( (string) ( $s['titre'] ?? '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+					<?php echo $accroche; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<<?php echo $balise; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="esw-hero__titre"><?php echo $this->motsDuTitre( (string) ( $s['titre'] ?? '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></<?php echo $balise; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<?php echo $this->paragraphe( $s, 'texte', 'esw-hero__texte' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php echo $this->paragraphe( $s, 'localite', 'esw-hero__localite' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>

@@ -415,6 +415,7 @@ body:has( .esw-hero ) .esw-header--sur-hero > * {
 		font-size: 14px;
 	}
 
+	/* 128 px sans mention + 32 px dont le bouton remonte (48 au lieu de 16). */
 	.esw-hero:has( .esw-hero__mention ) .esw-hero__contenu {
 		bottom: 160px;
 	}
