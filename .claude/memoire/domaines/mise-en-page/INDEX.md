@@ -27,6 +27,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `src/Elementor/Widgets/Services.php`, `assets/css/components/services.css` — widget « Services de l'accueil » : cartes a photo ronde, arc au survol, cadrage mobile par carte
 - `assets/css/components/entete-section.css` — en-tete de section en widgets natifs (marqueur `esw-entete-section`) : trait du surtitre `esw-surtitre`, `<em>` du titre
 - `assets/js/components/apparition.js` — apparition au defilement de toute classe `esw-apparition` (`data-esw-delai`)
+- `src/Elementor/Widgets/Methode.php`, `assets/css/components/methode.css`, `assets/js/components/methode.js` — widget « Methode de l'accueil » : etapes en `<ol>`, scene collante, roue qui tourne par etape ; le script ne pose que `--esw-methode-pos` et `est-active`
 - `src/AssetsManager.php` — marqueurs de section (`SECTIONS`, `SCRIPTS`) : feuille ou script charge si la classe est dans la page
 
 ## Points d'entree
@@ -40,6 +41,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - [Pied de page](features/pied-de-page.md) — template Footer natif, widgets Liste de liens, Bouton d'appel et Logo, reglage « Masquer l'appel »
 - [Hero de l'accueil](features/hero-accueil.md) — widget Hero, intro animee en une propriete `@property`, cadre trace, page Accueil, priorite de la photo
 - [Services de l'accueil](features/services-accueil.md) — widget Services, en-tete de section par marqueur, apparition au defilement partagee, cadrage mobile par carte
+- [Methode de l'accueil](features/methode-accueil.md) — widget Methode, scene collante, roue et titres pilotes par une seule propriete CSS, geometrie en `cqw`
 
 ## Pieges connus
 
@@ -52,4 +54,6 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - Un widget mis en cache rend aussi l'ancien HTML apres une modification de son `render()` : purger `_elementor_element_cache` de la page avant de mesurer.
 - `esw-apparition` laisse hors ecran a `opacity: 0` ce qui n'a pas defile : une mesure headless sans defilement reel lit des elements invisibles.
 - WordPress ne pose pas `loading="lazy"` sur les premieres images du contenu, meme sous un hero plein ecran : le forcer dans un widget sous la ligne de flottaison.
+- Elementor impose `.elementor img { height: auto; max-width: 100% }` et le kit `.elementor-kit-N h1…h6` (typographie, couleur) : une classe seule perd contre eux, il en faut deux (photo `object-fit` ecrasee, titre a la taille du kit).
+- `position: sticky` casse sous un ancetre en `overflow: hidden / auto`, `transform`, `filter` ou `contain` : garder le conteneur Elementor de la section sans debordement masque (`clip` est sans effet).
 - Le projet n'a pas d'analyse JS : `node --check` sur chaque script modifie (une IIFE mal fermee a deja ete livree).
