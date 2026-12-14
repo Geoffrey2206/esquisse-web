@@ -1,0 +1,49 @@
+/**
+ * En-tête de section — surtitre, titre, texte, en widgets natifs.
+ *
+ * Marqueur esw-entete-section, posé sur le conteneur de l'en-tête (Avancé >
+ * Classes CSS) : AssetsManager ne charge cette feuille que là. Couleurs,
+ * tailles et marges se règlent dans Elementor ; ne restent ici que ce
+ * qu'il ne sait pas faire.
+ *
+ * - Surtitre (classe esw-surtitre sur le widget Titre) : suivi d'un trait
+ *   orange.
+ * - Passage en relief du titre : saisi entre <em> dans le widget Titre
+ *   (« Pensé pour vos besoins <em>réels.</em> »), en italique sauge.
+ */
+
+.esw-entete-section .esw-surtitre .elementor-heading-title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.esw-entete-section .esw-surtitre .elementor-heading-title::after {
+	content: "";
+	flex: none;
+	width: 28px;
+	height: 1.5px;
+	background: var( --esw-color-accent );
+}
+
+.esw-entete-section .elementor-heading-title em {
+	font-style: italic;
+	/* 400 : la seule graisse italique servie. */
+	font-weight: 400;
+	color: var( --esw-color-secondary );
+}
+
+/* Titre équilibré sur ses lignes en grand écran, coupé au plus juste sur mobile. */
+.esw-entete-section h2.elementor-heading-title {
+	text-wrap: balance;
+}
+
+.esw-entete-section .elementor-widget-text-editor p {
+	text-wrap: pretty;
+}
+
+@media ( max-width: 767px ) {
+	.esw-entete-section h2.elementor-heading-title {
+		text-wrap: wrap;
+	}
+}
