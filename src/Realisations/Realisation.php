@@ -16,7 +16,11 @@ final class Realisation {
 	 * @param string   $resume       Extrait saisi.
 	 * @param string   $lien         Adresse de la page projet.
 	 * @param int      $image_id     Image mise en avant, 0 sans photo.
-	 * @param string   $badge        Type de projet et contexte : « Site vitrine · Refonte ».
+	 * @param string   $badge        Carte de l'accueil : type, puis contexte ou « Projet démo ».
+	 * @param bool     $demo         Projet imaginé pour l'exemple.
+	 * @param string   $type         Premier type de projet : « Site vitrine ».
+	 * @param string   $type_complet Type et contexte : « Site vitrine · Refonte ».
+	 * @param string   $besoin       Le besoin, ou l'idée d'une démo.
 	 * @param string[] $points_forts Étiquettes, dans l'ordre de saisie.
 	 * @param string[] $technologies Noms des technologies.
 	 * @param int      $cadrage_x    Point de la photo gardé au centre, en %.
@@ -29,6 +33,10 @@ final class Realisation {
 		public readonly string $lien,
 		public readonly int $image_id,
 		public readonly string $badge,
+		public readonly bool $demo,
+		public readonly string $type,
+		public readonly string $type_complet,
+		public readonly string $besoin,
 		public readonly array $points_forts,
 		public readonly array $technologies,
 		public readonly int $cadrage_x,
@@ -36,8 +44,10 @@ final class Realisation {
 	) {}
 
 	public static function depuis( \WP_Post $post ): self {
-		$types    = self::termes( $post->ID, TypeRealisation::TAXONOMIE_TYPE );
+		$type     = TypeRealisation::typeDe( $post->ID );
+		$nom_type = null === $type ? '' : $type->name;
 		$contexte = trim( (string) get_post_meta( $post->ID, Champs::CONTEXTE, true ) );
+		$demo     = Champs::NATURE_DEMO === get_post_meta( $post->ID, Champs::NATURE, true );
 
 		// Une ligne par point fort ; les lignes vides sont des retours en trop.
 		$points = preg_split( '/\R/', (string) get_post_meta( $post->ID, Champs::POINTS_FORTS, true ) );
@@ -51,9 +61,15 @@ final class Realisation {
 			trim( wp_strip_all_tags( $post->post_excerpt ) ),
 			(string) get_permalink( $post ),
 			(int) get_post_thumbnail_id( $post ),
-			implode( ' · ', array_filter( [ $types[0] ?? '', $contexte ], 'strlen' ) ),
+			// Un projet démo doit le dire : sans contexte saisi, c'est lui
+			// qui suit le type sur la carte de l'accueil.
+			self::joindre( $nom_type, '' !== $contexte || ! $demo ? $contexte : __( 'Projet démo', 'esquisse-web' ) ),
+			$demo,
+			$nom_type,
+			self::joindre( $nom_type, $contexte ),
+			trim( (string) get_post_meta( $post->ID, Champs::BESOIN, true ) ),
 			$points,
-			self::termes( $post->ID, TypeRealisation::TAXONOMIE_TECHNO ),
+			array_map( static fn( \WP_Term $t ): string => $t->name, self::termes( $post->ID, TypeRealisation::TAXONOMIE_TECHNO ) ),
 			self::pourcentage( get_post_meta( $post->ID, Champs::CADRAGE_X, true ) ),
 			self::pourcentage( get_post_meta( $post->ID, Champs::CADRAGE_Y, true ) ),
 		);
@@ -75,18 +91,27 @@ final class Realisation {
 	}
 
 	/**
-	 * Noms des termes, dans l'ordre de la taxonomie. get_the_terms() lit le
-	 * cache, déjà rempli par la requête de la liste.
+	 * Termes du contenu, dans l'ordre de la taxonomie. get_the_terms() lit
+	 * le cache, déjà rempli par la requête de la liste.
 	 *
 	 * @param int    $id        Identifiant du contenu.
 	 * @param string $taxonomie Taxonomie.
 	 *
-	 * @return string[]
+	 * @return \WP_Term[]
 	 */
 	private static function termes( int $id, string $taxonomie ): array {
 		$termes = get_the_terms( $id, $taxonomie );
 
-		return is_array( $termes ) ? array_map( static fn( \WP_Term $t ): string => $t->name, $termes ) : [];
+		return is_array( $termes ) ? array_values( $termes ) : [];
+	}
+
+	/**
+	 * « Site vitrine · Refonte », sans séparateur autour d'une partie vide.
+	 *
+	 * @param string ...$parties Parties, dans l'ordre.
+	 */
+	private static function joindre( string ...$parties ): string {
+		return implode( ' · ', array_filter( $parties, 'strlen' ) );
 	}
 
 	/**

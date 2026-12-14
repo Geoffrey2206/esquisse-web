@@ -107,7 +107,7 @@ final class AssetsManager implements Hookable {
 		}
 	}
 
-	/** Les données Elementor de la page affichée et des templates Header et Footer. */
+	/** Les données Elementor de la page affichée, des templates Header et Footer, et de l'appel de la page projet. */
 	private function donneesElementor(): string {
 		$ids = [
 			ElementorTemplate::findIdByTitle( SiteHeader::TEMPLATE_TITLE ),
@@ -116,6 +116,12 @@ final class AssetsManager implements Hookable {
 
 		if ( is_singular() ) {
 			$ids[] = get_queried_object_id();
+		}
+
+		// La page projet est un gabarit du thème : sa partie éditable est un
+		// template Elementor, qui porte des marqueurs.
+		if ( is_singular( Realisations\TypeRealisation::TYPE ) ) {
+			$ids[] = ElementorTemplate::findIdByTitle( Realisations\Page::TEMPLATE_APPEL );
 		}
 
 		$donnees = '';

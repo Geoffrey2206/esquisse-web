@@ -1,6 +1,6 @@
 # Realisations de l'accueil (type de contenu, widget Realisations, ruban en boucle)
 
-**Domaine** : mise-en-page · **Creee** : 2026-11-30 · **Derniere intervention** : 2026-11-30
+**Domaine** : mise-en-page · **Creee** : 2026-11-30 · **Derniere intervention** : 2026-11-30 (pages : voir [Pages Realisations](realisations-pages.md))
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -12,7 +12,7 @@ La section `#realisations` de la maquette `Accueil v5`, sous la methode : surtit
 
 ## Decisions en vigueur
 
-- **Type de contenu `esw_realisation`** (ADR 0003) : titre = nom, extrait = description, image mise en avant = photo, attribut « Ordre » = rang. Adresse `/realisations/{slug}/`, **sans archive** (la liste sera une page Elementor `realisations`). Taxonomies `esw_type_realisation` (hierarchique pour les cases a cocher, sans arborescence) et `esw_technologie` (`sort` + `args.orderby = term_order` : l'ordre de saisie fait foi, sinon tri par nom), non publiques, `show_in_rest`.
+- **Type de contenu `esw_realisation`** (ADR 0003) : titre = nom, extrait = description, image mise en avant = photo, attribut « Ordre » = rang. Adresse `/realisations/{slug}/`, **sans archive du type** : page Elementor `realisations` et archives par type de projet (fiche [Pages Realisations](realisations-pages.md)). Taxonomies `esw_type_realisation` (hierarchique pour les cases a cocher, sans arborescence ; **publique** depuis les archives par type, `realisations/categorie/{type}/`, enregistree avant le type de contenu) et `esw_technologie` (`sort` + `args.orderby = term_order` : l'ordre de saisie fait foi, sinon tri par nom ; non publique), `show_in_rest`. Groupe d'un projet : `TypeRealisation::typeDe()`.
 - **Champs en ACF declares dans le code** (`acf_add_local_field_group` sur `acf/include_fields`) : `esw_contexte` (texte, apres le type dans le badge : « Refonte », « Projet demo »), `esw_points_forts` (une etiquette par ligne), `esw_cadrage_x/y` (curseurs 0-100, `object-position`). **Lecture par `get_post_meta()`** dans `Realisation::depuis()`, jamais `get_field()` : ACF desactive, l'affichage reste.
 - **Regles de reecriture regenerees une fois par version** (`VERSION_REECRITURE`, option `esw_reecriture_realisations`) a `init` 99 : le changement de theme ne suffit pas en preprod, ou le theme est deja actif.
 - **Widget maison « Realisations de l'accueil »** (`esw-realisations`, ADR 0001) pour le ruban seul ; en-tete en widgets natifs (`esw-entete-section`, `esw-apparition`), deux boutons a visibilite responsive comme les services. Reglages : nombre (1-9, defaut 3), « Realise avec », « Voir le projet », secondes par projet (defaut 7, la maquette : 42 s pour 2 jeux de 3). **Pas de liste de choix des projets** : un SELECT2 rempli dans `register_controls()` relancerait une requete a chaque page vue ; l'ordre se regle par l'attribut « Ordre ».
@@ -41,9 +41,8 @@ La section `#realisations` de la maquette `Accueil v5`, sous la methode : surtit
 ## Points de vigilance
 
 - Contenu pose par un script jetable non conserve (`Document::save()`, `--user=1`) : realisations 73 / 75 / 77, photos 74 / 76 / 78, section `#realisations` apres `#methode`. A refaire en preprod (ou exporter page et contenus). ACF a installer en preprod et en production.
-- La page `realisations` n'existe pas : boutons « Toutes les realisations » en 404, comme « Tous les services ». Les pages projet repondent (gabarit d'Hello) mais sont vides.
 - Changer le slug du type ou ajouter un type : incrementer `VERSION_REECRITURE`, sinon 404.
-- Une page Elementor nommee `realisations` et les pages projet `/realisations/{slug}/` cohabitent (pas d'archive) ; une page enfant de `realisations` serait captee par la regle du type.
+- La page Elementor `realisations` et les pages projet `/realisations/{slug}/` cohabitent (pas d'archive du type) ; une page enfant de `realisations` serait captee par la regle du type, un projet nomme « categorie » par celle des archives par type.
 - **Un seul type de projet par realisation** : le badge prend le premier par nom si deux sont coches.
 - **Sous 768 px et au tactile, la carte ne s'ouvre pas** (comme la maquette) : un visiteur voyant ne voit que les photos ; le nom n'est que dans le nom accessible du lien. Limite assumee de la maquette, a rouvrir si besoin (legende sous la pastille en mobile).
 - Points forts : courts (30 caracteres environ), deux ou trois ; le texte de la carte ouverte a des largeurs fixes (370-380 px) et `nowrap` sur nom, badge, technos : un nom tres long est coupe.
@@ -57,6 +56,11 @@ La section `#realisations` de la maquette `Accueil v5`, sous la methode : surtit
 - Non verifie : Firefox et Safari (`color-mix` avec `calc()`, `rotate` en propriete), editeur Elementor (apercu a plat, message vide), ecran d'edition ACF dans Gutenberg, lecteur d'ecran reel, vrai appareil tactile.
 
 ## Journal
+
+### 2026-11-30 — evolution
+- **Change** : type de projet rendu public (archives par type), `TypeRealisation::types()` / `typeDe()` / `lienPage()`, `VERSION_REECRITURE` 3 ; tout le reste (page Realisations, archives, page projet, favoris, sous-menus) dans la fiche [Pages Realisations](realisations-pages.md).
+- **Difficulte** : la fiche depassait 15 ko avec les pages ; sujet et fichiers distincts du ruban.
+- **Solution** : fiche separee pour les pages, celle-ci garde le ruban et le type de contenu.
 
 ### 2026-11-30 — creation
 - **Change** : type de contenu Realisation, champs ACF, widget et section `#realisations` de l'accueil, trois projets de la maquette.
