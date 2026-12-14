@@ -23,6 +23,9 @@ final class Liste {
 
 	public const SCRIPT = 'esw-realisations-liste';
 
+	/** Nombre de projets à partir duquel le bandeau « 03 projets » s'affiche. */
+	public const COMPTEUR_MIN = 3;
+
 	/**
 	 * Trois compositions d'anneaux, une par rangée à tour de rôle, chacune
 	 * avec son mouvement (realisations-liste.css). Cercles : cx, cy, r,
@@ -79,11 +82,16 @@ final class Liste {
 	}
 
 	/**
-	 * Le bandeau du nombre de projets : « 06 projets ».
+	 * Le bandeau du nombre de projets : « 06 projets ». Rien en dessous de
+	 * COMPTEUR_MIN : « 01 projet » souligne le peu plus qu'il ne rassure.
 	 *
 	 * @param int $n Nombre de projets.
 	 */
 	public static function compteur( int $n ): string {
+		if ( $n < self::COMPTEUR_MIN ) {
+			return '';
+		}
+
 		return sprintf(
 			'<div class="esw-projets__bandeau"><p class="esw-projets__compte">%s</p></div>',
 			/* translators: %s: nombre de projets sur deux chiffres. */

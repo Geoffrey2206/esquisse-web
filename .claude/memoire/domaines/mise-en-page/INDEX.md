@@ -9,7 +9,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 ## Fichiers
 
 - `src/SiteHeader.php` — rend le template « Header » sur `wp_body_open` dans `<header class="esw-header">`, lien d'evitement
-- `src/SiteFooter.php` — rend le template « Footer » ; reglage « Masquer l'appel », shortcodes `[esw_credit]`, `[esw_annee]`
+- `src/SiteFooter.php` — rend le template « Footer » ; reglage « Masquer l'appel », shortcodes `[esw_credit]`, `[esw_annee]` ; filtre `esw_footer_sans_appel` (page rendue par le theme qui porte son propre appel)
 - `src/Support/ElementorTemplate.php` — template par titre, rendu enroule, feuilles mises en file des le `<head>`
 - `src/Elementor/WidgetsManager.php` — categorie et enregistrement des widgets maison, `wp_register_*` de leurs assets
 - `src/Elementor/Widgets/Navigation.php` — widget « Navigation du site » : logo, menu WordPress, bouton, menu mobile `<dialog>`
@@ -37,13 +37,14 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `assets/css/components/realisations-liste.css`, `assets/js/components/realisations-liste.js` — rangees, groupes, carrousel, trace des anneaux
 - `taxonomy-esw_type_realisation.php` — archive d'un type `/realisations/categorie/{type}/`, en-tete depuis le terme
 - `single-esw_realisation.php`, `src/Realisations/Page.php`, `Fiche.php`, `assets/css/components/realisation.css`, `assets/js/components/realisation.js` — page projet
+- `src/Realisations/AvantApres.php` — avant / apres a poignee de la page projet (curseur range + pointeur) ; `src/Realisations/Questions.php` — FAQ du projet et balisage FAQPage (filtre Yoast `wpseo_schema_webpage`)
 - `src/Realisations/Gabarits.php` — assets des gabarits archive et page projet (pas de Theme Builder)
 - `src/AssetsManager.php` — marqueurs de section (`SECTIONS`, `SCRIPTS`) : feuille ou script charge si la classe est dans la page ; lit aussi les templates d'appel des pages projet et service
 - `src/Services/TypeService.php`, `Champs.php`, `Service.php` — type de contenu `esw_service`, groupe ACF declare en PHP (prefixe `esw_service_`), lecture d'un service (ADR 0005)
 - `src/Services/Cartes.php`, `Blocs.php` — cartes de l'accueil (aussi « autres services »), formules / remarques / inclus partages liste et page
 - `src/Elementor/Widgets/ServicesListe.php`, `ServicesRaccourcis.php`, `assets/css/components/services-liste.css` — page Services : un article par service, pastilles vers les ancres
 - `src/Elementor/Widgets/Engagements.php`, `assets/css/components/engagements.css` — engagements numerotes en anneaux, defilement horizontal
-- `src/Elementor/Widgets/Faq.php`, `src/Support/Accordeon.php`, `assets/css/components/faq.css`, `assets/js/components/faq.js` — questions frequentes en accordeon (widget et page d'un service)
+- `src/Elementor/Widgets/Faq.php`, `src/Support/Accordeon.php`, `assets/css/components/faq.css`, `assets/js/components/faq.js` — questions frequentes en accordeon (widget et page d'un service) ; `$balises` ouvre les reponses a un lien (FAQ des projets seulement)
 - `single-esw_service.php`, `src/Services/Page.php`, `Gabarits.php`, `assets/css/components/service.css` — page d'un service (sans maquette), ses assets
 - `src/Support/ChampsAcf.php`, `Anneau.php` — briques des groupes ACF, SVG de l'anneau de la charte
 - `src/Elementor/Widgets/ContactFormulaire.php`, `assets/css/components/contact-formulaire.css`, `assets/js/components/contact-formulaire.js` — widget « Formulaire de contact » : formulaire CF7 dans le cercle (carte sous 1025), anneaux traces, liste des services deroulante, remerciement apres `wpcf7mailsent` (ADR 0006)
@@ -80,7 +81,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - [Services de l'accueil](features/services-accueil.md) — widget Services, en-tete de section par marqueur, apparition au defilement partagee, cadrage mobile par carte
 - [Methode de l'accueil](features/methode-accueil.md) — widget Methode, scene collante, roue et titres pilotes par une seule propriete CSS, geometrie en `cqw`
 - [Realisations de l'accueil](features/realisations-accueil.md) — type de contenu et champs ACF, widget Realisations, ruban en boucle, focus clavier ramene dans la fenetre, bouton pause
-- [Pages Realisations](features/realisations-pages.md) — page par type en carrousels (favori, decor fixe), archives par type, page projet, sous-menus et colonne « Favori »
+- [Pages Realisations](features/realisations-pages.md) — page par type en carrousels (favori, decor fixe), archives par type, page projet (avant / apres, FAQ balisee), compteur masque sous 3, sous-menus et colonne « Favori »
 - [Pages Services](features/services-pages.md) — type de contenu `esw_service`, page Services en widgets (liste, raccourcis, engagements, FAQ), page d'un service sans maquette, template « Service — appel »
 - [Page Contact](features/page-contact.md) — formulaire CF7 dans un cercle, services coches depuis les liens d'appel, bouton en pilule, remerciement au prenom, pot de miel
 - [Pages Blog](features/blog-pages.md) — page Blog, archives par theme, recherche, page d'un article ecrit dans Elementor (sommaire, progression, partage), widget Encadre, priorite des images face a l'optimiseur d'Elementor
@@ -105,6 +106,8 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `position: sticky` casse sous un ancetre en `overflow: hidden / auto`, `transform`, `filter` ou `contain` : garder le conteneur Elementor de la section sans debordement masque (`clip` est sans effet).
 - Un element `opacity: 0` decale (`translate`) reste dans le debordement : sous 768 px, la marge d'une section ne contient plus 24 px de decalage. Couper au bord de la section (`overflow-x: clip`), pas du composant.
 - Adresses sous `/realisations/` : la taxonomie `esw_type_realisation` doit etre enregistree **avant** le type de contenu, sinon la regle des fichiers joints des projets capte `/realisations/categorie/{type}/`. Tester avec `MSYS_NO_PATHCONV=1 node bin/wp-local.mjs rewrite list --match=/…/` (Git Bash convertit le chemin).
+- Capture headless d'un element hors fenetre (`mesure-rendu.mjs --section` ou `--pleine-page`) : des images absolues (comparaison avant / apres) sortent vides alors qu'elles sont chargees. Amener l'element dans la fenetre (`scrollTo`) et capturer la fenetre. `--pleine-page` laisse aussi `esw-apparition` a `opacity: 0` hors du defilement.
+- Capturer un ancien site sur la Wayback Machine : mode `if_` (`/web/<horodatage>if_/<url>`), page archivee sans la barre ; chargement souvent > 30 s, au-dela du delai de `mesure-rendu.mjs`.
 - Conteneur Elementor en ligne avec retour a la ligne (`wrap`) : un enfant en largeur `auto` prend la largeur de son texte, et un texte allonge pousse le voisin a la ligne. Base en % + taille flex « Agrandir » (appel du pied de page).
 - Les textes du hero ne sont pas en base : ce sont les `default` du widget. Changer un defaut change l'accueil.
 - `elementor_library` n'a pas de corbeille : `wp post delete` exige `--force`, suppression definitive.

@@ -57,6 +57,8 @@ final class Champs implements Hookable {
 	/** Préfixe des groupes « titre, texte » : esw_constat_1 à _3. */
 	public const CONSTAT = 'esw_constat_';
 
+	public const ETAPES_TITRE = 'esw_etapes_titre';
+
 	/** Préfixe des groupes « titre, texte » : esw_etape_1 à _6. */
 	public const ETAPE = 'esw_etape_';
 
@@ -66,6 +68,19 @@ final class Champs implements Hookable {
 
 	/** Préfixe des groupes « image, libellé, légende » : esw_capture_1 à _6. */
 	public const CAPTURE = 'esw_capture_';
+
+	/** Avant / après : captures de même taille, deux à deux. */
+	public const AVANT_ORDINATEUR = 'esw_avant_ordinateur';
+
+	public const APRES_ORDINATEUR = 'esw_apres_ordinateur';
+
+	public const AVANT_TELEPHONE = 'esw_avant_telephone';
+
+	public const APRES_TELEPHONE = 'esw_apres_telephone';
+
+	public const AVANT_LEGENDE = 'esw_avant_legende';
+
+	public const APRES_LEGENDE = 'esw_apres_legende';
 
 	public const RESULTAT_TITRE = 'esw_resultat_titre';
 
@@ -79,6 +94,9 @@ final class Champs implements Hookable {
 
 	public const TEMOIGNAGE_SOURCE = 'esw_temoignage_source';
 
+	/** Préfixe des groupes « question, réponse » : esw_question_1 à _8. */
+	public const QUESTION = 'esw_question_';
+
 	/** Nombre d'emplacements de chaque série. */
 	public const NB_CHIFFRES = 3;
 
@@ -87,6 +105,8 @@ final class Champs implements Hookable {
 	public const NB_ETAPES = 6;
 
 	public const NB_CAPTURES = 6;
+
+	public const NB_QUESTIONS = 8;
 
 	public function register(): void {
 		add_action( 'acf/include_fields', [ $this, 'declarer' ] );
@@ -109,8 +129,10 @@ final class Champs implements Hookable {
 					...$this->etapes(),
 					...$this->ficheTechnique(),
 					...$this->captures(),
+					...$this->avantApres(),
 					...$this->resultat(),
 					...$this->temoignage(),
+					...$this->questions(),
 				],
 				'location'              => [
 					[
@@ -302,6 +324,7 @@ final class Champs implements Hookable {
 		$champs = [
 			self::onglet( 'etapes', __( 'Ce que j\'ai fait', 'esquisse-web' ) ),
 			self::message( 'etapes', __( 'Jusqu\'à six étapes, affichées en accordéon : le titre seul, le texte au clic. Une étape sans titre n\'est pas affichée.', 'esquisse-web' ) ),
+			self::texte( self::ETAPES_TITRE, __( 'Titre', 'esquisse-web' ), __( '« Six étapes, de la maquette à la mise en ligne. » Sous le surtitre « Ce que j\'ai fait ». Vide : pas de titre.', 'esquisse-web' ) ),
 		];
 
 		for ( $i = 1; $i <= self::NB_ETAPES; $i++ ) {
@@ -360,6 +383,66 @@ final class Champs implements Hookable {
 					],
 					self::texte( 'libelle', __( 'Libellé', 'esquisse-web' ), __( '« Page d\'accueil ». Décrit aussi l\'image aux lecteurs d\'écran.', 'esquisse-web' ), '30', $groupe ),
 					self::texte( 'legende', __( 'Légende', 'esquisse-web' ), __( 'Une phrase sous la galerie.', 'esquisse-web' ), '40', $groupe ),
+				]
+			);
+		}
+
+		return $champs;
+	}
+
+	/** @return array<int, array<string, mixed>> */
+	private function avantApres(): array {
+		return [
+			self::onglet( 'avant_apres', __( 'Avant / après', 'esquisse-web' ) ),
+			self::message( 'avant_apres', __( 'L\'ancien site et le nouveau, à comparer en faisant glisser une poignée. Les deux captures d\'une paire doivent avoir la même taille : 1440 × 900 pour l\'ordinateur, 390 × 844 pour le téléphone. Une paire incomplète n\'est pas affichée.', 'esquisse-web' ) ),
+			self::image( self::AVANT_ORDINATEUR, __( 'Avant, sur ordinateur', 'esquisse-web' ), '25' ),
+			self::image( self::APRES_ORDINATEUR, __( 'Après, sur ordinateur', 'esquisse-web' ), '25' ),
+			self::image( self::AVANT_TELEPHONE, __( 'Avant, sur téléphone', 'esquisse-web' ), '25' ),
+			self::image( self::APRES_TELEPHONE, __( 'Après, sur téléphone', 'esquisse-web' ), '25' ),
+			self::texte( self::AVANT_LEGENDE, __( 'Légende « Avant »', 'esquisse-web' ), __( '« L\'ancien accueil : ni titre ni bouton… »', 'esquisse-web' ), '50' ),
+			self::texte( self::APRES_LEGENDE, __( 'Légende « Après »', 'esquisse-web' ), __( '« Le nouvel accueil : le duo, les trois prestations… »', 'esquisse-web' ), '50' ),
+		];
+	}
+
+	/**
+	 * Un champ image qui enregistre l'identifiant de la pièce jointe.
+	 *
+	 * @param string $name    Nom de la méta.
+	 * @param string $label   Libellé.
+	 * @param string $largeur Largeur en %.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private static function image( string $name, string $label, string $largeur ): array {
+		return [
+			'key'           => 'field_' . $name,
+			'name'          => $name,
+			'label'         => $label,
+			'type'          => 'image',
+			'return_format' => 'id',
+			'preview_size'  => 'medium',
+			'library'       => 'all',
+			'mime_types'    => 'jpg, jpeg, png, webp',
+			'wrapper'       => [ 'width' => $largeur ],
+		];
+	}
+
+	/** @return array<int, array<string, mixed>> */
+	private function questions(): array {
+		$champs = [
+			self::onglet( 'questions', __( 'Questions', 'esquisse-web' ) ),
+			self::message( 'questions', __( 'Questions fréquentes du projet, en accordéon après le résultat, et balisées pour Google (FAQ). Chaque réponse doit se comprendre seule : nommer le client plutôt que « il » ou « elle ». Un lien s\'écrit &lt;a href="/services/site-vitrine/"&gt;texte&lt;/a&gt;. Une question sans réponse n\'est pas affichée.', 'esquisse-web' ) ),
+		];
+
+		for ( $i = 1; $i <= self::NB_QUESTIONS; $i++ ) {
+			$groupe   = self::QUESTION . $i;
+			$champs[] = self::groupe(
+				$groupe,
+				/* translators: %d: numéro de la question. */
+				sprintf( __( 'Question %d', 'esquisse-web' ), $i ),
+				[
+					self::texte( 'question', __( 'Question', 'esquisse-web' ), '', '', $groupe ),
+					self::zoneTexte( 'reponse', __( 'Réponse', 'esquisse-web' ), '', 3, $groupe ),
 				]
 			);
 		}

@@ -1,6 +1,6 @@
 # Pages Realisations (page par type, archives par type, page projet, favoris)
 
-**Domaine** : mise-en-page · **Creee** : 2026-11-30 · **Derniere intervention** : 2026-11-30
+**Domaine** : mise-en-page · **Creee** : 2026-11-30 · **Derniere intervention** : 2026-12-14
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -8,30 +8,35 @@
 
 ## Objectif metier
 
-Montrer les projets d'Esquisse Web au-dela du ruban de l'accueil (fiche [Realisations de l'accueil](realisations-accueil.md), qui porte aussi le type de contenu).
-- **Page Realisations** (`/realisations/`, page Elementor 99) : en-tete editable, nombre de projets publies, puis un groupe par type de projet (site vitrine, e-commerce, application web) en damier. Chaque groupe est un carrousel a fleches : le favori du type, puis trois autres projets, et « Voir plus » vers l'archive du type s'il y en a davantage.
+Montrer les projets d'Esquisse Web au-dela du ruban de l'accueil ([Realisations de l'accueil](realisations-accueil.md), qui porte le type de contenu).
+- **Page Realisations** (`/realisations/`, page Elementor 99) : en-tete editable, nombre de projets (a partir de 3), un carrousel par type (site vitrine, boutique en ligne, application web) en damier — favori, trois autres, « Voir plus » vers l'archive — puis la section Elementor « Votre projet » (trois pilules vers les services).
 - **Archive d'un type** (`/realisations/categorie/{type}/`) : tous les projets du type.
-- **Page projet** (`/realisations/{slug}/`) : en-tete, apercu des ecrans, chiffres cles, recit, fiche technique, galerie, resultat et temoignage, appel, projet suivant.
-- La cliente choisit dans le tableau de bord le favori de chaque type et l'ordre des projets et des groupes ; elle edite les textes des types dans Types de projet.
+- **Page projet** (`/realisations/{slug}/`) : en-tete, apercu, chiffres, recit et fiche technique, avant / apres, galerie, resultat et temoignage, questions frequentes, appel, projet suivant.
+- La cliente choisit le favori de chaque type et l'ordre des projets et des groupes ; elle edite les textes des types dans Types de projet.
 
 ## Decisions en vigueur
 
 - **Adresses** : page Elementor `realisations` ; taxonomie `esw_type_realisation` **publique**, `rewrite` `realisations/categorie` (`hierarchical` false) ; **pas d'archive du type de contenu** (`has_archive` false, l'ancienne `/realisations/tous-les-projets/` repond 404). `TypeRealisation::lienPage()` donne l'adresse de la page (retour des archives et des pages projet).
 - **La taxonomie est enregistree avant le type de contenu** : ses regles passent avant celles des projets, dont la regle des fichiers joints `realisations/[^/]+/([^/]+)/?$` capterait `/realisations/categorie/{type}/`.
-- **Favori = meta du type** (`esw_favori` = ID du projet), pas du projet : un seul par groupe par construction, rien a retirer ailleurs. `Favori::de( WP_Term )` ne rend qu'un projet **publie et encore de ce type** (sinon 0). Colonne « Favori » de la liste d'admin : etoile `<button aria-pressed>`, AJAX `esw_favori` (droits `edit_posts`, `edit_post` du projet, `edit_term` du type, nonce) qui renvoie le favori de chaque type pour mettre a jour les autres lignes. Remplace la colonne « Mise en avant » 1/2/3 (`MiseEnAvant`, meta `esw_mise_en_avant`, supprimes).
+- **Favori = meta du type** (`esw_favori` = ID du projet) : un seul par groupe par construction. `Favori::de( WP_Term )` ne rend qu'un projet publie et encore de ce type. Colonne « Favori » de l'admin : etoile `<button aria-pressed>`, AJAX `esw_favori` (`edit_posts`, `edit_post`, `edit_term`, nonce) qui renvoie le favori de chaque type.
 - **Groupe d'un projet = son type** (`TypeRealisation::typeDe()`, le premier par nom, comme le badge de `Realisation`).
 - **Ordre des groupes = champ ACF « Rang »** du type (meta de terme `esw_ordre`), lu par `TypeRealisation::types()` ; sans rang, apres les autres, par nom. Le meme ordre regle les **sous-menus par type** (`MenusParType` : `edit.php` filtre par la taxonomie, surligne par `submenu_file`, liste triee par « Ordre » tant qu'aucune colonne n'est triee).
-- **Contenu d'un groupe** (`Groupes`) : favori + `AUTRES` (3) projets du type par `menu_order` puis date ; si le type compte plus de projets visibles, derniere diapositive « Et N autres projets » + lien (libelle du widget, defaut « Voir plus ») vers `get_term_link()`. Libelle vide : pas de derniere diapositive. Type sans projet publie : pas de groupe. **Comptes par requete** (`Groupes::compter()`, `found_posts` d'une requete d'une ligne), pas `wp_count_posts()` ni `term->count` : le bandeau compte les projets **distincts ayant un type**, publies, sans mot de passe (un projet sans type n'apparait nulle part et ne compte pas) ; chaque groupe, ses projets visibles.
+- **Contenu d'un groupe** (`Groupes`) : favori + `AUTRES` (3) projets par `menu_order` puis date ; au-dela, diapositive « Et N autres projets » vers l'archive (libelle du widget, vide : aucune). **Comptes par requete** (`Groupes::compter()`), pas `wp_count_posts()` ni `term->count` : projets distincts ayant un type, publies, sans mot de passe.
 - **Projets proteges par mot de passe** : exclus des groupes, de l'archive, du ruban de l'accueil, du « projet suivant » et du favori (`has_password => false`) ; la page projet affiche le formulaire du coeur (`post_password_required()`), ses champs ne passant pas par `the_content()`.
-- **Carrousel maison**, pas Swiper (`elementor-carrousel` de la bibliotheque) : meme principe que `avis.js` (diapositives superposees, `est-actif` / `est-sortant`, fleches, balayage > 40 px horizontal), sans defilement automatique. Les anneaux restent fixes pendant que le contenu glisse : hors de portee d'un fondu Swiper sans le detourner.
-- **Decor de meme geometrie** : les anneaux ne sont pas dans les diapositives mais dans `Liste::decor()`, une rangee vide aux **memes classes** (`esw-projets__projet`, capture fantome de meme hauteur) superposee dans la meme case de grille. La plus haute diapositive fixe la hauteur, toutes s'y etirent : le visuel tombe au meme endroit (ecart mesure 0 px). En mobile, la carte sauge est celle du decor, les diapositives sont transparentes.
-- **Transition** : `--esw-sens` (1, -1 sur `est-inverse`) ; entree depuis le cote de la capture (`translate` ∓48 px), sortie vers celui du texte, fondu ; masquage par `visibility` (retire de la tabulation et de l'arbre d'accessibilite). Mouvement reduit : bascule immediate.
-- **Accessibilite** : `section` `aria-roledescription="carrousel"` titree par le `h2` du type ; diapositives `role="group"` « k sur n » ; projets en `h3` ; position « 01 / 05 » `aria-hidden` ; zone d'etat polie « 2 sur 5 : Nom » (modele traduit en `data-esw-modele`). Navigation rendue `hidden`, retiree par le script : sans JS ou dans l'editeur, diapositives les unes sous les autres, sans decor.
-- **Captures a hauteur fixe** : 360 px, 220 px sous 760 px, `object-fit: cover`, `object-position: top` (pages entieres capturees).
+- **Carrousel maison**, pas Swiper : les anneaux restent fixes pendant que le contenu glisse. Principe de `avis.js` (`est-actif` / `est-sortant`, fleches, balayage > 40 px), sans defilement automatique. Anneaux dans `Liste::decor()`, rangee vide aux **memes classes** superposee dans la meme case de grille (ecart mesure 0 px) ; en mobile, la carte sauge est le decor. Entree depuis le cote de la capture (∓48 px, `--esw-sens`), masquage par `visibility`, mouvement reduit : bascule immediate.
+- **Accessibilite du carrousel** : `section` `aria-roledescription="carrousel"` titree par le `h2` du type, diapositives `role="group"` « k sur n », zone d'etat polie (modele `data-esw-modele`), navigation `hidden` retiree par le script (sans JS ou dans l'editeur : diapositives empilees, sans decor).
+- **Captures a hauteur fixe** : 360 px, 220 px sous 760 px, `cover`, `top`.
 - **Archive d'un type** : gabarit du theme `taxonomy-esw_type_realisation.php` ; en-tete = nom et description du terme (repli « Tous les projets « X », clients et demos. »), compteur, rangees alternees (`Liste::rendre( posts, total )`), `PAR_PAGE` 24, ordre « Ordre » puis date (`ordonnerArchive()` sur `is_tax`).
 - **Page projet** : gabarit `single-esw_realisation.php` → `Page::rendre()` ; libelles selon la nature (demo : « L'idee », « Ce que la demo montre » ; client : « Le point de depart », « Ce que ca a change ») ; bloc vide non rendu ; appel = template Elementor « Realisation — appel » (104), seule partie editable dans Elementor.
 - **Champs ACF en 9 onglets** (`Champs`), emplacements numerotes en groupes (ACF gratuit sans repeteur ni galerie) : meta `{groupe}_{sous-champ}` (`esw_etape_2_titre`), lues par `Fiche::depuis()`.
 - **Assets** des gabarits par `Gabarits` (Elementor gratuit sans Theme Builder) ; widget `RealisationsGroupes` (`esw-realisations-groupes`) pour la page.
+- **Compteur masque sous `Liste::COMPTEUR_MIN` (3)** : bandeau de la page et de l'archive, et « N projets » du titre de chaque groupe (`Groupes::groupe()`) — « 01 projet » souligne le peu. Le `h2` du groupe ne porte alors que le nom du type.
+- **Avant / apres** (`AvantApres`, onglet ACF) : paires ordinateur (1440 × 900) et telephone (390 × 844, densite 2) ; nouvelle capture dessous, ancienne dessus rognee par `clip-path` selon `--esw-position`. Clavier et lecteurs d'ecran : `<input type="range">` transparent, `hidden` jusqu'au script, `aria-valuetext` depuis `data-esw-modele`. Souris et doigt : `pointerdown/move` sur la vue (le pouce natif, fin, echappe au doigt sur iOS), `touch-action: pan-y`. Etiquette du cote reduit effacee sous 12 % / au-dela de 88 %. Paire incomplete ignoree. Legendes communes dans le `figcaption`. Apres le recit, avant la galerie. Titre : `h2` `screen-reader-text`, le surtitre visible est `aria-hidden` (aucun titre visible valide).
+- **Questions frequentes** (`Questions`, onglet « Questions », 8 emplacements `esw_question_N_*`) : `Support\Accordeon`, h2 « {nom}, *en quelques questions.* » (une seule chaine), apres le resultat. Noeud WebPage de Yoast → `[ WebPage, FAQPage ]` + `mainEntity` (`wpseo_schema_webpage`), sauf mot de passe ou `mainEntity` deja pose. Un lien `<a href>` permis dans la reponse (`Questions::BALISES` passe a `Accordeon::rendre()`, vide par defaut : services et widget FAQ restent en texte echappe). `&amp;` garde dans le JSON-LD (HTML valide ; decoder reintroduirait des balises). Assets de l'accordeon seulement si questions.
+- **Titre de la demarche** : champ `esw_etapes_titre`, `h2` sous le surtitre « Ce que j'ai fait ».
+- **Un seul appel en bas de la page projet** : filtre `esw_footer_sans_appel` (`SiteFooter::isSansAppel()`), mis a vrai par `Gabarits::sansAppelDuPied()` sur une page projet **si le template 104 existe** (sinon le pied garde son appel). Le reglage « Masquer l'appel » n'existe que sur les documents Elementor.
+- **`Fiche::depuis()` memoise par identifiant** : page, assets et balisage la lisent dans la meme requete.
+- **SEO** : archives par type en `noindex` (Yoast, retirees du sitemap) tant qu'aucun type n'a 3 projets ; modeles de titre `%%title%% : realisation %%sep%% %%sitename%%` et `%%term_title%% : realisations %%sep%% %%sitename%%` ; titres personnalises ecrits avec « | » en dur, comme l'accueil.
 - Ecarte : barre de filtres par type et « Voir plus » de bas de liste (remplaces par les groupes) ; archive de tous les projets ; template Elementor d'en-tete d'archive (« Realisations — archive », 102 : texte fixe, pas adapte au type) ; rang 1/2/3 sur le projet (unicite a maintenir a la main).
 
 ## Fichiers et fonctions
@@ -39,14 +44,17 @@ Montrer les projets d'Esquisse Web au-dela du ruban de l'accueil (fiche [Realisa
 - `src/Realisations/TypeRealisation.php` — `types()`, `typeDe()`, `lienPage()`, `ordonnerArchive()`, `VERSION_REECRITURE` (3).
 - `src/Realisations/Favori.php`, `assets/js/admin/favori.js` — colonne, `de()`, `enregistrer()` (AJAX).
 - `src/Realisations/MenusParType.php` — `ajouter()`, `surligner()`, `ordonner()`.
-- `src/Realisations/Champs.php` — groupes ACF du projet (9 onglets) et du type (« Rang »).
+- `src/Realisations/Champs.php` — groupes ACF du projet (11 onglets) et du type (« Rang »).
 - `src/Realisations/Liste.php` — `rendre()` (archive), `compteur()`, `rangee( projet, rang, en_diapo )`, `decor()`, `sens()`, `prechargerPhotos()`.
 - `src/Realisations/Groupes.php` — `rendre()`, `projets()`, `groupe()`, `plus()`, `navigation()`.
 - `src/Elementor/Widgets/RealisationsGroupes.php` — widget « Realisations par type » (libelle « Voir plus »).
 - `assets/css/components/realisations-liste.css`, `assets/js/components/realisations-liste.js` — rangees, groupes, carrousel (`carrousel()`), trace des anneaux (`tracer()`).
 - `taxonomy-esw_type_realisation.php` — archive d'un type.
 - `single-esw_realisation.php`, `src/Realisations/Page.php`, `Fiche.php`, `assets/css/components/realisation.css`, `assets/js/components/realisation.js` — page projet.
-- `src/Realisations/Gabarits.php`, `src/AssetsManager.php` — assets des deux gabarits, marqueurs du template d'appel.
+- `src/Realisations/Gabarits.php`, `src/AssetsManager.php` — assets des deux gabarits (accordeon si questions), marqueurs du template d'appel, `sansAppelDuPied()`.
+- `src/Realisations/AvantApres.php` — `rendre()`, `comparaison()` ; style `.esw-comparaison*` dans `realisation.css`, script `comparaison()` dans `realisation.js`.
+- `src/Realisations/Questions.php` — `rendre()` (accordeon), `baliser()` (FAQPage, Hookable dans `Theme::boot()`).
+- `src/SiteFooter.php` — filtre `esw_footer_sans_appel` ; `src/Support/Accordeon.php` — parametre `$balises`.
 
 ## Points de vigilance
 
@@ -57,16 +65,16 @@ Montrer les projets d'Esquisse Web au-dela du ruban de l'accueil (fiche [Realisa
 - La meta `esw_favori` d'un type survit au depart du projet vers un autre type : s'il revient, il redevient favori.
 - « Projet suivant » : tous types confondus, ordre « Ordre » puis date, borne a `PLAFOND_SUIVANT` (100) projets : au-dela, pas de lien suivant.
 - Le widget est dynamique (`is_dynamic_content()` par defaut) : apres changement de son `render()`, purger `_elementor_element_cache` de la page 99.
-- Contenu local pose par script (non versionne) : page 99 (widget `esw-realisations-groupes`), template 104, projets demo 96/97/98, rangs 1/2/3 des types 6/8/10, favoris 73/75/77, type 8 renomme « E-commerce » (`e-commerce`). A refaire en preprod.
-- Template 102 « Realisations — archive » inutilise, **non supprime** (pas de corbeille pour `elementor_library`, suppression definitive laissee a l'utilisateur).
-- Les descriptions des types sont vides : l'archive affiche la phrase de repli.
+- Contenu local pose par script, a refaire en preprod : page 99 (widget, h1 `clamp(40px, 4.4vw, 60px)`, section « Votre projet », Yoast), alt du media 88, template 104, rangs des types 6/8/10, type 8 « Boutique en ligne » (`boutique-en-ligne`), descriptions des types, options Yoast (modeles de titre, noindex des types), projet 73 (textes, questions, techno Elementor, Yoast) et medias 200-207. Textes valides : fiche Notion « Realisations ».
+- **Avant / apres et mention de la messagerie : accord de la cliente a obtenir avant la mise en ligne.** L'ancienne capture vient de la Wayback Machine en mode `if_` (sans barre d'archive) ; le premier ecran n'inclut pas le credit de l'ancien prestataire, ne pas le montrer.
+- Les deux captures d'une paire avant / apres doivent avoir la meme taille, sinon la poignee ne separe pas les memes endroits.
+- Une capture headless hors fenetre (`--section`, `--pleine-page`) rend les images de la comparaison vides : mesurer la comparaison section amenee dans la fenetre.
+- Inutilises, non supprimes : medias 91 et 92 (anciennes captures), template 102 « Realisations — archive » (pas de corbeille pour `elementor_library`).
 
 ## Tests
 
-- Pas de test automatise. Mesure le 2026-11-30 en Chrome headless (agent render-inspector), a 1440 × 900 et 390 × 844 tactile, avec trois projets temporaires (supprimes) pour la diapositive « Voir plus » : ecart decor / diapositive active 0 px (3 groupes, 2 largeurs) ; capture gauche / droite / gauche ; image 360 / 220, `cover`, `50% 0%` ; cinq clics : 02…05 puis 01, zone d'etat juste, anneaux immobiles ; a 150 ms, entree depuis −48 px (groupe normal), +48 px (inverse) ; tabulation : lien de la diapositive active puis fleches seulement ; 390 : decor rgb(244, 246, 239), diapositive transparente, anneaux 0,7, balayage 120 px → 02 ; mouvement reduit : `transition: none` ; pas de debordement horizontal. Archive : 5 rangees alternees, h1 70 / 40 px, intro 20 / 18 px.
-- Admin, par requetes authentifiees : sous-menus dans l'ordre des rangs et surlignes, liste filtree triee par « Ordre », etoiles `aria-pressed` justes ; AJAX : bascule, retrait sans effet sur un non-favori, nonce invalide 403, sans session 400 ; champ « Rang » sur l'ecran du type.
-- Mot de passe (projet 98 protege le temps du test) : bandeau 05, groupe a 1 projet sans fleches, formulaire sur la page projet, archive 01 ; retabli.
-- Adresses : `/realisations/`, `/realisations/categorie/{type}/` 200, `/tous-les-projets/` 404.
+- Pas de test automatise. 2026-11-30, Chrome headless 1440 et 390 tactile, et requetes authentifiees : carrousel, decor, archive, sous-menus, etoiles et AJAX du favori (nonce, droits), projets a mot de passe, adresses (detail dans l'archive du journal).
+- 2026-12-14, Chrome headless 1440 / 390 tactile : comparaison (pointeur 5 % puis 80 %, clavier 95 % annonce, etiquettes effacees aux bords), empilee en mobile, sans debordement ; h1 de la page 99 sur 3 lignes ; compteurs absents ; JSON-LD `[WebPage, FAQPage]`, 8 questions ; pied sans appel ; archives `noindex`. Non verifie : vrai iOS, lecteur d'ecran reel, aide ACF dans l'admin.
 - Non verifie : erreurs console (non exposees par l'outil), Firefox et Safari, lecteur d'ecran reel, editeur Elementor (apercu a plat), ecran d'edition ACF du projet dans Gutenberg, vrai appareil tactile.
 
 ## Journal
@@ -74,10 +82,17 @@ Montrer les projets d'Esquisse Web au-dela du ruban de l'accueil (fiche [Realisa
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
 
-### 2026-11-30 — creation
+### 2026-12-14 — evolution
 
-Page Realisations, archive, page projet, champs ACF en 9 onglets, puis refonte demandee par l'utilisateur dans la meme branche : groupes par type en carrousels, favori par type, sous-menus par type, archives par type a la place de l'archive de tous les projets, filtres retires, captures a hauteur fixe.
+- **Change** : textes valides le 14 decembre reportes (page 99, projet 73, types, Yoast) ; avant / apres a poignee, FAQ balisee FAQPage, titre de la demarche, compteur masque sous 3, appel du pied retire des pages projet, phrase de repli ; captures en Chrome headless. Revue (code, WordPress) : pouce du curseur trop fin au doigt, liens de l'accordeon ouverts au widget de la cliente, aide ACF rendue en lien, `mainEntity` ecrase, fiche lue trois fois, legendes indexees par libelle traduit, titre de FAQ en deux chaines, appel du pied retire meme sans template — corriges. Ecarte : decoder `&amp;` du JSON-LD, retirer `loading` / `fetchpriority` (pieges du domaine), singulier de `_n()`.
+- **Difficulte** : (1) captures : bandeau cookies du site client, barre d'archive de la Wayback Machine, chargement de l'archive au-dela de 30 s, densite fixee a 1 par `mesure-rendu.mjs`, defilement `smooth` qui empechait d'atteindre le formulaire ; (2) les captures headless pleine page et de section rendaient la comparaison vide alors que les images etaient chargees ; (3) le nouveau h1, plus long, passait sur 5 lignes avec un mot seul ; (4) `Page.php` deja a 485 lignes.
+- **Solution** : (1) CSS injecte pour masquer le bandeau et forcer `scroll-behavior: auto`, mode `if_` de la Wayback Machine (page archivee sans barre), copie locale du script de mesure avec delai de 120 s et densite 2 pour le telephone ; image « Sur telephone » composee en HTML puis capturee ; (2) section amenee dans la fenetre avant capture : rendu juste, artefact de la capture hors fenetre ; (3) taille ramenee a 60 px au plus, 3 lignes partout ; (4) deux classes a part, `AvantApres` et `Questions`.
 
-**Difficulte** : (1) collisions de classes (`esw-projets__etiquette` du libelle de filtre et des points forts) et en-tete d'archive en `calc(50% - 28px)` sous les anneaux ; (2) anneaux debordant de la page (5 px a 1440, 26 px a 1024) ; (3) garder les anneaux fixes pendant que le contenu glisse, sans calculer leur position ; (4) la nouvelle adresse `/realisations/categorie/{type}/` captee par la regle des fichiers joints des projets ; (5) favori unique par groupe.
-**Revue** (code-reviewer, wordpress-reviewer, security-auditor) : corrige le compteur (projets sans type), les projets a mot de passe, le champ mort `Realisation::$type_slug`, le balayage de la galerie sans test d'axe, des fleches au nom identique dans les trois carrousels, des couleurs recopiees (`color-mix` sur l'accent). Ecarte : `rel=noreferrer` sur le lien du site client (la politique par defaut n'envoie que l'origine, utile au client), prefixe de `est-inverse` (convention `est-*` des etats dans tout le theme), cache de `types()` (`get_terms` deja en cache de requete), course de deux clics dans `favori.js` (desactiver le bouton perdrait le focus), decoupage de `Page.php` (482 lignes), teinte `#e8ecdd` de la legende (pas de jeton equivalent).
-**Solution** : (1) libelle renomme `__libelle`, filtres au-dessus des anneaux ; (2) `overflow-x: clip` sur `main` de l'archive et `.elementor > .e-con:has(.esw-projets)` ; (3) un decor aux memes classes que les diapositives, dans la meme case de grille ; (4) taxonomie enregistree avant le type de contenu ; (5) favori stocke sur le terme, pas sur le projet.
+Entrees anterieures : [archives/realisations-pages-journal.md](archives/realisations-pages-journal.md).
+
+## Lecons retenues
+
+- Une adresse sous `/realisations/` se teste dans `rewrite list` : l'ordre d'enregistrement taxonomie / type de contenu decide.
+- Garder un decor fixe pendant qu'un contenu glisse : le superposer avec les memes classes, pas calculer sa position.
+- Un etat unique par groupe (favori) se stocke sur le groupe, pas sur l'element.
+- Une capture headless hors fenetre peut rendre vide ce qui s'affiche : mesurer dans la fenetre avant de conclure.

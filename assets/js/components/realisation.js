@@ -10,6 +10,13 @@
  *    libellé et la légende, dans une zone polie, annoncent la capture. Les
  *    captures hors champ sont masquées aux technologies d'assistance. Sans
  *    JS, elles s'empilent, sans flèches ni vignettes.
+ *
+ * 3. Avant / après : le curseur, rendu masqué, est révélé ; sa valeur
+ *    devient --esw-position, la limite de l'ancien site. Sa valeur parlée
+ *    suit le modèle traduit de data-esw-modele. Le clavier et les lecteurs
+ *    d'écran passent par le curseur ; la souris et le doigt saisissent la
+ *    capture n'importe où (le pouce natif, fin, échappe au doigt sur iOS).
+ *    Près d'un bord, l'étiquette du côté réduit s'efface.
  */
 ( function () {
 	'use strict';
@@ -146,6 +153,67 @@
 		aller( 0, false );
 	}
 
+	const BORD = 12;
+
+	function comparaison( curseur ) {
+		const vue = curseur.closest( '.esw-comparaison__vue' );
+		const modele = curseur.getAttribute( 'data-esw-modele' ) || '%s';
+		let saisie = null;
+
+		if ( ! vue ) {
+			return;
+		}
+
+		function suivre() {
+			const valeur = Number( curseur.value );
+
+			vue.style.setProperty( '--esw-position', valeur + '%' );
+			vue.classList.toggle( 'est-avant-reduit', valeur < BORD );
+			vue.classList.toggle( 'est-apres-reduit', valeur > 100 - BORD );
+			curseur.setAttribute( 'aria-valuetext', modele.replace( '%s', String( valeur ) ) );
+		}
+
+		function poser( evenement ) {
+			const cadre = vue.getBoundingClientRect();
+			const part = ( evenement.clientX - cadre.left ) / cadre.width;
+
+			curseur.value = String( Math.round( Math.min( 1, Math.max( 0, part ) ) * 100 ) );
+			suivre();
+		}
+
+		vue.addEventListener( 'pointerdown', function ( evenement ) {
+			if ( 0 !== evenement.button ) {
+				return;
+			}
+
+			saisie = evenement.pointerId;
+
+			// Pointeur déjà relâché : la saisie suit seulement la vue.
+			try {
+				vue.setPointerCapture( saisie );
+			} catch ( erreur ) {}
+
+			poser( evenement );
+		} );
+
+		vue.addEventListener( 'pointermove', function ( evenement ) {
+			if ( saisie === evenement.pointerId ) {
+				poser( evenement );
+			}
+		} );
+
+		[ 'pointerup', 'pointercancel' ].forEach( function ( type ) {
+			vue.addEventListener( type, function () {
+				saisie = null;
+			} );
+		} );
+
+		curseur.hidden = false;
+		curseur.addEventListener( 'input', suivre );
+		suivre();
+	}
+
 	accordeon();
 	document.querySelectorAll( '.esw-realisation__carrousel' ).forEach( galerie );
+	document.querySelectorAll( '.esw-comparaison__curseur' ).forEach( comparaison );
 } )();

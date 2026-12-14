@@ -22,13 +22,17 @@ final class Fiche {
 	 * @param array<int, array{valeur: string, libelle: string}>                         $chiffres         Chiffres clés.
 	 * @param string                                                                     $depart_titre     Titre du point de départ.
 	 * @param array<int, array{titre: string, texte: string}>                            $constats         Constats du point de départ.
+	 * @param string                                                                     $etapes_titre     Titre de la démarche.
 	 * @param array<int, array{titre: string, texte: string}>                            $etapes           Ce qui a été fait.
 	 * @param string                                                                     $duree            Durée.
 	 * @param string[]                                                                   $services         Services rendus.
 	 * @param array<int, array{image: int, libelle: string, legende: string}>            $captures    Captures d'écran.
+	 * @param array<int, array{vue: string, avant: int, apres: int}>                     $avant_apres      Paires de captures complètes, ordinateur puis téléphone.
+	 * @param array{avant: string, apres: string}                                        $avant_apres_legendes Légendes de l'avant / après.
 	 * @param string                                                                     $resultat_titre   Titre du résultat.
 	 * @param string                                                                     $resultat_texte   Texte du résultat.
 	 * @param array{citation: string, auteur: string, role: string, source: string}|null $temoignage Avis réel du client.
+	 * @param array<int, array{question: string, reponse: string}>                       $questions        Questions fréquentes du projet.
 	 */
 	private function __construct(
 		public readonly string $secteur,
@@ -38,16 +42,34 @@ final class Fiche {
 		public readonly array $chiffres,
 		public readonly string $depart_titre,
 		public readonly array $constats,
+		public readonly string $etapes_titre,
 		public readonly array $etapes,
 		public readonly string $duree,
 		public readonly array $services,
 		public readonly array $captures,
+		public readonly array $avant_apres,
+		public readonly array $avant_apres_legendes,
 		public readonly string $resultat_titre,
 		public readonly string $resultat_texte,
 		public readonly ?array $temoignage,
+		public readonly array $questions,
 	) {}
 
+	/**
+	 * Le détail d'un projet, lu une fois par requête : la page, ses assets
+	 * et son balisage le demandent chacun.
+	 *
+	 * @param int $id Identifiant du projet.
+	 */
 	public static function depuis( int $id ): self {
+		static $lues = [];
+
+		$lues[ $id ] ??= self::lire( $id );
+
+		return $lues[ $id ];
+	}
+
+	private static function lire( int $id ): self {
 		$citation = self::texte( $id, Champs::TEMOIGNAGE_CITATION );
 
 		return new self(
@@ -58,10 +80,16 @@ final class Fiche {
 			self::serie( $id, Champs::CHIFFRE, Champs::NB_CHIFFRES, [ 'valeur', 'libelle' ], 'valeur' ),
 			self::texte( $id, Champs::DEPART_TITRE ),
 			self::serie( $id, Champs::CONSTAT, Champs::NB_CONSTATS, [ 'titre', 'texte' ], 'titre' ),
+			self::texte( $id, Champs::ETAPES_TITRE ),
 			self::serie( $id, Champs::ETAPE, Champs::NB_ETAPES, [ 'titre', 'texte' ], 'titre' ),
 			self::texte( $id, Champs::DUREE ),
 			self::lignes( $id, Champs::SERVICES ),
 			self::captures( $id ),
+			self::avantApres( $id ),
+			[
+				'avant' => self::texte( $id, Champs::AVANT_LEGENDE ),
+				'apres' => self::texte( $id, Champs::APRES_LEGENDE ),
+			],
 			self::texte( $id, Champs::RESULTAT_TITRE ),
 			self::texte( $id, Champs::RESULTAT_TEXTE ),
 			'' === $citation ? null : [
@@ -70,6 +98,13 @@ final class Fiche {
 				'role'     => self::texte( $id, Champs::TEMOIGNAGE_ROLE ),
 				'source'   => self::texte( $id, Champs::TEMOIGNAGE_SOURCE ),
 			],
+			// Une question sans sa réponse, ou l'inverse, n'est ni affichée ni balisée.
+			array_values(
+				array_filter(
+					self::serie( $id, Champs::QUESTION, Champs::NB_QUESTIONS, [ 'question', 'reponse' ], 'reponse' ),
+					static fn( array $item ): bool => '' !== $item['question']
+				)
+			),
 		);
 	}
 
@@ -167,5 +202,37 @@ final class Fiche {
 		}
 
 		return $captures;
+	}
+
+	/**
+	 * Les paires avant / après dont les deux captures sont des images :
+	 * une paire à moitié remplie ne montrerait rien à comparer.
+	 *
+	 * @param int $id Identifiant du contenu.
+	 *
+	 * @return array<int, array{vue: string, avant: int, apres: int}>
+	 */
+	private static function avantApres( int $id ): array {
+		$paires = [];
+
+		foreach (
+			[
+				'ordinateur' => [ Champs::AVANT_ORDINATEUR, Champs::APRES_ORDINATEUR ],
+				'telephone'  => [ Champs::AVANT_TELEPHONE, Champs::APRES_TELEPHONE ],
+			] as $vue => [ $cle_avant, $cle_apres ]
+		) {
+			$avant = (int) get_post_meta( $id, $cle_avant, true );
+			$apres = (int) get_post_meta( $id, $cle_apres, true );
+
+			if ( $avant > 0 && $apres > 0 && wp_attachment_is_image( $avant ) && wp_attachment_is_image( $apres ) ) {
+				$paires[] = [
+					'vue'   => $vue,
+					'avant' => $avant,
+					'apres' => $apres,
+				];
+			}
+		}
+
+		return $paires;
 	}
 }

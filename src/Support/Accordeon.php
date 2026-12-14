@@ -33,8 +33,9 @@ final class Accordeon {
 	 * @param array<int, array{question: string, reponse: string}> $questions Questions et réponses, texte brut.
 	 * @param string                                               $prefixe   Préfixe des identifiants, unique dans la page.
 	 * @param string                                               $titre     Balise des questions : h3 sous un h2 de section.
+	 * @param array<string, array<string, bool>>                   $balises   Balises permises dans les réponses (wp_kses) ; vide, la réponse est du texte échappé.
 	 */
-	public static function rendre( array $questions, string $prefixe, string $titre = 'h3' ): string {
+	public static function rendre( array $questions, string $prefixe, string $titre = 'h3', array $balises = [] ): string {
 		$titre   = in_array( $titre, [ 'h2', 'h3', 'h4' ], true ) ? $titre : 'h3';
 		$valides = array_values(
 			array_filter(
@@ -60,7 +61,7 @@ final class Accordeon {
 				esc_attr( $id ),
 				esc_html( $item['question'] ),
 				$region ? ' role="region" aria-labelledby="' . esc_attr( $id ) . '-bouton"' : '',
-				wpautop( esc_html( $item['reponse'] ) )
+				wpautop( [] === $balises ? esc_html( $item['reponse'] ) : wp_kses( $item['reponse'], $balises ) )
 			);
 		}
 

@@ -101,13 +101,19 @@ final class SiteFooter implements Hookable {
 		return esc_html( wp_date( 'Y' ) );
 	}
 
+	/**
+	 * Le réglage de la page, puis le filtre esw_footer_sans_appel : une page
+	 * rendue par le thème, qui porte son propre appel, n'a pas de réglages
+	 * Elementor et s'en sert (Realisations\Gabarits).
+	 */
 	private function isSansAppel(): bool {
-		if ( ! is_singular() || ! ElementorTemplate::isAvailable() ) {
-			return false;
+		$sans_appel = false;
+
+		if ( is_singular() && ElementorTemplate::isAvailable() ) {
+			$document   = \Elementor\Plugin::$instance->documents->get( get_queried_object_id() );
+			$sans_appel = $document && 'yes' === $document->get_settings( self::REGLAGE_SANS_APPEL );
 		}
 
-		$document = \Elementor\Plugin::$instance->documents->get( get_queried_object_id() );
-
-		return $document && 'yes' === $document->get_settings( self::REGLAGE_SANS_APPEL );
+		return (bool) apply_filters( 'esw_footer_sans_appel', $sans_appel );
 	}
 }
