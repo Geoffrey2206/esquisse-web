@@ -76,7 +76,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 
 - [En-tete et menu mobile](features/en-tete-navigation.md) — widget Navigation, menu `<dialog>`, header transparent sur le hero, wordmarks vectorises
 - [Pied de page](features/pied-de-page.md) — template Footer natif, widgets Liste de liens, Bouton d'appel et Logo, reglage « Masquer l'appel »
-- [Hero de l'accueil](features/hero-accueil.md) — widget Hero, intro animee en une propriete `@property`, cadre trace, page Accueil, priorite de la photo
+- [Hero de l'accueil](features/hero-accueil.md) — widget Hero, accroche en h1 (SEO), ligne de presentation et mention sous le bouton, intro animee en une propriete `@property`, cadre trace, page Accueil, priorite de la photo
 - [Services de l'accueil](features/services-accueil.md) — widget Services, en-tete de section par marqueur, apparition au defilement partagee, cadrage mobile par carte
 - [Methode de l'accueil](features/methode-accueil.md) — widget Methode, scene collante, roue et titres pilotes par une seule propriete CSS, geometrie en `cqw`
 - [Realisations de l'accueil](features/realisations-accueil.md) — type de contenu et champs ACF, widget Realisations, ruban en boucle, focus clavier ramene dans la fenetre, bouton pause
@@ -105,6 +105,8 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `position: sticky` casse sous un ancetre en `overflow: hidden / auto`, `transform`, `filter` ou `contain` : garder le conteneur Elementor de la section sans debordement masque (`clip` est sans effet).
 - Un element `opacity: 0` decale (`translate`) reste dans le debordement : sous 768 px, la marge d'une section ne contient plus 24 px de decalage. Couper au bord de la section (`overflow-x: clip`), pas du composant.
 - Adresses sous `/realisations/` : la taxonomie `esw_type_realisation` doit etre enregistree **avant** le type de contenu, sinon la regle des fichiers joints des projets capte `/realisations/categorie/{type}/`. Tester avec `MSYS_NO_PATHCONV=1 node bin/wp-local.mjs rewrite list --match=/…/` (Git Bash convertit le chemin).
+- Conteneur Elementor en ligne avec retour a la ligne (`wrap`) : un enfant en largeur `auto` prend la largeur de son texte, et un texte allonge pousse le voisin a la ligne. Base en % + taille flex « Agrandir » (appel du pied de page).
+- Les textes du hero ne sont pas en base : ce sont les `default` du widget. Changer un defaut change l'accueil.
 - `elementor_library` n'a pas de corbeille : `wp post delete` exige `--force`, suppression definitive.
 - Un enfant a `aspect-ratio` dans un flex **en colonne et `flex-wrap: wrap`** n'a pas de hauteur (largeur etiree non definie hors conteneur d'une ligne) : mesure 326 × 0. `flex-wrap: nowrap` et `width: 100%` explicite.
 - Cles ACF derivees des noms : un champ d'un nouveau type de contenu garde son prefixe (`esw_service_`), sinon il partage la cle d'un champ de realisation.

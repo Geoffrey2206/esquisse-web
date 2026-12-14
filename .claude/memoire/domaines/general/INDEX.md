@@ -6,7 +6,7 @@ Quand un theme y atteint **trois fiches**, `/web-core:memo-sync` propose sa prom
 
 ## Perimetre
 
-Non specialise : charte graphique et socle du theme (styles globaux, durcissement). En-tete, pied de page et sections : domaine `mise-en-page`.
+Non specialise : charte graphique et socle du theme (styles globaux, durcissement), referencement (SEO : requetes visees, Yoast, nom du site, favicon). En-tete, pied de page et sections : domaine `mise-en-page`.
 
 ## Fichiers
 
@@ -20,13 +20,20 @@ Non specialise : charte graphique et socle du theme (styles globaux, durcissemen
 
 ## Points d'entree
 
+- SEO d'une page : textes rediges et valides dans Notion (« Contenus du site Esquisse Web — atelier de reecriture », base « Pages du site »), puis reportes ; titre et meta dans l'encart Yoast de la page (ou `_yoast_wpseo_title` / `_yoast_wpseo_metadesc`).
+
 - `esw_charte_appliquer()` (`bin/elementor-kit-charte.php`) — `node bin/wp-local.mjs eval-file bin/elementor-kit-charte.php --user=1`
 
 ## Fiches
 
 - [Charte graphique](features/charte-graphique.md) — kit Elementor, jetons, police
+- [Referencement (SEO)](features/seo-referencement.md) — requetes « creation site internet + ville », h1 et textes de l'accueil, titre et meta mesures en pixels, nom du site, organisation Yoast, favicon
 
 ## Pieges connus
+
+- Titre et meta description : Google coupe en **pixels** (~580 px en Arial 20, ~920 px en Arial 14), pas en caracteres. Mesurer avant de valider.
+- Favicon importe dans le personnalisateur mais non publie : `site_icon` reste a 0, aucun `<link rel="icon">` servi, sans erreur.
+- Contenu SEO (Yoast, textes Elementor, extraits des services) en base : il ne suit pas le depot, a reporter en preprod.
 
 - Un widget Elementor reprend un global par defaut (bouton = accent) tant que « couleurs et polices par defaut » ne sont pas desactivees : voir la fiche Charte graphique.
 - Les SVG de la charte ecrivent le texte en `<text>` sans police embarquee : en `<img>`, police de repli. Utiliser les `-vectorise.svg`.
