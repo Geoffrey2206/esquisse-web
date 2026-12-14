@@ -5,6 +5,7 @@ declare( strict_types=1 );
 namespace EsquisseWeb\Theme\Realisations;
 
 use EsquisseWeb\Theme\Contracts\Hookable;
+use EsquisseWeb\Theme\Support\Accordeon;
 use EsquisseWeb\Theme\Support\ElementorTemplate;
 
 /**
@@ -17,13 +18,27 @@ use EsquisseWeb\Theme\Support\ElementorTemplate;
  * Ce que la cliente doit pouvoir réécrire reste éditable : l'en-tête de
  * l'archive est le nom et la description du type (Réalisations > Types de
  * projet), l'appel de la page projet un template Elementor, retrouvé par
- * son titre comme Header et Footer.
+ * son titre comme Header et Footer. Cet appel remplace celui du pied de
+ * page, qui n'est pas rendu sous lui (filtre esw_footer_sans_appel).
  */
 final class Gabarits implements Hookable {
 
 	public function register(): void {
 		// Après WidgetsManager (10), qui enregistre les handles, et Hello (20).
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue' ], 22 );
+		add_filter( 'esw_footer_sans_appel', [ $this, 'sansAppelDuPied' ] );
+	}
+
+	/**
+	 * Pas d'appel du pied de page sous « Un projet similaire ? » ; sans ce
+	 * template (supprimé, renommé, en brouillon), le pied de page garde le
+	 * sien : la page n'est jamais sans appel.
+	 *
+	 * @param bool $sans_appel Décision du réglage de la page.
+	 */
+	public function sansAppelDuPied( bool $sans_appel ): bool {
+		return $sans_appel
+			|| ( is_singular( TypeRealisation::TYPE ) && null !== ElementorTemplate::findIdByTitle( Page::TEMPLATE_APPEL ) );
 	}
 
 	public function enqueue(): void {
@@ -39,6 +54,11 @@ final class Gabarits implements Hookable {
 			wp_enqueue_style( Page::STYLE );
 			wp_enqueue_script( Page::SCRIPT );
 			wp_enqueue_script( 'esw-apparition' );
+
+			if ( [] !== Fiche::depuis( (int) get_queried_object_id() )->questions ) {
+				wp_enqueue_style( Accordeon::STYLE );
+				wp_enqueue_script( Accordeon::SCRIPT );
+			}
 		}
 	}
 }

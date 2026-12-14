@@ -12,8 +12,9 @@ use EsquisseWeb\Theme\Support\ElementorTemplate;
  * réalisations, rempli par leurs champs (Realisation, Fiche).
  *
  * De haut en bas : en-tête, aperçu des écrans, chiffres clés, point de
- * départ et étapes à côté de la fiche technique, galerie « En images »,
- * résultat et témoignage, appel (template Elementor), projet suivant.
+ * départ et étapes à côté de la fiche technique, avant / après
+ * (AvantApres), galerie « En images », résultat et témoignage, questions
+ * fréquentes (Questions), appel (template Elementor), projet suivant.
  * Un bloc sans contenu n'est pas rendu.
  *
  * Les libellés suivent la nature du projet : un projet démo dit « L'idée »
@@ -41,8 +42,10 @@ final class Page {
 			. self::apercu( $projet, $fiche )
 			. self::chiffres( $fiche )
 			. self::recit( $projet, $fiche )
+			. AvantApres::rendre( $projet, $fiche )
 			. self::galerie( $projet, $fiche )
 			. self::resultat( $projet, $fiche )
+			. Questions::rendre( $projet, $fiche )
 			. ElementorTemplate::wrapped( self::TEMPLATE_APPEL, 'div', 'esw-realisation__appel' )
 			. self::suivant( $post )
 			. '</div>';
@@ -252,8 +255,9 @@ final class Page {
 			}
 
 			$etapes = sprintf(
-				'<div class="esw-realisation__demarche esw-apparition">%1$s<ol class="esw-realisation__etapes" role="list">%2$s</ol></div>',
+				'<div class="esw-realisation__demarche esw-apparition">%1$s%2$s<ol class="esw-realisation__etapes" role="list">%3$s</ol></div>',
 				self::surtitre( __( 'Ce que j\'ai fait', 'esquisse-web' ) ),
+				'' === $fiche->etapes_titre ? '' : '<h2 class="esw-realisation__titre">' . esc_html( $fiche->etapes_titre ) . '</h2>',
 				$lignes
 			);
 		}

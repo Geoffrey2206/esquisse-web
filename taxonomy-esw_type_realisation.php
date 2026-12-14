@@ -29,7 +29,7 @@ $esw_description = $esw_type instanceof WP_Term ? term_description( $esw_type ) 
 
 if ( '' === trim( wp_strip_all_tags( $esw_description ) ) ) {
 	/* translators: %s: type de projet. */
-	$esw_description = '<p>' . esc_html( sprintf( __( 'Tous les projets « %s », clients et démos.', 'esquisse-web' ), $esw_nom ) ) . '</p>';
+	$esw_description = '<p>' . esc_html( sprintf( __( 'Tous les projets « %s » réalisés par Esquisse Web.', 'esquisse-web' ), $esw_nom ) ) . '</p>';
 }
 ?>
 <main class="esw-archive-realisations">

@@ -179,13 +179,16 @@ final class Groupes {
 		}
 
 		return sprintf(
-			'<section class="esw-projets__groupe%1$s" aria-labelledby="%2$s-titre" aria-roledescription="%3$s"><h2 class="esw-projets__groupe-titre" id="%2$s-titre">%4$s <span class="esw-projets__groupe-compte">%5$s</span></h2><div class="esw-projets__scene esw-apparition">%6$s<div class="esw-projets__diapos" id="%2$s-diapos">%7$s</div></div>%8$s</section>',
+			'<section class="esw-projets__groupe%1$s" aria-labelledby="%2$s-titre" aria-roledescription="%3$s"><h2 class="esw-projets__groupe-titre" id="%2$s-titre">%4$s%5$s</h2><div class="esw-projets__scene esw-apparition">%6$s<div class="esw-projets__diapos" id="%2$s-diapos">%7$s</div></div>%8$s</section>',
 			Liste::sens( $rang ),
 			esc_attr( $id ),
 			esc_attr__( 'carrousel', 'esquisse-web' ),
 			esc_html( $type->name ),
-			/* translators: %d: nombre de projets du type. */
-			esc_html( sprintf( _n( '%d projet', '%d projets', $total, 'esquisse-web' ), $total ) ),
+			// Même seuil que le bandeau de la page : « 1 projet » n'est pas affiché.
+			$total < Liste::COMPTEUR_MIN ? '' : ' <span class="esw-projets__groupe-compte">'
+				/* translators: %d: nombre de projets du type. */
+				. esc_html( sprintf( _n( '%d projet', '%d projets', $total, 'esquisse-web' ), $total ) )
+				. '</span>',
 			Liste::decor( $rang ),
 			$corps,
 			$n > 1 ? self::navigation( $id, $n, $type->name ) : ''
