@@ -30,12 +30,14 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `src/Elementor/Widgets/Methode.php`, `assets/css/components/methode.css`, `assets/js/components/methode.js` — widget « Methode de l'accueil » : etapes en `<ol>`, scene collante, roue qui tourne par etape ; le script ne pose que `--esw-methode-pos` et `est-active`
 - `src/Realisations/TypeRealisation.php`, `Champs.php`, `Realisation.php` — type de contenu `esw_realisation` et taxonomies, groupe ACF declare en PHP, lecture d'un projet par `get_post_meta()` (ADR 0003)
 - `src/Elementor/Widgets/Realisations.php`, `assets/css/components/realisations.css`, `assets/js/components/realisations.js` — widget « Realisations de l'accueil » : ruban en boucle (WAAPI, copies `aria-hidden`), pastille ouverte en carte par `--esw-realisations-o`, pause (bouton, survol, focus, hors ecran)
+- `src/Elementor/Widgets/Avis.php`, `assets/css/components/avis.css`, `assets/js/components/avis.js` — widget « Avis de l'accueil » : note Google saisie, carrousel de citations (pause, fleches, balayage), liens vers la fiche ; efface en `display: contents` dans la grille du conteneur `esw-avis` ; « Avis a venir. » sans avis (ADR 0004)
 - `src/AssetsManager.php` — marqueurs de section (`SECTIONS`, `SCRIPTS`) : feuille ou script charge si la classe est dans la page
 
 ## Points d'entree
 
 - Aucun script : les templates et la page Accueil se modifient dans Elementor.
 - Projets du ruban : menu **Realisations** du tableau de bord (attribut « Ordre » = rang) ; le widget n'en regle que le nombre.
+- Avis : widget « Avis de l'accueil » de la section `#avis` (repeteur, note Google, adresses de la fiche).
 - Nouvelle section de l'accueil : en-tete = conteneur `esw-entete-section` (surtitre `esw-surtitre`, titre avec `<em>`), bloc a faire apparaitre = classe `esw-apparition`.
 
 ## Fiches
@@ -46,6 +48,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - [Services de l'accueil](features/services-accueil.md) — widget Services, en-tete de section par marqueur, apparition au defilement partagee, cadrage mobile par carte
 - [Methode de l'accueil](features/methode-accueil.md) — widget Methode, scene collante, roue et titres pilotes par une seule propriete CSS, geometrie en `cqw`
 - [Realisations de l'accueil](features/realisations-accueil.md) — type de contenu et champs ACF, widget Realisations, ruban en boucle, focus clavier ramene dans la fenetre, bouton pause
+- [Avis de l'accueil](features/avis-accueil.md) — widget Avis en `display: contents` dans la grille du conteneur, note Google saisie, carrousel, « Avis a venir. » sans avis
 
 ## Pieges connus
 
@@ -61,4 +64,5 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - Elementor impose `.elementor img { height: auto; max-width: 100% }` et le kit `.elementor-kit-N h1…h6` (typographie, couleur) : une classe seule perd contre eux, il en faut deux (photo `object-fit` ecrasee, titre a la taille du kit).
 - Le kit pose `.elementor-kit-N a:hover { color: secondary }` (0,2,1) : dans une carte entiere en `<a>`, tout texte qui herite sa couleur du lien passe en sauge au survol (illisible sur le teal des realisations). Poser la couleur sur les enfants du lien, jamais sur le lien seul.
 - `position: sticky` casse sous un ancetre en `overflow: hidden / auto`, `transform`, `filter` ou `contain` : garder le conteneur Elementor de la section sans debordement masque (`clip` est sans effet).
+- Un element `opacity: 0` decale (`translate`) reste dans le debordement : sous 768 px, la marge d'une section ne contient plus 24 px de decalage. Couper au bord de la section (`overflow-x: clip`), pas du composant.
 - Le projet n'a pas d'analyse JS : `node --check` sur chaque script modifie (une IIFE mal fermee a deja ete livree).

@@ -1,0 +1,570 @@
+/**
+ * Widget Avis de l'accueil — note Google, carrousel de citations, liens.
+ *
+ * Maquette Accueil v5, section #avis. Le conteneur Elementor de la section
+ * porte la classe esw-avis (fond, arrondi, marges s'y règlent dans
+ * Elementor) ; il contient l'en-tête natif (esw-entete-section) et le
+ * widget. Sur le site, le widget s'efface (display: contents) : note,
+ * carrousel et liens se placent dans la grille du conteneur.
+ *
+ * - 900 px et plus : en-tête, note et boutons à gauche, centrés en hauteur ;
+ *   carrousel à droite.
+ * - De 768 à 899 px : une colonne, dans cet ordre.
+ * - Sous 768 px : la note passe en ligne, les liens deviennent des liens
+ *   texte sous le carrousel, les flèches disparaissent (balayage).
+ *
+ * À plat (sans JS, éditeur) : les avis se suivent. En carrousel
+ * (.est-carrousel, posée par avis.js) : superposés, un seul visible.
+ */
+
+/* --- La section --- */
+
+.e-con.esw-avis {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr );
+	grid-template-areas:
+		"entete"
+		"note"
+		"liens"
+		"carrousel";
+	align-items: start;
+	column-gap: clamp( 32px, 5vw, 64px );
+	row-gap: 0;
+	/* Les avis masqués attendent à 24 px du carrousel : sous 768 px, la
+	   marge de la section (22 px) ne les contient plus. Coupés au bord de
+	   la section, pas du carrousel : le glissement reste visible. */
+	overflow-x: clip;
+}
+
+.esw-avis > .esw-entete-section {
+	grid-area: entete;
+}
+
+body:not( .elementor-editor-active ) .esw-avis > .elementor-widget-esw-avis {
+	display: contents;
+}
+
+/* Dans l'éditeur, le widget reste une boîte : on le place sous l'en-tête. */
+.elementor-editor-active .esw-avis > .elementor-widget-esw-avis {
+	grid-area: carrousel;
+}
+
+.esw-avis__note {
+	grid-area: note;
+}
+
+.esw-avis__liens {
+	grid-area: liens;
+}
+
+.esw-avis__carrousel {
+	grid-area: carrousel;
+	min-width: 0;
+}
+
+/* Sous les boutons, l'écart avec le carrousel quand tout est en colonne. */
+@media ( min-width: 768px ) and ( max-width: 899px ) {
+
+	.esw-avis__carrousel {
+		margin-top: 48px;
+	}
+}
+
+@media ( min-width: 900px ) {
+
+	.e-con.esw-avis {
+		grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+		/* Rangées vides en tête et en pied : la colonne de gauche se centre. */
+		grid-template-rows: 1fr auto auto auto 1fr;
+		grid-template-areas:
+			". carrousel"
+			"entete carrousel"
+			"note carrousel"
+			"liens carrousel"
+			". carrousel";
+	}
+
+	.esw-avis__carrousel {
+		align-self: center;
+	}
+}
+
+@media ( max-width: 767px ) {
+
+	.e-con.esw-avis {
+		grid-template-areas:
+			"entete"
+			"note"
+			"carrousel"
+			"liens";
+	}
+
+	.esw-avis__carrousel {
+		margin-top: 22px;
+	}
+}
+
+/* --- Note Google --- */
+
+.esw-avis__note {
+	margin: 32px 0 26px;
+	padding-top: 26px;
+	border-top: 1px solid var( --esw-color-filet );
+}
+
+.esw-avis .esw-avis__moyenne {
+	margin: 0;
+}
+
+.esw-avis__chiffre {
+	display: block;
+	font-size: clamp( 64px, 7vw, 84px );
+	/* 500 dans la maquette : non servie, retombe sur 400. */
+	font-weight: 500;
+	line-height: 1;
+	color: var( --esw-color-primary );
+}
+
+.esw-avis__legende {
+	display: block;
+	font-size: 17px;
+	color: var( --esw-color-gris );
+}
+
+/* Cinq étoiles, orangées à proportion de la note (--esw-avis-note, de 0 à 1). */
+.esw-avis__etoiles {
+	display: inline-block;
+	font-size: 14px;
+	line-height: 1;
+	letter-spacing: 1px;
+	background: linear-gradient(
+		90deg,
+		var( --esw-color-accent ) calc( var( --esw-avis-note, 1 ) * 100% ),
+		var( --esw-color-sauge-pale ) 0
+	);
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+}
+
+.esw-avis__etoiles--grandes {
+	display: block;
+	width: max-content;
+	margin: 8px 0 4px;
+	font-size: 22px;
+	letter-spacing: 2px;
+}
+
+@media ( max-width: 767px ) {
+
+	.esw-avis__note {
+		margin: 16px 0 0;
+		padding-top: 14px;
+	}
+
+	.esw-avis .esw-avis__moyenne {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 12px;
+	}
+
+	.esw-avis__chiffre {
+		font-size: 40px;
+	}
+
+	.esw-avis__etoiles--grandes {
+		margin: 0;
+		font-size: 18px;
+	}
+
+	.esw-avis__legende {
+		flex-basis: 100%;
+		font-size: 15px;
+	}
+}
+
+/* --- Carrousel --- */
+
+.esw-avis__guillemet {
+	display: block;
+	height: 46px;
+	font-size: 120px;
+	line-height: 0.6;
+	color: var( --esw-color-sauge-pale );
+}
+
+.esw-avis__diapos {
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+}
+
+.esw-avis .esw-avis__avis {
+	/* Couleurs de l'initiale, par avis : jetons de variables.css. */
+	--esw-avis-fond: var( --esw-initiale-1-fond );
+	--esw-avis-encre: var( --esw-initiale-1-encre );
+	margin: 0;
+}
+
+.esw-avis .esw-avis__avis:nth-child( 5n + 2 ) {
+	--esw-avis-fond: var( --esw-initiale-2-fond );
+	--esw-avis-encre: var( --esw-initiale-2-encre );
+}
+
+.esw-avis .esw-avis__avis:nth-child( 5n + 3 ) {
+	--esw-avis-fond: var( --esw-initiale-3-fond );
+	--esw-avis-encre: var( --esw-initiale-3-encre );
+}
+
+.esw-avis .esw-avis__avis:nth-child( 5n + 4 ) {
+	--esw-avis-fond: var( --esw-initiale-4-fond );
+	--esw-avis-encre: var( --esw-initiale-4-encre );
+}
+
+.esw-avis .esw-avis__avis:nth-child( 5n + 5 ) {
+	--esw-avis-fond: var( --esw-initiale-5-fond );
+	--esw-avis-encre: var( --esw-initiale-5-encre );
+}
+
+/* Deux classes : Hello pose une marge et une bordure sur blockquote. */
+.esw-avis .esw-avis__citation {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: clamp( 23px, 2.5vw, 31px );
+	font-style: italic;
+	line-height: 1.38;
+	color: var( --esw-color-primary );
+	text-wrap: pretty;
+}
+
+.esw-avis .esw-avis__citation p {
+	margin: 0;
+}
+
+.esw-avis__auteur {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-top: 28px;
+}
+
+.esw-avis__avatar {
+	position: relative;
+	flex: none;
+	width: 66px;
+	height: 66px;
+}
+
+.esw-avis__anneau {
+	position: absolute;
+	inset: 0;
+	overflow: visible;
+}
+
+.esw-avis__anneau circle {
+	fill: none;
+	stroke: var( --esw-color-primary );
+	stroke-width: 0.8;
+}
+
+.esw-avis__anneau path {
+	fill: none;
+	stroke: var( --esw-color-accent );
+	stroke-width: 1.3;
+	stroke-linecap: round;
+	transform-origin: 33px 33px;
+	transition: rotate 1.2s var( --esw-courbe );
+}
+
+.esw-avis__initiale {
+	position: absolute;
+	inset: 6px;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: var( --esw-avis-fond );
+	color: var( --esw-avis-encre );
+	font-size: 22px;
+	font-weight: 700;
+}
+
+.esw-avis__identite {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.esw-avis__nom {
+	font-size: 20px;
+	color: var( --esw-color-text );
+}
+
+.esw-avis__details {
+	font-size: 15px;
+	color: var( --esw-color-gris );
+}
+
+.esw-avis__source {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 4px;
+	font-size: 14px;
+	color: var( --esw-color-gris );
+}
+
+.esw-avis__google {
+	display: inline-grid;
+	place-items: center;
+	width: 18px;
+	height: 18px;
+	border: 1px solid var( --esw-color-filet );
+	border-radius: 50%;
+	background: var( --esw-color-blanc );
+	font-size: 11px;
+	font-weight: 700;
+	color: var( --esw-color-primary );
+}
+
+/* Sans avis : le texte d'attente, à la place des citations. */
+.esw-avis .esw-avis__vide {
+	margin: 0;
+	font-size: clamp( 23px, 2.5vw, 31px );
+	font-style: italic;
+	line-height: 1.38;
+	color: var( --esw-color-primary );
+}
+
+/* En carrousel : avis superposés, la hauteur est celle du plus long. */
+
+.esw-avis__carrousel.est-carrousel .esw-avis__diapos {
+	display: grid;
+}
+
+.esw-avis__carrousel.est-carrousel .esw-avis__avis {
+	grid-area: 1 / 1;
+	opacity: 0;
+	translate: 24px 0;
+	pointer-events: none;
+	transition:
+		opacity 0.9s ease,
+		translate 0.9s var( --esw-courbe );
+}
+
+.esw-avis__carrousel.est-carrousel .esw-avis__avis.est-sortant {
+	translate: -24px 0;
+}
+
+.esw-avis__carrousel.est-carrousel .esw-avis__avis.est-actif {
+	opacity: 1;
+	translate: 0 0;
+	pointer-events: auto;
+}
+
+.esw-avis__carrousel.est-carrousel .esw-avis__avis.est-actif .esw-avis__anneau path {
+	rotate: 80deg;
+}
+
+/* Compteur, barre, boutons : seulement en carrousel. */
+
+.esw-avis__suivi:not( [hidden] ) {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	margin-top: 40px;
+	padding-top: 24px;
+	border-top: 1px solid var( --esw-color-filet );
+}
+
+.esw-avis__compteur {
+	min-width: 64px;
+	font-size: 14px;
+	letter-spacing: 0.14em;
+	color: var( --esw-color-gris );
+	font-variant-numeric: tabular-nums;
+}
+
+.esw-avis__barre {
+	position: relative;
+	flex: 1;
+	height: 2px;
+	overflow: hidden;
+	border-radius: 2px;
+	background: var( --esw-color-filet );
+}
+
+.esw-avis__progression {
+	position: absolute;
+	inset: 0;
+	background: var( --esw-color-primary );
+	transform-origin: left;
+	scale: 0 1;
+}
+
+.esw-avis__boutons {
+	display: flex;
+	gap: 8px;
+}
+
+.esw-avis .esw-avis__bouton {
+	display: grid;
+	place-items: center;
+	width: var( --esw-cible-tactile );
+	height: var( --esw-cible-tactile );
+	padding: 0;
+	border: 1px solid var( --esw-color-filet );
+	border-radius: 50%;
+	background: transparent;
+	color: var( --esw-color-primary );
+	font: inherit;
+	font-size: 20px;
+	line-height: 1;
+	cursor: pointer;
+	transition:
+		background-color var( --esw-transition ),
+		border-color var( --esw-transition );
+}
+
+.esw-avis .esw-avis__bouton:hover {
+	border-color: var( --esw-color-primary );
+	background: var( --esw-color-blanc );
+}
+
+/* Deux barres en lecture, un triangle en pause (comme le ruban des réalisations). */
+.esw-avis__icone {
+	box-sizing: border-box;
+	width: 12px;
+	height: 14px;
+	border-inline: 4px solid currentcolor;
+}
+
+.esw-avis__bouton--pause.est-en-pause .esw-avis__icone {
+	width: 0;
+	height: 0;
+	margin-left: 3px;
+	border-block: 7px solid transparent;
+	border-inline-start: 12px solid currentcolor;
+	border-inline-end: 0;
+}
+
+/* Sans défilement automatique (mouvement réduit), pas de barre ni de pause. */
+.esw-avis__carrousel.est-manuel .esw-avis__barre {
+	visibility: hidden;
+}
+
+.esw-avis__carrousel.est-manuel .esw-avis__bouton--pause {
+	display: none;
+}
+
+@media ( max-width: 767px ) {
+
+	.esw-avis__guillemet {
+		height: 26px;
+		font-size: 72px;
+	}
+
+	.esw-avis .esw-avis__citation,
+	.esw-avis .esw-avis__vide {
+		font-size: 20px;
+	}
+
+	.esw-avis__auteur {
+		margin-top: 16px;
+	}
+
+	.esw-avis__avatar {
+		width: 52px;
+		height: 52px;
+	}
+
+	.esw-avis__suivi:not( [hidden] ) {
+		margin-top: 20px;
+		padding-top: 14px;
+	}
+
+	/* Balayage au doigt, comme la maquette ; la pause reste. */
+	.esw-avis .esw-avis__bouton--precedent,
+	.esw-avis .esw-avis__bouton--suivant {
+		display: none;
+	}
+}
+
+/* --- Liens vers la fiche Google --- */
+
+.esw-avis__liens {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.esw-avis .esw-avis__lien {
+	display: inline-flex;
+	align-items: center;
+	min-height: var( --esw-cible-tactile );
+	padding: 11px 22px;
+	border: 1px solid transparent;
+	border-radius: var( --esw-radius-pilule );
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1.2;
+	color: var( --esw-color-primary );
+	text-decoration: none;
+	transition: background-color var( --esw-transition );
+}
+
+.esw-avis .esw-avis__lien--tous {
+	border-color: var( --esw-color-filet );
+}
+
+.esw-avis .esw-avis__lien:hover {
+	color: var( --esw-color-primary );
+	background: color-mix( in srgb, var( --esw-color-text ) 7%, transparent );
+}
+
+.esw-avis__fleche {
+	display: none;
+}
+
+@media ( max-width: 767px ) {
+
+	.esw-avis__liens {
+		justify-content: space-between;
+		margin-top: 18px;
+	}
+
+	.esw-avis .esw-avis__lien {
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+	}
+
+	/* La maquette passe en orange : la charte n'en met jamais sur un texte sur fond clair. */
+	.esw-avis .esw-avis__lien:hover {
+		background: none;
+		color: var( --esw-color-secondary );
+	}
+
+	.esw-avis .esw-avis__lien--laisser {
+		font-weight: 400;
+		color: var( --esw-color-gris );
+	}
+
+	.esw-avis .esw-avis__lien--laisser:hover {
+		color: var( --esw-color-primary );
+	}
+
+	.esw-avis__fleche {
+		display: inline;
+		white-space: pre;
+	}
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+
+	.esw-avis__carrousel.est-carrousel .esw-avis__avis,
+	.esw-avis__anneau path {
+		transition: none;
+	}
+}

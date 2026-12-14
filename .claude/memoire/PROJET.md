@@ -56,7 +56,7 @@ Pages a integrer, chacune d'apres sa maquette dans « Esquisse web site » : Acc
 Le detail va en ADR dans `decisions/`.
 
 - Animations de la maquette en widgets Elementor maison : ADR 0001.
-- Section avis sans aucun avis invente, alimentee par la future fiche Google Business : ADR 0002.
+- Section avis sans aucun avis invente, visible avec « Avis a venir. » tant que la fiche Google n'a pas d'avis : ADR 0004 (remplace 0002).
 
 ## Contraintes
 
