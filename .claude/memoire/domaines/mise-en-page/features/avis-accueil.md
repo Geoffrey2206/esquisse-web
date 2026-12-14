@@ -1,6 +1,6 @@
 # Avis de l'accueil (widget Avis, note Google, carrousel de citations)
 
-**Domaine** : mise-en-page · **Creee** : 2026-11-30 · **Derniere intervention** : 2026-11-30
+**Domaine** : mise-en-page · **Creee** : 2026-11-30 · **Derniere intervention** : 2026-12-14
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -8,11 +8,12 @@
 
 ## Objectif metier
 
-La section `#avis` de la maquette `Accueil v5`, apres les realisations : carte sauge arrondie, a gauche surtitre « Avis Google », titre « Ce que mes clients en disent. », note moyenne en grand avec ses etoiles, boutons « Lire tous les avis » et « Laisser un avis » ; a droite un carrousel de citations (guillemet, citation, initiale dans un anneau, nom, activite et anciennete, « Publie sur Google » et etoiles), compteur, barre de progression et fleches. La fiche Google n'a encore aucun avis : la section s'affiche avec « Avis a venir. » (ADR 0004).
+La section `#avis` de la maquette `Accueil v5`, apres les realisations : carte sauge arrondie, a gauche surtitre « Avis Google », titre « Ce que mes clients en disent. », note moyenne en grand avec ses etoiles, boutons « Lire tous les avis » et « Laisser un avis » ; a droite un carrousel de citations (guillemet, citation, initiale dans un anneau, nom, activite et anciennete, « Publie sur Google » et etoiles), compteur, barre de progression et fleches. La fiche Google n'a encore aucun avis : la section est masquee sur le site tant qu'aucun avis ne s'affiche, et revient d'elle-meme au premier avis complet saisi (ADR 0009).
 
 ## Decisions en vigueur
 
-- **Aucun contenu invente** (ADR 0004, qui remplace 0002) : repeteur vide par defaut, aucune note ni aucun compteur par defaut. Sans avis valide, en-tete et texte d'attente (reglage `texte_vide`, defaut « Avis a venir. »), **sans guillemet**, sans note, sans suivi.
+- **Aucun contenu invente** (ADR 0002, repris par 0009) : repeteur vide par defaut, aucune note ni aucun compteur par defaut.
+- **Section masquee sans avis valide** (ADR 0009, remplace le texte d'attente de 0004) : `rendreVide()` ne rend sur le site qu'un marqueur `<div class="esw-avis-absents" hidden>` (ni note ni liens) ; `.e-con.e-parent:has( .esw-avis-absents )` masque tout le conteneur de premier niveau, en-tete compris. Dans l'editeur, une consigne en pointilles (`esw-avis__vide`). Ecarte : filtre serveur sur le conteneur (fige par le cache de page d'Elementor, la section ne reviendrait pas sans purge). Meme methode que les realisations sans projet.
 - **Avis dans un repeteur du widget** : citation, nom, activite, date, note (1-5, sans defaut). Un avis sans citation, nom ou note n'est pas rendu ; 12 au plus. Ecarte : type de contenu (aucune autre page ne les affiche) et API Google Places (cle, conditions d'affichage, aucun avis a recuperer).
 - **Anciennete calculee** a l'affichage, dans le fuseau du site (`wp_timezone()`, date lue a minuit) : « il y a 3 semaines », « aujourd'hui » le jour meme (une duree en heures depuis minuit serait une fausse precision). Un texte saisi vieillirait faux. Widget non mis en cache (`is_dynamic_content()` vrai).
 - **Note Google saisie, pas calculee** : moyenne et nombre recopies de la fiche ; une moyenne des seuls avis choisis pour l'accueil tromperait. Masquee si l'un des deux manque. Etoiles remplies a proportion (`--esw-avis-note`, degrade dans `background-clip: text`) : 4,3 n'affiche pas cinq etoiles pleines.
@@ -27,8 +28,8 @@ La section `#avis` de la maquette `Accueil v5`, apres les realisations : carte s
 
 ## Fichiers et fonctions
 
-- `src/Elementor/Widgets/Avis.php` — `avisValides()`, `note()`, `etoiles()`, `carrousel()`, `diapo()`, `anciennete()`, `suivi()`, `liens()`.
-- `assets/css/components/avis.css` — grille du conteneur, note, carrousel, suivi, liens.
+- `src/Elementor/Widgets/Avis.php` — `avisValides()`, `rendreVide()`, `note()`, `etoiles()`, `carrousel()`, `diapo()`, `anciennete()`, `suivi()`, `liens()`.
+- `assets/css/components/avis.css` — masquage par `:has()`, grille du conteneur, note, carrousel, suivi, liens, consigne de l'editeur.
 - `assets/js/components/avis.js` — `lancer()` : `montrer()`, `demarrer()`, `retenir()`.
 - `src/Elementor/WidgetsManager.php` — widget, style et script `esw-avis`.
 - `assets/css/variables.css` — `--esw-initiale-1..5-fond/encre`.
@@ -39,13 +40,23 @@ La section `#avis` de la maquette `Accueil v5`, apres les realisations : carte s
 - La grille depend de la classe `esw-avis` sur le conteneur et de son contenu **direct** (largeur « pleine », pas d'`e-con-inner`) : un conteneur « boite » ou un niveau de plus casse les zones, sans erreur.
 - Saisir dans le widget la note **et** le nombre d'avis tels qu'affiches par Google, et les remettre a jour : rien ne les synchronise.
 - « Publie sur Google » est ecrit sur chaque avis : n'y saisir que des avis de la fiche Google.
+- Un avis sans citation, nom **ou** note ne compte pas : saisi incomplet, la section reste masquee, sans erreur (la consigne de l'editeur le dit).
+- Aucun lien ne pointe vers `#avis` (verifie le 2026-12-14) : une ancre vers la section masquee ne menerait nulle part.
+- Sans `:has()` (navigateurs anterieurs a 2023), la section vide s'afficherait avec son seul en-tete : compromis assume, comme pour les realisations.
 
 ## Tests
 
 - Pas de test automatise. Mesure le 2026-11-30 en Chrome headless (agent render-inspector, defilement reel) sur l'accueil (vide) et une page de test temporaire (3 avis marques « test », note 4,3 sur 7, deux liens), supprimee depuis. 1440 / 1024 / 820 / 390 : zones de grille attendues, widget en `contents`, colonne gauche et carrousel centres (356 / 356 a 1440) ; section 1240 puis 100 % − 24, rayon 40 → 28, fond rgb(244, 246, 239) ; h2 56 px, `em` sauge ; chiffre 84 / 40 px, etoiles orangees a 86 % ; citation 31 / 20 px ; hauteur des diapos = avis le plus long ; un seul avis visible, autres `aria-hidden` ; barre qui avance, figee au survol, au focus clavier, en pause (libelle permute) ; passage auto ; fleches ; 48 × 48, fleches masquees a 390 ; arc 80deg sur l'actif ; liens `noopener noreferrer`, bouton puis lien texte, pas d'orange ; mouvement reduit : `est-manuel`, rien d'automatique en 7 s. Apres `overflow-x: clip` : aucun avis ni anneau de focus coupe (0,4 px a opacite 0,01 pendant 30 ms a 390). PHPCS, `node --check`.
-- Non verifie : console JS (l'outil ne la remonte pas), Tab reel (focus donne par programme), Firefox et Safari (`background-clip: text`, `translate` / `scale` en proprietes), editeur Elementor, lecteur d'ecran reel, vrai appareil tactile ; centrage de « Avis a venir. » apres retrait du guillemet non remesure.
+- 2026-12-14 (masquage) : HTTP de l'accueil sans avis : marqueur `esw-avis-absents` present, plus de « Avis a venir. », conteneur `#avis` en `e-con e-parent` ; page de test temporaire (copie de la section, un avis « test », `Document::save()` + `_elementor_edit_mode`), supprimee : pas de marqueur, carrousel rendu. PHPCS. Masquage par `:has()` non mesure dans un navigateur.
+- Non verifie : console JS (l'outil ne la remonte pas), Tab reel (focus donne par programme), Firefox et Safari (`background-clip: text`, `translate` / `scale` en proprietes), editeur Elementor, lecteur d'ecran reel, vrai appareil tactile ; rendu de la consigne dans l'editeur.
 
 ## Journal
+
+### 2026-12-14 — evolution
+- **Change** : section masquee tant qu'aucun avis ne s'affiche, reaffichee au premier avis complet ; reglage « Texte sans avis » et son style retires ; ADR 0009 remplace 0004.
+- **Difficulte** : (1) un filtre serveur sur le conteneur serait fige par le cache de page d'Elementor ; (2) la page de test creee par `wp_insert_post()` + `Document::save()` s'affichait en contenu WordPress brut (citation dans un `<p>`), sans erreur.
+- **Revue** (code, WordPress) : code sans defaut ; ADR et fiche a reecrire (faits dans cette cloture) ; `\Elementor\Plugin` en nom complet garde (comme les realisations) ; selecteur `:has()` non limite a `.esw-avis` ecarte (marqueur propre au widget).
+- **Solution** : (1) marqueur rendu par le widget dynamique + `:has()`, methode des realisations ; (2) poser `_elementor_edit_mode` = `builder` avant `Document::save()`.
 
 ### 2026-11-30 — creation
 - **Change** : widget « Avis de l'accueil », section `#avis` de l'accueil avec « Avis a venir. », ADR 0004.

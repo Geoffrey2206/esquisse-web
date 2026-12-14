@@ -1,6 +1,6 @@
 # 0004 — Section avis visible sans avis, avec un texte d'attente
 
-**Statut** : accepte · **Date** : 2026-11-30
+**Statut** : remplace par 0009 · **Date** : 2026-11-30
 
 > Un ADR **ne s'enrichit pas**. S'il est remis en cause, en ecrire un nouveau et passer
 > celui-ci en `**Statut** : remplace par NNNN`.
