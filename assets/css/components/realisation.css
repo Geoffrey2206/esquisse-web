@@ -718,7 +718,7 @@
 .esw-realisation__legende-texte {
 	flex: 1 1 300px;
 	min-width: 0;
-	color: #e8ecdd;
+	color: var( --esw-color-creme-texte );
 }
 
 .esw-realisation__legende-texte strong {
