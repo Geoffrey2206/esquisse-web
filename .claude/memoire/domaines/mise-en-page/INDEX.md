@@ -28,11 +28,14 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `assets/css/components/entete-section.css` — en-tete de section en widgets natifs (marqueur `esw-entete-section`) : trait du surtitre `esw-surtitre`, `<em>` du titre
 - `assets/js/components/apparition.js` — apparition au defilement de toute classe `esw-apparition` (`data-esw-delai`)
 - `src/Elementor/Widgets/Methode.php`, `assets/css/components/methode.css`, `assets/js/components/methode.js` — widget « Methode de l'accueil » : etapes en `<ol>`, scene collante, roue qui tourne par etape ; le script ne pose que `--esw-methode-pos` et `est-active`
+- `src/Realisations/TypeRealisation.php`, `Champs.php`, `Realisation.php` — type de contenu `esw_realisation` et taxonomies, groupe ACF declare en PHP, lecture d'un projet par `get_post_meta()` (ADR 0003)
+- `src/Elementor/Widgets/Realisations.php`, `assets/css/components/realisations.css`, `assets/js/components/realisations.js` — widget « Realisations de l'accueil » : ruban en boucle (WAAPI, copies `aria-hidden`), pastille ouverte en carte par `--esw-realisations-o`, pause (bouton, survol, focus, hors ecran)
 - `src/AssetsManager.php` — marqueurs de section (`SECTIONS`, `SCRIPTS`) : feuille ou script charge si la classe est dans la page
 
 ## Points d'entree
 
 - Aucun script : les templates et la page Accueil se modifient dans Elementor.
+- Projets du ruban : menu **Realisations** du tableau de bord (attribut « Ordre » = rang) ; le widget n'en regle que le nombre.
 - Nouvelle section de l'accueil : en-tete = conteneur `esw-entete-section` (surtitre `esw-surtitre`, titre avec `<em>`), bloc a faire apparaitre = classe `esw-apparition`.
 
 ## Fiches
@@ -42,6 +45,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - [Hero de l'accueil](features/hero-accueil.md) — widget Hero, intro animee en une propriete `@property`, cadre trace, page Accueil, priorite de la photo
 - [Services de l'accueil](features/services-accueil.md) — widget Services, en-tete de section par marqueur, apparition au defilement partagee, cadrage mobile par carte
 - [Methode de l'accueil](features/methode-accueil.md) — widget Methode, scene collante, roue et titres pilotes par une seule propriete CSS, geometrie en `cqw`
+- [Realisations de l'accueil](features/realisations-accueil.md) — type de contenu et champs ACF, widget Realisations, ruban en boucle, focus clavier ramene dans la fenetre, bouton pause
 
 ## Pieges connus
 
@@ -55,5 +59,6 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `esw-apparition` laisse hors ecran a `opacity: 0` ce qui n'a pas defile : une mesure headless sans defilement reel lit des elements invisibles.
 - WordPress ne pose pas `loading="lazy"` sur les premieres images du contenu, meme sous un hero plein ecran : le forcer dans un widget sous la ligne de flottaison.
 - Elementor impose `.elementor img { height: auto; max-width: 100% }` et le kit `.elementor-kit-N h1…h6` (typographie, couleur) : une classe seule perd contre eux, il en faut deux (photo `object-fit` ecrasee, titre a la taille du kit).
+- Le kit pose `.elementor-kit-N a:hover { color: secondary }` (0,2,1) : dans une carte entiere en `<a>`, tout texte qui herite sa couleur du lien passe en sauge au survol (illisible sur le teal des realisations). Poser la couleur sur les enfants du lien, jamais sur le lien seul.
 - `position: sticky` casse sous un ancetre en `overflow: hidden / auto`, `transform`, `filter` ou `contain` : garder le conteneur Elementor de la section sans debordement masque (`clip` est sans effet).
 - Le projet n'a pas d'analyse JS : `node --check` sur chaque script modifie (une IIFE mal fermee a deja ete livree).

@@ -34,6 +34,7 @@ final class WidgetsManager implements Hookable {
 		Widgets\Hero::class,
 		Widgets\Services::class,
 		Widgets\Methode::class,
+		Widgets\Realisations::class,
 	];
 
 	/**
@@ -48,6 +49,7 @@ final class WidgetsManager implements Hookable {
 		'esw-hero'         => 'assets/css/components/hero.css',
 		'esw-services'     => 'assets/css/components/services.css',
 		'esw-methode'      => 'assets/css/components/methode.css',
+		'esw-realisations' => 'assets/css/components/realisations.css',
 	];
 
 	/**
@@ -60,6 +62,7 @@ final class WidgetsManager implements Hookable {
 		'esw-hero'         => [ 'assets/js/components/hero.js', [] ],
 		'esw-apparition'   => [ 'assets/js/components/apparition.js', [] ],
 		'esw-methode'      => [ 'assets/js/components/methode.js', [] ],
+		'esw-realisations' => [ 'assets/js/components/realisations.js', [] ],
 	];
 
 	public function register(): void {
