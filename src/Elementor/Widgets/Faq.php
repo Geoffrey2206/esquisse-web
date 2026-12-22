@@ -116,7 +116,7 @@ final class Faq extends Widget_Base {
 	 *
 	 * @return array<int, array<string, string>>
 	 */
-	private static function parDefaut(): array {
+	public static function parDefaut(): array {
 		return [
 			[
 				'question' => __( 'Dois-je fournir les textes et les photos ?', 'esquisse-web' ),

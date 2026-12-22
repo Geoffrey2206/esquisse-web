@@ -6,12 +6,12 @@ namespace EsquisseWeb\Theme\Realisations;
 
 use EsquisseWeb\Theme\Contracts\Hookable;
 use EsquisseWeb\Theme\Support\Accordeon;
+use EsquisseWeb\Theme\Support\BalisageFaq;
 
 /**
  * Les questions fréquentes d'un projet : accordéon de la page projet
  * (Support\Accordeon, comme la page d'un service) et balisage FAQPage
- * ajouté au nœud WebPage du graphe Yoast, pour que Google et les moteurs
- * de réponse lisent chaque question avec sa réponse.
+ * (Support\BalisageFaq).
  *
  * Le balisage reprend mot pour mot ce que la page affiche : un projet
  * protégé par mot de passe n'affiche rien, et ne balise rien.
@@ -64,25 +64,6 @@ final class Questions implements Hookable {
 			return $data;
 		}
 
-		$questions = Fiche::depuis( (int) get_queried_object_id() )->questions;
-
-		if ( [] === $questions ) {
-			return $data;
-		}
-
-		$data['@type']      = array_values( array_unique( array_merge( (array) ( $data['@type'] ?? 'WebPage' ), [ 'FAQPage' ] ) ) );
-		$data['mainEntity'] = array_map(
-			static fn( array $item ): array => [
-				'@type'          => 'Question',
-				'name'           => $item['question'],
-				'acceptedAnswer' => [
-					'@type' => 'Answer',
-					'text'  => wp_kses( $item['reponse'], self::BALISES ),
-				],
-			],
-			$questions
-		);
-
-		return $data;
+		return BalisageFaq::ajouter( $data, Fiche::depuis( (int) get_queried_object_id() )->questions, self::BALISES );
 	}
 }
