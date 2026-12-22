@@ -215,8 +215,7 @@ final class Page {
 				: sprintf( '<span class="esw-service__formule-duree" aria-hidden="true"><span style="--esw-duree: %s"></span></span>', esc_attr( number_format( $durees[ $i ], 3, '.', '' ) ) );
 
 			$cartes .= sprintf(
-				'<li class="esw-service__formule" style="--i: %1$d"><span class="esw-service__formule-rang" aria-hidden="true"><svg class="esw-service__formule-anneau" viewBox="0 0 76 76" focusable="false"><path pathLength="1" d="%2$s"/></svg>%3$d</span><h3 class="esw-service__formule-nom">%4$s</h3>%5$s%6$s</li>',
-				$i,
+				'<li class="esw-service__formule"><span class="esw-service__formule-rang" aria-hidden="true"><svg class="esw-service__formule-anneau" viewBox="0 0 76 76" focusable="false"><path pathLength="1" d="%1$s"/></svg>%2$d</span><h3 class="esw-service__formule-nom">%3$s</h3>%4$s%5$s</li>',
 				esc_attr( self::ANNEAUX[ $i % count( self::ANNEAUX ) ] ),
 				$i + 1,
 				esc_html( $formule['nom'] ),
