@@ -13,6 +13,9 @@ use EsquisseWeb\Theme\Contracts\Hookable;
  * qui en a un (services, réalisations, articles). Quand Yoast en sert une
  * aussi, la page en avait deux, et Google choisit alors laquelle afficher.
  * Celle de Hello ne reste qu'en repli, là où Yoast n'en a pas.
+ *
+ * Limite assumée : si la sortie de Yoast était coupée (présentateur de la
+ * description retiré), la page n'aurait plus de description du tout.
  */
 final class DescriptionUnique implements Hookable {
 
@@ -26,12 +29,19 @@ final class DescriptionUnique implements Hookable {
 	 * @param mixed $afficher Valeur du filtre : la meta de Hello est imprimée.
 	 */
 	public function helloEnRepli( $afficher ): bool {
-		if ( ! function_exists( 'YoastSEO' ) ) {
-			return (bool) $afficher;
+		$afficher = (bool) $afficher;
+
+		// Hello ne l'imprime que sur un contenu : inutile d'interroger Yoast ailleurs.
+		if ( ! $afficher || ! is_singular() || ! function_exists( 'YoastSEO' ) ) {
+			return $afficher;
 		}
 
-		$description = (string) YoastSEO()->meta->for_current_page()->description;
+		try {
+			$description = (string) YoastSEO()->meta->for_current_page()->description;
+		} catch ( \Throwable ) {
+			return $afficher;
+		}
 
-		return '' === trim( $description ) && (bool) $afficher;
+		return '' === trim( $description );
 	}
 }

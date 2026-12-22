@@ -11,7 +11,9 @@
  * l'une après l'autre.
  *
  * Rien n'est masqué sans lui : sans JS, en mouvement réduit, ou si la
- * section est déjà à l'écran au chargement, elle est simplement là.
+ * section est déjà à l'écran au chargement, elle est simplement là. La
+ * section ne contient rien de focalisable : si un lien y entre un jour,
+ * le montrer aussitôt au focus (comme apparition.js).
  */
 ( function () {
 	'use strict';
@@ -51,13 +53,4 @@
 	);
 
 	parties.forEach( ( partie ) => observateur.observe( partie ) );
-
-	// Atteinte au clavier avant d'être à l'écran : tout se montre aussitôt.
-	section.addEventListener(
-		'focusin',
-		function () {
-			parties.forEach( ( partie ) => jouer( partie, 0 ) );
-		},
-		{ once: true }
-	);
 } )();

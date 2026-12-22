@@ -379,7 +379,6 @@
 		stroke: var( --esw-color-accent );
 		stroke-width: 2.2;
 		stroke-linecap: round;
-		vector-effect: non-scaling-stroke;
 	}
 }
 
@@ -412,6 +411,25 @@
 		margin-top: 40px;
 		padding: 28px 24px;
 		border-radius: 24px;
+	}
+}
+
+/* Quatre formules : deux sur deux tant que quatre colonnes seraient
+   trop étroites. */
+@media ( min-width: 900px ) and ( max-width: 1199px ) {
+
+	.esw-service .esw-service__formules--quatre {
+		grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+		row-gap: 48px;
+	}
+
+	.esw-service__formules--quatre .esw-service__formule:nth-child( odd ) {
+		padding-left: 0;
+		border-left: 0;
+	}
+
+	.esw-service__formules--quatre .esw-service__formule:nth-child( even ) {
+		padding-right: 0;
 	}
 }
 

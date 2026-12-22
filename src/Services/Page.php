@@ -88,8 +88,8 @@ final class Page {
 	 * astérisques : « Selon votre besoin, *pas plus.* ». Un nombre impair
 	 * d'astérisques les laisse tels quels, visibles.
 	 *
-	 * @param string $id    Identifiant, pour nommer la section.
-	 * @param string $titre Titre, saisi ou traduit.
+	 * @param string $id       Identifiant, pour nommer la section.
+	 * @param string $titre    Titre, saisi ou traduit.
 	 * @param bool   $souligne Un trait orange tracé sous le premier relief.
 	 */
 	private static function titre( string $id, string $titre, bool $souligne = false ): string {
@@ -182,7 +182,7 @@ final class Page {
 			'<section class="esw-service__offre" aria-labelledby="esw-service-offre-titre"><div class="esw-service__tete esw-apparition">%1$s%2$s</div>%3$s%4$s</section>',
 			self::surtitre( __( 'Formules', 'esquisse-web' ) ),
 			self::titre( 'esw-service-offre-titre', $service->formules_titre, true ),
-			'' === $formules ? '' : '<div class="esw-service__formules-bloc">' . $formules . '</div>',
+			$formules,
 			'' === $inclus ? '' : '<div class="esw-service__inclus-bloc">' . $inclus . '</div>'
 		);
 	}
@@ -225,7 +225,8 @@ final class Page {
 		}
 
 		return sprintf(
-			'<ul class="esw-service__formules" role="list" style="--esw-formules: %1$d">%2$s</ul>',
+			'<ul class="esw-service__formules%1$s" role="list" style="--esw-formules: %2$d">%3$s</ul>',
+			4 === count( $service->formules ) ? ' esw-service__formules--quatre' : '',
 			count( $service->formules ),
 			$cartes
 		);
@@ -233,9 +234,9 @@ final class Page {
 
 	/**
 	 * Durées relatives des formules, de 0 à 1, pour les barres : seulement
-	 * si au moins deux formules ont un délai en semaines (« 2 à 3 semaines »
-	 * compte 3). Un délai d'une autre nature (« Réponse sous 48h ») : aucune
-	 * barre, la comparaison n'aurait pas de sens.
+	 * si au moins deux formules ont un délai en semaines, écrit en chiffres
+	 * (« 2 à 3 semaines » compte 3), et qu'ils diffèrent. Un délai d'une
+	 * autre nature (« Réponse sous 48h ») : aucune barre.
 	 *
 	 * @param array<int, array{nom: string, texte: string, delai: string, prix: string}> $formules Formules nommées.
 	 *
@@ -258,7 +259,8 @@ final class Page {
 
 		$plus_long = max( $semaines );
 
-		return $plus_long > 0
+		// Toutes égales : des barres pleines ne compareraient rien.
+		return $plus_long > 0 && min( $semaines ) < $plus_long
 			? array_map( static fn( int $n ): float => $n / $plus_long, $semaines )
 			: null;
 	}

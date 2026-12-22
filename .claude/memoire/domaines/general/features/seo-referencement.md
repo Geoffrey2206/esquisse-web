@@ -22,13 +22,16 @@ Etre trouve par les artisans, commercants et entreprises qui cherchent un presta
 - **Page Services** (validee dans Notion le 2026-12-22, fiche « Services » statut Valide, section « Proposition ») : ne vise pas « creation site internet Avignon » (accueil) mais les noms des prestations. Titre « Site vitrine et boutique en ligne a Avignon | Esquisse Web » (520 px), meta « Site vitrine, boutique en ligne, outil sur mesure ou maintenance a Avignon et dans le Vaucluse : formules, delais, inclus et diagnostic gratuit. » (883 px), mot-cle « site vitrine boutique en ligne Avignon ». h1 « Votre site internet, *du premier croquis au suivi.* » (l'utilisateur refuse « pour vos besoins reels » et les h1 qui empilent les mots-cles : phrase naturelle, mots-cles dans titre, meta et chapo). Chapo = phrase-entite (qui, quoi, pour qui, ou) citable par une IA.
 - **Prix : « Sur devis » partout, decision de l'utilisateur** (2026-12-22) ; les fourchettes du skill `esquisse-web-devis` sont internes, ne jamais les proposer pour le site.
 - **FAQPage** : balisage commun `Support\BalisageFaq` (questions = celles que l'accordeon affiche, `Accordeon::valides()`), pose sur la page projet, la page d'un service (questions propres) et toute page Elementor portant le widget `esw-faq` (lu dans les donnees du document, pas dans le rendu). FAQ de la page Services : 8 questions (cout sans chiffre, delais, reprise d'un site existant WordPress ou Symfony, zone Vaucluse / distance).
+- **Pages de service** : textes reecrits section par section, un service a la fois (ordre : Site vitrine, Boutique en ligne, Suivi et maintenance, Projet sur mesure), puis le Blog. **Site vitrine valide le 2026-12-22** : titre « Creation de site vitrine a Avignon (Vaucluse) | Esquisse Web » (539 px), meta « Creation de site vitrine a Avignon et dans le Vaucluse : page unique, 5 a 8 pages ou rendez-vous en ligne. Delais, inclus et diagnostic gratuit. » (874 px), mot-cle « creation site vitrine Avignon » ; h1 garde (titre des cartes), ville et mot-cle dans titre, meta et accroche ; 5 questions propres (balisage FAQPage). Ton : phrases completes, « je », pas de formule a virgule.
+- **Une seule meta description par page** (`Seo\DescriptionUnique`) : Hello Elementor imprimait la sienne (extrait) en plus de celle de Yoast ; elle n'est plus imprimee que la ou Yoast n'en a pas (repli). Limite : si la sortie de Yoast etait coupee, plus de description.
 - Non fait : donnees structurees `LocalBusiness` / `ProfessionalService` (Yoast gratuit ne les produit pas ; un service du theme via `wpseo_schema_graph` le pourrait) ; fiche Google Business Profile (premier levier local, hors site).
 
 ## Fichiers et fonctions
 
 - `src/Elementor/Widgets/Hero.php` — h1 de l'accueil (`accroche()`), voir [[hero-accueil]].
 - Le reste est **en base**, hors depot : meta `_yoast_wpseo_title`, `_yoast_wpseo_metadesc`, `_yoast_wpseo_focuskw` de la page 62 ; options `blogname`, `site_icon`, `wpseo_titles` (`website_name`, `company_*`) ; `post_excerpt` des services 113 / 114 / 115 ; textes Elementor de la page 62 (Services, Methode, Realisations, A propos) et du template Footer (6, appel).
-- `src/Support/BalisageFaq.php` (`ajouter()`), `src/Elementor/FaqBalisee.php`, `src/Services/Questions.php`, `src/Realisations/Questions.php` — balisage FAQPage sur `wpseo_schema_webpage` ; questions par `Support\Accordeon::valides()`, reponses filtrees comme l'accordeon les rend.
+- `src/Seo/DescriptionUnique.php` (`helloEnRepli()`) — filtre `hello_elementor_description_meta_tag`.
+- `src/Support/BalisageFaq.php (`ajouter()`), `src/Elementor/FaqBalisee.php`, `src/Services/Questions.php`, `src/Realisations/Questions.php` — balisage FAQPage sur `wpseo_schema_webpage` ; questions par `Support\Accordeon::valides()`, reponses filtrees comme l'accordeon les rend.
 - Page Services, en base : page 119 (textes Elementor, widget `esw-faq` a 8 questions), metas Yoast de la 119, champs des services 113-116 (`update_field`), alt du media 112.
 - Source des textes : Notion, page « Contenus du site Esquisse Web — atelier de reecriture », base « Pages du site » (une fiche par page, section « Proposition », colonnes Titre SEO / Meta description).
 
@@ -40,7 +43,7 @@ Etre trouve par les artisans, commercants et entreprises qui cherchent un presta
 - Les cartes services sont des extraits de fiches : les modifier change aussi les « autres services » des pages de service.
 - **FAQPage, un seul par page** : trois filtres sur `wpseo_schema_webpage`, le premier qui pose `mainEntity` l'emporte. `Realisations\Questions` et `Services\Questions` a la priorite 10, `Elementor\FaqBalisee` a 20 (repli). `FaqBalisee` sort sans decoder si `"esw-faq"` n'est pas dans `_elementor_data` brut ; un widget dans un template ou en widget global n'est pas lu, un widget masque a une largeur reste balise.
 - Le texte balise doit rester celui de la page : `name` = question aux entites decodees sans balise, reponse en texte seul echappee sur `< > &` seulement (apostrophes lisibles), avec balises par le meme `wp_kses` que l'accordeon.
-- **A faire** : titres et metas Yoast des 4 pages de service (encore « Site vitrine - Esquisse Web »).
+- **A faire** : titres et metas Yoast de Boutique en ligne (proposes : « Creation de boutique en ligne a Avignon | Esquisse Web », 500 px ; meta de 869 px ; nouvelle accroche en attente de validation), Suivi et maintenance, Projet sur mesure ; puis la page Blog (titre et meta proposes le 2026-12-22, a revalider). La page Blog n'a **aucune** meta description.
 
 ## Tests
 
@@ -51,6 +54,10 @@ Etre trouve par les artisans, commercants et entreprises qui cherchent un presta
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-22 — evolution (pages de service, meta unique)
+
+Site vitrine valide et reporte (Yoast, champs du service 113, 5 questions). Les pages servaient deux meta description (Hello + Yoast). **Solution** : `Seo\DescriptionUnique`, Hello en repli seulement ; revue WordPress : sortie avant Yoast hors contenu singulier, appel protege par `try`.
 
 ### 2026-12-22 — evolution (page Services)
 

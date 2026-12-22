@@ -174,7 +174,7 @@ final class Champs implements Hookable {
 					self::texte( 'nom', __( 'Nom', 'esquisse-web' ), __( '« Vitrine ».', 'esquisse-web' ), '50', $groupe ),
 					self::texte( 'prix', __( 'Prix', 'esquisse-web' ), __( '« Sur devis », « Mensuel ».', 'esquisse-web' ), '50', $groupe ),
 					self::zoneTexte( 'texte', __( 'Texte', 'esquisse-web' ), '', 2, $groupe ),
-					self::texte( 'delai', __( 'Délai', 'esquisse-web' ), __( '« 2 à 3 semaines », « Réponse sous 48h ».', 'esquisse-web' ), '', $groupe ),
+					self::texte( 'delai', __( 'Délai', 'esquisse-web' ), __( '« 2 à 3 semaines », « Réponse sous 48h ». En semaines et en chiffres, les délais des formules se comparent en barres sur la page du service.', 'esquisse-web' ), '', $groupe ),
 				]
 			);
 		}
