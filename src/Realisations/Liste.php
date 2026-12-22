@@ -146,13 +146,12 @@ final class Liste {
 			) . '</ul>';
 
 		return sprintf(
-			'<article class="esw-projets__projet%1$s%2$s"><a class="esw-projets__visuel" href="%3$s" tabindex="-1" aria-hidden="true">%4$s%5$s</a><div class="esw-projets__texte"><p class="esw-projets__surtitre"><span class="esw-projets__badge%6$s">%7$s</span>%8$s</p><%14$s class="esw-projets__nom">%9$s</%14$s>%10$s%11$s%12$s<a class="esw-projets__lien" href="%3$s">%13$s<span class="screen-reader-text"> : %9$s</span> <span class="esw-projets__fleche" aria-hidden="true">→</span></a></div></article>',
+			'<article class="esw-projets__projet%1$s%2$s"><a class="esw-projets__visuel" href="%3$s" tabindex="-1" aria-hidden="true">%4$s%5$s</a><div class="esw-projets__texte"><p class="esw-projets__surtitre"><span class="esw-projets__badge">%6$s</span>%7$s</p><%13$s class="esw-projets__nom">%8$s</%13$s>%9$s%10$s%11$s<a class="esw-projets__lien" href="%3$s">%12$s<span class="screen-reader-text"> : %8$s</span> <span class="esw-projets__fleche" aria-hidden="true">→</span></a></div></article>',
 			$en_diapo ? '' : ' esw-apparition',
 			self::sens( $rang ),
 			esc_url( $projet->lien ),
 			$en_diapo ? '' : self::anneaux( $rang ),
 			self::ecran( $projet ),
-			$projet->demo ? '' : ' esw-projets__badge--client',
 			$projet->demo ? esc_html__( 'Projet démo', 'esquisse-web' ) : esc_html__( 'Client', 'esquisse-web' ),
 			'' === $projet->type_complet ? '' : '<span class="esw-projets__type">' . esc_html( $projet->type_complet ) . '</span>',
 			esc_html( $projet->nom ),

@@ -173,7 +173,8 @@ final class Page {
 
 	/**
 	 * Les projets du type de projet lié : le favori, puis le suivant, en
-	 * rangées de la page Réalisations ; un lien vers l'archive du type.
+	 * rangées de la page Réalisations ; un lien vers l'archive du type,
+	 * s'il y a d'autres projets à y voir.
 	 *
 	 * @param Service $service Le service.
 	 */
@@ -198,14 +199,15 @@ final class Page {
 			$rangees .= Liste::rangee( Realisation::depuis( $post ), $rang, false, 'h3' );
 		}
 
-		$lien = get_term_link( $type );
+		// L'archive n'est proposée que si elle montre plus que la page.
+		$lien = $type->count > count( $posts ) ? get_term_link( $type ) : '';
 
 		return sprintf(
 			'<section class="esw-service__realisations" aria-labelledby="esw-service-realisations-titre"><div class="esw-service__tete esw-apparition">%1$s%2$s</div><div class="esw-projets"><div class="esw-projets__liste">%3$s</div></div>%4$s</section>',
 			self::surtitre( __( 'Réalisations', 'esquisse-web' ) ),
 			self::titre( 'esw-service-realisations-titre', __( 'Des projets *que j\'ai réalisés.*', 'esquisse-web' ) ),
 			$rangees,
-			is_wp_error( $lien )
+			! is_string( $lien ) || '' === $lien
 				? ''
 				: sprintf(
 					'<p class="esw-service__tous"><a class="esw-service__lien" href="%1$s">%2$s <span aria-hidden="true">→</span></a></p>',

@@ -5,7 +5,7 @@
  * Maquette « Réalisations » : une rangée par projet, capture dans un cadre
  * de navigateur entourée de trois anneaux, texte à côté ; une rangée sur
  * deux inversée (.est-inverse, posée par le serveur). Sous 760 px : une
- * carte fond sauge, capture au-dessus, étiquettes masquées, lien en bouton.
+ * carte fond sauge, capture au-dessus, points forts masqués, lien en bouton.
  *
  * Page Réalisations : un groupe par type, en damier, chacun un carrousel
  * (.est-carrousel, posé par le script). Les diapositives sont superposées
@@ -266,20 +266,9 @@
 }
 
 .esw-projets__badge {
-	padding: 5px 14px;
-	border: 1px solid var( --esw-color-primary );
-	border-radius: var( --esw-radius-pilule );
 	color: var( --esw-color-primary );
-	font-size: 15px;
 	font-weight: 700;
-	letter-spacing: 0.06em;
-	text-transform: none;
 	white-space: nowrap;
-}
-
-.esw-projets__badge--client {
-	background: var( --esw-color-primary );
-	color: var( --esw-color-creme );
 }
 
 .esw-projets__type {
@@ -332,22 +321,34 @@
 	margin: 0;
 }
 
+/* Points forts : une liste de texte, pas des pastilles, qui passeraient
+   pour des liens (même forme que les filtres du blog). */
 .esw-projets .esw-projets__etiquettes {
 	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
+	flex-direction: column;
+	gap: 10px;
 	margin: 0 0 30px;
 	padding: 0;
 	list-style: none;
 }
 
 .esw-projets__etiquette {
-	padding: 6px 14px;
-	border: 1px solid var( --esw-color-sauge-pale );
-	border-radius: var( --esw-radius-pilule );
-	background: var( --esw-color-fond-sauge );
-	color: var( --esw-color-primary );
-	font-size: 15px;
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	font-size: 17px;
+	line-height: 1.4;
+}
+
+.esw-projets__etiquette::before {
+	content: "";
+	flex: none;
+	width: 8px;
+	height: 8px;
+	box-sizing: border-box;
+	border: 1.5px solid var( --esw-color-primary );
+	border-radius: 50%;
+	translate: 0 -1px;
 }
 
 .esw-projets .esw-projets__lien {
@@ -685,10 +686,6 @@
 	.esw-projets .esw-projets__surtitre {
 		margin-bottom: 12px;
 		font-size: 12px;
-	}
-
-	.esw-projets__badge {
-		font-size: 14px;
 	}
 
 	.esw-projets .esw-projets__nom {
