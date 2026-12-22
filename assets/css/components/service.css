@@ -183,12 +183,16 @@
 	object-fit: cover;
 }
 
-/* --- Formules et ce qui est inclus --- */
+/* --- Formules et ce qui est inclus ---
+ * Colonnes séparées d'un filet : numéro dans un cercle ouvert (le geste
+ * du logo), nom, texte, délai et prix, barre de durée relative quand les
+ * délais se comparent (Page::durees()). Ce qui est inclus : un bandeau
+ * teal, coches orange. Animation à l'entrée : plus bas, et service.js.
+ */
 
 .esw-service .esw-service__formules {
 	display: grid;
-	grid-template-columns: repeat( auto-fit, minmax( min( 100%, 220px ), 1fr ) );
-	gap: 16px;
+	grid-template-columns: repeat( var( --esw-formules, 3 ), minmax( 0, 1fr ) );
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -197,16 +201,54 @@
 .esw-service__formule {
 	display: flex;
 	flex-direction: column;
-	gap: 8px;
-	padding: 24px 26px;
-	border-radius: 24px;
-	background: var( --esw-color-fond-sauge );
+	gap: 18px;
+	padding: 0 40px;
+	border-left: 1px solid var( --esw-color-sauge-pale );
+}
+
+.esw-service__formule:first-child {
+	padding-left: 0;
+	border-left: 0;
+}
+
+.esw-service__formule:last-child {
+	padding-right: 0;
+}
+
+/* Une formule seule ne s'étire pas sur toute la largeur. */
+.esw-service__formule:only-child {
+	max-width: 480px;
+}
+
+.esw-service__formule-rang {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 76px;
+	height: 76px;
+	color: var( --esw-color-primary );
+	font-size: 30px;
+	font-style: italic;
+	line-height: 1;
+}
+
+.esw-service__formule-anneau {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	fill: none;
+	stroke: var( --esw-color-accent );
+	stroke-width: 2.2;
+	stroke-linecap: round;
 }
 
 .esw-service .esw-service__formule-nom {
 	margin: 0;
 	color: var( --esw-color-primary );
-	font-size: 22px;
+	font-size: 28px;
 	font-weight: 700;
 	line-height: 1.15;
 }
@@ -214,49 +256,77 @@
 .esw-service .esw-service__formule-texte {
 	flex: 1;
 	margin: 0;
-	font-size: 17px;
-	line-height: 1.45;
+	font-size: 18px;
+	line-height: 1.55;
 }
 
-.esw-service .esw-service__formule-pied {
+.esw-service__formule-pied {
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
-	margin: 10px 0 0;
-	padding-top: 12px;
+	gap: 10px;
+	padding-top: 16px;
 	border-top: 1px solid var( --esw-color-sauge-pale );
+}
+
+.esw-service .esw-service__formule-ligne {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 4px 12px;
+	margin: 0;
 	color: var( --esw-color-gris );
-	font-size: 15px;
+	font-size: 16px;
 	line-height: 1.4;
 }
 
-.esw-service__formule-pied strong {
+.esw-service__formule-ligne strong {
 	color: var( --esw-color-primary );
+	font-size: 18px;
+}
+
+.esw-service__formule-duree {
+	display: block;
+	height: 6px;
+	border-radius: 3px;
+	background: var( --esw-color-filet );
+}
+
+.esw-service__formule-duree > span {
+	display: block;
+	width: calc( var( --esw-duree, 1 ) * 100% );
+	height: 100%;
+	border-radius: inherit;
+	background: var( --esw-color-primary );
+	transform-origin: left center;
 }
 
 .esw-service .esw-service__remarques {
-	margin: 16px 0 0;
+	margin: 24px 0 0;
 	color: var( --esw-color-gris );
-	font-size: 14px;
+	font-size: 15px;
 	line-height: 1.5;
 }
 
 .esw-service__inclus-bloc {
-	margin-top: 48px;
+	margin-top: 56px;
+	padding: 40px 48px;
+	border-radius: 28px;
+	background: var( --esw-color-primary );
 }
 
 .esw-service .esw-service__inclus-titre {
-	margin: 0 0 14px;
-	color: var( --esw-color-gris );
+	margin: 0 0 24px;
+	color: var( --esw-color-creme-texte );
 	font-size: 14px;
-	letter-spacing: 0.16em;
+	letter-spacing: 0.2em;
 	text-transform: uppercase;
 }
 
 .esw-service .esw-service__inclus {
 	display: grid;
-	grid-template-columns: repeat( auto-fit, minmax( min( 100%, 260px ), 1fr ) );
-	gap: 12px 32px;
+	grid-template-columns: repeat( auto-fit, minmax( min( 100%, 220px ), 1fr ) );
+	gap: 16px 32px;
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -264,21 +334,213 @@
 
 .esw-service__inclus li {
 	display: flex;
-	align-items: baseline;
-	gap: 10px;
+	align-items: flex-start;
+	gap: 12px;
+	color: var( --esw-color-creme );
 	font-size: 18px;
-	line-height: 1.4;
+	line-height: 1.45;
 }
 
+/* Coche orange, dessinée par deux bords. */
 .esw-service__inclus li::before {
 	content: "";
 	flex: none;
-	width: 8px;
-	height: 8px;
 	box-sizing: border-box;
-	border: 1.5px solid var( --esw-color-primary );
-	border-radius: 50%;
-	translate: 0 -1px;
+	width: 7px;
+	height: 13px;
+	margin: 3px 4px 0;
+	border: solid var( --esw-color-accent );
+	border-width: 0 2.2px 2.2px 0;
+	rotate: 45deg;
+}
+
+/* Trait tracé sous la fin du titre : au-dessus de 760 px seulement, le
+   relief en inline-block ne se coupe plus, et déborderait sur mobile. */
+.esw-service__trait {
+	display: none;
+}
+
+@media ( min-width: 760px ) {
+
+	.esw-service__relief-trace {
+		position: relative;
+		display: inline-block;
+	}
+
+	.esw-service__trait {
+		position: absolute;
+		bottom: -6px;
+		left: 0;
+		display: block;
+		width: 100%;
+		height: 14px;
+		overflow: visible;
+		fill: none;
+		stroke: var( --esw-color-accent );
+		stroke-width: 2.2;
+		stroke-linecap: round;
+		vector-effect: non-scaling-stroke;
+	}
+}
+
+@media ( max-width: 899px ) {
+
+	.esw-service .esw-service__formules {
+		grid-template-columns: minmax( 0, 1fr );
+	}
+
+	.esw-service__formule,
+	.esw-service__formule:first-child,
+	.esw-service__formule:last-child {
+		padding: 32px 0;
+		border-top: 1px solid var( --esw-color-sauge-pale );
+		border-left: 0;
+	}
+
+	.esw-service__formule:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.esw-service__formule-rang {
+		width: 64px;
+		height: 64px;
+		font-size: 26px;
+	}
+
+	.esw-service__inclus-bloc {
+		margin-top: 40px;
+		padding: 28px 24px;
+		border-radius: 24px;
+	}
+}
+
+/* Survol : la colonne se soulève, son cercle tourne. translate et rotate,
+   pas transform, que l'animation d'entrée occupe. */
+@media ( hover: hover ) and ( prefers-reduced-motion: no-preference ) {
+
+	.esw-service__formule {
+		transition: translate 0.4s cubic-bezier( 0.2, 0.7, 0.2, 1 );
+	}
+
+	.esw-service__formule-anneau {
+		transition: rotate 0.6s cubic-bezier( 0.2, 0.7, 0.2, 1 );
+	}
+
+	.esw-service__formule:hover {
+		translate: 0 -8px;
+	}
+
+	.esw-service__formule:hover .esw-service__formule-anneau {
+		rotate: -18deg;
+	}
+}
+
+/* Animation d'entrée. service.js pose .est-anime (état de départ) sur la
+   section encore sous l'écran, puis .est-joue quand elle y entre. Sans JS
+   ni mouvement, aucune des deux : tout est déjà en place. */
+@media ( prefers-reduced-motion: no-preference ) {
+
+	.esw-service__offre.est-anime .esw-service__formule,
+	.esw-service__offre.est-anime .esw-service__remarques,
+	.esw-service__offre.est-anime .esw-service__inclus-bloc,
+	.esw-service__offre.est-anime .esw-service__inclus li::before {
+		opacity: 0;
+	}
+
+	.esw-service__offre.est-anime .esw-service__formule-anneau path,
+	.esw-service__offre.est-anime .esw-service__trait path {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+	}
+
+	.esw-service__offre.est-anime .esw-service__formule-duree > span {
+		transform: scaleX( 0 );
+	}
+
+	.esw-service__offre.est-joue .esw-service__trait path {
+		animation: esw-trace 1.1s cubic-bezier( 0.4, 0, 0.2, 1 ) 0.3s both;
+	}
+
+	.esw-service__offre.est-joue .esw-service__formule {
+		animation: esw-monte 0.8s cubic-bezier( 0.2, 0.7, 0.2, 1 ) calc( 0.15s * var( --i, 0 ) ) both;
+	}
+
+	.esw-service__offre.est-joue .esw-service__formule-anneau path {
+		animation: esw-trace 1.1s cubic-bezier( 0.4, 0, 0.2, 1 ) calc( 0.4s + 0.15s * var( --i, 0 ) ) both;
+	}
+
+	.esw-service__offre.est-joue .esw-service__formule-duree > span {
+		animation: esw-allonge 1s cubic-bezier( 0.2, 0.7, 0.2, 1 ) calc( 0.8s + 0.15s * var( --i, 0 ) ) both;
+	}
+
+	.esw-service__offre.est-joue .esw-service__remarques {
+		animation: esw-monte 0.8s cubic-bezier( 0.2, 0.7, 0.2, 1 ) 0.6s both;
+	}
+
+	.esw-service__offre.est-joue .esw-service__inclus-bloc {
+		animation: esw-monte 0.8s cubic-bezier( 0.2, 0.7, 0.2, 1 ) 0.9s both;
+	}
+
+	.esw-service__offre.est-joue .esw-service__inclus li::before {
+		animation: esw-coche 0.5s cubic-bezier( 0.3, 1.6, 0.5, 1 ) 1.3s both;
+	}
+
+	.esw-service__offre.est-joue .esw-service__inclus li:nth-child( 2 )::before {
+		animation-delay: 1.42s;
+	}
+
+	.esw-service__offre.est-joue .esw-service__inclus li:nth-child( 3 )::before {
+		animation-delay: 1.54s;
+	}
+
+	.esw-service__offre.est-joue .esw-service__inclus li:nth-child( 4 )::before {
+		animation-delay: 1.66s;
+	}
+
+	.esw-service__offre.est-joue .esw-service__inclus li:nth-child( n + 5 )::before {
+		animation-delay: 1.78s;
+	}
+}
+
+@keyframes esw-monte {
+
+	from {
+		opacity: 0;
+		transform: translateY( 32px );
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes esw-trace {
+
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes esw-allonge {
+
+	to {
+		transform: none;
+	}
+}
+
+@keyframes esw-coche {
+
+	from {
+		opacity: 0;
+		scale: 0.2;
+	}
+
+	to {
+		opacity: 1;
+		scale: 1;
+	}
 }
 
 /* --- Texte libre --- */
