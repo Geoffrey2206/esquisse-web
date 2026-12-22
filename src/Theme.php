@@ -35,6 +35,7 @@ final class Theme {
 				new Services\TypeService(),
 				new Services\Champs(),
 				new Services\Gabarits(),
+				new Services\Questions(),
 				new Blog\Requetes(),
 				new Blog\Champs(),
 				new Blog\Gabarits(),
@@ -43,6 +44,7 @@ final class Theme {
 				new Formulaires\ChoixServices(),
 				new Formulaires\BoutonEnvoi(),
 				new Elementor\WidgetsManager(),
+				new Elementor\FaqBalisee(),
 			]
 		) )->registerServices();
 	}

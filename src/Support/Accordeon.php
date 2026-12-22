@@ -37,18 +37,7 @@ final class Accordeon {
 	 */
 	public static function rendre( array $questions, string $prefixe, string $titre = 'h3', array $balises = [] ): string {
 		$titre   = in_array( $titre, [ 'h2', 'h3', 'h4' ], true ) ? $titre : 'h3';
-		$valides = array_values(
-			array_filter(
-				array_map(
-					static fn( array $item ): array => [
-						'question' => trim( (string) ( $item['question'] ?? '' ) ),
-						'reponse'  => trim( (string) ( $item['reponse'] ?? '' ) ),
-					],
-					$questions
-				),
-				static fn( array $item ): bool => '' !== $item['question'] && '' !== $item['reponse']
-			)
-		);
+		$valides = self::valides( $questions );
 		$region  = count( $valides ) <= self::REGIONS_MAX;
 		$items   = '';
 
@@ -61,10 +50,45 @@ final class Accordeon {
 				esc_attr( $id ),
 				esc_html( $item['question'] ),
 				$region ? ' role="region" aria-labelledby="' . esc_attr( $id ) . '-bouton"' : '',
-				wpautop( [] === $balises ? esc_html( $item['reponse'] ) : wp_kses( $item['reponse'], $balises ) )
+				wpautop( self::reponse( $item['reponse'], $balises ) )
 			);
 		}
 
 		return '' === $items ? '' : '<div class="esw-faq">' . $items . '</div>';
+	}
+
+	/**
+	 * Le HTML d'une réponse, avant paragraphes : texte échappé, ou filtré par
+	 * wp_kses quand des balises sont permises. Le balisage FAQPage reprend le
+	 * même filtre (Support\BalisageFaq), pour dire ce que la page affiche.
+	 *
+	 * @param string                             $reponse Réponse, texte brut.
+	 * @param array<string, array<string, bool>> $balises Balises permises ; vide, texte échappé.
+	 */
+	public static function reponse( string $reponse, array $balises = [] ): string {
+		return [] === $balises ? esc_html( $reponse ) : wp_kses( $reponse, $balises );
+	}
+
+	/**
+	 * Les questions affichées : question et réponse remplies, sans espaces
+	 * autour. Le balisage FAQPage (Support\BalisageFaq) lit la même liste.
+	 *
+	 * @param array<int, array<string, mixed>> $questions Questions et réponses, texte brut.
+	 *
+	 * @return array<int, array{question: string, reponse: string}>
+	 */
+	public static function valides( array $questions ): array {
+		return array_values(
+			array_filter(
+				array_map(
+					static fn( array $item ): array => [
+						'question' => trim( (string) ( $item['question'] ?? '' ) ),
+						'reponse'  => trim( (string) ( $item['reponse'] ?? '' ) ),
+					],
+					$questions
+				),
+				static fn( array $item ): bool => '' !== $item['question'] && '' !== $item['reponse']
+			)
+		);
 	}
 }

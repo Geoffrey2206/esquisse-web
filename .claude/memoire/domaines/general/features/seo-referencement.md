@@ -1,6 +1,6 @@
 # Referencement (SEO) — accueil et reglages du site
 
-**Domaine** : general · **Creee** : 2026-12-14 · **Derniere intervention** : 2026-12-14
+**Domaine** : general · **Creee** : 2026-12-14 · **Derniere intervention** : 2026-12-22
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -19,12 +19,17 @@ Etre trouve par les artisans, commercants et entreprises qui cherchent un presta
 - **Cartes services** (extraits des fiches `esw_service`, aussi affiches dans « autres services ») : Site vitrine parle de Google **et des reponses des IA** (demande du client) ; Boutique en ligne porte « livraison par zone ». H2 Services « Choisissez ce dont vous avez besoin. » garde : le mot-cle est porte par h1, titre et h3.
 - **Pas de copie de page par ville** : une page ville n'a de sens qu'avec un contenu propre (projets, contexte) ; les copies a nom de ville seul sont du spam pour Google.
 - **A propos** : seuls les faits deja presents dans la maquette (batiment et logistique, agence, Vaucluse entre Avignon et Orange) ; commune (Bedarrides, publique dans les mentions legales) non affichee.
+- **Page Services** (validee dans Notion le 2026-12-22, fiche « Services » statut Valide, section « Proposition ») : ne vise pas « creation site internet Avignon » (accueil) mais les noms des prestations. Titre « Site vitrine et boutique en ligne a Avignon | Esquisse Web » (520 px), meta « Site vitrine, boutique en ligne, outil sur mesure ou maintenance a Avignon et dans le Vaucluse : formules, delais, inclus et diagnostic gratuit. » (883 px), mot-cle « site vitrine boutique en ligne Avignon ». h1 « Votre site internet, *du premier croquis au suivi.* » (l'utilisateur refuse « pour vos besoins reels » et les h1 qui empilent les mots-cles : phrase naturelle, mots-cles dans titre, meta et chapo). Chapo = phrase-entite (qui, quoi, pour qui, ou) citable par une IA.
+- **Prix : « Sur devis » partout, decision de l'utilisateur** (2026-12-22) ; les fourchettes du skill `esquisse-web-devis` sont internes, ne jamais les proposer pour le site.
+- **FAQPage** : balisage commun `Support\BalisageFaq` (questions = celles que l'accordeon affiche, `Accordeon::valides()`), pose sur la page projet, la page d'un service (questions propres) et toute page Elementor portant le widget `esw-faq` (lu dans les donnees du document, pas dans le rendu). FAQ de la page Services : 8 questions (cout sans chiffre, delais, reprise d'un site existant WordPress ou Symfony, zone Vaucluse / distance).
 - Non fait : donnees structurees `LocalBusiness` / `ProfessionalService` (Yoast gratuit ne les produit pas ; un service du theme via `wpseo_schema_graph` le pourrait) ; fiche Google Business Profile (premier levier local, hors site).
 
 ## Fichiers et fonctions
 
 - `src/Elementor/Widgets/Hero.php` — h1 de l'accueil (`accroche()`), voir [[hero-accueil]].
 - Le reste est **en base**, hors depot : meta `_yoast_wpseo_title`, `_yoast_wpseo_metadesc`, `_yoast_wpseo_focuskw` de la page 62 ; options `blogname`, `site_icon`, `wpseo_titles` (`website_name`, `company_*`) ; `post_excerpt` des services 113 / 114 / 115 ; textes Elementor de la page 62 (Services, Methode, Realisations, A propos) et du template Footer (6, appel).
+- `src/Support/BalisageFaq.php` (`ajouter()`), `src/Elementor/FaqBalisee.php`, `src/Services/Questions.php`, `src/Realisations/Questions.php` — balisage FAQPage sur `wpseo_schema_webpage` ; questions par `Support\Accordeon::valides()`, reponses filtrees comme l'accordeon les rend.
+- Page Services, en base : page 119 (textes Elementor, widget `esw-faq` a 8 questions), metas Yoast de la 119, champs des services 113-116 (`update_field`), alt du media 112.
 - Source des textes : Notion, page « Contenus du site Esquisse Web — atelier de reecriture », base « Pages du site » (une fiche par page, section « Proposition », colonnes Titre SEO / Meta description).
 
 ## Points de vigilance
@@ -33,15 +38,25 @@ Etre trouve par les artisans, commercants et entreprises qui cherchent un presta
 - Le texte « Developpeur web » reste le libelle de metier (presentation, articles) ; ne pas le remettre en h1.
 - Ecrire une meta Yoast par `update_post_meta()` suffit en local (titre et description servis aussitot) ; si Yoast ne la reprend pas ailleurs (indexables), passer par l'editeur.
 - Les cartes services sont des extraits de fiches : les modifier change aussi les « autres services » des pages de service.
+- **FAQPage, un seul par page** : trois filtres sur `wpseo_schema_webpage`, le premier qui pose `mainEntity` l'emporte. `Realisations\Questions` et `Services\Questions` a la priorite 10, `Elementor\FaqBalisee` a 20 (repli). `FaqBalisee` sort sans decoder si `"esw-faq"` n'est pas dans `_elementor_data` brut ; un widget dans un template ou en widget global n'est pas lu, un widget masque a une largeur reste balise.
+- Le texte balise doit rester celui de la page : `name` = question aux entites decodees sans balise, reponse en texte seul echappee sur `< > &` seulement (apostrophes lisibles), avec balises par le meme `wp_kses` que l'accordeon.
+- **A faire** : titres et metas Yoast des 4 pages de service (encore « Site vitrine - Esquisse Web »).
 
 ## Tests
 
+- 2026-12-22 : graphe Yoast servi (`curl` + lecture du JSON-LD) — `/services/` WebPage + FAQPage 8 questions, page projet 8 questions, accueil et page d'un service sans question propre : aucun `mainEntity`. PHPCS. Non verifie : validateur de resultats enrichis de Google (site local).
 - 2026-12-14 : HTML servi de l'accueil (`curl`) — `<title>`, meta description, un seul h1, h2 / h3 attendus, schema `Organization` avec nom et logo, `<link rel="icon">` 32 / 192 / 180. Aucun test automatise.
 
 ## Journal
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-22 — evolution (page Services)
+
+Textes valides section par section dans Notion puis reportes (page 119 par `Document::save()`, services 113-116 par `update_field`, Yoast, alt du media 112). Balisage FAQPage generalise (`Support\BalisageFaq`, trois appelants). Livraison par zone tranchee : zones d'expedition WooCommerce dans la boutique standard (carte de l'accueil gardee), livraison locale par secteur au sur-mesure.
+**Difficulte** : pas d'outil de mesure de pixels pour les titres et metas (ni Pillow ni fontTools). **Solution** : lecture directe de `cmap` / `hmtx` d'`arial.ttf` en Python (script jetable).
+**Difficulte** (revue) : le balisage retirait les balises d'une reponse que la page affiche echappee, et la question entrait brute dans le JSON-LD. **Solution** : memes filtres que l'accordeon (`Accordeon::reponse()` pour `wp_kses`, echappement `< > &` sans les apostrophes), question decodee et sans balise ; `FaqBalisee` en priorite 20 et sortie anticipee sur la meta brute.
 
 ### 2026-12-14 — creation (accueil)
 

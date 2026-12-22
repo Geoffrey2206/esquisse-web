@@ -4,12 +4,14 @@
  * Maquette « Services ». Un article par service : photo ronde dans un
  * anneau (cercle teal, arc orange), à gauche puis à droite en alternance ;
  * de l'autre côté, mot-clé, nom, accroche, formules en cartes sauge,
- * remarques, ce qui est inclus, appel et lien vers la page du service. Au
- * survol de l'article, l'arc tourne de 60° et la photo grossit.
+ * remarques, ce qui est inclus, appel (pilule pleine) et lien vers la page
+ * du service (pilule en contour). Au survol de l'article, l'arc tourne
+ * de 60° et la photo grossit.
  *
  * Sous 768 px : chaque article devient une carte sauge, photo en bandeau
- * 16/10 sans anneau, formules en cartes blanches, appel en bouton pleine
- * largeur. Les raccourcis (pastilles de l'en-tête) sont masqués.
+ * 16/10 sans anneau, formules en cartes blanches, appel et lien en
+ * pilules pleine largeur. Les raccourcis (pastilles de l'en-tête) sont
+ * masqués.
  *
  * Les marges de la section sont celles du conteneur Elementor.
  */
@@ -254,55 +256,64 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 12px 32px;
+	gap: 12px 16px;
 	margin: 0;
 }
 
-/* Trois classes : .elementor-kit-N a:hover (0,2,1) repeindrait en sauge.
-   Orange foncé au survol : l'orange de la charte ne porte pas de texte
-   sur fond clair. */
+/* Deux pilules de même hauteur : l'appel en teal plein, le lien vers la
+   page du service en contour. Trois classes : .elementor-kit-N a:hover
+   (0,2,1) repeindrait le texte en sauge. */
 .esw-services-liste .esw-services-liste__appel,
-.esw-services-liste .esw-services-liste__appel:hover {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	min-height: var( --esw-cible-tactile );
-	color: var( --esw-color-primary );
-	font-size: 19px;
-	font-weight: 700;
-	text-decoration: none;
-	transition: color var( --esw-transition );
-}
-
-.esw-services-liste .esw-services-liste__appel:hover {
-	color: var( --esw-color-orange-texte );
-}
-
-.esw-services-liste__appel [aria-hidden] {
-	transition: translate var( --esw-transition );
-}
-
-.esw-services-liste__service:is( :hover, :focus-within ) .esw-services-liste__appel [aria-hidden] {
-	translate: 5px 0;
-}
-
+.esw-services-liste .esw-services-liste__appel:hover,
 .esw-services-liste .esw-services-liste__detail,
 .esw-services-liste .esw-services-liste__detail:hover {
 	display: inline-flex;
 	align-items: center;
-	gap: 6px;
-	min-height: var( --esw-cible-tactile );
+	justify-content: center;
+	gap: 8px;
+	box-sizing: border-box;
+	min-height: 56px;
+	padding: 12px 26px;
+	border: 1.5px solid var( --esw-color-primary );
+	border-radius: var( --esw-radius-pilule );
+	text-align: center;
+	text-decoration: none;
+	transition: background-color var( --esw-transition ), border-color var( --esw-transition ), color var( --esw-transition );
+}
+
+.esw-services-liste .esw-services-liste__appel,
+.esw-services-liste .esw-services-liste__appel:hover {
+	background: var( --esw-color-primary );
+	color: var( --esw-color-creme );
+	font-size: 19px;
+	font-weight: 700;
+}
+
+/* Au survol, orange et encre (5,6:1), comme les boutons du kit. */
+.esw-services-liste .esw-services-liste__appel:hover {
+	border-color: var( --esw-color-accent );
+	background: var( --esw-color-accent );
+	color: var( --esw-color-text );
+}
+
+.esw-services-liste .esw-services-liste__detail,
+.esw-services-liste .esw-services-liste__detail:hover {
+	background: transparent;
 	color: var( --esw-color-primary );
-	font-size: 17px;
-	text-decoration: underline;
-	text-decoration-color: var( --esw-color-sauge-pale );
-	text-decoration-thickness: 1.5px;
-	text-underline-offset: 5px;
-	transition: text-decoration-color var( --esw-transition );
+	font-size: 18px;
 }
 
 .esw-services-liste .esw-services-liste__detail:hover {
-	text-decoration-color: var( --esw-color-primary );
+	background: var( --esw-color-fond-sauge );
+}
+
+:is( .esw-services-liste__appel, .esw-services-liste__detail ) [aria-hidden] {
+	transition: translate var( --esw-transition );
+}
+
+.esw-services-liste__service:is( :hover, :focus-within ) .esw-services-liste__appel [aria-hidden],
+.esw-services-liste__detail:hover [aria-hidden] {
+	translate: 4px 0;
 }
 
 /* --- Raccourcis de l'en-tête --- */
@@ -415,28 +426,18 @@
 		gap: 8px;
 	}
 
-	/* L'appel devient le bouton principal : teal plein, pilule ; au
-	   survol, orange et encre (5,6:1), comme les boutons du kit. */
+	/* Les deux pilules en pleine largeur, l'une sous l'autre. La carte est
+	   sauge : le contour se remplit de blanc au survol. */
 	.esw-services-liste .esw-services-liste__appel,
-	.esw-services-liste .esw-services-liste__appel:hover {
-		justify-content: center;
-		min-height: 56px;
-		padding: 16px 20px;
-		border-radius: var( --esw-radius-pilule );
-		background: var( --esw-color-primary );
-		color: var( --esw-color-creme );
+	.esw-services-liste .esw-services-liste__appel:hover,
+	.esw-services-liste .esw-services-liste__detail,
+	.esw-services-liste .esw-services-liste__detail:hover {
+		padding: 14px 20px;
 		font-size: 18px;
-		text-align: center;
-		transition: background-color var( --esw-transition ), color var( --esw-transition );
 	}
 
-	.esw-services-liste .esw-services-liste__appel:hover {
-		background: var( --esw-color-accent );
-		color: var( --esw-color-text );
-	}
-
-	.esw-services-liste .esw-services-liste__detail {
-		justify-content: center;
+	.esw-services-liste .esw-services-liste__detail:hover {
+		background: var( --esw-color-blanc );
 	}
 
 	.esw-services-raccourcis {
@@ -447,7 +448,7 @@
 @media ( prefers-reduced-motion: reduce ) {
 	.esw-services-liste__arc,
 	.esw-services-liste .esw-services-liste__image,
-	.esw-services-liste__appel [aria-hidden] {
+	:is( .esw-services-liste__appel, .esw-services-liste__detail ) [aria-hidden] {
 		transition: none;
 	}
 }
