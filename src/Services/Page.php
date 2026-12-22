@@ -68,19 +68,24 @@ final class Page {
 	}
 
 	/**
-	 * Un titre de section, avec un passage en relief (italique sauge).
+	 * Un titre de section, passages en relief (italique sauge) entre
+	 * astérisques : « Selon votre besoin, *pas plus.* ». Un nombre impair
+	 * d'astérisques les laisse tels quels, visibles.
 	 *
-	 * @param string $id      Identifiant, pour nommer la section.
-	 * @param string $texte   Début du titre.
-	 * @param string $relief  Fin du titre, en relief ; vide pour aucune.
+	 * @param string $id    Identifiant, pour nommer la section.
+	 * @param string $titre Titre, saisi ou traduit.
 	 */
-	private static function titre( string $id, string $texte, string $relief = '' ): string {
-		return sprintf(
-			'<h2 class="esw-service__titre" id="%1$s">%2$s%3$s</h2>',
-			esc_attr( $id ),
-			esc_html( $texte ),
-			'' === $relief ? '' : ' <em>' . esc_html( $relief ) . '</em>'
-		);
+	private static function titre( string $id, string $titre ): string {
+		$morceaux = 0 === substr_count( $titre, '*' ) % 2 ? explode( '*', $titre ) : [ $titre ];
+		$html     = '';
+
+		foreach ( $morceaux as $i => $morceau ) {
+			if ( '' !== $morceau ) {
+				$html .= 1 === $i % 2 ? '<em>' . esc_html( $morceau ) . '</em>' : esc_html( $morceau );
+			}
+		}
+
+		return sprintf( '<h2 class="esw-service__titre" id="%1$s">%2$s</h2>', esc_attr( $id ), $html );
 	}
 
 	/**
@@ -143,7 +148,7 @@ final class Page {
 		return sprintf(
 			'<section class="esw-service__offre" aria-labelledby="esw-service-offre-titre"><div class="esw-service__tete esw-apparition">%1$s%2$s</div>%3$s%4$s</section>',
 			self::surtitre( __( 'Formules', 'esquisse-web' ) ),
-			self::titre( 'esw-service-offre-titre', __( 'Selon votre besoin,', 'esquisse-web' ), __( 'pas plus.', 'esquisse-web' ) ),
+			self::titre( 'esw-service-offre-titre', $service->formules_titre ),
 			'' === $formules ? '' : '<div class="esw-service__formules-bloc esw-apparition" data-esw-delai="120">' . $formules . '</div>',
 			'' === $inclus ? '' : '<div class="esw-service__inclus-bloc esw-apparition" data-esw-delai="120">' . $inclus . '</div>'
 		);
@@ -198,7 +203,7 @@ final class Page {
 		return sprintf(
 			'<section class="esw-service__realisations" aria-labelledby="esw-service-realisations-titre"><div class="esw-service__tete esw-apparition">%1$s%2$s</div><div class="esw-projets"><div class="esw-projets__liste">%3$s</div></div>%4$s</section>',
 			self::surtitre( __( 'Réalisations', 'esquisse-web' ) ),
-			self::titre( 'esw-service-realisations-titre', __( 'Des projets', 'esquisse-web' ), __( 'de ce type.', 'esquisse-web' ) ),
+			self::titre( 'esw-service-realisations-titre', __( 'Des projets *que j\'ai réalisés.*', 'esquisse-web' ) ),
 			$rangees,
 			is_wp_error( $lien )
 				? ''
@@ -226,7 +231,7 @@ final class Page {
 		return sprintf(
 			'<section class="esw-service__questions" aria-labelledby="esw-service-questions-titre"><div class="esw-service__tete esw-apparition">%1$s%2$s</div><div class="esw-apparition" data-esw-delai="120">%3$s</div></section>',
 			self::surtitre( __( 'Questions fréquentes', 'esquisse-web' ) ),
-			self::titre( 'esw-service-questions-titre', __( 'Avant de', 'esquisse-web' ), __( 'se lancer.', 'esquisse-web' ) ),
+			self::titre( 'esw-service-questions-titre', __( 'Avant de *se lancer.*', 'esquisse-web' ) ),
 			$faq
 		);
 	}
@@ -246,7 +251,7 @@ final class Page {
 		return sprintf(
 			'<section class="esw-service__autres" aria-labelledby="esw-service-autres-titre"><div class="esw-service__tete esw-apparition">%1$s%2$s</div>%3$s</section>',
 			self::surtitre( __( 'Services', 'esquisse-web' ) ),
-			self::titre( 'esw-service-autres-titre', __( 'Les autres', 'esquisse-web' ), __( 'services.', 'esquisse-web' ) ),
+			self::titre( 'esw-service-autres-titre', __( 'Vous avez *un autre besoin ?*', 'esquisse-web' ) ),
 			Cartes::rendre( $autres, __( 'Découvrir', 'esquisse-web' ) )
 		);
 	}

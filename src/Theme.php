@@ -45,6 +45,7 @@ final class Theme {
 				new Formulaires\BoutonEnvoi(),
 				new Elementor\WidgetsManager(),
 				new Elementor\FaqBalisee(),
+				new Seo\DescriptionUnique(),
 			]
 		) )->registerServices();
 	}
