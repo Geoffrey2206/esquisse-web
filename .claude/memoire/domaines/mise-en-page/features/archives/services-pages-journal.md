@@ -2,6 +2,15 @@
 
 Entrees anciennes de la fiche [Pages Services](../services-pages.md), la plus recente en premier.
 
+### 2026-12-22 — evolution (page d'un service : textes du Site vitrine, formules animees)
+
+Textes du Site vitrine valides section par section et reportes (titre et meta Yoast, accroche, formules, inclus, 5 questions ; fiche [Referencement](../../../general/features/seo-referencement.md)). Champ « Titre de la section » des formules par service ; titres de section en une chaine a asteriques ; titres de fin de page changes. Section Formules refaite (piste D) et animee. Rangees de projets sans pastilles (fiche [Pages Realisations](../realisations-pages.md)) ; lien vers l'archive du type seulement s'il montre plus.
+**Difficulte** : le titre des formules choisi pour le Site vitrine etait ecrit dans le code, donc commun aux 4 services. **Solution** : champ par service, defaut l'ancien titre.
+**Difficulte** : l'animation, declenchee a l'entree du haut de la section, jouait sous l'ecran : invisible, surtout en mobile. **Solution** : declenchement par partie, durees allongees, decalage par lot (`--esw-ordre`) ; mesure au defilement progressif.
+**Difficulte** : le trait sous un `em` qui se coupe sur deux lignes ne se positionne pas. **Solution** : `em` en inline-block et trait au-dessus de 760 px seulement (mesure : pas de debordement a 390).
+
+Revue (code-reviewer, wordpress-reviewer) : aucun bloquant. Corrige : `focusin` mort (rien de focalisable dans la section), 4 formules trop etroites entre 900 et 1199 px (deux sur deux), classe `__formules-bloc` orpheline, `vector-effect` qui peut faire ignorer `pathLength` hors Chrome, barres pleines quand tous les delais sont egaux, `DescriptionUnique` qui interrogeait Yoast hors contenu singulier. Ecartes : survol sans clic (voulu par la piste D), `bool` strict sur le filtre de Hello (defensif), test de `wpseo_head` (limite notee).
+
 ### 2026-12-22 — evolution (textes, pilules, FAQPage)
 
 Textes de la page Services et des quatre services valides dans Notion et reportes (fiche [Referencement](../../general/features/seo-referencement.md)) ; FAQ de la page a 8 questions. Appel et lien de chaque article en deux pilules (option B de l'artefact, choisie par l'utilisateur) ; h1 ramene a 60 px. Balisage FAQPage commun (`Support\BalisageFaq`) : page projet, page d'un service, page Elementor portant `esw-faq`.
