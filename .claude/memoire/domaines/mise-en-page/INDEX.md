@@ -46,6 +46,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `src/Elementor/Widgets/Engagements.php`, `assets/css/components/engagements.css` — engagements numerotes en anneaux, defilement horizontal
 - `src/Elementor/Widgets/Faq.php`, `src/Support/Accordeon.php`, `assets/css/components/faq.css`, `assets/js/components/faq.js` — questions frequentes en accordeon (widget et page d'un service) ; `$balises` ouvre les reponses a un lien (FAQ des projets seulement)
 - `single-esw_service.php`, `src/Services/Page.php`, `Gabarits.php`, `assets/css/components/service.css` — page d'un service (sans maquette), ses assets
+- `assets/js/components/service.js` — animation de la section Formules d'un service (`.est-anime`, `.est-joue` par partie)
 - `src/Support/ChampsAcf.php`, `Anneau.php` — briques des groupes ACF, SVG de l'anneau de la charte
 - `src/Support/BalisageFaq.php`, `src/Elementor/FaqBalisee.php`, `src/Services/Questions.php` — balisage FAQPage (filtre Yoast `wpseo_schema_webpage`) : questions affichees par `Accordeon::valides()`, widget `esw-faq` d'une page Elementor (donnees du document), questions propres d'un service ; la page projet passe par le meme helper
 - `src/Elementor/Widgets/ContactFormulaire.php`, `assets/css/components/contact-formulaire.css`, `assets/js/components/contact-formulaire.js` — widget « Formulaire de contact » : formulaire CF7 dans le cercle (carte sous 1025), anneaux traces, liste des services deroulante, remerciement apres `wpcf7mailsent` (ADR 0006)

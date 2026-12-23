@@ -25,6 +25,7 @@ final class Service {
 	 * @param float                                                                      $mobile_y     Idem, vertical.
 	 * @param float                                                                      $mobile_zoom  Taille de la photo rapportée au cercle.
 	 * @param array<int, array{nom: string, texte: string, delai: string, prix: string}> $formules  Formules nommées.
+	 * @param string                                                                     $formules_titre Titre de la section, fin en relief entre astérisques.
 	 * @param string[]                                                                   $remarques    Une ligne chacune.
 	 * @param string                                                                     $inclus_titre « Inclus ».
 	 * @param string[]                                                                   $inclus       Ce qui est inclus.
@@ -46,6 +47,7 @@ final class Service {
 		public readonly float $mobile_y,
 		public readonly float $mobile_zoom,
 		public readonly array $formules,
+		public readonly string $formules_titre,
 		public readonly array $remarques,
 		public readonly string $inclus_titre,
 		public readonly array $inclus,
@@ -84,8 +86,9 @@ final class Service {
 			}
 		}
 
-		$inclus_titre = self::meta( $id, Champs::INCLUS_TITRE );
-		$zoom         = get_post_meta( $id, Champs::MOBILE_ZOOM, true );
+		$formules_titre = self::meta( $id, Champs::FORMULES_TITRE );
+		$inclus_titre   = self::meta( $id, Champs::INCLUS_TITRE );
+		$zoom           = get_post_meta( $id, Champs::MOBILE_ZOOM, true );
 
 		return new self(
 			$id,
@@ -105,6 +108,7 @@ final class Service {
 			self::pourcentage( get_post_meta( $id, Champs::MOBILE_Y, true ) ),
 			is_numeric( $zoom ) && (float) $zoom > 0 ? min( 3.0, (float) $zoom ) : Champs::ZOOM_DEFAUT,
 			$formules,
+			'' === $formules_titre ? __( 'Selon votre besoin, *pas plus.*', 'esquisse-web' ) : $formules_titre,
 			self::lignes( get_post_meta( $id, Champs::REMARQUES, true ) ),
 			'' === $inclus_titre ? __( 'Inclus', 'esquisse-web' ) : $inclus_titre,
 			self::lignes( get_post_meta( $id, Champs::INCLUS, true ) ),

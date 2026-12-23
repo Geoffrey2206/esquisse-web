@@ -28,6 +28,9 @@ final class Page {
 
 	public const STYLE = 'esw-service';
 
+	/** Animation de la section Formules à son entrée à l'écran. */
+	public const SCRIPT = 'esw-service';
+
 	/** Template Elementor de l'appel, modifiable par la cliente. */
 	public const TEMPLATE_APPEL = 'Service — appel';
 
@@ -38,6 +41,19 @@ final class Page {
 	private const PROJETS_AUTRES = 1;
 
 	private const BLOC = 'esw-service';
+
+	/**
+	 * Cercles ouverts autour des numéros des formules, tracés à la main :
+	 * un par rang, en boucle, pour qu'aucun ne soit la copie du voisin.
+	 */
+	private const ANNEAUX = [
+		'M62 18C52 6 26 4 14 18 2 32 8 58 28 66c18 7 38-4 41-22 2-10-1-18-5-23',
+		'M58 14C44 4 20 8 11 26 3 42 14 64 34 68c20 4 36-12 34-30-1-8-4-14-8-18',
+		'M64 22C58 8 34 2 18 14 4 26 4 52 22 64c18 11 42 2 48-18 2-8 0-14-3-19',
+	];
+
+	/** Le trait sous la fin du titre des formules. */
+	private const TRAIT = 'M4 10C70 4 170 3 296 9';
 
 	public static function rendre( \WP_Post $post ): string {
 		$service = Service::depuis( $post );
@@ -68,19 +84,40 @@ final class Page {
 	}
 
 	/**
-	 * Un titre de section, avec un passage en relief (italique sauge).
+	 * Un titre de section, passages en relief (italique sauge) entre
+	 * astérisques : « Selon votre besoin, *pas plus.* ». Un nombre impair
+	 * d'astérisques les laisse tels quels, visibles.
 	 *
-	 * @param string $id      Identifiant, pour nommer la section.
-	 * @param string $texte   Début du titre.
-	 * @param string $relief  Fin du titre, en relief ; vide pour aucune.
+	 * @param string $id       Identifiant, pour nommer la section.
+	 * @param string $titre    Titre, saisi ou traduit.
+	 * @param bool   $souligne Un trait orange tracé sous le premier relief.
 	 */
-	private static function titre( string $id, string $texte, string $relief = '' ): string {
-		return sprintf(
-			'<h2 class="esw-service__titre" id="%1$s">%2$s%3$s</h2>',
-			esc_attr( $id ),
-			esc_html( $texte ),
-			'' === $relief ? '' : ' <em>' . esc_html( $relief ) . '</em>'
-		);
+	private static function titre( string $id, string $titre, bool $souligne = false ): string {
+		$morceaux = 0 === substr_count( $titre, '*' ) % 2 ? explode( '*', $titre ) : [ $titre ];
+		$html     = '';
+
+		foreach ( $morceaux as $i => $morceau ) {
+			if ( '' === $morceau ) {
+				continue;
+			}
+
+			if ( 1 !== $i % 2 ) {
+				$html .= esc_html( $morceau );
+				continue;
+			}
+
+			$html .= $souligne
+				? sprintf(
+					'<em class="esw-service__relief-trace">%1$s<svg class="esw-service__trait" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="%2$s"/></svg></em>',
+					esc_html( $morceau ),
+					esc_attr( self::TRAIT )
+				)
+				: '<em>' . esc_html( $morceau ) . '</em>';
+
+			$souligne = false;
+		}
+
+		return sprintf( '<h2 class="esw-service__titre" id="%1$s">%2$s</h2>', esc_attr( $id ), $html );
 	}
 
 	/**
@@ -128,12 +165,13 @@ final class Page {
 	}
 
 	/**
-	 * Formules, remarques et ce qui est inclus.
+	 * Formules, remarques et ce qui est inclus. L'animation de la section
+	 * (service.js) remplace ici l'apparition des blocs.
 	 *
 	 * @param Service $service Le service.
 	 */
 	private static function offre( Service $service ): string {
-		$formules = Blocs::formules( $service, self::BLOC ) . Blocs::remarques( $service, self::BLOC );
+		$formules = self::formules( $service ) . Blocs::remarques( $service, self::BLOC );
 		$inclus   = Blocs::inclus( $service, self::BLOC );
 
 		if ( '' === $formules && '' === $inclus ) {
@@ -143,10 +181,88 @@ final class Page {
 		return sprintf(
 			'<section class="esw-service__offre" aria-labelledby="esw-service-offre-titre"><div class="esw-service__tete esw-apparition">%1$s%2$s</div>%3$s%4$s</section>',
 			self::surtitre( __( 'Formules', 'esquisse-web' ) ),
-			self::titre( 'esw-service-offre-titre', __( 'Selon votre besoin,', 'esquisse-web' ), __( 'pas plus.', 'esquisse-web' ) ),
-			'' === $formules ? '' : '<div class="esw-service__formules-bloc esw-apparition" data-esw-delai="120">' . $formules . '</div>',
-			'' === $inclus ? '' : '<div class="esw-service__inclus-bloc esw-apparition" data-esw-delai="120">' . $inclus . '</div>'
+			self::titre( 'esw-service-offre-titre', $service->formules_titre, true ),
+			$formules,
+			'' === $inclus ? '' : '<div class="esw-service__inclus-bloc">' . $inclus . '</div>'
 		);
+	}
+
+	/**
+	 * Les formules en colonnes : numéro dans un cercle ouvert, nom, texte,
+	 * délai et prix, et une barre de durée quand les délais se comparent.
+	 *
+	 * @param Service $service Le service.
+	 */
+	private static function formules( Service $service ): string {
+		if ( [] === $service->formules ) {
+			return '';
+		}
+
+		$durees = self::durees( $service->formules );
+		$cartes = '';
+
+		foreach ( $service->formules as $i => $formule ) {
+			$ligne = '' === $formule['delai'] && '' === $formule['prix']
+				? ''
+				: sprintf(
+					'<p class="esw-service__formule-ligne">%1$s%2$s</p>',
+					'' === $formule['delai'] ? '' : '<span>' . esc_html( $formule['delai'] ) . '</span>',
+					'' === $formule['prix'] ? '' : '<strong>' . esc_html( $formule['prix'] ) . '</strong>'
+				);
+
+			$barre = null === $durees
+				? ''
+				: sprintf( '<span class="esw-service__formule-duree" aria-hidden="true"><span style="--esw-duree: %s"></span></span>', esc_attr( number_format( $durees[ $i ], 3, '.', '' ) ) );
+
+			$cartes .= sprintf(
+				'<li class="esw-service__formule"><span class="esw-service__formule-rang" aria-hidden="true"><svg class="esw-service__formule-anneau" viewBox="0 0 76 76" focusable="false"><path pathLength="1" d="%1$s"/></svg>%2$d</span><h3 class="esw-service__formule-nom">%3$s</h3>%4$s%5$s</li>',
+				esc_attr( self::ANNEAUX[ $i % count( self::ANNEAUX ) ] ),
+				$i + 1,
+				esc_html( $formule['nom'] ),
+				'' === $formule['texte'] ? '' : '<p class="esw-service__formule-texte">' . esc_html( $formule['texte'] ) . '</p>',
+				'' === $ligne . $barre ? '' : '<div class="esw-service__formule-pied">' . $ligne . $barre . '</div>'
+			);
+		}
+
+		return sprintf(
+			'<ul class="esw-service__formules%1$s" role="list" style="--esw-formules: %2$d">%3$s</ul>',
+			4 === count( $service->formules ) ? ' esw-service__formules--quatre' : '',
+			count( $service->formules ),
+			$cartes
+		);
+	}
+
+	/**
+	 * Durées relatives des formules, de 0 à 1, pour les barres : seulement
+	 * si au moins deux formules ont un délai en semaines, écrit en chiffres
+	 * (« 2 à 3 semaines » compte 3), et qu'ils diffèrent. Un délai d'une
+	 * autre nature (« Réponse sous 48h ») : aucune barre.
+	 *
+	 * @param array<int, array{nom: string, texte: string, delai: string, prix: string}> $formules Formules nommées.
+	 *
+	 * @return float[]|null
+	 */
+	private static function durees( array $formules ): ?array {
+		if ( count( $formules ) < 2 ) {
+			return null;
+		}
+
+		$semaines = [];
+
+		foreach ( $formules as $formule ) {
+			if ( ! preg_match( '/semaines?\b/u', $formule['delai'] ) || ! preg_match_all( '/\d+/', $formule['delai'], $nombres ) ) {
+				return null;
+			}
+
+			$semaines[] = max( array_map( 'intval', $nombres[0] ) );
+		}
+
+		$plus_long = max( $semaines );
+
+		// Toutes égales : des barres pleines ne compareraient rien.
+		return $plus_long > 0 && min( $semaines ) < $plus_long
+			? array_map( static fn( int $n ): float => $n / $plus_long, $semaines )
+			: null;
 	}
 
 	/**
@@ -168,7 +284,8 @@ final class Page {
 
 	/**
 	 * Les projets du type de projet lié : le favori, puis le suivant, en
-	 * rangées de la page Réalisations ; un lien vers l'archive du type.
+	 * rangées de la page Réalisations ; un lien vers l'archive du type,
+	 * s'il y a d'autres projets à y voir.
 	 *
 	 * @param Service $service Le service.
 	 */
@@ -193,14 +310,15 @@ final class Page {
 			$rangees .= Liste::rangee( Realisation::depuis( $post ), $rang, false, 'h3' );
 		}
 
-		$lien = get_term_link( $type );
+		// L'archive n'est proposée que si elle montre plus que la page.
+		$lien = $type->count > count( $posts ) ? get_term_link( $type ) : '';
 
 		return sprintf(
 			'<section class="esw-service__realisations" aria-labelledby="esw-service-realisations-titre"><div class="esw-service__tete esw-apparition">%1$s%2$s</div><div class="esw-projets"><div class="esw-projets__liste">%3$s</div></div>%4$s</section>',
 			self::surtitre( __( 'Réalisations', 'esquisse-web' ) ),
-			self::titre( 'esw-service-realisations-titre', __( 'Des projets', 'esquisse-web' ), __( 'de ce type.', 'esquisse-web' ) ),
+			self::titre( 'esw-service-realisations-titre', __( 'Des projets *que j\'ai réalisés.*', 'esquisse-web' ) ),
 			$rangees,
-			is_wp_error( $lien )
+			! is_string( $lien ) || '' === $lien
 				? ''
 				: sprintf(
 					'<p class="esw-service__tous"><a class="esw-service__lien" href="%1$s">%2$s <span aria-hidden="true">→</span></a></p>',
@@ -226,7 +344,7 @@ final class Page {
 		return sprintf(
 			'<section class="esw-service__questions" aria-labelledby="esw-service-questions-titre"><div class="esw-service__tete esw-apparition">%1$s%2$s</div><div class="esw-apparition" data-esw-delai="120">%3$s</div></section>',
 			self::surtitre( __( 'Questions fréquentes', 'esquisse-web' ) ),
-			self::titre( 'esw-service-questions-titre', __( 'Avant de', 'esquisse-web' ), __( 'se lancer.', 'esquisse-web' ) ),
+			self::titre( 'esw-service-questions-titre', __( 'Avant de *se lancer.*', 'esquisse-web' ) ),
 			$faq
 		);
 	}
@@ -246,7 +364,7 @@ final class Page {
 		return sprintf(
 			'<section class="esw-service__autres" aria-labelledby="esw-service-autres-titre"><div class="esw-service__tete esw-apparition">%1$s%2$s</div>%3$s</section>',
 			self::surtitre( __( 'Services', 'esquisse-web' ) ),
-			self::titre( 'esw-service-autres-titre', __( 'Les autres', 'esquisse-web' ), __( 'services.', 'esquisse-web' ) ),
+			self::titre( 'esw-service-autres-titre', __( 'Vous avez *un autre besoin ?*', 'esquisse-web' ) ),
 			Cartes::rendre( $autres, __( 'Découvrir', 'esquisse-web' ) )
 		);
 	}

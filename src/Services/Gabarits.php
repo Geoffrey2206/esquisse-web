@@ -47,6 +47,10 @@ final class Gabarits implements Hookable {
 			wp_enqueue_script( Liste::SCRIPT );
 		}
 
+		if ( [] !== $service->formules ) {
+			wp_enqueue_script( Page::SCRIPT );
+		}
+
 		if ( [] !== $service->questions ) {
 			wp_enqueue_style( Accordeon::STYLE );
 			wp_enqueue_script( Accordeon::SCRIPT );

@@ -25,6 +25,7 @@ Montrer les projets d'Esquisse Web au-dela du ruban de l'accueil ([Realisations 
 - **Projets proteges par mot de passe** : exclus des groupes, de l'archive, du ruban de l'accueil, du « projet suivant » et du favori (`has_password => false`) ; la page projet affiche le formulaire du coeur (`post_password_required()`), ses champs ne passant pas par `the_content()`.
 - **Carrousel maison**, pas Swiper : les anneaux restent fixes pendant que le contenu glisse. Principe de `avis.js` (`est-actif` / `est-sortant`, fleches, balayage > 40 px), sans defilement automatique. Anneaux dans `Liste::decor()`, rangee vide aux **memes classes** superposee dans la meme case de grille (ecart mesure 0 px) ; en mobile, la carte sauge est le decor. Entree depuis le cote de la capture (∓48 px, `--esw-sens`), masquage par `visibility`, mouvement reduit : bascule immediate.
 - **Accessibilite du carrousel** : `section` `aria-roledescription="carrousel"` titree par le `h2` du type, diapositives `role="group"` « k sur n », zone d'etat polie (modele `data-esw-modele`), navigation `hidden` retiree par le script (sans JS ou dans l'editeur : diapositives empilees, sans decor).
+- **Rangee de projet sans pastilles** (`Liste::rangee()`, page Realisations, archives, carrousels, pages de service ; 2026-12-22, l'utilisateur trouvait que les pastilles passaient pour des liens) : « Client » / « Projet demo » en texte gras teal dans le surtitre, points forts en liste a puces rondes (masques sous 760 px). La page projet garde son badge en pastille.
 - **Captures a hauteur fixe** : 360 px, 220 px sous 760 px, `cover`, `top`.
 - **Archive d'un type** : gabarit du theme `taxonomy-esw_type_realisation.php` ; en-tete = nom et description du terme (repli « Tous les projets « X », clients et demos. »), compteur, rangees alternees (`Liste::rendre( posts, total )`), `PAR_PAGE` 24, ordre « Ordre » puis date (`ordonnerArchive()` sur `is_tax`).
 - **Page projet** : gabarit `single-esw_realisation.php` → `Page::rendre()` ; libelles selon la nature (demo : « L'idee », « Ce que la demo montre » ; client : « Le point de depart », « Ce que ca a change ») ; bloc vide non rendu ; appel = template Elementor « Realisation — appel » (104), seule partie editable dans Elementor.
@@ -81,6 +82,10 @@ Montrer les projets d'Esquisse Web au-dela du ruban de l'accueil ([Realisations 
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-22 — evolution (rangees sans pastilles)
+
+Badge de nature en texte, points forts en liste (maquette avant / apres validee par l'utilisateur), modificateur `--client` retire. Sans accroc ; rendu verifie en capture sur la page Site vitrine. Detail dans la fiche [Pages Services](services-pages.md).
 
 ### 2026-12-14 — evolution
 

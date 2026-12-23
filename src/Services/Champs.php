@@ -41,6 +41,8 @@ final class Champs implements Hookable {
 	/** Préfixe des groupes « nom, texte, délai, prix » : esw_service_formule_1 à _4. */
 	public const FORMULE = 'esw_service_formule_';
 
+	public const FORMULES_TITRE = 'esw_service_formules_titre';
+
 	public const REMARQUES = 'esw_service_remarques';
 
 	public const INCLUS_TITRE = 'esw_service_inclus_titre';
@@ -152,6 +154,14 @@ final class Champs implements Hookable {
 		$champs = [
 			self::onglet( 'service_formules', __( 'Formules', 'esquisse-web' ) ),
 			self::message( 'service_formules', __( 'Jusqu\'à quatre formules, en cartes. Une formule sans nom n\'est pas affichée.', 'esquisse-web' ) ),
+			[
+				'key'          => 'field_' . self::FORMULES_TITRE,
+				'name'         => self::FORMULES_TITRE,
+				'label'        => __( 'Titre de la section', 'esquisse-web' ),
+				'type'         => 'text',
+				'instructions' => __( 'Vide : « Selon votre besoin, pas plus. ». Entourez d\'astérisques la fin en italique vert : Choisissez *ce qui vous ressemble.*', 'esquisse-web' ),
+				'placeholder'  => __( 'Selon votre besoin, *pas plus.*', 'esquisse-web' ),
+			],
 		];
 
 		for ( $i = 1; $i <= self::NB_FORMULES; $i++ ) {
@@ -164,7 +174,7 @@ final class Champs implements Hookable {
 					self::texte( 'nom', __( 'Nom', 'esquisse-web' ), __( '« Vitrine ».', 'esquisse-web' ), '50', $groupe ),
 					self::texte( 'prix', __( 'Prix', 'esquisse-web' ), __( '« Sur devis », « Mensuel ».', 'esquisse-web' ), '50', $groupe ),
 					self::zoneTexte( 'texte', __( 'Texte', 'esquisse-web' ), '', 2, $groupe ),
-					self::texte( 'delai', __( 'Délai', 'esquisse-web' ), __( '« 2 à 3 semaines », « Réponse sous 48h ».', 'esquisse-web' ), '', $groupe ),
+					self::texte( 'delai', __( 'Délai', 'esquisse-web' ), __( '« 2 à 3 semaines », « Réponse sous 48h ». En semaines et en chiffres, les délais des formules se comparent en barres sur la page du service.', 'esquisse-web' ), '', $groupe ),
 				]
 			);
 		}
