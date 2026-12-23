@@ -8,17 +8,20 @@ use Elementor\Controls_Manager;
 use Elementor\Widget_Base;
 use EsquisseWeb\Theme\Elementor\WidgetsManager;
 use EsquisseWeb\Theme\Formulaires\LienService;
-use EsquisseWeb\Theme\Services\Blocs;
 use EsquisseWeb\Theme\Services\Service;
 use EsquisseWeb\Theme\Services\TypeService;
-use EsquisseWeb\Theme\Support\Anneau;
 
 /**
- * Les services de la page Services (maquette « Services ») : un article
- * par service, photo ronde dans son anneau d'un côté, de l'autre le
- * mot-clé, le nom, l'accroche, les formules en cartes, les remarques, ce
- * qui est inclus, l'appel au diagnostic et le lien vers la page du service.
- * Les articles alternent la photo à gauche et à droite.
+ * Les services de la page Services (maquettes « Trait-Paralleles » et
+ * « Trait-Mobile ») : un article par service, grande photo ronde sur un
+ * bord de l'écran, à droite puis à gauche ; de l'autre côté, le mot-clé,
+ * le nom, l'accroche, le nom et le délai des formules, le prix, le lien
+ * vers la page du service et l'appel au diagnostic. Le détail des formules
+ * et ce qui est inclus restent sur la page du service.
+ *
+ * Quatre traits parallèles passent d'une photo à la suivante et se tracent
+ * au défilement : services-liste.js les calcule dans le SVG vide rendu
+ * ici. Sans JS, pas de traits, rien d'autre ne change.
  *
  * Tout vient du type de contenu (menu Services) ; le widget ne règle que
  * l'appel et le lien. L'identifiant de chaque article est l'adresse du
@@ -33,8 +36,7 @@ final class ServicesListe extends Widget_Base {
 
 	public const STYLE = 'esw-services-liste';
 
-	/** Classe du composant, préfixe de ses éléments. */
-	private const BLOC = 'esw-services-liste';
+	public const SCRIPT = 'esw-services-liste';
 
 	public function get_name(): string {
 		return 'esw-services-liste';
@@ -61,7 +63,7 @@ final class ServicesListe extends Widget_Base {
 	}
 
 	public function get_script_depends(): array {
-		return [ 'esw-apparition' ];
+		return [ 'esw-apparition', self::SCRIPT ];
 	}
 
 	/** Lit les services en base : jamais mis en cache. */
@@ -90,7 +92,7 @@ final class ServicesListe extends Widget_Base {
 			[
 				'label'     => __( 'Texte de l\'appel', 'esquisse-web' ),
 				'type'      => Controls_Manager::TEXT,
-				'default'   => __( 'Demander mon diagnostic gratuit', 'esquisse-web' ),
+				'default'   => __( 'Demander mon diagnostic', 'esquisse-web' ),
 				'separator' => 'before',
 			]
 		);
@@ -110,7 +112,7 @@ final class ServicesListe extends Widget_Base {
 				'label'       => __( 'Texte du lien vers le service', 'esquisse-web' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => __( 'Le service en détail', 'esquisse-web' ),
-				'description' => __( 'Vers la page du service. Vide : pas de lien.', 'esquisse-web' ),
+				'description' => __( 'Vers la page du service, quand le service n\'a pas son propre « Texte du lien ». Vide : pas de lien.', 'esquisse-web' ),
 				'separator'   => 'before',
 			]
 		);
@@ -135,7 +137,7 @@ final class ServicesListe extends Widget_Base {
 			'detail' => trim( (string) ( $s['detail_texte'] ?? '' ) ),
 		];
 
-		echo '<div class="esw-services-liste">';
+		echo '<div class="esw-services-liste"><svg class="esw-services-liste__traits" aria-hidden="true" focusable="false"></svg>';
 
 		foreach ( $services as $service ) {
 			echo $this->article( $service, $liens ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- assemblé et échappé par article().
@@ -154,49 +156,78 @@ final class ServicesListe extends Widget_Base {
 		$titre_id = 'esw-service-' . $service->slug;
 
 		return sprintf(
-			'<article class="esw-services-liste__service" id="%1$s" aria-labelledby="%2$s"><div class="esw-services-liste__visuel esw-apparition">%3$s<span class="esw-services-liste__photo">%4$s</span></div><div class="esw-services-liste__corps esw-apparition" data-esw-delai="120">%5$s<h2 class="esw-services-liste__nom" id="%2$s">%6$s</h2>%7$s%8$s%9$s%10$s%11$s</div></article>',
+			'<article class="esw-services-liste__service" id="%1$s" aria-labelledby="%2$s"><div class="esw-services-liste__visuel"><span class="esw-services-liste__photo">%3$s</span></div><div class="esw-services-liste__corps esw-apparition">%4$s<h2 class="esw-services-liste__nom" id="%2$s">%5$s</h2>%6$s%7$s%8$s%9$s</div></article>',
 			esc_attr( $service->slug ),
 			esc_attr( $titre_id ),
-			Anneau::svg( 'esw-services-liste' ),
 			$this->photo( $service ),
 			'' === $service->mot_cle ? '' : '<p class="esw-services-liste__mot-cle">' . esc_html( $service->mot_cle ) . '</p>',
 			esc_html( $service->nom ),
 			'' === $service->accroche ? '' : '<p class="esw-services-liste__accroche">' . esc_html( $service->accroche ) . '</p>',
-			Blocs::formules( $service, self::BLOC ),
-			Blocs::remarques( $service, self::BLOC ),
-			Blocs::inclus( $service, self::BLOC ),
+			$this->formules( $service ),
+			'' === $service->prix ? '' : '<p class="esw-services-liste__prix">' . esc_html( $service->prix ) . '</p>',
 			$this->actions( $service, $liens )
 		);
 	}
 
 	/**
-	 * L'appel au diagnostic et le lien vers la page du service.
+	 * Le nom et le délai de chaque formule.
+	 *
+	 * @param Service $service Le service.
+	 */
+	private function formules( Service $service ): string {
+		$items = '';
+
+		foreach ( $service->formules as $formule ) {
+			$items .= sprintf(
+				'<li><strong>%1$s</strong>%2$s</li>',
+				esc_html( $formule['nom'] ),
+				'' === $formule['delai'] ? '' : ' <span>' . esc_html( $formule['delai'] ) . '</span>'
+			);
+		}
+
+		return '' === $items ? '' : '<ul class="esw-services-liste__formules" role="list">' . $items . '</ul>';
+	}
+
+	/**
+	 * Le lien vers la page du service, en pilule, et l'appel au diagnostic.
 	 *
 	 * @param Service               $service Le service.
 	 * @param array<string, string> $liens   Réglages des liens.
 	 */
 	private function actions( Service $service, array $liens ): string {
+		$texte = '' === $service->lien_texte ? $liens['detail'] : $service->lien_texte;
+
+		// Le texte commun est le même pour tous : le nom du service suit,
+		// pour distinguer les liens dans la liste d'un lecteur d'écran.
+		$detail = '' === $texte
+			? ''
+			: sprintf(
+				'<a class="esw-services-liste__detail" href="%1$s">%2$s%3$s <span aria-hidden="true">→</span></a>',
+				esc_url( $service->lien ),
+				esc_html( $texte ),
+				'' === $service->lien_texte ? $this->nomCache( $service ) : ''
+			);
+
 		$appel = '' === $liens['appel'] || '' === $liens['texte']
 			? ''
 			: sprintf(
-				'<a class="esw-services-liste__appel" href="%1$s"%2$s>%3$s <span aria-hidden="true">→</span></a>',
+				'<a class="esw-services-liste__appel" href="%1$s"%2$s>%3$s%4$s</a>',
 				esc_url( LienService::pourService( $liens['appel'], $service->slug ) ),
 				$liens['cible'],
-				esc_html( $liens['texte'] )
+				esc_html( $liens['texte'] ),
+				$this->nomCache( $service )
 			);
 
-		// Le nom du service suit, pour les lecteurs d'écran : cinq liens
-		// « Le service en détail » ne se distingueraient pas dans une liste.
-		$detail = '' === $liens['detail']
-			? ''
-			: sprintf(
-				'<a class="esw-services-liste__detail" href="%1$s">%2$s<span class="screen-reader-text"> : %3$s</span> <span aria-hidden="true">→</span></a>',
-				esc_url( $service->lien ),
-				esc_html( $liens['detail'] ),
-				esc_html( $service->nom )
-			);
+		return '' === $detail . $appel ? '' : '<p class="esw-services-liste__actions">' . $detail . $appel . '</p>';
+	}
 
-		return '' === $appel . $detail ? '' : '<p class="esw-services-liste__actions">' . $appel . $detail . '</p>';
+	/**
+	 * Le nom du service, lu par les lecteurs d'écran seulement.
+	 *
+	 * @param Service $service Le service.
+	 */
+	private function nomCache( Service $service ): string {
+		return '<span class="screen-reader-text"> : ' . esc_html( $service->nom ) . '</span>';
 	}
 
 	/**
@@ -211,11 +242,11 @@ final class ServicesListe extends Widget_Base {
 
 		return wp_get_attachment_image(
 			$service->image_id,
-			'medium_large',
+			'large',
 			false,
 			[
 				'class'   => 'esw-services-liste__image',
-				'sizes'   => '(max-width: 759px) 90vw, 440px',
+				'sizes'   => '(max-width: 1024px) min(69vw, 420px), min(41vw, 680px)',
 				'loading' => 'lazy',
 			]
 		);
