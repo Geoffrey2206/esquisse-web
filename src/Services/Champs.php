@@ -185,7 +185,7 @@ final class Champs implements Hookable {
 		}
 
 		$champs[] = self::texte( self::PRIX, __( 'Ligne de prix', 'esquisse-web' ), __( 'Sous les formules de la page Services : « Sur devis, après un diagnostic gratuit. » Vide : pas de ligne.', 'esquisse-web' ) );
-		$champs[] = self::zoneTexte( self::REMARQUES, __( 'Remarques', 'esquisse-web' ), __( 'En petit sous les formules, une par ligne : « Délais indicatifs, à partir de la validation de vos contenus. »', 'esquisse-web' ), 2 );
+		$champs[] = self::zoneTexte( self::REMARQUES, __( 'Remarques', 'esquisse-web' ), __( 'En petit sous les formules de la page du service, une par ligne : « Délais indicatifs, à partir de la validation de vos contenus. »', 'esquisse-web' ), 2 );
 
 		return $champs;
 	}

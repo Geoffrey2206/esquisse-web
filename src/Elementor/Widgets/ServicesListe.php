@@ -240,13 +240,23 @@ final class ServicesListe extends Widget_Base {
 			return '';
 		}
 
+		// La photo remplit un cercle : en paysage, il en faut plus large que lui.
+		$meta  = (array) wp_get_attachment_metadata( $service->image_id );
+		$ratio = empty( $meta['width'] ) || empty( $meta['height'] ) ? 1 : max( 1, $meta['width'] / $meta['height'] );
+
 		return wp_get_attachment_image(
 			$service->image_id,
 			'large',
 			false,
 			[
 				'class'   => 'esw-services-liste__image',
-				'sizes'   => '(max-width: 1024px) min(69vw, 420px), min(41vw, 680px)',
+				'sizes'   => sprintf(
+					'(max-width: 1024px) min(%1$dvw, %2$dpx), min(%3$dvw, %4$dpx)',
+					(int) ceil( 69 * $ratio ),
+					(int) ceil( 420 * $ratio ),
+					(int) ceil( 41 * $ratio ),
+					(int) ceil( 680 * $ratio )
+				),
 				'loading' => 'lazy',
 			]
 		);

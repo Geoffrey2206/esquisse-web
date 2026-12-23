@@ -46,11 +46,12 @@
 		let l = points;
 
 		for ( let k = 0; k < passes; k++ ) {
-			l = l.map( ( p, i ) =>
-				i && i < l.length - 1
-					? [ 0, 1 ].map( ( q ) => ( l[ i - 1 ][ q ] + 2 * p[ q ] + l[ i + 1 ][ q ] ) / 4 )
-					: p
-			);
+			l = l.map( ( p, i ) => {
+				const a = l[ i - 1 ];
+				const b = l[ i + 1 ];
+
+				return a && b ? [ ( a[ 0 ] + 2 * p[ 0 ] + b[ 0 ] ) / 4, ( a[ 1 ] + 2 * p[ 1 ] + b[ 1 ] ) / 4 ] : p;
+			} );
 		}
 
 		return l;
@@ -256,16 +257,28 @@
 		let image = 0;
 
 		function construire() {
+			// L'éditeur Elementor remplace le widget à chaque réglage.
+			if ( ! liste.isConnected ) {
+				arreter();
+				return;
+			}
+
 			const cadre = liste.getBoundingClientRect();
+
+			svg.textContent = '';
+			dessin = null;
+
+			// Liste masquée : rien à mesurer. L'observateur rappelle à son retour.
+			if ( ! cadre.width ) {
+				photos = [];
+				return;
+			}
 
 			photos = visuels.map( ( el ) => {
 				const b = el.getBoundingClientRect();
 
 				return { x: b.left - cadre.left + b.width / 2, y: b.top - cadre.top + b.height / 2, r: b.width / 2, el };
 			} );
-
-			svg.textContent = '';
-			dessin = null;
 
 			if ( etroit.matches ) {
 				dessin = monterEtroit( svg, photos, cadre.width );
@@ -274,7 +287,10 @@
 				dessin = monterLarge( svg, photos, cadre.width );
 			}
 
-			demander();
+			// Sans attendre l'image suivante : les traits neufs, encore entiers,
+			// apparaîtraient d'un éclair.
+			window.cancelAnimationFrame( image );
+			peindre();
 		}
 
 		function peindre() {
@@ -321,8 +337,17 @@
 			}
 		}
 
-		// Appelé une première fois dès l'observation : c'est le démarrage.
-		new ResizeObserver( construire ).observe( liste );
+		const observateur = new ResizeObserver( construire );
+
+		function arreter() {
+			window.cancelAnimationFrame( image );
+			observateur.disconnect();
+			window.removeEventListener( 'scroll', demander );
+			calme.removeEventListener( 'change', demander );
+		}
+
+		// construire() est appelé une première fois dès l'observation.
+		observateur.observe( liste );
 		window.addEventListener( 'scroll', demander, { passive: true } );
 		calme.addEventListener( 'change', demander );
 	}

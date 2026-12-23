@@ -9,7 +9,7 @@
  * suivante, calculés et tracés au défilement par services-liste.js.
  *
  * Jusqu'à 1024 px : photo au-dessus du texte, traits dans la bande de la
- * photo. Le seuil est aussi celui du script (SEUIL) : changer les deux.
+ * photo. Le seuil est aussi celui du script (etroit) : changer les deux.
  *
  * Le composant occupe toute la largeur de l'écran, hors des marges du
  * conteneur Elementor, qui ne règle plus que l'espace au-dessus.
