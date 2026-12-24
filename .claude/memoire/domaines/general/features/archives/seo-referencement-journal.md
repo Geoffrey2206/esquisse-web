@@ -2,6 +2,11 @@
 
 Fiche : [seo-referencement.md](../seo-referencement.md). Entrees les plus recentes en premier.
 
+### 2026-12-24 — evolution (Projet sur mesure)
+
+Derniere des quatre pages de service : textes valides section par section, reportes (Yoast, champs du service 115) et consignes dans Notion. Reponses sur la propriete et la garantie tirees des CGV (page 155) plutot que redigees de memoire.
+**Difficulte** : mesure des pixels, Pillow absent. **Solution** : `System.Drawing` en PowerShell (`MeasureString`, Arial en pixels, `GenericTypographic`), qui redonne les 500 px deja mesures pour Boutique en ligne.
+
 ### 2026-12-22 — evolution (pages de service, meta unique)
 
 Site vitrine valide et reporte (Yoast, champs du service 113, 5 questions). Les pages servaient deux meta description (Hello + Yoast). **Solution** : `Seo\DescriptionUnique`, Hello en repli seulement ; revue WordPress : sortie avant Yoast hors contenu singulier, appel protege par `try`.
