@@ -55,12 +55,12 @@ Le pied de page de la maquette `Accueil v5`, present sur toutes les pages : une 
 
 ## Journal
 
+> Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
+> journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
 ### 2026-12-24 — evolution : logo v3
 
 Logo compact negatif a la place du logo complet, texte alternatif « Esquisse Web » (la promesse n'est plus dans l'image), icone mini negative dans le credit. Sans accroc.
-
-> Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
-> journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
 
 ### 2026-12-14 — evolution (contenu de l'appel)
 

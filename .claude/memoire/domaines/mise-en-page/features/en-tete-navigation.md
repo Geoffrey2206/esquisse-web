@@ -36,7 +36,7 @@ Un en-tete fidele a la maquette `Accueil v5`, que la cliente modifie sans code :
 - `assets/css/components/header.css` — etats du header, barre d'admin (32 / 46 / 0 px sous 600), repere `.esw-header-repere`.
 - `assets/css/components/navigation.css` — barre, points de rupture 1000 / 560 px, menu mobile (`@starting-style`).
 - `assets/js/components/navigation.js` — repli des commandes, fermetures, barre fixe.
-- `assets/css/variables.css` — jetons ajoutes : `--esw-courbe`, `--esw-gouttiere`, `--esw-hero-marge`, `--esw-header-hauteur` (69 px mesures).
+- `assets/css/variables.css` — jetons ajoutes : `--esw-courbe`, `--esw-gouttiere`, `--esw-hero-marge`, `--esw-header-hauteur` (89 px, barre mesuree a 88,3 px : 12 + logo 63 + 12 + filet).
 - `assets/images/logo-assets/esquisse-web-compact-couleur.svg`, `esquisse-web-compact-negatif.svg` — logos par defaut.
 
 ## Points de vigilance
@@ -58,12 +58,15 @@ Un en-tete fidele a la maquette `Accueil v5`, que la cliente modifie sans code :
 
 ## Journal
 
-### 2026-12-24 — evolution : logo v3
-
-Logo compact a la place des wordmarks, sans accroc. Toujours 150 px de large, mais 63 px de haut au lieu de 40 : la barre gagne une vingtaine de pixels.
-
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-24 — evolution : logo v3
+
+Logo compact a la place des wordmarks. Toujours 150 px de large, mais 63 px de haut au lieu de 40 : la barre gagne une vingtaine de pixels.
+
+**Difficulte** : `--esw-header-hauteur` restait a 69 px, les ancres sans marge propre arrivaient 19 px sous la barre (vu en revue).
+**Solution** : jeton a 89 px, et haut de la scene Methode borne a ce jeton (surtitre rogne a 1366 x 650). A remesurer des que le logo ou sa largeur change.
 
 ### 2026-11-29 — creation
 
