@@ -252,7 +252,7 @@ final class Hero extends Widget_Base {
 			[
 				'label'       => __( 'Mention sous le bouton', 'esquisse-web' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Vous recevez votre diagnostic sous 48h, gratuitement et sans engagement, que vous ayez déjà un site ou non.', 'esquisse-web' ),
+				'default'     => __( 'Le diagnostic est gratuit et sans engagement, que vous ayez déjà un site ou non.', 'esquisse-web' ),
 				'description' => __( 'Une ligne courte : la place sous le bouton n\'en prévoit qu\'une. Vide : masquée, et le bouton redescend au bas de la carte.', 'esquisse-web' ),
 				'label_block' => true,
 				'separator'   => 'before',
@@ -264,7 +264,7 @@ final class Hero extends Widget_Base {
 			[
 				'label'       => __( 'Mention sur mobile', 'esquisse-web' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Votre diagnostic sous 48h, sans engagement', 'esquisse-web' ),
+				'default'     => __( 'Gratuit et sans engagement', 'esquisse-web' ),
 				'description' => __( 'Facultative, sous 768 px. Vide : la mention.', 'esquisse-web' ),
 			]
 		);
