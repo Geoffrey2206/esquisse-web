@@ -38,10 +38,14 @@ final class Champs implements Hookable {
 
 	public const ACCROCHE = 'esw_service_accroche';
 
+	public const LIEN_TEXTE = 'esw_service_lien_texte';
+
 	/** Préfixe des groupes « nom, texte, délai, prix » : esw_service_formule_1 à _4. */
 	public const FORMULE = 'esw_service_formule_';
 
 	public const FORMULES_TITRE = 'esw_service_formules_titre';
+
+	public const PRIX = 'esw_service_prix';
 
 	public const REMARQUES = 'esw_service_remarques';
 
@@ -146,6 +150,7 @@ final class Champs implements Hookable {
 		return [
 			self::onglet( 'service_presentation', __( 'Présentation', 'esquisse-web' ) ),
 			self::zoneTexte( self::ACCROCHE, __( 'Accroche', 'esquisse-web' ), __( 'Deux phrases, sous le nom, sur la page Services et en tête de la page du service. Le texte libre (éditeur, au-dessus) détaille le service sur sa page.', 'esquisse-web' ), 3 ),
+			self::texte( self::LIEN_TEXTE, __( 'Texte du lien', 'esquisse-web' ), __( 'Bouton de la page Services vers la page du service : « Découvrir la boutique ». Vide : le texte réglé dans le widget « Liste des services ».', 'esquisse-web' ) ),
 		];
 	}
 
@@ -179,7 +184,8 @@ final class Champs implements Hookable {
 			);
 		}
 
-		$champs[] = self::zoneTexte( self::REMARQUES, __( 'Remarques', 'esquisse-web' ), __( 'En petit sous les formules, une par ligne : « Délais indicatifs, à partir de la validation de vos contenus. »', 'esquisse-web' ), 2 );
+		$champs[] = self::texte( self::PRIX, __( 'Ligne de prix', 'esquisse-web' ), __( 'Sous les formules de la page Services : « Sur devis, après un diagnostic gratuit. » Vide : pas de ligne.', 'esquisse-web' ) );
+		$champs[] = self::zoneTexte( self::REMARQUES, __( 'Remarques', 'esquisse-web' ), __( 'En petit sous les formules de la page du service, une par ligne : « Délais indicatifs, à partir de la validation de vos contenus. »', 'esquisse-web' ), 2 );
 
 		return $champs;
 	}

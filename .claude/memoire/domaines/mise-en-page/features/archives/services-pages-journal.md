@@ -2,6 +2,12 @@
 
 Entrees anciennes de la fiche [Pages Services](../services-pages.md), la plus recente en premier.
 
+### 2026-12-23 — evolution (textes de Suivi et maintenance, maquette de la liste)
+
+Textes de Suivi et maintenance valides et poses en base (fiche [Referencement](../../../general/features/seo-referencement.md)) ; ville retiree des textes visibles de Site vitrine et Boutique en ligne. Maquette de la nouvelle liste de la page Services validee, ordinateur et mobile. Aucun code change.
+**Difficulte** : avec les nouveaux textes, les cartes de formules de la liste sont trop hautes et chaque bloc trop charge. **Solution** : le detail des formules, les remarques et l'inclus quitteront la liste (deja sur la page du service).
+**Difficulte** : premiers traits juges grossiers, puis brouillons (croisements). **Solution** : une courbe directrice en arcs de cercle et quatre paralleles, donc aucun croisement.
+
 ### 2026-12-22 — evolution (page d'un service : textes du Site vitrine, formules animees)
 
 Textes du Site vitrine valides section par section et reportes (titre et meta Yoast, accroche, formules, inclus, 5 questions ; fiche [Referencement](../../../general/features/seo-referencement.md)). Champ « Titre de la section » des formules par service ; titres de section en une chaine a asteriques ; titres de fin de page changes. Section Formules refaite (piste D) et animee. Rangees de projets sans pastilles (fiche [Pages Realisations](../realisations-pages.md)) ; lien vers l'archive du type seulement s'il montre plus.

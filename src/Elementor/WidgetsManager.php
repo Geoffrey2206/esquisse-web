@@ -92,6 +92,7 @@ final class WidgetsManager implements Hookable {
 		'esw-contact-formulaire' => [ 'assets/js/components/contact-formulaire.js', [] ],
 		'esw-article'            => [ 'assets/js/components/article.js', [] ],
 		'esw-service'            => [ 'assets/js/components/service.js', [] ],
+		'esw-services-liste'     => [ 'assets/js/components/services-liste.js', [] ],
 	];
 
 	public function register(): void {

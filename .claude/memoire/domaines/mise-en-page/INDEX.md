@@ -41,8 +41,8 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `src/Realisations/Gabarits.php` — assets des gabarits archive et page projet (pas de Theme Builder)
 - `src/AssetsManager.php` — marqueurs de section (`SECTIONS`, `SCRIPTS`) : feuille ou script charge si la classe est dans la page ; lit aussi les templates d'appel des pages projet et service
 - `src/Services/TypeService.php`, `Champs.php`, `Service.php` — type de contenu `esw_service`, groupe ACF declare en PHP (prefixe `esw_service_`), lecture d'un service (ADR 0005)
-- `src/Services/Cartes.php`, `Blocs.php` — cartes de l'accueil (aussi « autres services »), formules / remarques / inclus partages liste et page
-- `src/Elementor/Widgets/ServicesListe.php`, `ServicesRaccourcis.php`, `assets/css/components/services-liste.css` — page Services : un article par service, pastilles vers les ancres
+- `src/Services/Cartes.php`, `Blocs.php` — cartes de l'accueil (aussi « autres services »), remarques / inclus de la page d'un service
+- `src/Elementor/Widgets/ServicesListe.php`, `ServicesRaccourcis.php`, `assets/css/components/services-liste.css`, `assets/js/components/services-liste.js` — page Services : un article par service, traits traces entre les photos au defilement, pastilles vers les ancres
 - `src/Elementor/Widgets/Engagements.php`, `assets/css/components/engagements.css` — engagements numerotes en anneaux, defilement horizontal
 - `src/Elementor/Widgets/Faq.php`, `src/Support/Accordeon.php`, `assets/css/components/faq.css`, `assets/js/components/faq.js` — questions frequentes en accordeon (widget et page d'un service) ; `$balises` ouvre les reponses a un lien (FAQ des projets seulement)
 - `single-esw_service.php`, `src/Services/Page.php`, `Gabarits.php`, `assets/css/components/service.css` — page d'un service (sans maquette), ses assets

@@ -17,6 +17,7 @@ final class Service {
 	 * @param string                                                                     $lien         Adresse de la page du service.
 	 * @param string                                                                     $resume       Extrait saisi : texte de la carte de l'accueil.
 	 * @param string                                                                     $accroche     Présentation, page Services et en-tête.
+	 * @param string                                                                     $lien_texte   Bouton de la page Services vers la page du service.
 	 * @param string                                                                     $mot_cle      « Être trouvé ».
 	 * @param string                                                                     $mention      Durée ou formule de la carte : « 1 à 4 semaines ».
 	 * @param int                                                                        $image_id     Image mise en avant, 0 sans photo.
@@ -26,6 +27,7 @@ final class Service {
 	 * @param float                                                                      $mobile_zoom  Taille de la photo rapportée au cercle.
 	 * @param array<int, array{nom: string, texte: string, delai: string, prix: string}> $formules  Formules nommées.
 	 * @param string                                                                     $formules_titre Titre de la section, fin en relief entre astérisques.
+	 * @param string                                                                     $prix         Ligne de prix de la page Services.
 	 * @param string[]                                                                   $remarques    Une ligne chacune.
 	 * @param string                                                                     $inclus_titre « Inclus ».
 	 * @param string[]                                                                   $inclus       Ce qui est inclus.
@@ -39,6 +41,7 @@ final class Service {
 		public readonly string $lien,
 		public readonly string $resume,
 		public readonly string $accroche,
+		public readonly string $lien_texte,
 		public readonly string $mot_cle,
 		public readonly string $mention,
 		public readonly int $image_id,
@@ -48,6 +51,7 @@ final class Service {
 		public readonly float $mobile_zoom,
 		public readonly array $formules,
 		public readonly string $formules_titre,
+		public readonly string $prix,
 		public readonly array $remarques,
 		public readonly string $inclus_titre,
 		public readonly array $inclus,
@@ -100,6 +104,7 @@ final class Service {
 			// serait trop long pour la carte.
 			trim( wp_strip_all_tags( $post->post_excerpt ) ),
 			self::meta( $id, Champs::ACCROCHE ),
+			self::meta( $id, Champs::LIEN_TEXTE ),
 			self::meta( $id, Champs::MOT_CLE ),
 			self::meta( $id, Champs::MENTION ),
 			(int) get_post_thumbnail_id( $post ),
@@ -109,6 +114,7 @@ final class Service {
 			is_numeric( $zoom ) && (float) $zoom > 0 ? min( 3.0, (float) $zoom ) : Champs::ZOOM_DEFAUT,
 			$formules,
 			'' === $formules_titre ? __( 'Selon votre besoin, *pas plus.*', 'esquisse-web' ) : $formules_titre,
+			self::meta( $id, Champs::PRIX ),
 			self::lignes( get_post_meta( $id, Champs::REMARQUES, true ) ),
 			'' === $inclus_titre ? __( 'Inclus', 'esquisse-web' ) : $inclus_titre,
 			self::lignes( get_post_meta( $id, Champs::INCLUS, true ) ),
