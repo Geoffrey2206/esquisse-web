@@ -48,6 +48,7 @@ final class Theme {
 				new Elementor\FaqBalisee(),
 				new Seo\DescriptionUnique(),
 				new Seo\Organisation(),
+				new Support\PhotoRognee(),
 			]
 		) )->registerServices();
 	}

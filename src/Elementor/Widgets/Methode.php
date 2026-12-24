@@ -8,6 +8,7 @@ use Elementor\Controls_Manager;
 use Elementor\Repeater;
 use Elementor\Widget_Base;
 use EsquisseWeb\Theme\Elementor\WidgetsManager;
+use EsquisseWeb\Theme\Support\PhotoRognee;
 
 /**
  * Méthode de l'accueil : les étapes défilent pendant que la section reste
@@ -309,8 +310,12 @@ final class Methode extends Widget_Base {
 				false,
 				[
 					'class'   => 'esw-methode__image',
-					// Disque de 91 % de la roue, elle-même de 150vh au plus.
-					'sizes'   => '(max-width: 767px) 118vw, min(137vh, 1365px, 100vw)',
+					// Disque de 91 % de la roue, dont la taille est calculée dans
+					// methode.css, multiplié par le rapport d'une photo paysage.
+					'sizes'   => sprintf(
+						'(max-width: 767px) calc(118vw * %1$s), calc(max(310px, min(137vh, 1365px, 107vw - 612px)) * %1$s)',
+						number_format( PhotoRognee::coefficient( $id ), 2, '.', '' )
+					),
 					'alt'     => '',
 					'loading' => 'lazy',
 				]

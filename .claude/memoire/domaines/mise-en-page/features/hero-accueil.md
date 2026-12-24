@@ -1,6 +1,6 @@
 # Hero de l'accueil (widget Hero, intro animee)
 
-**Domaine** : mise-en-page · **Creee** : 2026-11-29 · **Derniere intervention** : 2026-12-14
+**Domaine** : mise-en-page · **Creee** : 2026-11-29 · **Derniere intervention** : 2026-12-24
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -41,6 +41,8 @@ Le hero de la maquette `Accueil v5` : une carte photo plein ecran, l'accroche (h
 - `src/Elementor/Widgets/LogoTheme.php` — `fetchpriority="auto"` sur les logos.
 
 ## Points de vigilance
+
+- **Pas de texte sous 14 px** (2026-12-24, regle du kit) : accroche et mention a 14 px en mobile ; interlettrage de l'accroche a 0,08em, sinon trois lignes a 360 px.
 
 - **Ecran large mais peu haut** (≤ 760 px, portables ; 2026-12-24) : bloc elargi a 720 px et remonte, titre borne en `vh`, sinon la ligne de presentation passe sous le bouton. A remesurer a 1280 × 620 si le texte s'allonge. Textes revus le meme jour (dans le code).
 - **Photos en WebP** (2026-12-24, medias 233 et 234, qualite 72 par le filtre `wp_editor_set_quality`) : moitie du poids des JPEG 60 et 61, gardes dans la mediatheque. En base, a reporter.

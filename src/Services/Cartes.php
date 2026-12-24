@@ -5,6 +5,7 @@ declare( strict_types=1 );
 namespace EsquisseWeb\Theme\Services;
 
 use EsquisseWeb\Theme\Support\Anneau;
+use EsquisseWeb\Theme\Support\PhotoRognee;
 
 /**
  * Cartes de services à photo ronde (maquette Accueil v5, section
@@ -96,14 +97,17 @@ final class Cartes {
 			return '';
 		}
 
+		// La photo remplit un cercle : en paysage, il en faut plus large que lui.
+		$ratio = PhotoRognee::coefficient( $service->image_id );
+
 		$img = wp_get_attachment_image(
 			$service->image_id,
 			'medium_large',
 			false,
 			[
 				'class'   => 'esw-services__image',
-				// Cercle de 210 px environ en grille, photo de 250 px agrandie sur mobile.
-				'sizes'   => '(max-width: 767px) 320px, 260px',
+				// Cercle de 210 à 300 px en grille, photo de 250 px agrandie sur mobile.
+				'sizes'   => sprintf( '(max-width: 767px) %1$dpx, %2$dpx', (int) ceil( 320 * $ratio ), (int) ceil( 300 * $ratio ) ),
 				// Décorative : le nom, dans le même lien, la nomme déjà.
 				'alt'     => '',
 				// WordPress épargnerait la première, la prenant pour une image de tête.

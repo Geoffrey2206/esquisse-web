@@ -1,6 +1,6 @@
 # Realisations de l'accueil (type de contenu, widget Realisations, ruban en boucle, affichage selon le nombre de projets)
 
-**Domaine** : mise-en-page · **Creee** : 2026-11-30 · **Derniere intervention** : 2026-12-06 (pages : voir [Pages Realisations](realisations-pages.md))
+**Domaine** : mise-en-page · **Creee** : 2026-11-30 · **Derniere intervention** : 2026-12-24 (pages : voir [Pages Realisations](realisations-pages.md))
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -42,7 +42,9 @@ La section `#realisations` de la maquette `Accueil v5`, sous la methode : surtit
 
 ## Points de vigilance
 
-- **2026-12-24** : titre de section « Mes realisations, de l'esquisse a la mise en ligne. » (en base ; une espace insecable apres « de » le fait passer a trois lignes a 1440). Photo du projet avec le texte alternatif de la mediatheque : le renseigner pour chaque projet. Les copies du ruban restent `aria-hidden`.
+- **Photo ronde floue = `sizes`** (`src/Support/PhotoRognee.php`) : WordPress ajoute `auto` devant le `sizes` des images differees, et le navigateur prend alors la largeur du cercle, pas celle de la photo paysage qui le remplit (300 x 147 etiree a 290 px de haut). `auto` est coupe sur tout le site (`wp_img_tag_add_auto_sizes`) : chaque `sizes` du theme doit donc etre juste, multiplie par `PhotoRognee::coefficient()` pour une photo rognee dans un cercle ou un carre.
+
+- **2026-12-24** : titre de section « Les sites que j'ai crees pour mes clients. » (en base). Photo du projet avec le texte alternatif de la mediatheque : le renseigner pour chaque projet. Les copies du ruban restent `aria-hidden`.
 - Contenu pose par un script jetable non conserve (`Document::save()`, `--user=1`) : realisations 73 / 75 / 77, photos 74 / 76 / 78, section `#realisations` apres `#methode`. A refaire en preprod (ou exporter page et contenus). ACF a installer en preprod et en production.
 - Changer le slug du type ou ajouter un type : incrementer `VERSION_REECRITURE`, sinon 404.
 - La page Elementor `realisations` et les pages projet `/realisations/{slug}/` cohabitent (pas d'archive du type) ; une page enfant de `realisations` serait captee par la regle du type, un projet nomme « categorie » par celle des archives par type.
@@ -61,6 +63,10 @@ La section `#realisations` de la maquette `Accueil v5`, sous la methode : surtit
 - Non verifie : Firefox et Safari (`color-mix` avec `calc()`, `rotate` en propriete, `:has()`), editeur Elementor (apercu a plat, message vide, modes fixes), ecran d'edition ACF dans Gutenberg, lecteur d'ecran reel, vrai appareil tactile.
 
 ## Journal
+
+### 2026-12-24 — correctif (photos nettes)
+- **Change** : `Support\PhotoRognee` ; `sizes` revus dans Realisations, Services (`Cartes`), Methode et ServicesListe (calcul du rapport mis en commun).
+- **Difficulte** : corriger le seul `sizes` etait sans effet, `auto` passait devant. Mesure de nettete a faire avec `getBoundingClientRect()` : `offsetWidth` ignore un `scale` (faux defaut sur les ecrans lateraux de la page projet).
 
 ### 2026-12-06 — evolution
 - **Change** : affichage selon le nombre de projets rendus, pour un lancement avec un ou deux projets reels : 0 → section masquee, 1 → carte ouverte fixe, 2 → deux cartes en colonne, 3 et plus → ruban (`SEUIL_RUBAN`). Choix d'affichage faits par l'utilisateur.

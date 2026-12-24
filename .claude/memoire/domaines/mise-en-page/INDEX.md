@@ -83,7 +83,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - [Hero de l'accueil](features/hero-accueil.md) — widget Hero, accroche en h1 (SEO), ligne de presentation et mention sous le bouton, intro animee en une propriete `@property`, cadre trace, page Accueil, priorite de la photo
 - [Services de l'accueil](features/services-accueil.md) — widget Services, en-tete de section par marqueur, apparition au defilement partagee, cadrage mobile par carte
 - [Methode de l'accueil](features/methode-accueil.md) — widget Methode, scene collante, roue et titres pilotes par une seule propriete CSS, geometrie en `cqw`
-- [Realisations de l'accueil](features/realisations-accueil.md) — type de contenu et champs ACF, widget Realisations, ruban en boucle, focus clavier ramene dans la fenetre, bouton pause
+- [Realisations de l'accueil](features/realisations-accueil.md) — type de contenu et champs ACF, widget Realisations, ruban en boucle, focus clavier ramene dans la fenetre, bouton pause ; photos rondes floues (`sizes`, `PhotoRognee`)
 - [Pages Realisations](features/realisations-pages.md) — page par type en carrousels (favori, decor fixe), archives par type, page projet (avant / apres, FAQ balisee), compteur masque sous 3, sous-menus et colonne « Favori »
 - [Pages Services](features/services-pages.md) — type de contenu `esw_service`, page Services en widgets (liste, raccourcis, engagements, FAQ), page d'un service sans maquette, template « Service — appel »
 - [Page Contact](features/page-contact.md) — formulaire CF7 dans un cercle, services coches depuis les liens d'appel, bouton en pilule, remerciement au prenom, pot de miel
