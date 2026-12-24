@@ -75,7 +75,8 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - Contact : champs, courriels et messages dans le menu **Contact** (formulaire 72) ; habillage et remerciement dans le widget « Formulaire de contact » de la page Contact (125).
 - Blog : articles ecrits dans Elementor (corps seul) ; theme, extrait (chapo), image et « Mettre en avant » (= « A la une ») dans l'ecran d'edition WordPress ; rang des pastilles dans Articles > Categories ; photo et biographie de l'auteur dans le Profil ; en-tete de la page Blog et appel sous les articles dans les templates « Blog — en-tete » (144) et « Article — appel » (146).
 - Pages legales : un widget Editeur de texte par section dans le conteneur `esw-texte-legal` des pages 148 (mentions legales), 3 (confidentialite) et 155 (CGV) ; les CGV se reportent a la main depuis le document de reference (skill `esquisse-web-devis`).
-- Nouvelle section de l'accueil : en-tete = conteneur `esw-entete-section` (surtitre `esw-surtitre`, titre avec `<em>`), bloc a faire apparaitre = classe `esw-apparition`.
+- **Pas de surtitre par defaut** (2026-12-24, regle du kit `16-ux-ui.md`, choix de l'utilisateur) : ceux qui repetaient le menu ou le titre sont retires. Gardes parce qu'ils disent quelque chose : « Avis Google » (source), « Questions frequentes » au-dessus de « Avant de se lancer. », « Formules » et mot-cle des pages de service, reperes de la page projet, « Client » / type d'un projet, « Ecrit par », « A retenir ». Le h1 de l'accueil a l'air d'un surtitre : ne pas le retirer.
+- Nouvelle section de l'accueil : en-tete = conteneur `esw-entete-section` (titre), bloc a faire apparaitre = classe `esw-apparition`.
 
 ## Fiches
 

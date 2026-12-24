@@ -9,7 +9,7 @@
 ## Objectif metier
 
 Montrer les projets d'Esquisse Web au-dela du ruban de l'accueil ([Realisations de l'accueil](realisations-accueil.md), qui porte le type de contenu).
-- **Page Realisations** (`/realisations/`, page Elementor 99) : en-tete editable, nombre de projets (a partir de 3), un carrousel par type (site vitrine, boutique en ligne, application web) en damier — favori, trois autres, « Voir plus » vers l'archive — puis la section Elementor « Votre projet » (trois pilules vers les services).
+- **Page Realisations** (`/realisations/`, page Elementor 99) : en-tete editable, nombre de projets (a partir de 3), un carrousel par type (site vitrine, boutique en ligne, application web) en damier — favori, trois autres, « Voir plus » vers l'archive — puis la section Elementor « Le prochain projet sera peut-etre le votre. » (trois pilules vers les services ; absente de la maquette, jugee sans design par l'utilisateur le 2026-12-24 : photos rondes a anneaux proposees, a valider sur image).
 - **Archive d'un type** (`/realisations/categorie/{type}/`) : tous les projets du type.
 - **Page projet** (`/realisations/{slug}/`) : en-tete, apercu, chiffres, recit et fiche technique, avant / apres, galerie, resultat et temoignage, questions frequentes, appel, projet suivant.
 - La cliente choisit le favori de chaque type et l'ordre des projets et des groupes ; elle edite les textes des types dans Types de projet.
@@ -66,7 +66,7 @@ Montrer les projets d'Esquisse Web au-dela du ruban de l'accueil ([Realisations 
 - La meta `esw_favori` d'un type survit au depart du projet vers un autre type : s'il revient, il redevient favori.
 - « Projet suivant » : tous types confondus, ordre « Ordre » puis date, borne a `PLAFOND_SUIVANT` (100) projets : au-dela, pas de lien suivant.
 - Le widget est dynamique (`is_dynamic_content()` par defaut) : apres changement de son `render()`, purger `_elementor_element_cache` de la page 99.
-- Contenu local pose par script, a refaire en preprod : page 99 (widget, h1 `clamp(40px, 4.4vw, 60px)`, section « Votre projet », Yoast), alt du media 88, template 104, rangs des types 6/8/10, type 8 « Boutique en ligne » (`boutique-en-ligne`), descriptions des types, options Yoast (modeles de titre, noindex des types), projet 73 (textes, questions, techno Elementor, Yoast) et medias 200-207. Textes valides : fiche Notion « Realisations ».
+- Contenu local pose par script, a refaire en preprod : page 99 (widget, h1 `clamp(36px, 4.4vw, 56px)`, mobile `min(36px, 9.2vw)` : trois lignes de 320 a 1920, « commence » seul sur sa ligne a 60 px, section « Votre projet », Yoast), alt du media 88, template 104, rangs des types 6/8/10, type 8 « Boutique en ligne » (`boutique-en-ligne`), descriptions des types, options Yoast (modeles de titre, noindex des types), projet 73 (textes, questions, techno Elementor, Yoast) et medias 200-207. Textes valides : fiche Notion « Realisations ».
 - **Avant / apres et mention de la messagerie : accord de la cliente a obtenir avant la mise en ligne.** L'ancienne capture vient de la Wayback Machine en mode `if_` (sans barre d'archive) ; le premier ecran n'inclut pas le credit de l'ancien prestataire, ne pas le montrer.
 - Les deux captures d'une paire avant / apres doivent avoir la meme taille, sinon la poignee ne separe pas les memes endroits.
 - Une capture headless hors fenetre (`--section`, `--pleine-page`) rend les images de la comparaison vides : mesurer la comparaison section amenee dans la fenetre.

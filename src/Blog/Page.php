@@ -272,8 +272,7 @@ final class Page {
 		}
 
 		return sprintf(
-			'<section class="esw-article-suite" aria-labelledby="esw-article-suite-titre"><div class="esw-article-suite__tete esw-apparition"><div><p class="esw-article-suite__surtitre">%1$s</p><h2 class="esw-article-suite__titre" id="esw-article-suite-titre">%2$s</h2></div><a class="esw-article-suite__tous" href="%3$s">%4$s <span aria-hidden="true">→</span></a></div>%5$s</section>',
-			esc_html__( 'À lire ensuite', 'esquisse-web' ),
+			'<section class="esw-article-suite" aria-labelledby="esw-article-suite-titre"><div class="esw-article-suite__tete esw-apparition"><h2 class="esw-article-suite__titre" id="esw-article-suite-titre">%1$s</h2><a class="esw-article-suite__tous" href="%2$s">%3$s <span aria-hidden="true">→</span></a></div>%4$s</section>',
 			esc_html__( 'Dans le même esprit', 'esquisse-web' ),
 			esc_url( Requetes::lienBlog() ),
 			esc_html__( 'Tous les articles', 'esquisse-web' ),

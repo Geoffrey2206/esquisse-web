@@ -61,11 +61,10 @@ final class Archive {
 			}
 
 			$fil   = FilAriane::rendre( [ ...FilAriane::debut(), [ $nom, '' ] ] );
-			$titre = self::titraille( __( 'Le carnet d\'atelier', 'esquisse-web' ), esc_html( $nom ), wp_kses_post( $texte ) );
+			$titre = self::titraille( esc_html( $nom ), wp_kses_post( $texte ) );
 		} elseif ( $query->is_search() ) {
 			$fil   = FilAriane::rendre( [ ...FilAriane::debut(), [ __( 'Recherche', 'esquisse-web' ), '' ] ] );
 			$titre = self::titraille(
-				__( 'Recherche', 'esquisse-web' ),
 				/* translators: %s: termes recherchés. */
 				esc_html( sprintf( __( 'Résultats pour « %s »', 'esquisse-web' ), get_search_query( false ) ) ),
 				''
@@ -74,24 +73,22 @@ final class Archive {
 			$fil      = FilAriane::rendre( FilAriane::debut( true ) );
 			$template = ElementorTemplate::wrapped( self::TEMPLATE_ENTETE, 'div', 'esw-blog__titraille esw-apparition' );
 			// Sans template, un titre tout de même : la page en garde un.
-			$titre = '' !== $template ? $template : self::titraille( '', esc_html__( 'Blog', 'esquisse-web' ), '' );
+			$titre = '' !== $template ? $template : self::titraille( esc_html__( 'Blog', 'esquisse-web' ), '' );
 		}
 
 		return '<header class="esw-blog__entete">' . $decor . $fil . $titre . '</header>';
 	}
 
 	/**
-	 * Surtitre, titre et introduction, dans l'habit du template de la page
+	 * Titre et introduction, dans l'habit du template de la page
 	 * Blog (classes de l'en-tête de section).
 	 *
-	 * @param string $surtitre Surtitre, texte brut ; vide pour aucun.
-	 * @param string $titre    Titre, échappé.
-	 * @param string $intro    Introduction, HTML échappé ; vide pour aucune.
+	 * @param string $titre Titre, échappé.
+	 * @param string $intro Introduction, HTML échappé ; vide pour aucune.
 	 */
-	private static function titraille( string $surtitre, string $titre, string $intro ): string {
+	private static function titraille( string $titre, string $intro ): string {
 		return sprintf(
-			'<div class="esw-blog__titraille esw-apparition">%1$s<h1 class="esw-blog__titre">%2$s</h1>%3$s</div>',
-			'' === $surtitre ? '' : '<p class="esw-blog__surtitre">' . esc_html( $surtitre ) . '</p>',
+			'<div class="esw-blog__titraille esw-apparition"><h1 class="esw-blog__titre">%1$s</h1>%2$s</div>',
 			$titre,
 			'' === $intro ? '' : '<div class="esw-blog__intro">' . $intro . '</div>'
 		);

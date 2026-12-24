@@ -560,7 +560,7 @@
 }
 
 /* En-tête : nom et description du type, aux mesures de l'en-tête des
-   pages Elementor (surtitre, titre, introduction). */
+   pages Elementor (titre, introduction). */
 .esw-archive-realisations__entete {
 	box-sizing: border-box;
 	max-width: 1240px;
@@ -577,24 +577,6 @@
 	color: var( --esw-color-primary );
 	font-size: 17px;
 	text-decoration: none;
-}
-
-.esw-archive-realisations .esw-archive-realisations__surtitre {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	margin: 0 0 16px;
-	color: var( --esw-color-gris );
-	font-size: 14px;
-	letter-spacing: 0.2em;
-	text-transform: uppercase;
-}
-
-.esw-archive-realisations__surtitre::after {
-	content: "";
-	width: 28px;
-	height: 1.5px;
-	background: var( --esw-color-accent );
 }
 
 .esw-archive-realisations .esw-archive-realisations__titre {

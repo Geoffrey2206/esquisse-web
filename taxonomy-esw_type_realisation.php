@@ -35,7 +35,6 @@ if ( '' === trim( wp_strip_all_tags( $esw_description ) ) ) {
 <main class="esw-archive-realisations">
 	<header class="esw-archive-realisations__entete esw-apparition">
 		<a class="esw-archive-realisations__retour" href="<?php echo esc_url( TypeRealisation::lienPage() ); ?>"><span aria-hidden="true">←</span> <?php esc_html_e( 'Toutes les réalisations', 'esquisse-web' ); ?></a>
-		<p class="esw-archive-realisations__surtitre"><?php esc_html_e( 'Réalisations', 'esquisse-web' ); ?></p>
 		<h1 class="esw-archive-realisations__titre"><?php echo esc_html( $esw_nom ); ?></h1>
 		<div class="esw-archive-realisations__intro"><?php echo wp_kses_post( $esw_description ); ?></div>
 	</header>
