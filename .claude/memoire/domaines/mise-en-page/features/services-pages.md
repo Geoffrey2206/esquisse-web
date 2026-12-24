@@ -48,6 +48,7 @@ Presenter les prestations d'Esquisse Web au-dela des cartes de l'accueil (fiche 
 
 ## Points de vigilance
 
+- **Texte de l'appel par service** (2026-12-24, champ `esw_service_appel`, `Page::texteAppel()`) : remplace le premier Editeur de texte du template « Service — appel », apres le rendu (template en cache, commun). Vide : texte du template. Rempli pour Projet sur mesure : entretien gratuit d'abord, puis cahier des charges et chiffrage sous 48h ; ne pas y promettre un devis sous 48h des la demande.
 - Une **page enfant de « Services »** prendrait l'adresse d'un service du meme nom. Changer le slug du type : incrementer `VERSION_REECRITURE`, verifier `MSYS_NO_PATHCONV=1 node bin/wp-local.mjs rewrite list --match=/services/x/`.
 - Le template d'appel est lie par son **titre** « Service — appel » : le renommer le retire sans erreur (ainsi que le bouton de l'en-tete).
 - Les cles ACF derivent des noms : un nouveau champ de service doit garder le prefixe `esw_service_`, sinon il peut ecraser un champ de realisation.
