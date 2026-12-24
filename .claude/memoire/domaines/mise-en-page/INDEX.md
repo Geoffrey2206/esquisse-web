@@ -61,6 +61,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `src/Elementor/Widgets/Encadre.php`, `assets/css/components/encadre.css` — widget « Encadre « A retenir » » des articles
 - `src/Support/ImagePrioritaire.php` — vide le tampon de l'optimiseur d'images d'Elementor, photo de tete prioritaire sans attribut double
 - `assets/css/components/texte-legal.css` — texte des pages legales (marqueur `esw-texte-legal`) : typographie de lecture, `h2` saisis dans l'editeur, tableau, repere `mark` « A completer »
+- `404.php`, `src/Introuvable.php`, `src/Elementor/Widgets/PageIntrouvable.php`, `assets/css/components/page-introuvable.css` — page 404 : template « Page 404 », trait orange, repli sans template ; filtre `esw_header_sur_hero`
 
 ## Points d'entree
 
@@ -90,6 +91,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - [Pages legales](features/pages-legales.md) — mentions legales, politique de confidentialite, CGV en Elementor, feuille par marqueur, pas de bandeau cookies (ADR 0008), reste a faire avant mise en ligne (hebergeur, Turnstile, HTTPS)
 - [Avis de l'accueil](features/avis-accueil.md) — widget Avis en `display: contents` dans la grille du conteneur, note Google saisie, carrousel, section masquee sans avis (ADR 0009)
 - [A propos de l'accueil](features/apropos-accueil.md) — widget A propos, portrait revele au defilement, scene collante, plein ecran voile sur mobile, disque centre sur le visage
+- [Page 404](features/page-404.md) — template « Page 404 », widget Page introuvable, « 404 » en un seul trait, en-tete transparent par filtre
 
 ## Pieges connus
 
