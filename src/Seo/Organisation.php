@@ -16,6 +16,7 @@ use EsquisseWeb\Theme\Contracts\Hookable;
 final class Organisation implements Hookable {
 
 	private const EMAIL     = 'contact@esquisse-web.fr';
+	private const TELEPHONE = '+33698566402';
 	private const FONDATEUR = 'Geoffrey-Alexandre Contat';
 	private const LINKEDIN  = 'https://www.linkedin.com/in/geoffrey-alexandre-contat-2abbb7244';
 
@@ -53,6 +54,7 @@ final class Organisation implements Hookable {
 
 		return $organisation + [
 			'email'      => self::EMAIL,
+			'telephone'  => self::TELEPHONE,
 			'founder'    => [
 				'@type'  => 'Person',
 				'name'   => self::FONDATEUR,

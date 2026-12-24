@@ -406,6 +406,27 @@
 	scale: calc( var( --esw-methode-pos ) / ( var( --esw-methode-n ) - 1 ) ) 1;
 }
 
+/* Écran large mais peu haut (ordinateur portable) : tout se resserre, pour
+   que le titre ne touche pas les étapes et que leur texte tienne. */
+@media ( min-width: 768px ) and ( max-height: 760px ) {
+
+	.esw-methode--anime .esw-methode__scene {
+		--esw-methode-ligne: 48px;
+	}
+
+	.esw-methode--anime .esw-methode__entete .esw-methode__titre {
+		font-size: clamp( 26px, 4.6vh, 34px );
+	}
+
+	.esw-methode--anime .esw-methode__etapes {
+		top: 48%;
+	}
+
+	.esw-methode--anime .esw-methode__nom {
+		font-size: 32px;
+	}
+}
+
 /* --- Mobile : roue en fond, voilée, texte sur toute la largeur --- */
 
 @media ( max-width: 767px ) {

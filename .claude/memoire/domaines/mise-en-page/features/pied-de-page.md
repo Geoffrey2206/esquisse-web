@@ -41,6 +41,7 @@ Le pied de page de la maquette `Accueil v5`, present sur toutes les pages : une 
 
 ## Points de vigilance
 
+- **Telephone professionnel** (2026-12-24) : 06 98 56 64 02, lien `tel:+33698566402`, sous l'e-mail dans le template Footer (6). Aussi sur la page Contact (125), dans les mentions legales (148), les CGV (155) et `src/Seo/Organisation.php` : cinq endroits a changer ensemble. Pas dans le menu mobile, dont le widget n'a qu'un reglage d'e-mail.
 - **Icones sociales** : adresses saisies le 2026-12-24 dans le template Footer (6), LinkedIn `in/geoffrey-alexandre-contat-2abbb7244` (profil personnel) et Instagram `esquisseweb`. Elles vivent en base : a reporter a la mise en ligne. Instagram declare dans Yoast (`sameAs`) le 2026-12-24 ; LinkedIn a rattacher au fondateur quand le schema sera complete.
 - **Reglage « Masquer l'appel »** active sur la page Contact (125) le 2026-11-30 : `esw-footer--sans-appel` pose, appel masque a 1440, 1100, 800 et 390 (fiche [Page Contact](page-contact.md)).
 - `.elementor-widget-esw-bouton-appel { flex: 1 1 100% }` en mobile dans `bouton-appel.css` : sans largeur propre (textes en position absolue), le widget retombe a 0 px dans un conteneur en ligne. La largeur reglee dans le widget en desktop est heritee en mobile par Elementor : la laisser vide pour garder la pleine largeur.

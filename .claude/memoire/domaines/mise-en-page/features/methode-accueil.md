@@ -33,6 +33,7 @@ La section `#methode` de la maquette `Accueil v5`, sous les services : surtitre 
 
 ## Points de vigilance
 
+- **Ecran large mais peu haut** (≤ 760 px ; 2026-12-24) : lignes de 48 px, titres reduits, sinon le titre (4 lignes) touche les etapes et le texte du developpement (6 lignes) sort en bas. Textes des etapes revus le meme jour (en base) : l'apres mise en ligne passe par un contrat de maintenance ou un devis.
 - **Sticky** : aucun ancetre de `.esw-methode__scene` ne doit avoir `overflow: hidden / auto`, `transform`, `filter` ou `contain` (aujourd'hui : `body` en `overflow-x: clip`, sans effet). Le conteneur Elementor `#methode` doit rester sans debordement masque.
 - Le rappel « ne pas masquer le debordement » est aussi dans la description du repeteur.
 - Le conteneur `#methode` : pleine largeur, rembourrage 0, fond global `creme`. Un rembourrage decalerait la roue et la scene.

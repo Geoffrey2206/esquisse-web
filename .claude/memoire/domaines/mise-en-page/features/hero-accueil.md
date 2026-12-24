@@ -42,6 +42,7 @@ Le hero de la maquette `Accueil v5` : une carte photo plein ecran, l'accroche (h
 
 ## Points de vigilance
 
+- **Ecran large mais peu haut** (≤ 760 px, portables ; 2026-12-24) : bloc elargi a 720 px et remonte, titre borne en `vh`, sinon la ligne de presentation passe sous le bouton. A remesurer a 1280 × 620 si le texte s'allonge. Textes revus le meme jour (dans le code).
 - **Photos en WebP** (2026-12-24, medias 233 et 234, qualite 72 par le filtre `wp_editor_set_quality`) : moitie du poids des JPEG 60 et 61, gardes dans la mediatheque. En base, a reporter.
 - **Les textes du hero ne sont pas enregistres dans la page** : la page 62 ne stocke que les photos et le cadrage, les textes affiches sont les valeurs par defaut du widget. Changer un `default` change donc le site ; les saisir dans Elementor les fige dans la page.
 - Le bouton n'a que 16 px sous lui sans mention : une mention plus longue qu'une ligne chevaucherait le bas de la carte (une ligne mesuree a 1440, 800 et 390).
