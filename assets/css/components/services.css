@@ -145,12 +145,14 @@
 	font-size: 16px;
 }
 
+/* La durée rétrécit la première ; le lien ne se coupe qu'en dernier
+   recours (texte espacé, petit écran), sinon il sortirait de la carte. */
 .esw-services__meta {
+	flex-shrink: 1000;
 	color: var( --esw-color-gris );
 }
 
 .esw-services__aller {
-	flex: none;
 	font-weight: 700;
 	color: var( --esw-color-primary );
 	transition: translate var( --esw-transition );

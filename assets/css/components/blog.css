@@ -50,6 +50,7 @@
 
 .esw-fil__etape + .esw-fil__etape::before {
 	content: "/";
+	content: "/" / ""; /* Décor : tu aux lecteurs d'écran. */
 	margin: 0 8px;
 	color: var( --esw-color-sauge-pale );
 }
@@ -133,9 +134,18 @@
 .esw-blog .esw-blog__titre {
 	margin: 0 0 22px;
 	color: var( --esw-color-primary );
-	font-size: clamp( 42px, 5.6vw, 74px );
+	font-size: clamp( min( 42px, 10.7vw ), 5.6vw, 74px ); /* Sous 393 px, le mot le plus long tient. */
 	line-height: 1.02;
 	text-wrap: balance;
+}
+
+/* Page Blog : le titre est un widget, sa taille se règle dans Elementor, dont
+   le dernier palier est 767 px. !important : passer devant ce réglage sous
+   360 px, où « votre site internet » (insécable) serait coupé. */
+@media ( max-width: 359px ) {
+	.esw-blog h1.elementor-heading-title {
+		font-size: 10.7vw !important;
+	}
 }
 
 .esw-blog__intro p {

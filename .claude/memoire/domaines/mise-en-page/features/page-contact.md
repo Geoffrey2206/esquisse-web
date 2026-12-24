@@ -66,6 +66,10 @@ Recevoir les demandes de diagnostic gratuit, action principale du site (maquette
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
 
+### 2026-12-24 — correctifs d'accessibilite (audit `.claude/audits/2026-12-24-web-moderne.md`)
+
+Envoi refuse : le focus va au premier champ en erreur (`erreurs()` dans `contact-formulaire.js`), car il restait sur le bouton, erreurs hors ecran sur telephone. CF7 emet `wpcf7invalid` **avant** de marquer les champs : d'ou le `setTimeout( 0 )`. Lien du remerciement : survol en sauge pale (l'orange fait 2,6:1 sur le teal).
+
 ### 2026-12-24 — evolution (textes)
 
 Textes de la colonne de gauche, du formulaire et du remerciement, titre et meta SEO. Aucun code : page 125 (`Document::save()`), formulaire 72 (`WPCF7_ContactForm::save()`), a reporter en preprod.

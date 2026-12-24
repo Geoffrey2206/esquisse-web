@@ -83,6 +83,10 @@ Montrer les projets d'Esquisse Web au-dela du ruban de l'accueil ([Realisations 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
 
+### 2026-12-24 — correctifs d'accessibilite (audit `.claude/audits/2026-12-24-web-moderne.md`)
+
+Titres des etapes d'un projet : `white-space: normal` sur le declencheur, reset.css d'Hello interdit le retour a la ligne dans un `button` (debordement des 390 px). « + » et poignee avant / apres visibles en contraste eleve (`forced-colors`). Survol du lien d'un projet en `--esw-color-orange-texte`.
+
 ### 2026-12-22 — evolution (rangees sans pastilles)
 
 Badge de nature en texte, points forts en liste (maquette avant / apres validee par l'utilisateur), modificateur `--client` retire. Sans accroc ; rendu verifie en capture sur la page Site vitrine. Detail dans la fiche [Pages Services](services-pages.md).
