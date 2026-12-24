@@ -376,6 +376,20 @@ body:has( .esw-hero ) .esw-header--sur-hero > * {
 	}
 }
 
+/* Écran large mais peu haut (ordinateur portable) : le contenu, centré,
+   descendrait jusque sous le bouton. */
+@media ( min-width: 768px ) and ( max-height: 760px ) {
+
+	.esw-hero .esw-hero__contenu {
+		top: calc( 50% - 20px );
+		max-width: 720px;
+	}
+
+	.esw-hero .esw-hero__titre {
+		font-size: clamp( 42px, min( 6.2vw, 10.5vh ), 86px );
+	}
+}
+
 /* --- Mobile (point de rupture d'Elementor) --- */
 @media ( max-width: 767px ) {
 

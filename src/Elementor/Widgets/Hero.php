@@ -156,7 +156,7 @@ final class Hero extends Widget_Base {
 				'label'   => __( 'Texte', 'esquisse-web' ),
 				'type'    => Controls_Manager::TEXTAREA,
 				'rows'    => 4,
-				'default' => __( 'Je prends le temps de comprendre votre métier, puis je crée le site, la boutique ou l\'outil en ligne dont vous avez besoin. Je vous apprends à vous en servir et je continue à le faire évoluer avec vous après la mise en ligne.', 'esquisse-web' ),
+				'default' => __( 'Je prends le temps de comprendre votre métier, puis je crée le site, la boutique ou l\'outil en ligne dont vous avez besoin. Je vous apprends à vous en servir, et je peux continuer à m\'en occuper après la mise en ligne avec un contrat de maintenance.', 'esquisse-web' ),
 			]
 		);
 
@@ -166,7 +166,7 @@ final class Hero extends Widget_Base {
 				'label'       => __( 'Texte sur mobile', 'esquisse-web' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'rows'        => 3,
-				'default'     => __( 'Je prends le temps de comprendre votre métier, je crée votre site, puis je le fais évoluer avec vous.', 'esquisse-web' ),
+				'default'     => __( 'Je prends le temps de comprendre votre métier, puis je crée votre site et je vous apprends à vous en servir.', 'esquisse-web' ),
 				'description' => __( 'Facultatif, sous 768 px : deux lignes de moins laissent la photo respirer. Vide : le texte.', 'esquisse-web' ),
 			]
 		);
