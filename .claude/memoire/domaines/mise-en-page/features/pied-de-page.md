@@ -47,6 +47,7 @@ Le pied de page de la maquette `Accueil v5`, present sur toutes les pages : une 
 - `.elementor-widget-esw-bouton-appel { flex: 1 1 100% }` en mobile dans `bouton-appel.css` : sans largeur propre (textes en position absolue), le widget retombe a 0 px dans un conteneur en ligne. La largeur reglee dans le widget en desktop est heritee en mobile par Elementor : la laisser vide pour garder la pleine largeur.
 - Cles des controles a utiliser en ecrivant le template : typographie de Liste de liens = groupe `typographie_*` (pas `typography_*`) ; bordure des Icones sociales = `image_border_*` (nom historique d'Elementor) ; lignes de grille en unite `custom` `auto`, sinon `repeat(2, 1fr)` par defaut cree une seconde rangee vide de meme hauteur.
 - **Cache d'element d'Elementor** : Bouton d'appel et Logo sont mis en cache (`is_dynamic_content()` a `false`), dependances comprises. Un `get_script_depends()` ou `get_style_depends()` ajoute apres coup n'est pas charge tant que `_elementor_element_cache` du template n'est pas purge (constate avec `bouton-appel.js`). Meme cache : l'URL absolue du logo par defaut et du lien par defaut reste celle de l'ancien domaine apres une mise en ligne, jusqu'a la purge (`wp elementor flush-css` et purge du cache d'element a la mise en ligne).
+- **Cache d'element incomplet apres une purge** (2026-12-24) : Elementor n'y note que les fichiers absents de la file ; reconstruit par des visites simultanees apres une purge ou une mise a jour, celui du Footer omettait `esw-bouton-appel` (bouton nu, 26 px au lieu de 60, sur toutes les pages sauf Accueil et Contact, pendant 24 h). `ElementorTemplate::render()` met donc lui-meme en file feuilles et scripts des widgets du template. Pour rejouer : supprimer `_elementor_element_cache` et `_elementor_page_assets`, demander `/`, `/contact/` et quatre autres pages en meme temps.
 - Les feuilles du template et des widgets sont imprimees en pied de page (rendu sur `wp_footer`) : sans effet visible, le pied de page est hors de l'ecran d'arrivee.
 
 ## Tests
@@ -58,6 +59,13 @@ Le pied de page de la maquette `Accueil v5`, present sur toutes les pages : une 
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-24 — correctif : bouton d'appel sans style apres une purge
+
+Vu apres la mise a jour d'Elementor en 4.4.4 (hors de cause : rendu identique avec 4.4.2).
+
+**Difficulte** : pas reproductible par des visites successives, seulement par des visites simultanees apres une purge.
+**Solution** : `ElementorTemplate::enqueueElements()`, appelee au rendu. Sans : 6 essais sur 6 en panne ; avec : 0 sur 6. 22 mesures de pages (1440 et 390) sans ecart.
 
 ### 2026-12-24 — evolution : logo v3
 
