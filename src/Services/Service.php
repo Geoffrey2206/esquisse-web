@@ -18,6 +18,7 @@ final class Service {
 	 * @param string                                                                     $resume       Extrait saisi : texte de la carte de l'accueil.
 	 * @param string                                                                     $accroche     Présentation, page Services et en-tête.
 	 * @param string                                                                     $lien_texte   Bouton de la page Services vers la page du service.
+	 * @param string                                                                     $appel        Texte de l'appel, vide pour celui du template.
 	 * @param string                                                                     $mot_cle      « Être trouvé ».
 	 * @param string                                                                     $mention      Durée ou formule de la carte : « 1 à 4 semaines ».
 	 * @param int                                                                        $image_id     Image mise en avant, 0 sans photo.
@@ -42,6 +43,7 @@ final class Service {
 		public readonly string $resume,
 		public readonly string $accroche,
 		public readonly string $lien_texte,
+		public readonly string $appel,
 		public readonly string $mot_cle,
 		public readonly string $mention,
 		public readonly int $image_id,
@@ -105,6 +107,7 @@ final class Service {
 			trim( wp_strip_all_tags( $post->post_excerpt ) ),
 			self::meta( $id, Champs::ACCROCHE ),
 			self::meta( $id, Champs::LIEN_TEXTE ),
+			self::meta( $id, Champs::APPEL ),
 			self::meta( $id, Champs::MOT_CLE ),
 			self::meta( $id, Champs::MENTION ),
 			(int) get_post_thumbnail_id( $post ),

@@ -43,7 +43,6 @@ La section `#realisations` de la maquette `Accueil v5`, sous la methode : surtit
 ## Points de vigilance
 
 - **Photo ronde floue = `sizes`** (`src/Support/PhotoRognee.php`) : WordPress ajoute `auto` devant le `sizes` des images differees, et le navigateur prend alors la largeur du cercle, pas celle de la photo paysage qui le remplit (300 x 147 etiree a 290 px de haut). `auto` est coupe sur tout le site (`wp_img_tag_add_auto_sizes`) : chaque `sizes` du theme doit donc etre juste, multiplie par `PhotoRognee::coefficient()` pour une photo rognee dans un cercle ou un carre.
-
 - **2026-12-24** : titre de section « Les sites que j'ai crees pour mes clients. » (en base). Photo du projet avec le texte alternatif de la mediatheque : le renseigner pour chaque projet. Les copies du ruban restent `aria-hidden`.
 - Contenu pose par un script jetable non conserve (`Document::save()`, `--user=1`) : realisations 73 / 75 / 77, photos 74 / 76 / 78, section `#realisations` apres `#methode`. A refaire en preprod (ou exporter page et contenus). ACF a installer en preprod et en production.
 - Changer le slug du type ou ajouter un type : incrementer `VERSION_REECRITURE`, sinon 404.

@@ -59,7 +59,10 @@ final class Page {
 		$service = Service::depuis( $post );
 		// Les liens de l'appel vers la page Contact emportent le service : il y est coché d'avance.
 		$appel = LienService::dansHtml(
-			ElementorTemplate::wrapped( self::TEMPLATE_APPEL, 'div', 'esw-service__appel', self::ANCRE_APPEL ),
+			self::texteAppel(
+				ElementorTemplate::wrapped( self::TEMPLATE_APPEL, 'div', 'esw-service__appel', self::ANCRE_APPEL ),
+				$service->appel
+			),
 			$service->slug
 		);
 
@@ -72,6 +75,27 @@ final class Page {
 			. $appel
 			. self::autres( $service )
 			. '</div>';
+	}
+
+	/**
+	 * L'appel, avec le texte propre au service s'il en a un : il prend la
+	 * place du premier widget « Éditeur de texte » du template. Remplacé après
+	 * le rendu, le template étant mis en cache par Elementor, commun à tous.
+	 *
+	 * @param string $html  Template rendu.
+	 * @param string $texte Texte du service, vide pour garder celui du template.
+	 */
+	private static function texteAppel( string $html, string $texte ): string {
+		if ( '' === $texte ) {
+			return $html;
+		}
+
+		return (string) preg_replace_callback(
+			'#(data-widget_type="text-editor\.default">\s*)<p>.*?</p>#s',
+			static fn( array $m ): string => $m[1] . '<p>' . nl2br( esc_html( $texte ) ) . '</p>',
+			$html,
+			1
+		);
 	}
 
 	/**

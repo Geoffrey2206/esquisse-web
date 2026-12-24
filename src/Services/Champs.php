@@ -40,6 +40,8 @@ final class Champs implements Hookable {
 
 	public const LIEN_TEXTE = 'esw_service_lien_texte';
 
+	public const APPEL = 'esw_service_appel';
+
 	/** Préfixe des groupes « nom, texte, délai, prix » : esw_service_formule_1 à _4. */
 	public const FORMULE = 'esw_service_formule_';
 
@@ -151,6 +153,7 @@ final class Champs implements Hookable {
 			self::onglet( 'service_presentation', __( 'Présentation', 'esquisse-web' ) ),
 			self::zoneTexte( self::ACCROCHE, __( 'Accroche', 'esquisse-web' ), __( 'Deux phrases, sous le nom, sur la page Services et en tête de la page du service. Le texte libre (éditeur, au-dessus) détaille le service sur sa page.', 'esquisse-web' ), 3 ),
 			self::texte( self::LIEN_TEXTE, __( 'Texte du lien', 'esquisse-web' ), __( 'Bouton de la page Services vers la page du service : « Découvrir la boutique ». Vide : le texte réglé dans le widget « Liste des services ».', 'esquisse-web' ) ),
+			self::zoneTexte( self::APPEL, __( 'Texte de l\'appel', 'esquisse-web' ), __( 'Sous « Ce service vous correspond ? », en bas de la page du service. Vide : le texte du template « Service — appel », commun à tous les services.', 'esquisse-web' ), 3 ),
 		];
 	}
 
