@@ -322,7 +322,8 @@
 
 .esw-methode--anime .esw-methode__entete {
 	position: absolute;
-	top: clamp( 72px, 12vh, 120px );
+	/* Jamais sous la barre du header, même sur un écran peu haut. */
+	top: max( var( --esw-header-hauteur ), clamp( 72px, 12vh, 120px ) );
 	left: var( --esw-methode-gauche );
 	max-width: var( --esw-methode-texte );
 	margin: 0;

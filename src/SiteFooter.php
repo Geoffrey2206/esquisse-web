@@ -25,7 +25,7 @@ final class SiteFooter implements Hookable {
 
 	private const CREDIT_NOM   = 'Esquisse Web';
 	private const CREDIT_URL   = 'https://esquisse-web.fr';
-	private const CREDIT_ICONE = 'assets/images/esquisse-web-icone.png';
+	private const CREDIT_ICONE = 'assets/images/logo-assets/esquisse-web-icone-mini-negatif.svg';
 
 	public function register(): void {
 		add_action( 'elementor/documents/register_controls', [ $this, 'registerPageSetting' ] );

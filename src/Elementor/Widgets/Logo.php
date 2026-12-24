@@ -9,8 +9,8 @@ use Elementor\Widget_Base;
 use EsquisseWeb\Theme\Elementor\WidgetsManager;
 
 /**
- * Logo de la charte, par défaut le logo complet négatif (anneau orange,
- * monogramme et wordmark crème) pour les fonds teal.
+ * Logo de la charte, par défaut le logo compact négatif (E et nom
+ * blancs, arc orange) pour les fonds teal.
  *
  * Le widget Image natif ne sait afficher un fichier du thème qu'en écrivant
  * son adresse absolue en base, qui casse à la mise en ligne ; et la
@@ -21,8 +21,8 @@ final class Logo extends Widget_Base {
 	use CibleLien;
 	use LogoTheme;
 
-	private const LOGO_DEFAUT = 'assets/images/logo-assets/logo-complet-negatif-vectorise.svg';
-	private const LOGO_DIMS   = [ 460, 366 ];
+	private const LOGO_DEFAUT = 'assets/images/logo-assets/esquisse-web-compact-negatif.svg';
+	private const LOGO_DIMS   = [ 460, 194 ];
 
 	public function get_name(): string {
 		return 'esw-logo';
@@ -65,7 +65,7 @@ final class Logo extends Widget_Base {
 				'label'       => __( 'Image', 'esquisse-web' ),
 				'type'        => Controls_Manager::MEDIA,
 				'default'     => [ 'url' => get_stylesheet_directory_uri() . '/' . self::LOGO_DEFAUT ],
-				'description' => __( 'Par défaut : logo complet clair, pour un fond teal.', 'esquisse-web' ),
+				'description' => __( 'Par défaut : logo compact négatif, pour un fond teal.', 'esquisse-web' ),
 			]
 		);
 
@@ -74,7 +74,7 @@ final class Logo extends Widget_Base {
 			[
 				'label'   => __( 'Texte alternatif', 'esquisse-web' ),
 				'type'    => Controls_Manager::TEXT,
-				'default' => __( 'Esquisse Web — De l\'idée à la réalité', 'esquisse-web' ),
+				'default' => __( 'Esquisse Web', 'esquisse-web' ),
 			]
 		);
 
