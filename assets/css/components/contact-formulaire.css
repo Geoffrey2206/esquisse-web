@@ -384,6 +384,56 @@
 	display: none;
 }
 
+/* Sauf si aucun champ n'est en cause (vérification Turnstile refusée ou
+   expirée) : sans ce message, l'envoi échouerait sans un mot. */
+.esw-contact-formulaire .wpcf7 form.wpcf7-form.invalid:not( :has( .wpcf7-not-valid ) ) .wpcf7-response-output {
+	display: block;
+}
+
+/* --- Vérification Turnstile ([cf7-simple-turnstile]) ---
+   Affichée seulement si Cloudflare demande une action : rien n'est réservé,
+   le cercle n'a pas de marge. !important : marges en style en ligne. */
+.esw-contact-formulaire .esw-form__verification {
+	display: flex;
+	justify-content: center;
+}
+
+.esw-contact-formulaire .cf7-cf-turnstile {
+	margin: 0 !important;
+}
+
+.esw-contact-formulaire .cf7-cf-turnstile br {
+	display: none;
+}
+
+/* L'encadré fait 300 px, la carte en offre 280 à 360 px d'écran. */
+@media ( max-width: 379px ) {
+	.esw-contact-formulaire .cf7-cf-turnstile {
+		zoom: 0.8;
+	}
+}
+
+/* Dans le cercle : hors du flux, sous la note, là où il reste de la place.
+   Dans le flux, l'encadré pousserait le titre hors du cercle. */
+@media ( min-width: 1025px ) {
+	.esw-contact-formulaire .esw-form__envoi {
+		position: relative;
+	}
+
+	.esw-contact-formulaire .esw-form__verification {
+		position: absolute;
+		top: calc(100% + 6px);
+		right: 0;
+		left: 0;
+	}
+
+	/* Les messages d'erreur ajoutent leur hauteur : le champ long la rend. */
+	.esw-contact-formulaire .wpcf7 form.wpcf7-form.invalid textarea {
+		height: 80px;
+		min-height: 80px;
+	}
+}
+
 /* --- Envoi --- */
 .esw-contact-formulaire .esw-form__envoi {
 	display: flex;
