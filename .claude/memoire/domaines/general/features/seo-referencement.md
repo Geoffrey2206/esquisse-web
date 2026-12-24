@@ -8,7 +8,7 @@
 
 ## Objectif metier
 
-Etre trouve par les artisans, commercants et entreprises qui cherchent un prestataire pour creer leur site, a Avignon, Orange et dans le Vaucluse (et a distance). Les textes se redigent et se valident dans Notion, puis se reportent sur le site. Premiere page traitee : l'accueil ; les pages Services, Realisations, Blog, Contact et les services suivront.
+Etre trouve par les artisans, commercants et entreprises qui cherchent un prestataire pour creer leur site, a Avignon, Orange et dans le Vaucluse (et a distance). Les textes se redigent et se valident dans Notion, puis se reportent sur le site. Premiere page traitee : l'accueil ; Realisations, Services et les quatre services ont suivi ; reste le Blog (Contact : a confirmer).
 
 ## Decisions en vigueur
 
