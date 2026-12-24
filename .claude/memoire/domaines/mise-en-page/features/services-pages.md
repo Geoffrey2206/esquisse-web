@@ -1,6 +1,6 @@
 # Pages Services (type de contenu, page Services, page d'un service)
 
-**Domaine** : mise-en-page · **Creee** : 2026-11-30 · **Derniere intervention** : 2026-12-23
+**Domaine** : mise-en-page · **Creee** : 2026-11-30 · **Derniere intervention** : 2026-12-24
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -53,8 +53,8 @@ Presenter les prestations d'Esquisse Web au-dela des cartes de l'accueil (fiche 
 - Les cles ACF derivent des noms : un nouveau champ de service doit garder le prefixe `esw_service_`, sinon il peut ecraser un champ de realisation.
 - Le SELECT2 du widget de l'accueil liste les services au chargement de l'editeur (`TypeService::choix()`, 20 au plus).
 - `Services\Gabarits` lit le service une premiere fois pour choisir ses feuilles, `Page` une seconde au rendu (metadonnees en cache).
-- Contenu local pose par script jetable (`Document::save()`, `--user=1`), a refaire en preprod : services 113 a 116 (textes de la maquette, photos 15 / 21 / 7 / 20, photo mobile 18, types lies 6 / 8 / 10, aucune question propre, texte libre vide), page Services 119, textes de lien et lignes de prix des quatre services, `appel_texte` du widget (« Demander mon diagnostic »), template 117, photo d'en-tete 112 (« Croquis de maquette de site sur un carnet »), reglage `services` du widget de l'accueil.
-- Questions propres : **Site vitrine, Boutique en ligne et Suivi et maintenance remplis** (5 questions chacun, valides le 2026-12-22) ; Projet sur mesure et tous les textes libres sont vides, leurs sections ne s'affichent pas. Suivi et maintenance n'a aucun type de projet lie (pas de section projets) et affiche « Forfait mensuel » en prix, seule exception a « Sur devis ».
+- Contenu local pose par script jetable (`Document::save()`, `--user=1`), a refaire en preprod : services 113 a 116 (textes de la maquette, photos 15 / 21 / 7 / 20, photo mobile 18, types lies 6 / 8 / 10, 5 questions propres chacun, texte libre vide), page Services 119, textes de lien et lignes de prix des quatre services, `appel_texte` du widget (« Demander mon diagnostic »), template 117, photo d'en-tete 112 (« Croquis de maquette de site sur un carnet »), reglage `services` du widget de l'accueil.
+- Questions propres : **les quatre services remplis** (5 questions chacun, Projet sur mesure le 2026-12-24) ; tous les textes libres sont vides, leur section ne s'affiche pas. **Projet sur mesure** (115) : 2 formules (« Fonction sur mesure », delai « Selon la fonction » provisoire, donc **aucune barre de duree** ; « Application web », 8 a 12 semaines) ; type lie « Application web » (10) sans projet publie, donc pas de section projets ; la mention de sa carte d'accueil dit encore « Sur diagnostic » alors que la page dit « Sur devis ». Suivi et maintenance n'a aucun type de projet lie (pas de section projets) et affiche « Forfait mensuel » en prix, seule exception a « Sur devis ».
 - Les champs accroche, nom et delai des formules d'un service sont **partages avec la page Services** : les reecrire change aussi son bloc sur la page Services.
 - Barres de duree : `durees()` lit le texte libre du delai (chiffres + « semaine(s) », aide du champ) ; un delai saisi autrement (« 1 mois », « une semaine ») ou des delais tous egaux : aucune barre, sans erreur. 4 formules : deux sur deux entre 900 et 1199 px (`--quatre`).
 - Lien vers l'archive d'un type : `$type->count` compte aussi les projets proteges par mot de passe, que `Groupes::projets()` exclut ; le lien peut alors mener a une archive qui ne montre rien de plus (cas rare).
@@ -76,6 +76,10 @@ Presenter les prestations d'Esquisse Web au-dela des cartes de l'accueil (fiche 
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-24 — evolution (textes de Projet sur mesure)
+
+Contenu seul, aucun code : accroche, titre et deux formules, ligne de prix, inclus, 5 questions du service 115 (`update_field`). L'ancienne formule unique « Exemples de besoins » melangeait deux besoins. Sans difficulte.
 
 ### 2026-12-23 — evolution (liste de la page Services avec traits)
 
