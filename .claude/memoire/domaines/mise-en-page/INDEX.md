@@ -90,7 +90,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - [Pages Services](features/services-pages.md) — type de contenu `esw_service`, page Services en widgets (liste, raccourcis, engagements, FAQ), page d'un service sans maquette, template « Service — appel »
 - [Page Contact](features/page-contact.md) — formulaire CF7 dans un cercle, services coches depuis les liens d'appel, bouton en pilule, remerciement au prenom, pot de miel
 - [Pages Blog](features/blog-pages.md) — page Blog, archives par theme, recherche, page d'un article ecrit dans Elementor (sommaire, progression, partage), widget Encadre, priorite des images face a l'optimiseur d'Elementor
-- [Pages legales](features/pages-legales.md) — mentions legales, politique de confidentialite, CGV en Elementor, feuille par marqueur, pas de bandeau cookies (ADR 0008), reste a faire avant mise en ligne (hebergeur, WhatsApp et Matomo dans la politique, HTTPS)
+- [Pages legales](features/pages-legales.md) — mentions legales, politique de confidentialite, CGV en Elementor, feuille par marqueur, pas de bandeau cookies (ADR 0008, 0010), case de refus Matomo, reste a faire avant mise en ligne (HTTPS, activation de Matomo)
 - [Avis de l'accueil](features/avis-accueil.md) — widget Avis en `display: contents` dans la grille du conteneur, note Google saisie, carrousel, section masquee sans avis (ADR 0009)
 - [A propos de l'accueil](features/apropos-accueil.md) — widget A propos, portrait revele au defilement, scene collante, plein ecran voile sur mobile, disque centre sur le visage
 - [Page 404](features/page-404.md) — template « Page 404 », widget Page introuvable, « 404 » en un seul trait, en-tete transparent par filtre

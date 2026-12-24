@@ -1,6 +1,6 @@
 # Pages legales (mentions legales, politique de confidentialite, CGV)
 
-**Domaine** : mise-en-page · **Creee** : 2026-12-02 · **Derniere intervention** : 2026-12-02
+**Domaine** : mise-en-page · **Creee** : 2026-12-02 · **Derniere intervention** : 2026-12-24
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -12,14 +12,16 @@ Les trois pages du menu « Informations legales » du pied de page : `/mentions-
 
 ## Decisions en vigueur
 
-- **Pages Elementor simples** (choix de l'utilisateur, plutot que le gabarit d'article avec sommaire) : conteneur d'en-tete boxed 820 (padding de l'en-tete de la page Services), en-tete de section natif (`esw-entete-section esw-apparition` : surtitre « Informations legales », h1 avec `<em>`, chapeau avec la date de mise a jour) ; puis conteneur boxed 820 `esw-texte-legal`, ecart 48, **un widget Editeur de texte par section**, son `h2` saisi dans l'editeur, le widget nomme dans le navigateur (`_title`). `hide_title`, pied de page avec appel.
+- **Pages Elementor simples** (choix de l'utilisateur, plutot que le gabarit d'article avec sommaire) : conteneur d'en-tete boxed 820 (padding de l'en-tete de la page Services), en-tete de section natif (`esw-entete-section esw-apparition` : h1, chapeau avec la date de mise a jour, sans surtitre) ; puis conteneur boxed 820 `esw-texte-legal`, ecart 48, **un widget Editeur de texte par section**, son `h2` saisi dans l'editeur, le widget nomme dans le navigateur (`_title`). `hide_title`, pied de page avec appel.
 - **Mise en forme par la feuille, pas par les reglages** : `texte-legal.css` (marqueur `esw-texte-legal`, `AssetsManager::SECTIONS`) donne 19 / 18 px, interligne 1,7, h2 teal `clamp(26px, 2.6vw, 34px)`, listes, liens soulignes restes teal au survol (le sauge du kit fait 4,49:1 sur le creme), tableau, `mark`. Ne couvre que les Editeurs de texte : un autre widget pose dans ce conteneur garde le style brut du kit.
-- **Repere a completer** : `<mark>[A completer : …]</mark>`, surligne sauge, visible en ligne. Un seul : l'hebergeur (mentions legales).
+- **Repere a completer** : `<mark>[A completer : …]</mark>`, surligne sauge, visible en ligne. Plus aucun depuis le 2026-12-24.
+- **Hebergeur : OVH** (raison sociale, capital, RCS, adresse ; telephone 1007 en France, +33 9 72 10 10 07 de l'etranger, source FAQ du support OVHcloud). Ni IP, ni cluster, ni chemin serveur dans la page.
 - **Contenus** :
   - Identite legale (EI Geoffrey-Alexandre Contat, etablissement de Bedarrides, RCS, SIRET, telephone, courriel, TVA art. 293 B) reprise des CGV de reference.
   - **CGV reprises mot pour mot** du document de reference « Conditions Generales de Vente — Esquisse Web », version du 11/11/2026, 16 articles (lien dans le skill `esquisse-web-devis`). Le site ne suit pas le document : toute nouvelle version se reporte a la main dans Elementor.
-  - Politique redigee d'apres ce que le site fait : formulaire (champs, finalite, base legale 6.1.b ou 6.1.f, pas de stockage en base, echanges conserves 3 ans apres le dernier contact, factures 10 ans), Turnstile (6.1.f, Cloudflare, DPF), cookies, journaux de l'hebergeur (un an au plus), droits et CNIL, securite.
-- **Pas de bandeau cookies** (ADR 0008) : aucun traceur, aucune ressource tierce chargee, aucun cookie pose pour un visiteur.
+  - Politique redigee d'apres ce que le site fait : formulaire (champs, finalite, base legale 6.1.b ou 6.1.f, pas de stockage en base, echanges conserves 3 ans apres le dernier contact, factures 10 ans), Turnstile (6.1.f, Cloudflare, DPF), WhatsApp (rien de transmis avant le clic, echanges supprimes 3 ans apres le dernier), mesure d'audience Matomo (ADR 0010), cookies, journaux de l'hebergeur (un an au plus), sauvegardes (Google Drive prive), droits et CNIL, securite.
+- **Case de refus Matomo** : `[matomo_opt_out language=fr]` a la fin de la section « Mesure d'audience ». Sans `language=fr`, elle sort en anglais. L'Editeur de texte est dynamique : le cache d'elements ne fige ni la case ni son script.
+- **Pas de bandeau cookies** (ADR 0008 et 0010) : aucun traceur soumis au consentement, aucune ressource tierce chargee, aucun cookie pose pour un visiteur.
 - **Menu « Informations legales »** : liens personnalises convertis en elements de page (suivent un changement d'adresse, `aria-current` dans le pied de page). Libelle « CGV » garde.
 - **Note du formulaire CF7 72** : lien relatif `/politique-de-confidentialite/` (site a la racine du domaine, le lien survit aux migrations), style dans `contact-formulaire.css` (sauge pale souligne sur le teal, 4,66:1, focus creme).
 - **Page 3 reutilisee** : brouillon de confidentialite par defaut de WordPress, publie sous son slug ; son texte suggere est remplace. `wp_page_for_privacy_policy` = 3 (lien sur `wp-login.php`, `rel="privacy-policy"`).
@@ -35,14 +37,15 @@ Les trois pages du menu « Informations legales » du pied de page : `/mentions-
 ## Points de vigilance
 
 - **Avant la mise en ligne** :
-  - **Hebergeur** a renseigner (nom, adresse, telephone ; LCEN art. 6-III) dans les mentions legales, et a nommer comme destinataire dans la politique avec le pays des serveurs. Chercher `<mark` dans `_elementor_data` : aucun repere ne doit partir en ligne.
-  - **Turnstile** : branche le 2026-12-24 (voir [Page Contact](page-contact.md)), aucun cookie depose sur `/contact/`. Reste a declarer WhatsApp et Matomo dans la politique.
+  - **Matomo** : activer le comptage a la mise en ligne, puis verifier que la case de refus l'arrete (essai fait comptage coupe : case, cookie et rechargement seulement).
+  - **Turnstile** : branche le 2026-12-24 (voir [Page Contact](page-contact.md)), aucun cookie depose sur `/contact/`.
   - **HTTPS** : `home` et `siteurl` en `https://`, `FORCE_SSL_ADMIN` ; la politique affirme le HTTPS.
-  - **`admin_email`** = `contact@esquisse-web.fr` : destinataire des demandes (`[_site_admin_email]`).
-- **Duree de 3 ans** : rien ne l'applique, les demandes ne vivent que dans la boite de reception. Purge annuelle des echanges de plus de 3 ans a faire a la main.
+  - **`admin_email`** : encore une adresse locale fictive, a remplacer. Les demandes n'en dependent plus : destinataire `contact@esquisse-web.fr` saisi dans le formulaire 72.
+- **Duree de 3 ans** : rien ne l'applique, les demandes ne vivent que dans la boite de reception. Purge annuelle des echanges de plus de 3 ans a faire a la main, conversations WhatsApp comprises.
 - **Tout tiers ajoute rouvre la decision du bandeau** (ADR 0008) : mesure d'audience, video YouTube, carte Google, widget d'avis. Le widget Elementor de `wp-reviews-plugin-for-google` (Trustindex, actif mais inutilise) charge un script de `cdn.trustindex.io` des qu'il est pose : la cliente peut le faire seule. Le desactiver s'il ne sert pas.
 - Le lien relatif de la note CF7 et des mentions legales casse si le slug `politique-de-confidentialite` change (le menu, lui, suit).
-- Les dates « Derniere mise a jour : 2 decembre 2026 » sont du texte, a changer a la main.
+- Les dates « Derniere mise a jour » sont du texte, a changer a la main.
+- La case de refus de Matomo garde son rendu brut : 13 px, libelle sous la case en mobile, paragraphe d'introduction qui double le notre. A reprendre dans `texte-legal.css`.
 - Le script emoji de WordPress (`print_emoji_detection_script`) reste actif : requete possible vers `s.w.org` si le navigateur ne sait pas afficher un emoji. La politique ne dit « aucun tiers » que pour les polices ; a retirer si on veut l'affirmer partout.
 - Pas de limitation des tentatives de connexion : la politique ne promet plus que « identifiant et mot de passe ».
 
@@ -57,6 +60,10 @@ Les trois pages du menu « Informations legales » du pied de page : `/mentions-
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-24 — hebergeur, WhatsApp, Matomo, sauvegardes
+
+Textes valides poses dans les pages 148 et 3 : OVH, sections WhatsApp, Mesure d'audience et Sauvegardes, « Cookies » separe de la mesure. Case de refus essayee dans Chrome (refus, rechargement, retour), 1440 et 390 sans debordement.
 
 ### 2026-12-02 — creation
 

@@ -31,15 +31,15 @@ Releve sur l'instance Local le 2026-11-29. Les versions des extensions changent 
 | Assets | `wp_enqueue_*` via `src/AssetsManager.php`, versionne par `filemtime` — pas d'outil de build |
 | Analyse statique | PHPCS + WPCS 3 (`phpcs.xml`) · PHPStan non installe |
 
-Extensions actives : Simple Cloudflare Turnstile, UpdraftPlus. Must-use : `esw-sauvegarde-sans-outillage`.
+Extensions actives (extrait) : Simple Cloudflare Turnstile, UpdraftPlus, Matomo, WhatsApp Chat (QuadLayers). Must-use : `esw-sauvegarde-sans-outillage`.
 
 ## Environnements
 
 | Environnement | URL | Notes |
 |---|---|---|
 | Local | http://esquisse-web.local | Local by Flywheel, WP-CLI via `bin/wp-local.mjs` |
-| Recette | <a renseigner> | |
-| Production | https://esquisse-web.fr (cible annoncee par la charte, pas encore en ligne) | Hebergeur : <a renseigner> |
+| Recette | https://staging.esquisse-web.fr (prevue, pas encore creee) | OVH |
+| Production | https://esquisse-web.fr (cible annoncee par la charte, pas encore en ligne) | Hebergeur : OVH |
 
 ## Perimetre du site
 
@@ -62,5 +62,5 @@ Le detail va en ADR dans `decisions/`.
 
 - Elementor **gratuit** : pas d'Elementor Pro (header et footer produits par le theme, `src/SiteHeader.php`, `src/SiteFooter.php`).
 - Contraste : chaque couple texte / fond au moins 4,5:1 (3:1 pour un texte de 24 px, ou 18,66 px en gras). Ecart de la maquette corrige : texte creme sur pastille orange (2,68:1) passe en encre (5,61:1).
-- Pages legales publiees (mentions legales, politique de confidentialite, CGV) ; pas de bandeau cookies tant qu'aucun traceur n'est charge (ADR 0008). Avant la mise en ligne : hebergeur a renseigner, Turnstile a brancher ou a retirer de la politique.
+- Pages legales publiees (mentions legales, politique de confidentialite, CGV) ; pas de bandeau cookies tant qu'aucun traceur n'est charge (ADR 0008), mesure d'audience Matomo sans cookie (ADR 0010). Avant la mise en ligne : HTTPS, activation de Matomo.
 - <A renseigner : hebergement, delais…>
