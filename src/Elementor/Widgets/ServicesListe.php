@@ -10,6 +10,7 @@ use EsquisseWeb\Theme\Elementor\WidgetsManager;
 use EsquisseWeb\Theme\Formulaires\LienService;
 use EsquisseWeb\Theme\Services\Service;
 use EsquisseWeb\Theme\Services\TypeService;
+use EsquisseWeb\Theme\Support\PhotoRognee;
 
 /**
  * Les services de la page Services (maquettes « Trait-Paralleles » et
@@ -241,8 +242,7 @@ final class ServicesListe extends Widget_Base {
 		}
 
 		// La photo remplit un cercle : en paysage, il en faut plus large que lui.
-		$meta  = (array) wp_get_attachment_metadata( $service->image_id );
-		$ratio = empty( $meta['width'] ) || empty( $meta['height'] ) ? 1 : max( 1, $meta['width'] / $meta['height'] );
+		$ratio = PhotoRognee::coefficient( $service->image_id );
 
 		return wp_get_attachment_image(
 			$service->image_id,

@@ -411,7 +411,8 @@ body:has( .esw-hero ) .esw-header--sur-hero > * {
 
 	.esw-hero .esw-hero__accroche {
 		margin-bottom: 14px;
-		font-size: 13px;
+		font-size: 14px;
+		letter-spacing: 0.08em; /* Deux lignes dès 360 px. */
 	}
 
 	.esw-hero .esw-hero__titre {
@@ -433,7 +434,7 @@ body:has( .esw-hero ) .esw-header--sur-hero > * {
 	}
 
 	.esw-hero .esw-hero__mention {
-		font-size: 13px;
+		font-size: 14px;
 	}
 
 	.esw-hero .esw-hero__large {

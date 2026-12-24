@@ -9,6 +9,7 @@ use Elementor\Widget_Base;
 use EsquisseWeb\Theme\Elementor\WidgetsManager;
 use EsquisseWeb\Theme\Realisations\Realisation;
 use EsquisseWeb\Theme\Realisations\TypeRealisation;
+use EsquisseWeb\Theme\Support\PhotoRognee;
 
 /**
  * Ruban des réalisations de l'accueil : des photos rondes qui défilent en
@@ -304,6 +305,9 @@ final class Realisations extends Widget_Base {
 			return '';
 		}
 
+		// La photo remplit un cercle : en paysage, il en faut plus large que lui.
+		$ratio = PhotoRognee::coefficient( $projet->image_id );
+
 		return (string) wp_get_attachment_image(
 			$projet->image_id,
 			'medium_large',
@@ -311,7 +315,7 @@ final class Realisations extends Widget_Base {
 			[
 				'class'   => 'esw-realisations__image',
 				// Cercle de 300 à 380 px ouvert, photo à 84 % de son diamètre.
-				'sizes'   => '(max-width: 767px) 170px, 330px',
+				'sizes'   => sprintf( '(max-width: 767px) %1$dpx, %2$dpx', (int) ceil( 170 * $ratio ), (int) ceil( 330 * $ratio ) ),
 				'loading' => 'lazy',
 			]
 		);

@@ -1,6 +1,6 @@
 # Methode de l'accueil (widget Methode, roue et scene collante)
 
-**Domaine** : mise-en-page · **Creee** : 2026-11-29 · **Derniere intervention** : 2026-11-29
+**Domaine** : mise-en-page · **Creee** : 2026-11-29 · **Derniere intervention** : 2026-12-24
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -32,6 +32,10 @@ La section `#methode` de la maquette `Accueil v5`, sous les services : surtitre 
 - `src/Elementor/WidgetsManager.php` — widget, style et script `esw-methode`.
 
 ## Points de vigilance
+
+- **Photos en WebP** (2026-12-24, medias 263 a 267, qualite 72) a la place des JPEG 66 a 70, gardes dans la mediatheque (68 sert a un article). En base, a reporter en preprod. Sources de 1200 px de large : les deux photos 16/9 sont encore etirees de 12 % a 1280, il faudrait des originaux plus grands.
+- **Sources des photos** (Pexels, credit non obligatoire, donne dans les Mentions legales, page 148, en base) : esquisse = 196644 (picjumbo.com), maquette = 326512 (Tranmautritam), premier echange = 7255320 (MART PRODUCTION, retouchee). Developpement et mise en ligne : origine non verifiee.
+- Le `sizes` des photos recopie la formule de la roue (`methode.css`) : les changer ensemble. Voir [[realisations-accueil]] (`PhotoRognee`).
 
 - **Ecran large mais peu haut** (≤ 760 px ; 2026-12-24) : lignes de 48 px, titres reduits, sinon le titre (4 lignes) touche les etapes et le texte du developpement (6 lignes) sort en bas. Textes des etapes revus le meme jour (en base) : l'apres mise en ligne passe par un contrat de maintenance ou un devis.
 - **Sticky** : aucun ancetre de `.esw-methode__scene` ne doit avoir `overflow: hidden / auto`, `transform`, `filter` ou `contain` (aujourd'hui : `body` en `overflow-x: clip`, sans effet). Le conteneur Elementor `#methode` doit rester sans debordement masque.
