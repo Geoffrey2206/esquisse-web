@@ -572,7 +572,8 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	margin-bottom: clamp( 28px, 4vw, 44px );
+	min-height: var( --esw-cible-tactile );
+	margin-bottom: clamp( 12px, 2vw, 24px );
 	color: var( --esw-color-primary );
 	font-size: 17px;
 	text-decoration: none;

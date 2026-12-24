@@ -22,6 +22,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `assets/css/components/navigation.css`, `assets/js/components/navigation.js` — barre, menu mobile, barre fixe au defilement
 - `assets/css/components/footer.css` — carte teal du pied de page (classes `esw-pied*` du template), focus creme
 - `assets/css/components/bouton-appel.css`, `assets/js/components/bouton-appel.js` — pilule d'appel, mesures `--esw-appel-*`, signe
+- `assets/css/components/whatsapp.css` — bouton flottant de l'extension « Social Chat » (`wp-whatsapp-chat`), charge seulement si elle est active : cible de 48 px, survol, anneau de focus (l'extension le supprime), icone seule en mobile et sur Contact. Numero, texte et couleurs : options `qlwapp_*` en base, a reporter en preprod
 - `assets/css/components/liste-liens.css`, `logo.css` — feuilles des widgets Liste de liens et Logo
 - `assets/css/components/hero.css`, `assets/js/components/hero.js` — intro animee (`--esw-hero-t`), geometrie du cadre trace
 - `src/Elementor/Widgets/Services.php`, `assets/css/components/services.css` — widget « Services de l'accueil » : cartes a photo ronde, arc au survol, cadrage mobile par carte

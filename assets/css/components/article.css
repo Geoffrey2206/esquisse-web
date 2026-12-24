@@ -583,7 +583,12 @@
 	margin: 0;
 }
 
+/* 48 px de haut pour le doigt ; la marge négative garde la mise en page. */
 .esw-auteur .esw-auteur__lien {
+	display: inline-flex;
+	align-items: center;
+	min-height: var( --esw-cible-tactile );
+	margin-block: -11px;
 	color: var( --esw-color-primary );
 	font-size: 17px;
 	font-weight: 700;

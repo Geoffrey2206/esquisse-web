@@ -71,6 +71,15 @@
 	color: var( --esw-color-sauge-pale );
 }
 
+@media ( max-width: 1024px ), ( pointer: coarse ) {
+
+	.esw-pied .esw-pied__contact a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+}
+
 /* --- Page sans appel (Contact) --- */
 .esw-footer--sans-appel .esw-pied__appel {
 	display: none;
