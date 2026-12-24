@@ -27,7 +27,7 @@ Le hero de la maquette `Accueil v5` : une carte photo plein ecran, l'accroche (h
 - **Voile** : jeton `--esw-color-voile` (`#042421`, `variables.css`), en `color-mix()` ; pas une couleur du kit.
 - **En-tete** : son premier enfant entre a 1,93 s pendant 0,57 s (t 0,3 → 0,5), regle dans `hero.css` sous `body:has( .esw-hero )` ; sur l'enfant et pas sur `<header>`, dont les etats fixe / sortie ont leurs propres animations.
 - **Recul au defilement** (+5 % sur 450 px) en `animation-timeline: scroll()`, sous `@supports` : rien ailleurs.
-- **Ecarts assumes a la maquette** : intro de 5 s au lieu de 5,2 ; la pastille fait signe une fois, a 5,4 s, au lieu de boucler (WCAG 2.2.2) ; `100svh` (la barre d'adresse mobile cachait le bouton) ; italique du titre en 400 (500 non servie) ; survol du bouton garde sous 480 px (la maquette le coupait).
+- **Ecarts assumes a la maquette** : intro de 5 s au lieu de 5,2 ; la pastille fait signe une fois, a 5,4 s, au lieu de boucler (WCAG 2.2.2) ; `100svh` (la barre d'adresse mobile cachait le bouton) ; « l'idee » en romain, teinte sauge gardee (2026-12-24, pas d'italique dans les titres) ; survol du bouton garde sous 480 px (la maquette le coupait).
 - Ecarte : GSAP (≈ 70 ko pour une chronologie) ; chronologie en `requestAnimationFrame` (flash au demarrage du JS differe, et rien sans JS) ; cadre en `<rect>` etire en `preserveAspectRatio="none"` (coins deformes, depart impose au coin).
 
 ## Fichiers et fonctions
@@ -42,6 +42,7 @@ Le hero de la maquette `Accueil v5` : une carte photo plein ecran, l'accroche (h
 
 ## Points de vigilance
 
+- **Photos en WebP** (2026-12-24, medias 233 et 234, qualite 72 par le filtre `wp_editor_set_quality`) : moitie du poids des JPEG 60 et 61, gardes dans la mediatheque. En base, a reporter.
 - **Les textes du hero ne sont pas enregistres dans la page** : la page 62 ne stocke que les photos et le cadrage, les textes affiches sont les valeurs par defaut du widget. Changer un `default` change donc le site ; les saisir dans Elementor les fige dans la page.
 - Le bouton n'a que 16 px sous lui sans mention : une mention plus longue qu'une ligne chevaucherait le bas de la carte (une ligne mesuree a 1440, 800 et 390).
 
