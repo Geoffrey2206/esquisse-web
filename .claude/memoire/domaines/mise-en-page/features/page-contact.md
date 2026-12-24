@@ -1,6 +1,6 @@
 # Page Contact (formulaire de diagnostic)
 
-**Domaine** : mise-en-page · **Creee** : 2026-11-30 · **Derniere intervention** : 2026-11-30
+**Domaine** : mise-en-page · **Creee** : 2026-11-30 · **Derniere intervention** : 2026-12-24
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -12,6 +12,8 @@ Recevoir les demandes de diagnostic gratuit, action principale du site (maquette
 
 ## Decisions en vigueur
 
+- **Textes valides le 2026-12-24** (fiche Notion « Contact », statut Valide ; SEO dans [[seo-referencement]]) : h1 garde ; texte de gauche « Expliquez-moi votre activite et ce dont vous avez besoin, meme si tout n'est pas encore clair… » ; zone en une phrase (Avignon, Orange, Vaucluse, a distance) ; e-mail seul, sans phrase autour (choix de l'utilisateur). Formulaire : « Telephone (facultatif) », « De quoi avez-vous besoin ? » (la precision « plusieurs choix possibles » est retiree, le bouton de la liste le dit). « Votre projet » et « ce dont vous avez besoin » plutot que « votre site » : la page recoit aussi les demandes d'application et de maintenance. Pas de FAQ : elle est sur les pages Services.
+- **Pas de prise de rendez-vous en ligne** : etudiee puis abandonnee par l'utilisateur le 2026-12-24 (FluentBooking ; version gratuite sans synchronisation Google Agenda). Le formulaire reste la seule entree.
 - **Contact Form 7 habille par le theme** (ADR 0006) : formulaire 72 « Contact — diagnostic gratuit », gabarit ecrit a la main dans la classe racine `esw-form` (autop coupe par `Formulaires\BalisageManuel`). Champs : `nom`* et `prenom`* (maxlength 80), `email`*, `tel` (30), `services` (cases), `message`* (10 a 5000 caracteres, bornes verifiees par CF7 cote serveur), `[response]` avant l'envoi, `[esw_envoi "Envoyer ma demande" "Reponse sous 48h"]`, note « Gratuit, sans engagement… ». Libelles en `<label>` enveloppants, services en `<fieldset>` / `<legend>` portant `data-esw-invite` (texte du bouton sans choix).
 - **Services du formulaire** : balise `[checkbox services use_label_element data:esw_services "Je ne sais pas encore"]`. `Formulaires\ChoixServices` (filtre `wpcf7_form_tag`, applique au rendu comme a la validation) place les services publies (`TypeService::services()`, lus une fois par requete) **avant** les choix ecrits, retire la source, et ajoute `default:N` si `?service=<slug>` designe un service, en retirant un `default:` deja ecrit dans le gabarit. La source `data:` native de CF7 aurait mis les services apres « Je ne sais pas encore » et attend le libelle exact dans l'adresse. Une valeur hors liste est refusee par la regle `enum` de CF7.
 - **Liens d'appel vers Contact** : `Formulaires\LienService::pourService()` (liste de la page Services) et `::dansHtml()` (template « Service — appel » de la page d'un service, par `WP_HTML_Tag_Processor`) ajoutent `?service=<slug>` aux seuls liens dont le chemin est `/contact/` sur le site (URL brute a `set_attribute()`, qui echappe deja).
@@ -48,19 +50,27 @@ Recevoir les demandes de diagnostic gratuit, action principale du site (maquette
 - Le message « Undefined value was submitted through this field. » (valeur hors liste) n'est pas traduit par CF7 ; seul un envoi trafique le voit.
 - Contenu local pose par script jetable (`Document::save()`, `--user=1`), a refaire en preprod : formulaire 72 (gabarit, sujet « Demande de diagnostic — [prenom] [nom] », corps, messages), page 125 (`hide_title`, `esw_footer_sans_appel`), texte alternatif de la photo 123, elements « Contact » des menus 3 et 4 passes en page.
 - Les elements « Realisations » et « Services » des menus restent des liens personnalises.
-- Marge faible dans le cercle en etat d'erreur (0,99 R) : un champ ou un texte de plus dans le gabarit fait sortir le bloc du disque en grand ecran.
+- **Plus de marge dans le cercle en etat d'erreur** : l'angle du bloc est a 1,006 R a 1440 et 1,011 R a 1100 (mesure du 2026-12-24) ; rien de visible ne depasse a 1440, le debut du titre arrive presque au bord. Ne rien ajouter au gabarit sans resserrer ailleurs.
 
 ## Tests
 
 - Pas de test automatise. PHPCS, `node --check`. Pages `/`, `/services/`, `/services/{slug}/`, `/realisations/`, `/contact/` en 200.
 - Envois par l'API REST de CF7 : champs vides → 4 messages (nom, prenom, e-mail, message trop court) ; valeur de service inventee → refusee ; envoi valide → `mail_sent` ; leurre rempli → `spam`. Presélection : `?service=boutique-en-ligne` coche « Boutique en ligne ». Liens d'appel de `/services/` et `/services/site-vitrine/` portent `?service=`.
 - Mesure le 2026-11-30 en Chrome headless (agent render-inspector) a 1440, 1100, 800 et 390 : `scrollWidth` egal a la fenetre partout ; 1440 : cercle 864 a cote de la colonne, deborde de 86 px a droite sans defilement, traces a dashoffset 0, grille 2 colonnes, bouton 340 × 62 creme au survol (pastille 328 px) ; 1100 : cercle 800 sous la colonne ; 800 : carte 736 rayon 40 ; 390 : carte 350 rayon 28, champs rayon 16, bouton pleine largeur, pastille de la photo visible, anneau en coin. Liste deroulante : ouverture, resume « Site vitrine, Je ne sais pas encore », Echap rend le focus. Remerciement « Merci Marie, c'est bien recu. » focalise. Anneau orange sous la photo (`elementFromPoint` en 3 points).
-- Non verifie : console JS et requetes en echec (non exposees par l'outil), Firefox et Safari, editeur Elementor (choix du formulaire, apercu, relance par `element_ready`), lecteur d'ecran reel, vrai appareil tactile, envoi sans JS, reception reelle du courriel (boite locale non relue), Turnstile.
+- 2026-12-24, Chrome headless : textes servis (`curl`) ; `scrollWidth` sans debordement a 1440, 1100, 800 (colonne de gauche) et 390 ; formulaire vide → 4 messages, telephone non reclame ; message trop court → « Dites-m'en un peu plus sur votre projet. » ; remerciement « Merci Paul, c'est bien recu. » par le vrai script de CF7, reponse du serveur simulee (`fetch` remplace), sans courriel envoye.
+- Non verifie : etat d'erreur a 1100 a l'ecran (mesure seulement), console JS et requetes en echec (non exposees par l'outil), Firefox et Safari, editeur Elementor (choix du formulaire, apercu, relance par `element_ready`), lecteur d'ecran reel, vrai appareil tactile, envoi sans JS, reception reelle du courriel (boite locale non relue), Turnstile.
 
 ## Journal
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-24 — evolution (textes)
+
+Textes de la colonne de gauche, du formulaire et du remerciement, titre et meta SEO. Aucun code : page 125 (`Document::save()`), formulaire 72 (`WPCF7_ContactForm::save()`), a reporter en preprod.
+
+- **Difficulte** : declencher `wpcf7mailsent` a la main affiche « Merci, c'est bien recu. » sans prenom, ce qui ressemble a un defaut.
+- **Solution** : le script lit `detail.inputs`, que seul CF7 remplit ; tester en remplacant `window.fetch` par une reponse `mail_sent`, puis envoyer le vrai formulaire.
 
 ### 2026-11-30 — creation
 

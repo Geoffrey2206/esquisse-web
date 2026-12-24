@@ -28,7 +28,7 @@ Non specialise : charte graphique et socle du theme (styles globaux, durcissemen
 ## Fiches
 
 - [Charte graphique](features/charte-graphique.md) — kit Elementor, jetons, police
-- [Referencement (SEO)](features/seo-referencement.md) — requetes « creation site internet + ville », h1 et textes de l'accueil, titre et meta mesures en pixels, textes des pages Realisations, Services et Blog, nom du site, organisation Yoast, favicon
+- [Referencement (SEO)](features/seo-referencement.md) — requetes « creation site internet + ville », h1 et textes de l'accueil, titre et meta mesures en pixels, textes des pages Realisations, Services, Blog et Contact, nom du site, organisation Yoast, favicon
 
 ## Pieges connus
 
