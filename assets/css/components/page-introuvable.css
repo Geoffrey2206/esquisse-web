@@ -1,0 +1,159 @@
+/**
+ * Widget Page introuvable (404) — carte sombre du hero et « 404 » dessiné
+ * d'un seul trait orange.
+ *
+ * Le trait se dessine une fois, en 3,2 s. Son état de repos est le dessin
+ * complet : sans animation (mouvement réduit), rien ne manque.
+ *
+ * Contrairement au hero, le contenu est dans le flux : un texte allongé
+ * agrandit la carte au lieu de déborder.
+ */
+
+.esw-introuvable {
+	box-sizing: border-box;
+	padding: var( --esw-hero-marge );
+	background: var( --esw-color-creme );
+}
+
+/* Rembourrage haut : l'en-tête transparent est posé sur la carte. */
+.esw-introuvable .esw-introuvable__carte {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-height: calc( 100vh - 2 * var( --esw-hero-marge ) );
+	min-height: calc( 100svh - 2 * var( --esw-hero-marge ) );
+	padding: 108px clamp( 28px, 5vw, 76px ) 48px;
+	overflow: hidden;
+	border-radius: clamp( 24px, 3vw, 40px );
+	background: var( --esw-color-voile );
+	color: var( --esw-color-creme );
+	font-family: var( --esw-font-body );
+	text-align: center;
+}
+
+/* Filet intérieur : le cadre du hero, sans son tracé. */
+.esw-introuvable .esw-introuvable__carte::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: clamp( 12px, 2vw, 28px );
+	border: 1px solid color-mix( in srgb, var( --esw-color-creme ) 50%, transparent );
+	border-radius: clamp( 18px, 2.4vw, 30px );
+	pointer-events: none;
+}
+
+/* --- Photo : une matière, à peine visible sous le voile --- */
+.esw-introuvable img.esw-introuvable__photo {
+	position: absolute;
+	z-index: -2;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	opacity: 0.06;
+}
+
+/* --- Tracé : d'un bord à l'autre de la carte, quelle que soit la largeur --- */
+.esw-introuvable .esw-introuvable__trace {
+	flex: none;
+	/* La part en svh garde le bouton visible sur un écran bas (portable). */
+	width: min( 100vw - 2 * var( --esw-hero-marge ), 132svh );
+	max-width: none;
+	height: auto;
+	margin-bottom: clamp( 16px, 3vh, 36px );
+	overflow: visible;
+}
+
+.esw-introuvable .esw-introuvable__trace path {
+	fill: none;
+	stroke: var( --esw-color-accent );
+	stroke-width: 5;
+	stroke-linecap: round;
+	stroke-dasharray: 100;
+	animation: esw-introuvable-trace 3.2s cubic-bezier( 0.45, 0.05, 0.3, 1 );
+}
+
+@keyframes esw-introuvable-trace {
+	/* 82 et non 100 : le début du chemin est hors de la carte, le dessiner
+	   ferait attendre devant un écran sans trait. */
+	from {
+		stroke-dashoffset: 82;
+	}
+}
+
+/* --- Textes --- */
+/* Deux classes : passer devant la typographie du kit (.elementor-kit-N h1). */
+.esw-introuvable .esw-introuvable__titre {
+	margin: 0 0 14px;
+	color: var( --esw-color-creme );
+	font-family: var( --esw-font-heading );
+	font-size: clamp( 38px, 4.6vw, 58px );
+	font-weight: 700;
+	line-height: 1.08;
+	text-wrap: balance;
+}
+
+.esw-introuvable .esw-introuvable__titre em {
+	color: var( --esw-color-sauge-pale );
+	font-style: italic;
+	font-weight: 400;
+}
+
+.esw-introuvable .esw-introuvable__texte {
+	max-width: 600px;
+	margin: 0 0 28px;
+	color: var( --esw-color-creme-texte );
+	font-size: 20px;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+/* --- Liens --- */
+.esw-introuvable .esw-introuvable__liens ul {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0 30px;
+	margin: 18px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Le kit pose .elementor-kit-N a:hover en sauge (0,2,1), illisible ici. */
+.esw-introuvable .esw-introuvable__liens li a {
+	display: flex;
+	align-items: center;
+	min-height: var( --esw-cible-tactile );
+	color: var( --esw-color-creme );
+	font-size: 18px;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 5px;
+	transition: color var( --esw-transition );
+}
+
+.esw-introuvable .esw-introuvable__liens li a:hover {
+	color: var( --esw-color-sauge-pale );
+}
+
+.esw-introuvable a:focus-visible,
+.esw-introuvable .esw-introuvable__liens li a:focus-visible {
+	outline-color: var( --esw-color-creme );
+}
+
+/* Sous 768 px, le dessin entier serait trop petit : ses deux bouts, sans
+   chiffre, sortent de la carte. */
+@media ( max-width: 767px ) {
+	.esw-introuvable .esw-introuvable__trace {
+		width: 118vw;
+	}
+
+	.esw-introuvable .esw-introuvable__trace path {
+		stroke-width: 7;
+	}
+}

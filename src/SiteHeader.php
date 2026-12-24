@@ -114,14 +114,19 @@ final class SiteHeader implements Hookable {
 		$document->end_controls_section();
 	}
 
-	/** Vrai si la page affichée a activé le header transparent sur le hero. */
+	/**
+	 * Vrai si la page affichée a activé le header transparent sur le hero.
+	 * Une page rendue par le thème, sans réglages Elementor, répond par le
+	 * filtre esw_header_sur_hero (Introuvable).
+	 */
 	private function isSurHero(): bool {
-		if ( ! is_singular() ) {
-			return false;
+		$sur_hero = false;
+
+		if ( is_singular() ) {
+			$document = \Elementor\Plugin::$instance->documents->get( get_queried_object_id() );
+			$sur_hero = $document && 'yes' === $document->get_settings( self::REGLAGE_SUR_HERO );
 		}
 
-		$document = \Elementor\Plugin::$instance->documents->get( get_queried_object_id() );
-
-		return $document && 'yes' === $document->get_settings( self::REGLAGE_SUR_HERO );
+		return (bool) apply_filters( 'esw_header_sur_hero', $sur_hero );
 	}
 }

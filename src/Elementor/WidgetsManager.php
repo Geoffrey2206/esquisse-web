@@ -44,6 +44,7 @@ final class WidgetsManager implements Hookable {
 		Widgets\APropos::class,
 		Widgets\ContactFormulaire::class,
 		Widgets\Encadre::class,
+		Widgets\PageIntrouvable::class,
 	];
 
 	/**
@@ -71,6 +72,7 @@ final class WidgetsManager implements Hookable {
 		'esw-blog'               => 'assets/css/components/blog.css',
 		'esw-article'            => 'assets/css/components/article.css',
 		'esw-encadre'            => 'assets/css/components/encadre.css',
+		'esw-page-introuvable'   => 'assets/css/components/page-introuvable.css',
 	];
 
 	/**
