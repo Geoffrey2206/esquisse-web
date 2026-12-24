@@ -37,6 +37,8 @@ final class ElementorTemplate {
 			return;
 		}
 
+		self::enqueueElements( $template_id, true );
+
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendu Elementor, échappé par ses propres widgets.
 		echo \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $template_id );
 	}
@@ -98,20 +100,37 @@ final class ElementorTemplate {
 
 		\Elementor\Core\Files\CSS\Post::create( $template_id )->enqueue();
 
+		self::enqueueElements( $template_id, false );
+	}
+
+	/**
+	 * Met en file ce que déclarent les éléments du template.
+	 *
+	 * Le cache d'éléments d'Elementor ne retient que les fichiers absents de
+	 * la file quand il se construit. Après une purge, si plusieurs visites
+	 * simultanées le reconstruisent, celui du pied de page peut omettre le
+	 * bouton d'appel, déjà chargé par l'accueil : toutes les autres pages
+	 * affichent alors le bouton sans style jusqu'à son expiration (24 h).
+	 *
+	 * @param int  $template_id  Identifiant du template.
+	 * @param bool $avec_scripts Les scripts aussi, pas seulement les feuilles.
+	 */
+	private static function enqueueElements( int $template_id, bool $avec_scripts ): void {
 		$document = \Elementor\Plugin::$instance->documents->get( $template_id );
 
 		if ( $document ) {
-			self::enqueueElementStyles( $document->get_elements_data() );
+			self::enqueueElementAssets( $document->get_elements_data(), $avec_scripts );
 		}
 	}
 
 	/**
-	 * Feuilles déclarées par chaque élément (get_style_depends()), comme le
-	 * fait Elementor au rendu dans Element_Base::enqueue_styles().
+	 * Fichiers déclarés par chaque élément (get_style_depends() et
+	 * get_script_depends()), comme le fait Elementor au rendu.
 	 *
-	 * @param array $elements Données Elementor d'un niveau de l'arbre.
+	 * @param array $elements     Données Elementor d'un niveau de l'arbre.
+	 * @param bool  $avec_scripts Les scripts aussi, pas seulement les feuilles.
 	 */
-	private static function enqueueElementStyles( array $elements ): void {
+	private static function enqueueElementAssets( array $elements, bool $avec_scripts ): void {
 		$fabrique = \Elementor\Plugin::$instance->elements_manager;
 
 		foreach ( $elements as $donnees ) {
@@ -119,10 +138,14 @@ final class ElementorTemplate {
 
 			if ( $element ) {
 				$element->enqueue_styles();
+
+				if ( $avec_scripts ) {
+					$element->enqueue_scripts();
+				}
 			}
 
 			if ( ! empty( $donnees['elements'] ) ) {
-				self::enqueueElementStyles( $donnees['elements'] );
+				self::enqueueElementAssets( $donnees['elements'], $avec_scripts );
 			}
 		}
 	}
