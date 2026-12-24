@@ -5,6 +5,7 @@ declare( strict_types=1 );
 namespace EsquisseWeb\Theme;
 
 use EsquisseWeb\Theme\Contracts\Hookable;
+use EsquisseWeb\Theme\Elementor\Widgets\PageIntrouvable;
 use EsquisseWeb\Theme\Support\ElementorTemplate;
 
 /**
@@ -33,8 +34,8 @@ final class Introuvable implements Hookable {
 	}
 
 	/**
-	 * En-tête crème sur la carte sombre. Sans template, la page est claire :
-	 * il y serait illisible.
+	 * En-tête crème sur la carte sombre du widget. Sans lui (template absent,
+	 * vidé ou refait autrement), la page est claire : il y serait illisible.
 	 *
 	 * @param mixed $sur_hero Valeur du filtre.
 	 */
@@ -43,7 +44,10 @@ final class Introuvable implements Hookable {
 			return (bool) $sur_hero;
 		}
 
-		return ElementorTemplate::isAvailable() && null !== ElementorTemplate::findIdByTitle( self::TEMPLATE_TITLE );
+		$id = ElementorTemplate::isAvailable() ? ElementorTemplate::findIdByTitle( self::TEMPLATE_TITLE ) : null;
+
+		return null !== $id
+			&& str_contains( (string) get_post_meta( $id, '_elementor_data', true ), '"widgetType":"' . PageIntrouvable::NOM . '"' );
 	}
 
 	/** Contenu de la page, prêt à imprimer. */

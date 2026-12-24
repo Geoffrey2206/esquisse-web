@@ -125,6 +125,15 @@
 	transform: translate( -16px, -50% );
 }
 
+/* Sans second texte, le premier reste, en encre devant l'orange : la
+   pastille, qui le suit, le couvrirait. */
+.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__texte:not( :has( ~ .esw-bouton-appel__survol ) ) {
+	z-index: 1;
+	color: var( --esw-color-text );
+	opacity: 1;
+	transform: translateY( -50% );
+}
+
 .esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__survol {
 	opacity: 1;
 	transform: translate( 0, -50% );

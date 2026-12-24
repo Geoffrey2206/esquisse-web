@@ -23,6 +23,9 @@ final class PageIntrouvable extends Widget_Base {
 
 	use PiluleAppel;
 
+	/** Nom du widget, cherché aussi dans le template par Introuvable. */
+	public const NOM = 'esw-page-introuvable';
+
 	/**
 	 * 4, 0, 4 sans lever le crayon, dans un cadre de 1280 × 400. Les poignées
 	 * sont alignées à chaque raccord : déplacer un point casse la courbure.
@@ -32,7 +35,7 @@ final class PageIntrouvable extends Widget_Base {
 	private const TRACE = 'M-1300 230 C -760 130 -330 342 290 338 C 400 336 450 318 446 286 C 442 258 400 254 360 256 C 310 258 260 262 222 264 C 196 265 196 246 212 226 C 250 176 300 110 334 62 C 348 42 364 46 363 70 C 361 140 356 220 354 300 C 353 350 385 370 445 368 C 520 365 570 346 640 346 C 717 346 780 283 780 206 C 780 129 717 66 640 66 C 563 66 500 129 500 206 C 500 294 566 354 650 352 C 740 350 800 341 930 338 C 1040 336 1090 318 1086 286 C 1082 258 1040 254 1000 256 C 950 258 900 262 862 264 C 836 265 836 246 852 226 C 890 176 940 110 974 62 C 988 42 1004 46 1003 70 C 1001 140 996 220 994 300 C 993 350 1020 370 1080 364 C 1480 324 1760 130 2580 230';
 
 	public function get_name(): string {
-		return 'esw-page-introuvable';
+		return self::NOM;
 	}
 
 	public function get_title(): string {
@@ -75,8 +78,8 @@ final class PageIntrouvable extends Widget_Base {
 			[
 				'label'       => __( 'Titre', 'esquisse-web' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => __( "Vous avez *perdu le fil\u{00A0}?*", 'esquisse-web' ),
-				'description' => __( 'Entourez d\'astérisques les mots en italique vert.', 'esquisse-web' ),
+				'default'     => $this->titreParDefaut(),
+				'description' => __( 'Entourez d\'astérisques les mots en italique vert. Vide : le titre d\'origine.', 'esquisse-web' ),
 				'label_block' => true,
 			]
 		);
@@ -197,12 +200,19 @@ final class PageIntrouvable extends Widget_Base {
 
 	/**
 	 * Titre échappé, passages entre astérisques en relief. Un astérisque
-	 * isolé reste tel quel, visible.
+	 * isolé reste tel quel, visible. Vidé, le titre d'origine revient : c'est
+	 * le h1 de la page.
 	 *
 	 * @param string $titre Titre saisi.
 	 */
 	private function titre( string $titre ): string {
-		return (string) preg_replace( '/\*([^*]+)\*/', '<em>$1</em>', esc_html( trim( $titre ) ) );
+		$titre = trim( $titre );
+
+		return (string) preg_replace( '/\*([^*]+)\*/', '<em>$1</em>', esc_html( '' === $titre ? $this->titreParDefaut() : $titre ) );
+	}
+
+	private function titreParDefaut(): string {
+		return __( "Vous avez *perdu le fil\u{00A0}?*", 'esquisse-web' );
 	}
 
 	/**

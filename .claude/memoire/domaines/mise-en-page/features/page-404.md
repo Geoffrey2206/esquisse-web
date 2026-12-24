@@ -14,7 +14,9 @@ Une adresse inexistante affichait la 404 nue d'Hello, sans lien pour repartir. P
 
 - `404.php` rend le template Elementor « Page 404 » (ID 236 en local) dans un `<main>` ; il contient le seul widget « Page introuvable (404) ».
 - Le lien se fait par le **titre** du template, comme Header et Footer. Template absent : titre, lien vers l'accueil, en-tete ordinaire.
-- En-tete transparent par le filtre `esw_header_sur_hero` (nouveau, pendant de `esw_footer_sans_appel`) : une 404 n'a pas de reglages de page.
+- En-tete transparent par le filtre `esw_header_sur_hero` (nouveau, pendant de `esw_footer_sans_appel`) : une 404 n'a pas de reglages de page. Seulement si le template contient le widget : sur une page claire, l'en-tete creme serait illisible.
+- Titre efface dans Elementor : le titre d'origine revient (h1 de la page).
+- Bouton sans second texte : `bouton-appel.css` garde alors le premier au survol, en encre sur l'orange.
 - Trace = un `<path>` fixe, anime une fois en CSS (3,2 s, sous les 5 s de WCAG 2.2.2). Aucun script. Sans animation, le dessin est complet.
 - Largeur du dessin `min( largeur de carte, 132svh )` : le bouton reste visible sur un portable a ecran bas. Le chemin se prolonge hors cadre pour atteindre les bords.
 - Photo a 6 % d'opacite sur le voile : au-dela, le texte de l'ecran photographie se lit derriere le trait.
@@ -35,6 +37,8 @@ Une adresse inexistante affichait la 404 nue d'Hello, sans lien pour repartir. P
 ## Tests
 
 - 2026-12-24, Chrome headless, 2560 × 1080, 1440 × 900, 1366 × 650, 390 × 844, 360 × 640 : aucun debordement, bouton dans l'ecran partout. Trait en cours de dessin a 0,9 s et complet a 5 s. Statut HTTP 404, un seul h1, `noindex`. Repli teste template en brouillon. En-tetes de l'accueil et de Contact inchanges. PHPCS propre.
+- Survol du bouton mesure sur la 404 (texte visible) et sur le pied de page (second texte inchange).
+- A 1366 × 650, les trois liens passent sous la ligne de flottaison : laisse, le menu mene aux memes pages.
 - Non verifie : Firefox, Safari, edition dans Elementor, lecteur d'ecran, vrai telephone.
 
 ## Journal
@@ -45,3 +49,4 @@ Premiere version livree d'apres la piste C.
 
 - **Difficulte** : a 1366 × 650, le dessin en pleine largeur poussait le bouton sous l'ecran. Reduit en `svh`, le trait n'atteignait plus les bords de la carte, et des segments ajoutes au bout faisaient un coude visible.
 - **Solution** : premier et dernier segments redessines d'un seul arc, loin hors du cadre, coupes par la carte.
+- **Trouve en revue** : le bouton perdait son texte au survol, la pilule d'appel supposant toujours un second texte. Corrige dans la feuille partagee, pas dans le widget.
