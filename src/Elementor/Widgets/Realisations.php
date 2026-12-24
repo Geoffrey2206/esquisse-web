@@ -293,8 +293,9 @@ final class Realisations extends Widget_Base {
 	}
 
 	/**
-	 * Photo du projet. Décorative : le nom, dans le même lien, la nomme
-	 * déjà. Sous la ligne de flottaison : chargement différé, forcé.
+	 * Photo du projet, avec le texte alternatif de la médiathèque : une
+	 * capture du site livré. Sous la ligne de flottaison : chargement
+	 * différé, forcé.
 	 *
 	 * @param Realisation $projet Le projet.
 	 */
@@ -311,7 +312,6 @@ final class Realisations extends Widget_Base {
 				'class'   => 'esw-realisations__image',
 				// Cercle de 300 à 380 px ouvert, photo à 84 % de son diamètre.
 				'sizes'   => '(max-width: 767px) 170px, 330px',
-				'alt'     => '',
 				'loading' => 'lazy',
 			]
 		);

@@ -143,6 +143,10 @@
 	text-wrap: balance;
 }
 
+.esw-apropos__compose {
+	white-space: nowrap;
+}
+
 .esw-apropos__texte > * {
 	margin: 0 0 10px;
 	font-size: clamp( 16px, 1.25vw + 0.4vh, 18px );
