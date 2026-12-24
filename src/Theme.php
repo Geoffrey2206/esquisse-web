@@ -46,6 +46,7 @@ final class Theme {
 				new Elementor\WidgetsManager(),
 				new Elementor\FaqBalisee(),
 				new Seo\DescriptionUnique(),
+				new Seo\Organisation(),
 			]
 		) )->registerServices();
 	}

@@ -1,6 +1,6 @@
 # Pied de page (template Footer, widgets Liste de liens, Bouton d'appel, Logo)
 
-**Domaine** : mise-en-page · **Creee** : 2026-11-29 · **Derniere intervention** : 2026-12-14
+**Domaine** : mise-en-page · **Creee** : 2026-11-29 · **Derniere intervention** : 2026-12-24
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -41,7 +41,7 @@ Le pied de page de la maquette `Accueil v5`, present sur toutes les pages : une 
 
 ## Points de vigilance
 
-- **Icones sociales sans adresse** au 2026-11-29 : rendues en `<a>` sans `href`, ni cliquables ni atteignables au clavier. A remplir dans le template (adresses LinkedIn et Instagram a demander).
+- **Icones sociales** : adresses saisies le 2026-12-24 dans le template Footer (6), LinkedIn `in/geoffrey-alexandre-contat-2abbb7244` (profil personnel) et Instagram `esquisseweb`. Elles vivent en base : a reporter a la mise en ligne. Instagram declare dans Yoast (`sameAs`) le 2026-12-24 ; LinkedIn a rattacher au fondateur quand le schema sera complete.
 - **Reglage « Masquer l'appel »** active sur la page Contact (125) le 2026-11-30 : `esw-footer--sans-appel` pose, appel masque a 1440, 1100, 800 et 390 (fiche [Page Contact](page-contact.md)).
 - `.elementor-widget-esw-bouton-appel { flex: 1 1 100% }` en mobile dans `bouton-appel.css` : sans largeur propre (textes en position absolue), le widget retombe a 0 px dans un conteneur en ligne. La largeur reglee dans le widget en desktop est heritee en mobile par Elementor : la laisser vide pour garder la pleine largeur.
 - Cles des controles a utiliser en ecrivant le template : typographie de Liste de liens = groupe `typographie_*` (pas `typography_*`) ; bordure des Icones sociales = `image_border_*` (nom historique d'Elementor) ; lignes de grille en unite `custom` `auto`, sinon `repeat(2, 1fr)` par defaut cree une seconde rangee vide de meme hauteur.
