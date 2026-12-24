@@ -36,7 +36,7 @@ Les trois pages du menu « Informations legales » du pied de page : `/mentions-
 
 - **Avant la mise en ligne** :
   - **Hebergeur** a renseigner (nom, adresse, telephone ; LCEN art. 6-III) dans les mentions legales, et a nommer comme destinataire dans la politique avec le pays des serveurs. Chercher `<mark` dans `_elementor_data` : aucun repere ne doit partir en ligne.
-  - **Turnstile** : la politique le declare, il n'est pas branche (aucune cle). Le brancher (cles, integration CF7, « Tester », envoi REST sans jeton refuse) **ou** retirer le paragraphe. Apres branchement, revoir cookies, stockage local et requetes tierces sur `/contact/`, et completer la section « Cookies » si besoin.
+  - **Turnstile** : branche le 2026-12-24 (voir [Page Contact](page-contact.md)), aucun cookie depose sur `/contact/`. Reste a declarer WhatsApp et Matomo dans la politique.
   - **HTTPS** : `home` et `siteurl` en `https://`, `FORCE_SSL_ADMIN` ; la politique affirme le HTTPS.
   - **`admin_email`** = `contact@esquisse-web.fr` : destinataire des demandes (`[_site_admin_email]`).
 - **Duree de 3 ans** : rien ne l'applique, les demandes ne vivent que dans la boite de reception. Purge annuelle des echanges de plus de 3 ans a faire a la main.
