@@ -164,7 +164,7 @@ final class Champs implements Hookable {
 				'name'         => self::FORMULES_TITRE,
 				'label'        => __( 'Titre de la section', 'esquisse-web' ),
 				'type'         => 'text',
-				'instructions' => __( 'Vide : « Selon votre besoin, pas plus. ». Entourez d\'astérisques la fin en italique vert : Choisissez *ce qui vous ressemble.*', 'esquisse-web' ),
+				'instructions' => __( 'Vide : « Selon votre besoin, pas plus. ». Entourez d\'astérisques la fin à souligner d\'un trait orange : Choisissez *ce qui vous ressemble.*', 'esquisse-web' ),
 				'placeholder'  => __( 'Selon votre besoin, *pas plus.*', 'esquisse-web' ),
 			],
 		];

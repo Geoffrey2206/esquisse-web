@@ -98,10 +98,8 @@
 	text-wrap: balance;
 }
 
-.esw-introuvable .esw-introuvable__titre em {
+.esw-introuvable .esw-introuvable__relief {
 	color: var( --esw-color-sauge-pale );
-	font-style: italic;
-	font-weight: 400;
 }
 
 .esw-introuvable .esw-introuvable__texte {

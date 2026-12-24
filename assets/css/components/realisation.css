@@ -66,13 +66,6 @@
 	text-wrap: balance;
 }
 
-/* 400 : la seule graisse italique servie. */
-.esw-realisation .esw-realisation__titre em {
-	font-style: italic;
-	font-weight: 400;
-	color: var( --esw-color-secondary );
-}
-
 .esw-realisation .esw-realisation__titre--clair {
 	margin: 0;
 	color: var( --esw-color-creme );

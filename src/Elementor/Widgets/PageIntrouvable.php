@@ -79,7 +79,7 @@ final class PageIntrouvable extends Widget_Base {
 				'label'       => __( 'Titre', 'esquisse-web' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => $this->titreParDefaut(),
-				'description' => __( 'Entourez d\'astérisques les mots en italique vert. Vide : le titre d\'origine.', 'esquisse-web' ),
+				'description' => __( 'Entourez d\'astérisques les mots en vert. Vide : le titre d\'origine.', 'esquisse-web' ),
 				'label_block' => true,
 			]
 		);
@@ -208,7 +208,7 @@ final class PageIntrouvable extends Widget_Base {
 	private function titre( string $titre ): string {
 		$titre = trim( $titre );
 
-		return (string) preg_replace( '/\*([^*]+)\*/', '<em>$1</em>', esc_html( '' === $titre ? $this->titreParDefaut() : $titre ) );
+		return (string) preg_replace( '/\*([^*]+)\*/', '<span class="esw-introuvable__relief">$1</span>', esc_html( '' === $titre ? $this->titreParDefaut() : $titre ) );
 	}
 
 	private function titreParDefaut(): string {

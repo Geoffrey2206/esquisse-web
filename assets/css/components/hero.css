@@ -219,6 +219,7 @@
 	font-size: clamp( 42px, 6.2vw, 86px );
 	font-weight: 700;
 	line-height: 1;
+	text-wrap: balance;
 }
 
 .esw-hero .esw-hero__mot {
@@ -229,11 +230,8 @@
 	translate: 0 calc( ( 1 - var( --k ) ) * 36px );
 }
 
-/* Graisse 400 : la 500 de la maquette n'est pas servie (charte). */
 .esw-hero .esw-hero__relief {
 	color: var( --esw-color-sauge-pale );
-	font-style: italic;
-	font-weight: 400;
 }
 
 .esw-hero .esw-hero__texte {
