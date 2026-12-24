@@ -70,3 +70,5 @@ Titre, meta, mot-cle, en-tete, appel et themes du Blog ; modele de titre des pag
 
 Derniere des quatre pages de service : textes valides section par section, reportes (Yoast, champs du service 115) et consignes dans Notion. Reponses sur la propriete et la garantie tirees des CGV (page 155) plutot que redigees de memoire.
 **Difficulte** : mesure des pixels, Pillow absent. **Solution** : `System.Drawing` en PowerShell (`MeasureString`, Arial en pixels, `GenericTypographic`), qui redonne les 500 px deja mesures pour Boutique en ligne.
+
+Entrees anterieures : [archives/seo-referencement-journal.md](archives/seo-referencement-journal.md).

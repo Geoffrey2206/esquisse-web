@@ -6,8 +6,6 @@ Fiche : [seo-referencement.md](../seo-referencement.md). Entrees les plus recent
 
 Site vitrine valide et reporte (Yoast, champs du service 113, 5 questions). Les pages servaient deux meta description (Hello + Yoast). **Solution** : `Seo\DescriptionUnique`, Hello en repli seulement ; revue WordPress : sortie avant Yoast hors contenu singulier, appel protege par `try`.
 
-Entrees anterieures : [archives/seo-referencement-journal.md](archives/seo-referencement-journal.md).
-
 ### 2026-12-22 — evolution (page Services)
 
 Textes valides section par section dans Notion puis reportes (page 119 par `Document::save()`, services 113-116 par `update_field`, Yoast, alt du media 112). Balisage FAQPage generalise (`Support\BalisageFaq`, trois appelants). Livraison par zone tranchee : zones d'expedition WooCommerce dans la boutique standard (carte de l'accueil gardee), livraison locale par secteur au sur-mesure.
