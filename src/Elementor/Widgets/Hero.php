@@ -156,7 +156,7 @@ final class Hero extends Widget_Base {
 				'label'   => __( 'Texte', 'esquisse-web' ),
 				'type'    => Controls_Manager::TEXTAREA,
 				'rows'    => 4,
-				'default' => __( 'Je crée votre site, votre boutique ou votre outil en ligne en prenant le temps de comprendre votre métier, et je vous apprends à le faire vivre. Votre site ne s\'arrête pas à sa mise en ligne : je le fais évoluer avec vous.', 'esquisse-web' ),
+				'default' => __( 'Je prends le temps de comprendre votre métier, puis je crée le site, la boutique ou l\'outil en ligne dont vous avez besoin. Je vous apprends à vous en servir et je continue à le faire évoluer avec vous après la mise en ligne.', 'esquisse-web' ),
 			]
 		);
 
@@ -166,7 +166,7 @@ final class Hero extends Widget_Base {
 				'label'       => __( 'Texte sur mobile', 'esquisse-web' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'rows'        => 3,
-				'default'     => __( 'Je crée votre site en prenant le temps de comprendre votre métier, puis je le fais évoluer avec vous.', 'esquisse-web' ),
+				'default'     => __( 'Je prends le temps de comprendre votre métier, je crée votre site, puis je le fais évoluer avec vous.', 'esquisse-web' ),
 				'description' => __( 'Facultatif, sous 768 px : deux lignes de moins laissent la photo respirer. Vide : le texte.', 'esquisse-web' ),
 			]
 		);
@@ -177,7 +177,7 @@ final class Hero extends Widget_Base {
 				'label'       => __( 'Ligne de présentation', 'esquisse-web' ),
 				'type'        => Controls_Manager::TEXTAREA,
 				'rows'        => 2,
-				'default'     => __( 'Développeur web indépendant entre Avignon et Orange, pour artisans, commerçants et entreprises, et partout en France à distance.', 'esquisse-web' ),
+				'default'     => __( 'Je suis développeur web indépendant, basé entre Avignon et Orange, et je travaille aussi à distance partout en France.', 'esquisse-web' ),
 				'description' => __( 'Sous le texte, plus discrète. Vide : masquée.', 'esquisse-web' ),
 				'separator'   => 'before',
 			]
@@ -188,7 +188,7 @@ final class Hero extends Widget_Base {
 			[
 				'label'       => __( 'Ligne de présentation sur mobile', 'esquisse-web' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Développeur web indépendant · Vaucluse et à distance', 'esquisse-web' ),
+				'default'     => __( 'Développeur web indépendant, dans le Vaucluse et à distance', 'esquisse-web' ),
 				'description' => __( 'Facultative, sous 768 px. Vide : la ligne de présentation.', 'esquisse-web' ),
 			]
 		);
@@ -252,7 +252,7 @@ final class Hero extends Widget_Base {
 			[
 				'label'       => __( 'Mention sous le bouton', 'esquisse-web' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Diagnostic sous 48h · Gratuit et sans engagement, que vous ayez déjà un site ou non.', 'esquisse-web' ),
+				'default'     => __( 'Vous recevez votre diagnostic sous 48h, gratuitement et sans engagement, que vous ayez déjà un site ou non.', 'esquisse-web' ),
 				'description' => __( 'Une ligne courte : la place sous le bouton n\'en prévoit qu\'une. Vide : masquée, et le bouton redescend au bas de la carte.', 'esquisse-web' ),
 				'label_block' => true,
 				'separator'   => 'before',
@@ -264,7 +264,7 @@ final class Hero extends Widget_Base {
 			[
 				'label'       => __( 'Mention sur mobile', 'esquisse-web' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Diagnostic sous 48h · Sans engagement', 'esquisse-web' ),
+				'default'     => __( 'Votre diagnostic sous 48h, sans engagement', 'esquisse-web' ),
 				'description' => __( 'Facultative, sous 768 px. Vide : la mention.', 'esquisse-web' ),
 			]
 		);
