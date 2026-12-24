@@ -32,7 +32,7 @@ Non specialise : charte graphique et socle du theme (styles globaux, durcissemen
 
 ## Pieges connus
 
-- Titre et meta description : Google coupe en **pixels** (~580 px en Arial 20, ~920 px en Arial 14), pas en caracteres. Mesurer avant de valider.
+- Titre et meta description : Google coupe en **pixels** (~580 px en Arial 20, ~920 px en Arial 14), pas en caracteres. Mesurer avant de valider (`System.Drawing` en PowerShell, sans dependance).
 - Favicon importe dans le personnalisateur mais non publie : `site_icon` reste a 0, aucun `<link rel="icon">` servi, sans erreur.
 - Contenu SEO (Yoast, textes Elementor, extraits des services) en base : il ne suit pas le depot, a reporter en preprod.
 

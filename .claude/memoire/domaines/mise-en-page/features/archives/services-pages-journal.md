@@ -2,6 +2,13 @@
 
 Entrees anciennes de la fiche [Pages Services](../services-pages.md), la plus recente en premier.
 
+### 2026-12-23 — evolution (liste de la page Services avec traits)
+
+Liste refaite d'apres `Trait-Paralleles` et `Trait-Mobile` ; deux champs par service (texte du lien, ligne de prix) ; `Blocs::formules()` supprimee.
+**Difficulte** : la maquette n'etait dessinee qu'a 1280 px ; plus large, la courbe remontait entre deux services. **Solution** : proportions en vw et angle de sortie calcule selon l'ecran.
+**Difficulte** : le texte `screen-reader-text` d'un lien fausse une mesure par `Range` sur le lien entier (faux contacts trait / texte). **Solution** : mesurer le noeud de texte visible.
+Revue (code-reviewer, wordpress-reviewer) : aucun bloquant. Corrige : traits entiers le temps d'une image a chaque recalcul (peints tout de suite), liste masquee ou retiree par l'editeur (dessin vide, ecouteurs retires), `sizes` d'une photo en paysage, aide du champ Remarques. Ecarte : arreter le dessin hors ecran (aucune saccade mesuree), rapatrier `Blocs` dans `Page` (sans gain immediat), differer le recalcul (10 a 14 ms sur ordinateur).
+
 ### 2026-12-23 — evolution (textes de Suivi et maintenance, maquette de la liste)
 
 Textes de Suivi et maintenance valides et poses en base (fiche [Referencement](../../../general/features/seo-referencement.md)) ; ville retiree des textes visibles de Site vitrine et Boutique en ligne. Maquette de la nouvelle liste de la page Services validee, ordinateur et mobile. Aucun code change.
