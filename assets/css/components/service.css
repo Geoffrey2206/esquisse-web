@@ -76,13 +76,6 @@
 	text-wrap: balance;
 }
 
-.esw-service__titre em {
-	font-style: italic;
-	/* 400 : la seule graisse italique servie. */
-	font-weight: 400;
-	color: var( --esw-color-secondary );
-}
-
 .esw-service__tete {
 	max-width: 620px;
 	margin-bottom: 44px;
@@ -355,7 +348,7 @@
 }
 
 /* Trait tracé sous la fin du titre : au-dessus de 760 px seulement, le
-   relief en inline-block ne se coupe plus, et déborderait sur mobile. */
+   passage en inline-block ne se coupe plus, et déborderait sur mobile. */
 .esw-service__trait {
 	display: none;
 }

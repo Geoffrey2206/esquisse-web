@@ -145,7 +145,7 @@ final class Hero extends Widget_Base {
 				'label'       => __( 'Grande phrase', 'esquisse-web' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => __( 'De *l\'idée* à la réalité.', 'esquisse-web' ),
-				'description' => __( 'Phrase animée mot à mot, décorative : ce n\'est pas le titre de la page. Entourez d\'astérisques les mots en italique vert : De *l\'idée* à la réalité.', 'esquisse-web' ),
+				'description' => __( 'Phrase animée mot à mot, décorative : ce n\'est pas le titre de la page. Entourez d\'astérisques les mots en vert : De *l\'idée* à la réalité.', 'esquisse-web' ),
 				'label_block' => true,
 			]
 		);
@@ -413,7 +413,7 @@ final class Hero extends Widget_Base {
 
 	/**
 	 * Un <span> par mot, numéroté pour décaler son apparition (--i). Les
-	 * passages entre astérisques passent en <em>, même collés à une lettre
+	 * passages entre astérisques passent en vert, même collés à une lettre
 	 * ou à une ponctuation (« d'*idée*. ») : un mot qui en contient reste un
 	 * seul <span>, sans espace ajoutée. Les espaces de la saisie restent du
 	 * texte : le titre se lit, se copie et se coupe comme un titre ordinaire.
@@ -437,7 +437,7 @@ final class Hero extends Widget_Base {
 				}
 
 				if ( '' !== $morceau ) {
-					$html .= $relief ? '<em class="esw-hero__relief">' . esc_html( $morceau ) . '</em>' : esc_html( $morceau );
+					$html .= $relief ? '<span class="esw-hero__relief">' . esc_html( $morceau ) . '</span>' : esc_html( $morceau );
 				}
 			}
 

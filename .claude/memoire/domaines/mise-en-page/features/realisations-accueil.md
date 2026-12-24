@@ -42,6 +42,7 @@ La section `#realisations` de la maquette `Accueil v5`, sous la methode : surtit
 
 ## Points de vigilance
 
+- **2026-12-24** : titre de section « Mes realisations, de l'esquisse a la mise en ligne. » (en base ; une espace insecable apres « de » le fait passer a trois lignes a 1440). Photo du projet avec le texte alternatif de la mediatheque : le renseigner pour chaque projet. Les copies du ruban restent `aria-hidden`.
 - Contenu pose par un script jetable non conserve (`Document::save()`, `--user=1`) : realisations 73 / 75 / 77, photos 74 / 76 / 78, section `#realisations` apres `#methode`. A refaire en preprod (ou exporter page et contenus). ACF a installer en preprod et en production.
 - Changer le slug du type ou ajouter un type : incrementer `VERSION_REECRITURE`, sinon 404.
 - La page Elementor `realisations` et les pages projet `/realisations/{slug}/` cohabitent (pas d'archive du type) ; une page enfant de `realisations` serait captee par la regle du type, un projet nomme « categorie » par celle des archives par type.

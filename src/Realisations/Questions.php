@@ -41,11 +41,8 @@ final class Questions implements Hookable {
 		return sprintf(
 			'<section class="esw-realisation__questions" aria-labelledby="esw-realisation-questions-titre"><div class="esw-realisation__questions-tete esw-apparition"><p class="esw-realisation__surtitre">%1$s</p><h2 class="esw-realisation__titre" id="esw-realisation-questions-titre">%2$s</h2></div><div class="esw-apparition" data-esw-delai="120">%3$s</div></section>',
 			esc_html__( 'Questions fréquentes', 'esquisse-web' ),
-			wp_kses(
-				/* translators: %s: nom du projet ; la fin, entre <em>, en relief. */
-				sprintf( __( '%s, <em>en quelques questions.</em>', 'esquisse-web' ), esc_html( $projet->nom ) ),
-				[ 'em' => [] ]
-			),
+			/* translators: %s: nom du projet. */
+			esc_html( sprintf( __( '%s, en quelques questions.', 'esquisse-web' ), $projet->nom ) ),
 			$faq
 		);
 	}

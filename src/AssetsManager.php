@@ -139,6 +139,10 @@ final class AssetsManager implements Hookable {
 			$ids[] = ElementorTemplate::findIdByTitle( Blog\Page::TEMPLATE_APPEL );
 		}
 
+		if ( is_404() ) {
+			$ids[] = ElementorTemplate::findIdByTitle( Introuvable::TEMPLATE_TITLE );
+		}
+
 		$donnees = '';
 
 		foreach ( array_filter( $ids ) as $id ) {

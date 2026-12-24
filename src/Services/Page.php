@@ -84,13 +84,13 @@ final class Page {
 	}
 
 	/**
-	 * Un titre de section, passages en relief (italique sauge) entre
-	 * astérisques : « Selon votre besoin, *pas plus.* ». Un nombre impair
-	 * d'astérisques les laisse tels quels, visibles.
+	 * Un titre de section. Un passage entre astérisques, « Selon votre
+	 * besoin, *pas plus.* », reçoit le trait orange si $souligne. Un nombre
+	 * impair d'astérisques les laisse tels quels, visibles.
 	 *
 	 * @param string $id       Identifiant, pour nommer la section.
 	 * @param string $titre    Titre, saisi ou traduit.
-	 * @param bool   $souligne Un trait orange tracé sous le premier relief.
+	 * @param bool   $souligne Un trait orange tracé sous le premier passage.
 	 */
 	private static function titre( string $id, string $titre, bool $souligne = false ): string {
 		$morceaux = 0 === substr_count( $titre, '*' ) % 2 ? explode( '*', $titre ) : [ $titre ];
@@ -101,18 +101,16 @@ final class Page {
 				continue;
 			}
 
-			if ( 1 !== $i % 2 ) {
+			if ( 1 !== $i % 2 || ! $souligne ) {
 				$html .= esc_html( $morceau );
 				continue;
 			}
 
-			$html .= $souligne
-				? sprintf(
-					'<em class="esw-service__relief-trace">%1$s<svg class="esw-service__trait" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="%2$s"/></svg></em>',
-					esc_html( $morceau ),
-					esc_attr( self::TRAIT )
-				)
-				: '<em>' . esc_html( $morceau ) . '</em>';
+			$html .= sprintf(
+				'<span class="esw-service__relief-trace">%1$s<svg class="esw-service__trait" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="%2$s"/></svg></span>',
+				esc_html( $morceau ),
+				esc_attr( self::TRAIT )
+			);
 
 			$souligne = false;
 		}
@@ -316,7 +314,7 @@ final class Page {
 		return sprintf(
 			'<section class="esw-service__realisations" aria-labelledby="esw-service-realisations-titre"><div class="esw-service__tete esw-apparition">%1$s%2$s</div><div class="esw-projets"><div class="esw-projets__liste">%3$s</div></div>%4$s</section>',
 			self::surtitre( __( 'Réalisations', 'esquisse-web' ) ),
-			self::titre( 'esw-service-realisations-titre', __( 'Des projets *que j\'ai réalisés.*', 'esquisse-web' ) ),
+			self::titre( 'esw-service-realisations-titre', __( 'Des projets que j\'ai réalisés.', 'esquisse-web' ) ),
 			$rangees,
 			! is_string( $lien ) || '' === $lien
 				? ''
@@ -344,7 +342,7 @@ final class Page {
 		return sprintf(
 			'<section class="esw-service__questions" aria-labelledby="esw-service-questions-titre"><div class="esw-service__tete esw-apparition">%1$s%2$s</div><div class="esw-apparition" data-esw-delai="120">%3$s</div></section>',
 			self::surtitre( __( 'Questions fréquentes', 'esquisse-web' ) ),
-			self::titre( 'esw-service-questions-titre', __( 'Avant de *se lancer.*', 'esquisse-web' ) ),
+			self::titre( 'esw-service-questions-titre', __( 'Avant de se lancer.', 'esquisse-web' ) ),
 			$faq
 		);
 	}
@@ -364,7 +362,7 @@ final class Page {
 		return sprintf(
 			'<section class="esw-service__autres" aria-labelledby="esw-service-autres-titre"><div class="esw-service__tete esw-apparition">%1$s%2$s</div>%3$s</section>',
 			self::surtitre( __( 'Services', 'esquisse-web' ) ),
-			self::titre( 'esw-service-autres-titre', __( 'Vous avez *un autre besoin ?*', 'esquisse-web' ) ),
+			self::titre( 'esw-service-autres-titre', __( 'Vous avez un autre besoin ?', 'esquisse-web' ) ),
 			Cartes::rendre( $autres, __( 'Découvrir', 'esquisse-web' ) )
 		);
 	}

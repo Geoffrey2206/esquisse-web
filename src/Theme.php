@@ -26,6 +26,7 @@ final class Theme {
 				new Hardening(),
 				new SiteHeader(),
 				new SiteFooter(),
+				new Introuvable(),
 				new Realisations\TypeRealisation(),
 				new Realisations\Champs(),
 				new Realisations\Favori(),
@@ -46,6 +47,7 @@ final class Theme {
 				new Elementor\WidgetsManager(),
 				new Elementor\FaqBalisee(),
 				new Seo\DescriptionUnique(),
+				new Seo\Organisation(),
 			]
 		) )->registerServices();
 	}

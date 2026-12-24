@@ -26,7 +26,7 @@ final class Service {
 	 * @param float                                                                      $mobile_y     Idem, vertical.
 	 * @param float                                                                      $mobile_zoom  Taille de la photo rapportée au cercle.
 	 * @param array<int, array{nom: string, texte: string, delai: string, prix: string}> $formules  Formules nommées.
-	 * @param string                                                                     $formules_titre Titre de la section, fin en relief entre astérisques.
+	 * @param string                                                                     $formules_titre Titre de la section, fin à souligner entre astérisques.
 	 * @param string                                                                     $prix         Ligne de prix de la page Services.
 	 * @param string[]                                                                   $remarques    Une ligne chacune.
 	 * @param string                                                                     $inclus_titre « Inclus ».

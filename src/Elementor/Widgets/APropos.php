@@ -173,7 +173,7 @@ final class APropos extends Widget_Base {
 		}
 
 		if ( '' !== $titre ) {
-			echo '<h2 class="esw-apropos__titre">' . esc_html( $titre ) . '</h2>';
+			echo '<h2 class="esw-apropos__titre">' . $this->sansCoupure( $titre ) . '</h2>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé par sansCoupure().
 		}
 
 		if ( '' !== $texte ) {
@@ -185,6 +185,21 @@ final class APropos extends Widget_Base {
 		}
 
 		echo '</div></div></div></div>';
+	}
+
+	/**
+	 * Titre échappé, ses mots composés (« Geoffrey-Alexandre ») gardés sur
+	 * une ligne. En CSS plutôt qu'avec un trait d'union insécable : le nom
+	 * reste écrit tel qu'on le cherche.
+	 *
+	 * @param string $titre Titre saisi.
+	 */
+	private function sansCoupure( string $titre ): string {
+		return (string) preg_replace(
+			'/[\p{L}]+(?:-[\p{L}]+)+/u',
+			'<span class="esw-apropos__compose">$0</span>',
+			esc_html( $titre )
+		);
 	}
 
 	/**

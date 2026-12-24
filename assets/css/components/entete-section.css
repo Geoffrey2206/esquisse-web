@@ -8,8 +8,6 @@
  *
  * - Surtitre (classe esw-surtitre sur le widget Titre) : suivi d'un trait
  *   orange.
- * - Passage en relief du titre : saisi entre <em> dans le widget Titre
- *   (« Pensé pour vos besoins <em>réels.</em> »), en italique sauge.
  */
 
 .esw-entete-section .esw-surtitre .elementor-heading-title {
@@ -24,13 +22,6 @@
 	width: 28px;
 	height: 1.5px;
 	background: var( --esw-color-accent );
-}
-
-.esw-entete-section .elementor-heading-title em {
-	font-style: italic;
-	/* 400 : la seule graisse italique servie. */
-	font-weight: 400;
-	color: var( --esw-color-secondary );
 }
 
 /* Titre équilibré sur ses lignes en grand écran, coupé au plus juste sur mobile. */
