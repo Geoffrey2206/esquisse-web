@@ -22,6 +22,8 @@ Que tout le site parle la charte Esquisse Web (teal, orange en ponctuation, EB G
 - Ecarte : chargement local des Google Fonts par Elementor — il ecrit l'URL absolue du domaine dans `uploads/elementor/google-fonts/`, qui casse a la mise en ligne.
 - Ecarte : design system « Organic » reference par la maquette — il n'y sert plus qu'aux classes `.btn` ; la charte qui fait foi est « Direction artistique ».
 
+- **Logo v3** (2026-12-24, remplace toute la v2, les deux ne se melangent pas) : la page 9 de sa charte dit quel fichier va sur quel support. Compact de 140 a 319 px (en-tete, pied de page), courant des 320 px, principal des 480 px, icone mini de 24 a 39 px. Mediatheque : medias 24 a 34, 184, 185 et 238 remplaces **sous le meme identifiant**, logos et avatars en WebP, favicons en PNG. SVG dans le theme, la mediatheque les refuse.
+
 ## Fichiers et fonctions
 
 - `bin/elementor-kit-charte.php` — applique la charte au kit actif (`--user=<ID admin>` obligatoire) ; `esw_charte_fusion()` fusionne par `_id`.
@@ -30,7 +32,7 @@ Que tout le site parle la charte Esquisse Web (teal, orange en ponctuation, EB G
 - `assets/fonts/` — les trois woff2 et `OFL.txt` (licence obligatoire avec les fichiers).
 - `assets/css/variables.css` — reflet des globaux Elementor (sur `body`) et jetons propres au theme (sur `:root`). Un jeton propre n'y entre qu'avec le premier composant qui le lit : gouttiere, rayons de bloc, ombres et courbe de la maquette sont a ajouter avec leurs composants.
 - `assets/css/global.css` — anneau de focus, selection, transitions des boutons, ancres.
-- `assets/images/logo-assets/` — logos, wordmarks et icones de la charte en SVG (verifies : ni script ni image embarquee).
+- `assets/images/logo-assets/` — seulement les SVG du logo v3 que le site affiche (compact couleur, compact negatif, icone mini negative). Originaux et charte PDF : `D:/Esquisse web/assets/Esquisse_Web_Logo_v3`.
 
 ## Points de vigilance
 
@@ -47,6 +49,15 @@ Que tout le site parle la charte Esquisse Web (teal, orange en ponctuation, EB G
 - Pas de test automatise. Verifie le 2026-11-29 par mesure du rendu (agent render-inspector) a 1440 et 390 px sur une page de test temporaire, supprimee depuis : fond, texte, h1 a h3, lien et survol, bouton et survol, polices chargees, zero requete Google, anneau de focus — tout conforme.
 
 ## Journal
+
+### 2026-12-24 — evolution : logo v3
+
+Logo v2 retire du theme et de la mediatheque, v3 pose partout : en-tete, pied de page, credit, favicon, logo de l'organisation (Yoast), image de partage. Medias remplaces par script sous le meme identifiant, templates Header et Footer reenregistres par `Document::save()`, caches d'element purges.
+
+**Difficulte** : l'image de partage composee dans Chrome headless avait une bande blanche en bas, la zone visible etant plus basse que `--window-size`.
+**Solution** : capture plus haute que necessaire, puis rognage a 1200 x 630.
+
+**A refaire en preprod** : la mediatheque, Yoast et `site_icon` sont en base, hors depot.
 
 ### 2026-11-29 — creation
 

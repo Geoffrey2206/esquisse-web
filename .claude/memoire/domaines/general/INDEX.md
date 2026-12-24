@@ -15,7 +15,7 @@ Non specialise : charte graphique et socle du theme (styles globaux, durcissemen
 - `assets/css/fonts.css`, `assets/fonts/` — `@font-face` et woff2 de la charte
 - `assets/css/variables.css` — reflet des globaux Elementor et jetons du theme (dont `--esw-color-voile`)
 - `assets/css/global.css` — focus, selection, transitions des boutons, ancres
-- `assets/images/logo-assets/` — logos et icones SVG de la charte (texte non vectorise, sauf `wordmark-*-vectorise.svg`)
+- `assets/images/logo-assets/` — logo v3 : compact couleur et negatif, icone mini negative (SVG vectorises)
 - `src/Seo/DescriptionUnique.php` — une seule meta description : celle de Hello seulement si Yoast n'en sert pas
 - `src/Hardening.php — durcissement : XML-RPC, version, erreurs de connexion, enumeration des auteurs, en-tetes de securite
 

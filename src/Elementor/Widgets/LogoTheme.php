@@ -8,15 +8,14 @@ namespace EsquisseWeb\Theme\Elementor\Widgets;
  * Balise <img> d'un logo réglé dans un contrôle MEDIA : image de la
  * médiathèque (avec srcset), ou fichier du thème par défaut.
  *
- * Les logos par défaut sont des SVG du thème, texte vectorisé : les SVG
- * d'origine de la charte écrivent le texte en <text> sans embarquer Alex
- * Brush ni EB Garamond, et chargés en <img> ils sortent dans une police de
- * repli. La médiathèque refuse les SVG : d'où un réglage par défaut qui
- * pointe vers le thème, que la cliente remplace au besoin par une image.
+ * Les logos par défaut sont des SVG du thème, texte vectorisé : chargé en
+ * <img>, un SVG n'a pas accès aux polices de la page. La médiathèque refuse
+ * les SVG : d'où un réglage par défaut qui pointe vers le thème, que la
+ * cliente remplace au besoin par une image.
  *
  * fetchpriority="auto" sur chaque logo : l'optimiseur d'images d'Elementor
  * donne sinon la priorité haute au premier <img> de plus de 50 000 px²,
- * qui est le wordmark de l'en-tête (460 x 124), même masqué. Un attribut
+ * qui est le logo de l'en-tête (460 x 194), même masqué. Un attribut
  * déjà posé le fait passer à l'image suivante : la photo de tête de page,
  * vraie plus grande image de l'écran d'arrivée.
  */

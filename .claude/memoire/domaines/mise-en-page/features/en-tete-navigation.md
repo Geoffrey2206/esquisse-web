@@ -18,7 +18,7 @@ Un en-tete fidele a la maquette `Accueil v5`, que la cliente modifie sans code :
 - **Mode « transparent sur le hero » = reglage de page** Elementor (Reglages de la page > En-tete, `esw_header_sur_hero`), lu par `SiteHeader` qui ajoute `esw-header--sur-hero` au `<header>`. Pas de detection automatique du hero : une page sans photo n'aurait plus qu'un texte creme sur creme.
 - **Un seul en-tete**, pas deux navigations comme la maquette (l'une dans le hero, l'autre fixe) : liens et landmarks en double sinon. Etats portes par `<header>` : sticky creme par defaut ; absolu transparent en retrait de `--esw-hero-marge` ; `esw-header--fixe` (glisse depuis le haut) et `esw-header--sortie` (remonte) poses par `navigation.js`, via un IntersectionObserver sur un repere a 85vh — pas d'ecouteur de defilement.
 - **`header.css` dit l'etat, `navigation.css` l'affichage** : le premier publie des proprietes `--esw-nav-*` (couleurs, logo affiche, largeur, rembourrage), le second les lit.
-- **Logos par defaut = wordmarks vectorises** (`wordmark-*-vectorise.svg`, texte converti en traces depuis Alex Brush et EB Garamond, 460 x 124). Remplacables dans le widget par une image de la mediatheque.
+- **Logos par defaut = logo compact v3** (`esquisse-web-compact-couleur.svg` et `-negatif.svg`, vectorises, 460 x 194, affiches a 150 px ; minimum de la charte : 140 px). Remplacables dans le widget par une image de la mediatheque.
 - **Ecarts assumes a la maquette** : numeros 01-04 du menu mobile en sauge pale (orange sur teal 2,64:1, sauge pale 4,66:1), l'orange reste sur l'arc decoratif ; boutons ronds a 48 px (`--esw-cible-tactile`) au lieu de 46 ; graisse 500 des libelles retombee sur 400 (non servie) ; page en cours soulignee dans la barre (la maquette ne la marquait pas).
 - **Couleurs translucides derivees des jetons** par `color-mix()` (creme 60 % / 16 %, sauge pale 22 %, ombre orange 32 %), decor SVG colore en CSS : un changement de la charte suit partout.
 - **JS en ecouteurs delegues au document** : dans l'editeur, le widget est rendu a nouveau a chaque reglage.
@@ -37,7 +37,7 @@ Un en-tete fidele a la maquette `Accueil v5`, que la cliente modifie sans code :
 - `assets/css/components/navigation.css` — barre, points de rupture 1000 / 560 px, menu mobile (`@starting-style`).
 - `assets/js/components/navigation.js` — repli des commandes, fermetures, barre fixe.
 - `assets/css/variables.css` — jetons ajoutes : `--esw-courbe`, `--esw-gouttiere`, `--esw-hero-marge`, `--esw-header-hauteur` (69 px mesures).
-- `assets/images/logo-assets/wordmark-teal-vectorise.svg`, `wordmark-blanc-vectorise.svg` — logos par defaut.
+- `assets/images/logo-assets/esquisse-web-compact-couleur.svg`, `esquisse-web-compact-negatif.svg` — logos par defaut.
 
 ## Points de vigilance
 
@@ -48,7 +48,6 @@ Un en-tete fidele a la maquette `Accueil v5`, que la cliente modifie sans code :
 - Le `<dialog>` est dans le top layer : il echappe au `transform` du header fixe. Ne pas le sortir du widget.
 - Les logos de barre sont `loading="eager"` ; celui du menu mobile n'a pas d'attribut — un `loading` pose par le widget, l'optimiseur d'images en ajoutait un second.
 - Menu local « Menu principal » : Contact pointe sur la page 125 (comme dans « Pied de page ») ; Realisations et Services restent des **liens personnalises** vers `/realisations/` et `/services/`, a remplacer par les pages 99 et 119.
-- Wordmarks vectorises regeneres par un script Python (fontTools + uharfbuzz) non conserve dans le depot ; a refaire si la charte change le wordmark.
 
 ## Tests
 
@@ -58,6 +57,10 @@ Un en-tete fidele a la maquette `Accueil v5`, que la cliente modifie sans code :
 - Non verifie : navigateur reellement sans commandes d'invocation, Firefox et Safari, lecteur d'ecran reel.
 
 ## Journal
+
+### 2026-12-24 — evolution : logo v3
+
+Logo compact a la place des wordmarks, sans accroc. Toujours 150 px de large, mais 63 px de haut au lieu de 40 : la barre gagne une vingtaine de pixels.
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
