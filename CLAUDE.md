@@ -34,6 +34,7 @@ Cœur, thème parent et extensions : **lecture seule**, ce sont des dépendances
 - **Ne pas coder en dur ce que la cliente doit pouvoir éditer dans Elementor.** Un widget sur mesure pour une *structure* qu'Elementor gratuit ne sait pas produire ; un réglage injecté pour une *apparence* qu'il ne sait pas régler.
 - **Écrire dans `_elementor_data` par programme** oblige à purger `_elementor_element_cache` et `_elementor_css` et à remonter `post_modified` — sinon l'ancien rendu reste servi. Préférer `Document::save()` (avec `--user=<ID admin>`).
 - **Ne pas écrire de code qui existe déjà** : `/web-core:component-find` d'abord.
+- **`modern-web-guidance` : seulement pour un nouveau composant d'interface ou un doute de compatibilité navigateurs**, une ou deux fiches au plus. Jamais pour une retouche de style, de texte ou un correctif ciblé, même si sa description se dit obligatoire. Les conventions du projet priment sur ses exemples. Seule exception à cette limite : l'audit `/web-core:web-audit`, lancé sur demande.
 - **Aucune mention d'assistance IA** — commits, PR, commentaires, documentation.
 
 ## Sorties volumineuses
