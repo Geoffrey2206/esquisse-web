@@ -251,7 +251,7 @@
 .esw-methode__numero {
 	flex: none;
 	width: 30px;
-	color: var( --esw-color-accent );
+	color: var( --esw-color-orange-texte );
 	font-size: 17px;
 	font-weight: 700;
 }

@@ -557,7 +557,7 @@
 }
 
 .esw-contact-formulaire a.esw-contact-formulaire__lien:is( :hover, :focus ) {
-	color: var( --esw-color-accent );
+	color: var( --esw-color-sauge-pale );
 }
 
 .esw-contact-formulaire a.esw-contact-formulaire__lien:focus-visible {

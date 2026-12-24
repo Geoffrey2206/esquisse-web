@@ -378,7 +378,7 @@
 	}
 
 	.esw-projets .esw-projets__lien:hover {
-		color: var( --esw-color-accent );
+		color: var( --esw-color-orange-texte );
 	}
 }
 

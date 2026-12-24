@@ -21,7 +21,7 @@ Le hero de la maquette `Accueil v5` : une carte photo plein ecran, l'accroche (h
 - **Premier `focusin` de la page → `esw-hero-sans-intro` sur `<html>`** : l'intro s'acheve d'un coup, aucun lien n'est atteint invisible. Classe a sens unique : un `:has( :focus-visible ) { animation: none }` relancerait l'intro a la sortie du focus.
 - **Compteur** = `@property --esw-hero-pct <integer>` lu par `counter-reset`, dans un `<span aria-hidden>` (le contenu genere d'un `::after` du lien entrerait dans son nom accessible).
 - **Bouton = pilule du Bouton d'appel agrandie** (trait `PiluleAppel`, mesures `--esw-appel-*` : 72 px, pastille 40, marge 16, texte `clamp(19px,1.75vw,24px)`), centre a 16 px du bas de la carte ; fond creme et ombre sur `::before` pour pouvoir les faire apparaitre. Inerte (`pointer-events`) jusqu'a t = 0,935 (4,1 s), comme la maquette. Ombre derivee de l'encre.
-- **Ligne de presentation et mention sous le bouton** (`localite`, `mention`, chacune avec sa version `_mobile`) : rendues par `paragraphe( $s, $cle, $classe )`, vides = absentes. La mention est en absolu a 16 px du bas de la carte ; quand elle existe, `.esw-hero:has( .esw-hero__mention )` remonte le bouton a 48 px (et le contenu a 160 px sous 768) : `hero.js` lit la position du bouton, le cadre suit sans changement. Elle apparait avec le texte du bouton (t 0,93).
+- **Ligne de presentation et mention sous le bouton** (`localite`, `mention`, chacune avec sa version `_mobile`) : rendues par `paragraphe( $s, $cle, $classe )`, vides = absentes. La mention est en absolu, calee par le haut (`100% - 35.6px`, soit 16 px du bas) ; quand elle existe, `.esw-hero:has( .esw-hero__mention )` remonte le bouton a 48 px (et `--esw-hero-reserve-bas` a 160 px sous 768) : `hero.js` lit la position du bouton, le cadre suit sans changement. Elle apparait avec le texte du bouton (t 0,93).
 - **Variantes de textes** : accroche, texte, ligne de presentation et mention « mobile » sous 768 px (`__large` / `__mobile`), textes du bouton « courts » sous 480 px (`__long` / `__court`, generique dans `bouton-appel.css`). La version masquee l'est par `display: none`.
 - **Photo** : `<picture>` avec `<source media="(max-width: 767px)">` pour la photo mobile, `wp_get_attachment_image( 'full', loading=false, sizes=100vw )`. Pas de `fetchpriority` pose par le widget : l'optimiseur d'Elementor l'ajoute (et le doublait). Les logos portent `fetchpriority="auto"` pour qu'il ne le donne plus au wordmark de l'en-tete.
 - **Voile** : jeton `--esw-color-voile` (`#042421`, `variables.css`), en `color-mix()` ; pas une couleur du kit.
@@ -70,6 +70,10 @@ Le hero de la maquette `Accueil v5` : une carte photo plein ecran, l'accroche (h
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-24 — correctifs d'accessibilite (audit `.claude/audits/2026-12-24-web-moderne.md`)
+
+Avec un espacement de texte augmente (WCAG 1.4.12), l'accroche passait sous le menu et le bouton couvrait le texte : `.esw-hero` avait une hauteur fixe et le contenu etait en absolu. Carte en grille a trois rangees (`--esw-hero-reserve-haut` / `-bas` : menu et bouton), hauteur minimale au lieu de fixe : elle grandit avec le texte. Positions identiques a l'affichage normal sur 8 tailles, de 320 x 640 a 1440 x 900.
 
 ### 2026-12-14 — evolution (SEO de l'accueil)
 

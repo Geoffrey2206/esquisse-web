@@ -44,6 +44,14 @@ html:has( :target ) {
 	scroll-behavior: auto;
 }
 
+/* --- Titres : un mot trop long pour l'écran se coupe ---
+   Fort zoom ou espacement de texte augmenté (WCAG 1.4.10 et 1.4.12). */
+h1,
+h2,
+h3 {
+	overflow-wrap: break-word;
+}
+
 /* --- Focus clavier : l'anneau de la charte ---
    Teal sur crème, 7,1:1. Sur un fond teal, le composant le passe en crème.
    Mêmes sélecteurs que reset.css d'Hello (outline noir, halo blanc) : à

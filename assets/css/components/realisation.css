@@ -421,6 +421,7 @@
 	color: var( --esw-color-primary );
 	font: inherit;
 	text-align: left;
+	white-space: normal; /* reset.css d'Hello interdit le retour à la ligne dans un bouton. */
 	cursor: pointer;
 }
 
@@ -1042,6 +1043,7 @@
 
 .esw-realisation__temoignage::before {
 	content: "“";
+	content: "“" / "";
 	position: absolute;
 	top: -8px;
 	left: 24px;
@@ -1320,6 +1322,20 @@
 		right: calc( -1 * var( --esw-gouttiere ) - 92px );
 		width: 184px;
 		translate: 0 -50%;
+	}
+}
+
+/* Contraste élevé (Windows) : les fonds sont effacés, donc le « + » dessiné
+   et le rond de la poignée. */
+@media ( forced-colors: active ) {
+	.esw-realisation__plus::before,
+	.esw-realisation__plus::after {
+		background: ButtonText;
+	}
+
+	.esw-comparaison__poignee,
+	.esw-comparaison__poignee::after {
+		forced-color-adjust: none;
 	}
 }
 

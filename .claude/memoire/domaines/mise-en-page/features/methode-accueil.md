@@ -57,6 +57,10 @@ La section `#methode` de la maquette `Accueil v5`, sous les services : surtitre 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
 
+### 2026-12-24 — correctifs d'accessibilite (audit `.claude/audits/2026-12-24-web-moderne.md`)
+
+Numeros d'etape en `--esw-color-orange-texte` (4,9:1) : l'orange de la charte faisait 2,67:1 sur creme.
+
 ### 2026-11-29 — creation
 
 Widget Methode, feuille et script, section posee sous les services de la page Accueil, cinq photos de la maquette importees (ID 66 a 70).

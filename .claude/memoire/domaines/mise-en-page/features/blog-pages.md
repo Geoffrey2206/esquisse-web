@@ -68,6 +68,10 @@ Publier des conseils pour les artisans et commerçants du Vaucluse (maquettes «
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
 
+### 2026-12-24 — correctifs d'accessibilite (audit `.claude/audits/2026-12-24-web-moderne.md`)
+
+Sous 360 px, le `h1` de la page Blog (widget Elementor) passe a 10,7vw, avec `!important` pour passer devant le reglage d'Elementor : « votre site internet » etait coupe. « / » du fil d'Ariane tu aux lecteurs d'ecran (`content: "/" / ""`).
+
 ### 2026-12-24 — textes de la page Blog
 
 En-tête, appel, thèmes et extrait réécrits et validés section par section ; six articles de maquette passés en brouillon. Aucun code. Vérifié sur le HTML servi, pas à l'écran.

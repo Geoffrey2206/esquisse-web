@@ -141,6 +141,16 @@
 	}
 }
 
+/* Contraste élevé (Windows) : les fonds sont effacés, donc le signe dessiné. */
+@media ( forced-colors: active ) {
+	.esw-faq__declencheur .esw-faq__signe::before,
+	.esw-faq__declencheur .esw-faq__signe::after,
+	.esw-faq__declencheur[aria-expanded="true"] .esw-faq__signe::before,
+	.esw-faq__declencheur[aria-expanded="true"] .esw-faq__signe::after {
+		background: ButtonText;
+	}
+}
+
 @media ( prefers-reduced-motion: reduce ) {
 	.esw-faq__panneau,
 	.esw-faq__contenu,

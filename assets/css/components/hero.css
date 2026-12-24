@@ -51,10 +51,17 @@
 	--esw-hero-cadre-marge: clamp( 12px, 2vw, 28px );
 	--esw-hero-cadre-rayon: clamp( 18px, 2.4vw, 30px );
 
+	/* Haut et bas de la carte réservés au menu et au bouton. */
+	--esw-hero-reserve-haut: 120px;
+	--esw-hero-reserve-bas: 136px;
+
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr );
 	box-sizing: border-box;
-	height: 100vh;
-	height: 100svh;
-	min-height: 640px;
+	/* Un minimum, pas une hauteur : la carte grandit si le texte est
+	   agrandi ou espacé (WCAG 1.4.12). */
+	min-height: max( 640px, 100vh );
+	min-height: max( 640px, 100svh );
 	padding: var( --esw-hero-marge );
 	background: var( --esw-color-creme );
 	animation: esw-hero-intro 5s cubic-bezier( 0.45, 0, 0.55, 1 ) both;
@@ -72,7 +79,9 @@
 
 .esw-hero .esw-hero__carte {
 	position: relative;
-	height: 100%;
+	display: grid;
+	grid-template-rows: minmax( var( --esw-hero-reserve-haut ), 1fr ) auto minmax( var( --esw-hero-reserve-bas ), 1fr );
+	grid-template-columns: minmax( 0, 1fr );
 	overflow: hidden;
 	border-radius: clamp( 24px, 3vw, 40px );
 	background: var( --esw-color-text );
@@ -172,16 +181,15 @@
 	display: block;
 }
 
-/* --- Textes --- */
+/* --- Textes ---
+   Dans le flux, au milieu de la carte : c'est lui qui la fait grandir. */
 .esw-hero .esw-hero__contenu {
-	position: absolute;
-	top: 50%;
-	right: clamp( 28px, 5vw, 76px );
-	left: clamp( 28px, 5vw, 76px );
+	position: relative;
+	grid-row: 2;
+	margin-inline: clamp( 28px, 5vw, 76px );
 	max-width: 640px;
 	color: var( --esw-color-creme );
 	font-family: var( --esw-font-body );
-	transform: translateY( -50% );
 }
 
 /* L'accroche est le h1 de la page : elle reprend le texte courant, pas le
@@ -268,8 +276,10 @@
 
 .esw-hero .esw-hero__mention {
 	position: absolute;
+	/* 16 px du bas, une ligne comprise. Par le haut : une marge de paragraphe
+	   ajoutée par le visiteur la ferait remonter sous le bouton. */
+	top: calc( 100% - 35.6px );
 	right: 0;
-	bottom: 16px;
 	left: 0;
 	margin: 0;
 	padding-inline: 24px;
@@ -377,11 +387,15 @@ body:has( .esw-hero ) .esw-header--sur-hero > * {
 }
 
 /* Écran large mais peu haut (ordinateur portable) : le contenu, centré,
-   descendrait jusque sous le bouton. */
+   descendrait jusque sous le bouton. Il remonte de 20 px. */
 @media ( min-width: 768px ) and ( max-height: 760px ) {
 
+	.esw-hero {
+		--esw-hero-reserve-haut: 140px;
+	}
+
 	.esw-hero .esw-hero__contenu {
-		top: calc( 50% - 20px );
+		top: -20px;
 		max-width: 720px;
 	}
 
@@ -403,10 +417,14 @@ body:has( .esw-hero ) .esw-header--sur-hero > * {
 		);
 	}
 
-	.esw-hero .esw-hero__contenu {
-		top: auto;
-		bottom: 128px;
-		transform: none;
+	/* Le texte se cale en bas, au-dessus du bouton. */
+	.esw-hero {
+		--esw-hero-reserve-haut: 100px;
+		--esw-hero-reserve-bas: 128px;
+	}
+
+	.esw-hero .esw-hero__carte {
+		grid-template-rows: minmax( var( --esw-hero-reserve-haut ), 1fr ) auto var( --esw-hero-reserve-bas );
 	}
 
 	.esw-hero .esw-hero__accroche {
@@ -429,8 +447,8 @@ body:has( .esw-hero ) .esw-header--sur-hero > * {
 	}
 
 	/* 128 px sans mention + 32 px dont le bouton remonte (48 au lieu de 16). */
-	.esw-hero:has( .esw-hero__mention ) .esw-hero__contenu {
-		bottom: 160px;
+	.esw-hero:has( .esw-hero__mention ) {
+		--esw-hero-reserve-bas: 160px;
 	}
 
 	.esw-hero .esw-hero__mention {
