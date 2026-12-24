@@ -8,7 +8,7 @@
 
 ## Objectif metier
 
-Etre trouve par les artisans, commercants et entreprises qui cherchent un prestataire pour creer leur site, a Avignon, Orange et dans le Vaucluse (et a distance). Les textes se redigent et se valident dans Notion, puis se reportent sur le site. Premiere page traitee : l'accueil ; Realisations, Services et les quatre services ont suivi ; reste le Blog (Contact : a confirmer).
+Etre trouve par les artisans, commercants et entreprises qui cherchent un prestataire pour creer leur site, a Avignon, Orange et dans le Vaucluse (et a distance). Les textes se redigent et se valident dans Notion, puis se reportent sur le site. Premiere page traitee : l'accueil ; Realisations, Services, les quatre services et le Blog ont suivi (Contact : a confirmer).
 
 ## Decisions en vigueur
 
@@ -26,13 +26,14 @@ Etre trouve par les artisans, commercants et entreprises qui cherchent un presta
 - **Pas de ville dans les textes visibles des services** (decision de l'utilisateur, 2026-12-22) : « a Avignon comme dans le Vaucluse » repete dans chaque accroche sonnait ecrit pour les mots-cles. La ville reste dans le titre SEO, la meta et le mot-cle ; le chapo de la page Services garde seul la zone. Accroches de Site vitrine (« quand on cherche votre metier pres de chez vous ») et Boutique en ligne corrigees, question 3 de Site vitrine (« comme « plombier pres de chez moi » »).
 - **Suivi et maintenance** (valide le 2026-12-22, fiche Notion « Valide ») : titre « Maintenance de site WordPress a Avignon | Esquisse Web » (522 px), meta sans ville « Maintenance de votre site WordPress : mises a jour, sauvegardes, correctifs et petites retouches, sans engagement. Diagnostic gratuit. » (838 px), mot-cle « maintenance site WordPress Avignon » (requete peu disputee en local : annuaires, marche public). Faits : sauvegardes automatiques par UpdraftPlus dans toutes les formules, plus celle de l'hebergeur s'il le permet ; preavis de 30 jours (a mettre en FAQ, pas dans l'accroche). Formules validees le 2026-12-22 (titre « Choisissez le suivi *qui convient a votre site.* », une phrase « pour qui » par formule) ; **prix « Forfait mensuel »**, seule exception a « Sur devis » : les formules de maintenance ont un prix fixe, sans montant affiche. Inclus : mises a jour (WooCommerce compris), sauvegardes automatiques, correctif, devis avant intervention ; engagement et hebergement gere sortis de l'inclus vers la FAQ. 5 questions (recherche : FAQ de freelances, guides de contrat, guides d'hebergeurs) : pourquoi, prix sans chiffre, panne ou piratage, arreter, hebergement. **Piratage** : la reponse s'arrete a la remise en ligne depuis une sauvegarde saine ; l'utilisateur refuse toute mention de devis (hors CGV, traite au cas par cas avec le client) pour ne pas donner l'image d'une facturation a chaque pepin. Remise des acces en fin de contrat : non confirmee, non ecrite.
 - **Projet sur mesure** (valide le 2026-12-24, fiche Notion « Valide ») : titre « Application web sur mesure a Avignon | Esquisse Web » (484 px), meta sans ville « Application web et outil de gestion sur mesure : stocks, reservations, suivi de vos clients. J'etudie votre besoin avant le devis. Diagnostic gratuit. » (891 px), mot-cle « application web sur mesure Avignon » (volume non connu) ; h1 garde. Angle : remplacer les tableurs. Faits : 30 jours de correction sans frais et droits cedes au paiement integral (CGV, articles 8 et 9), prise en main et tests a chaque etape compris, entretien possible aussi pour une application Symfony (confirme par l'utilisateur). 5 questions (recherche : pages et guides de prestataires) : prix sans chiffre, logiciel existant ou sur-mesure, reprise d'Excel, propriete, apres la mise en ligne. **Non tranche** : reprise des fichiers Excel comprise ou facturee a part (la reponse dit « Oui » sans parler de prix).
+- **Blog** (valide le 2026-12-24, fiche Notion « Valide ») : titre « Conseils pour votre site internet | Blog Esquisse Web » (471 px), meta « Conseils pour creer votre site internet, etre trouve sur Google, vendre en ligne et entretenir WordPress, expliques simplement et sans jargon. » (873 px), mot-cle « conseils site internet » ; h1 « Des conseils pour *votre site internet* ». Ni ville, ni enumeration « artisans, commercants, independants » (refusee par l'utilisateur). Pages de theme : modele Yoast `title-tax-category` « %%term_title%% : conseils et articles %%page%% | Esquisse Web », `metadesc-tax-category` = `%%term_description%%` (theme sans description : pas de meta).
 - **Une seule meta description par page** (`Seo\DescriptionUnique`) : Hello Elementor imprimait la sienne (extrait) en plus de celle de Yoast ; elle n'est plus imprimee que la ou Yoast n'en a pas (repli). Limite : si la sortie de Yoast etait coupee, plus de description.
 - Non fait : donnees structurees `LocalBusiness` / `ProfessionalService` (Yoast gratuit ne les produit pas ; un service du theme via `wpseo_schema_graph` le pourrait) ; fiche Google Business Profile (premier levier local, hors site).
 
 ## Fichiers et fonctions
 
 - `src/Elementor/Widgets/Hero.php` — h1 de l'accueil (`accroche()`), voir [[hero-accueil]].
-- Le reste est **en base**, hors depot : meta `_yoast_wpseo_title`, `_yoast_wpseo_metadesc`, `_yoast_wpseo_focuskw` de la page 62 ; options `blogname`, `site_icon`, `wpseo_titles` (`website_name`, `company_*`) ; `post_excerpt` des services 113 / 114 / 115 ; textes Elementor de la page 62 (Services, Methode, Realisations, A propos) et du template Footer (6, appel).
+- Le reste est **en base**, hors depot : meta `_yoast_wpseo_title`, `_yoast_wpseo_metadesc`, `_yoast_wpseo_focuskw` de la page 62 ; options `blogname`, `site_icon`, `wpseo_titles` (`website_name`, `company_*`) ; `post_excerpt` des services 113 / 114 / 115 ; textes Elementor de la page 62 (Services, Methode, Realisations, A propos) et du template Footer (6, appel). Blog : metas Yoast de la page 128, `wpseo_titles` (`title-tax-category`, `metadesc-tax-category`), le reste dans [[blog-pages]].
 - `src/Seo/DescriptionUnique.php` (`helloEnRepli()`) — filtre `hello_elementor_description_meta_tag`.
 - `src/Support/BalisageFaq.php (`ajouter()`), `src/Elementor/FaqBalisee.php`, `src/Services/Questions.php`, `src/Realisations/Questions.php` — balisage FAQPage sur `wpseo_schema_webpage` ; questions par `Support\Accordeon::valides()`, reponses filtrees comme l'accordeon les rend.
 - Page Services, en base : page 119 (textes Elementor, widget `esw-faq` a 8 questions), metas Yoast de la 119, champs des services 113-116 (`update_field`), alt du media 112.
@@ -46,7 +47,8 @@ Etre trouve par les artisans, commercants et entreprises qui cherchent un presta
 - Les cartes services sont des extraits de fiches : les modifier change aussi les « autres services » des pages de service.
 - **FAQPage, un seul par page** : trois filtres sur `wpseo_schema_webpage`, le premier qui pose `mainEntity` l'emporte. `Realisations\Questions` et `Services\Questions` a la priorite 10, `Elementor\FaqBalisee` a 20 (repli). `FaqBalisee` sort sans decoder si `"esw-faq"` n'est pas dans `_elementor_data` brut ; un widget dans un template ou en widget global n'est pas lu, un widget masque a une largeur reste balise.
 - Le texte balise doit rester celui de la page : `name` = question aux entites decodees sans balise, reponse en texte seul echappee sur `< > &` seulement (apostrophes lisibles), avec balises par le meme `wp_kses` que l'accordeon.
-- **A faire** : la page Blog (titre et meta proposes le 2026-12-22, a revalider). La page Blog n'a **aucune** meta description. Rediger et publier pour de vrai l'article « WooCommerce ou Shopify » (post 134, contenu de maquette) : la question 3 de Boutique en ligne y renvoie sans lien, ajouter le lien une fois l'article ecrit.
+- **A trancher avant la mise en ligne** : la reponse 3 de Boutique en ligne (service 114) finit par « J'explique les deux logiques dans un article du blog. », or l'article 134 est en brouillon.
+- **A faire, apres la mise en ligne** : rediger les articles (six en brouillon) et la description des themes Boutique en ligne, Referencement et Maintenance. Rediger et publier pour de vrai l'article « WooCommerce ou Shopify » (post 134, contenu de maquette) : la question 3 de Boutique en ligne y renvoie sans lien, ajouter le lien une fois l'article ecrit.
 
 ## Tests
 
@@ -58,13 +60,11 @@ Etre trouve par les artisans, commercants et entreprises qui cherchent un presta
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
 
-### 2026-12-24 — evolution (Projet sur mesure)
+### 2026-12-24 — evolution (Blog)
 
-Derniere des quatre pages de service : textes valides section par section, reportes (Yoast, champs du service 115) et consignes dans Notion. Reponses sur la propriete et la garantie tirees des CGV (page 155) plutot que redigees de memoire.
-**Difficulte** : mesure des pixels, Pillow absent. **Solution** : `System.Drawing` en PowerShell (`MeasureString`, Arial en pixels, `GenericTypographic`), qui redonne les 500 px deja mesures pour Boutique en ligne.
+Titre, meta, mot-cle, en-tete, appel et themes du Blog ; modele de titre des pages de theme.
 
-### 2026-12-22 — evolution (pages de service, meta unique)
-
-Site vitrine valide et reporte (Yoast, champs du service 113, 5 questions). Les pages servaient deux meta description (Hello + Yoast). **Solution** : `Seo\DescriptionUnique`, Hello en repli seulement ; revue WordPress : sortie avant Yoast hors contenu singulier, appel protege par `try`.
+- **Difficulte** : le modele Yoast par defaut ajoutait « Archives » ; le premier remplacement perdait `%%page%%`, donc les pages 2 et suivantes auraient eu le meme titre.
+- **Solution** : `%%page%%` garde dans le modele, vide en page 1.
 
 Entrees anterieures : [archives/seo-referencement-journal.md](archives/seo-referencement-journal.md).

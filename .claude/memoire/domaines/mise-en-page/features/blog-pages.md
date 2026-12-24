@@ -1,6 +1,6 @@
 # Pages Blog (page Blog, archives par thème, recherche, page d'un article)
 
-**Domaine** : mise-en-page · **Creee** : 2026-12-02 · **Derniere intervention** : 2026-12-02
+**Domaine** : mise-en-page · **Creee** : 2026-12-02 · **Derniere intervention** : 2026-12-24
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -30,6 +30,9 @@ Publier des conseils pour les artisans et commerçants du Vaucluse (maquettes «
 - **Adresses** : structure `/blog/%postname%/`, base des catégories `blog/categorie`, des étiquettes `blog/etiquette` (réglages du site, pas du code).
 - Écarté : Gutenberg pour les articles et article entier en Elementor Canvas (ADR 0007) ; filtre instantané en JS de la maquette (ne porterait que sur la page affichée) ; FAQ en champs ACF (hors de l'éditeur Elementor) ; Gravatar.
 
+- **Textes validés le 2026-12-24** (Notion, fiche « Blog », section « Proposition ») : en-tête, appel, thème « Entretien » renommé « Maintenance » (identifiant d'URL `maintenance`), présentation du thème Site vitrine, extrait de l'article 130. Référencement : [[seo-referencement]].
+- **Un seul article publié (130)** ; 132 à 142 en brouillon, contenu de maquette d'une vingtaine de mots. Rédaction après la mise en ligne (décision de l'utilisateur) : ne pas les republier tels quels. D'ici là, « À la une » seule et une pastille de thème.
+
 ## Fichiers et fonctions
 
 - `home.php`, `category.php`, `search.php`, `single.php` — gabarits.
@@ -51,18 +54,23 @@ Publier des conseils pour les artisans et commerçants du Vaucluse (maquettes «
 - `ImagePrioritaire::vider()` dépend du module `image-loading-optimization` d'Elementor (nom et méthode publique) ; sans lui, rien ne casse, mais la priorité revient à WordPress.
 - Un thème dont tous les articles sont protégés garde sa pastille (le compte du terme les inclut) et mène à « Aucun article » ; au-delà de 20 thèmes, le plafond de requête coupe avant le tri par rang. La catégorie par défaut reste joignable par son adresse.
 - `.esw-une` est un conteneur de requêtes (`container-type: inline-size`) : ne pas lui donner une largeur dépendant de son contenu.
-- Contenu local posé par script (non versionné, à refaire en préprod) : réglages d'adresses, page 128 en page des articles, thèmes 13 à 16 (rangs 1 à 4), 7 articles 130 à 142 (texte complet pour le premier), templates 144 et 146, profil de l'administrateur (nom affiché, biographie, photo 12), « Bonjour tout le monde » à la corbeille.
+- Contenu local posé par script (non versionné, à refaire en préprod) : réglages d'adresses, page 128 en page des articles, thèmes 13 à 16 (rangs 1 à 4, 16 = « Maintenance », description du 13), article 130 publié (extrait réécrit) et 132 à 142 en brouillon, textes des templates 144 et 146, réglages Yoast ([[seo-referencement]]), profil de l'administrateur (nom affiché, biographie, photo 12), « Bonjour tout le monde » à la corbeille.
 
 ## Tests
 
-- Pas de test automatisé. PHPCS, `node --check`, pages en HTTP 200 sans erreur (`/blog/`, deux articles, deux thèmes, recherche avec et sans résultat), recherche vide 302 vers `/blog/`, article 142 protégé le temps du test (titre, formulaire, feuille, absent de la liste ; rétabli), flux RSS à 7 articles, règles de réécriture simulées (`WP::parse_request`) pour `/blog/page/2/`, `/blog/categorie/x/` et sa page 2, un article.
+- Pas de test automatisé. Le 2026-12-02, avec 7 articles publiés : PHPCS, `node --check`, pages en HTTP 200 sans erreur (`/blog/`, deux articles, deux thèmes, recherche avec et sans résultat), recherche vide 302 vers `/blog/`, article 142 protégé le temps du test (titre, formulaire, feuille, absent de la liste ; rétabli), flux RSS à 7 articles, règles de réécriture simulées (`WP::parse_request`) pour `/blog/page/2/`, `/blog/categorie/x/` et sa page 2, un article.
 - Mesure le 2026-12-02 en Chrome headless (agent render-inspector), 1440 × 900 et 390 × 844 tactile, après défilement. **Blog** : h1 74 / 42 px, `em` sauge 400 ; « À la une » 572 + 572, survol (image 1,05, arc 80deg, flèche 6 px), cible du clic = lien au centre de l'image et du texte ; pastilles sur une ligne défilante bord à bord à 390 ; champ 420 × 51 ; 3 colonnes de 355 px, visuel 4/3 rempli ; contour de focus sur la carte entière ; `scrollWidth` = largeur aux deux tailles. **Article** : visuel 1144 × 490 (350 × 220 à 390) ; colonnes 300 + 758 ; aside collé à 101 px ; lien 3 actif au h2 3 ; ancre à 109 px du haut ; bouton du sommaire replié / déplié à 390 ; écart avant h2 56 px ; encadré, image 16/9, citation, h3, FAQ fermée ; appel teal et anneau rogné ; « Écrit par » ; 3 cartes liées. **Thème** : 2 cartes, première en `fetchpriority="high"`. Une seule image prioritaire par page, aucun attribut doublé.
-- Non vérifié : éditeur Elementor ouvert sur un article, erreurs console (non exposées par l'outil), Firefox et Safari, lecteur d'écran réel, « Copier le lien » (contexte http en local), pagination réelle (7 articles, une seule page).
+- Non vérifié : éditeur Elementor ouvert sur un article, erreurs console (non exposées par l'outil), Firefox et Safari, lecteur d'écran réel, « Copier le lien » (contexte http en local), pagination réelle (un seul article publié).
+- 2026-12-24 : en-tête de la page Blog vu en Chrome headless à 1440 et 500 px ; appel sous l'article contrôlé dans le HTML seulement.
 
 ## Journal
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-24 — textes de la page Blog
+
+En-tête, appel, thèmes et extrait réécrits et validés section par section ; six articles de maquette passés en brouillon. Aucun code. Vérifié sur le HTML servi, pas à l'écran.
 
 ### 2026-12-02 — creation
 

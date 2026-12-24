@@ -2,6 +2,15 @@
 
 Fiche : [seo-referencement.md](../seo-referencement.md). Entrees les plus recentes en premier.
 
+### 2026-12-24 — evolution (Projet sur mesure)
+
+Derniere des quatre pages de service : textes valides section par section, reportes (Yoast, champs du service 115) et consignes dans Notion. Reponses sur la propriete et la garantie tirees des CGV (page 155) plutot que redigees de memoire.
+**Difficulte** : mesure des pixels, Pillow absent. **Solution** : `System.Drawing` en PowerShell (`MeasureString`, Arial en pixels, `GenericTypographic`), qui redonne les 500 px deja mesures pour Boutique en ligne.
+
+### 2026-12-22 — evolution (pages de service, meta unique)
+
+Site vitrine valide et reporte (Yoast, champs du service 113, 5 questions). Les pages servaient deux meta description (Hello + Yoast). **Solution** : `Seo\DescriptionUnique`, Hello en repli seulement ; revue WordPress : sortie avant Yoast hors contenu singulier, appel protege par `try`.
+
 ### 2026-12-22 — evolution (page Services)
 
 Textes valides section par section dans Notion puis reportes (page 119 par `Document::save()`, services 113-116 par `update_field`, Yoast, alt du media 112). Balisage FAQPage generalise (`Support\BalisageFaq`, trois appelants). Livraison par zone tranchee : zones d'expedition WooCommerce dans la boutique standard (carte de l'accueil gardee), livraison locale par secteur au sur-mesure.
