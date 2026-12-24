@@ -15,7 +15,7 @@ Le pied de page de la maquette `Accueil v5`, present sur toutes les pages : une 
 - **Template « Footer » en widgets natifs** (conteneurs, grille, Titre, Texte, Icones sociales) : la composition reste editable. Trois widgets maison seulement, pour ce qu'Elementor gratuit ne produit pas (ADR 0001) :
   - **Liste de liens** (`esw-liste-liens`) : un menu WordPress en liste verticale (Nav Menu est Pro). Par defaut l'emplacement `menu-2` « Footer » d'Hello ; `aria-label` reglable (« Pied de page », « Informations legales »). Typographie, couleurs et ecart dans l'onglet Style. Le titre de colonne reste un widget Titre natif.
   - **Bouton d'appel** (`esw-bouton-appel`) : pilule creme, pastille orange flechee qui s'elargit au survol et au focus pendant que « Reponse sous 48h » remplace « Prendre contact ». Survol et focus en CSS. La pastille « fait signe » **une fois a chaque entree du bouton a l'ecran** (`bouton-appel.js`, IntersectionObserver a 60 %, classe `esw-bouton-appel--signe`), coupee au survol et sous `prefers-reduced-motion`. La maquette la faisait tourner sans fin : WCAG 2.2.2 / RGAA 13.8 interdisent un mouvement de plus de 5 s sans moyen de l'arreter, et lancee au chargement elle se serait jouee hors de l'ecran. Le second texte reste lu : nom du lien « Prendre contact — Reponse sous 48h ».
-  - **Logo** (`esw-logo`) : par defaut `logo-complet-negatif-vectorise.svg` du theme. Le widget Image ecrirait l'URL absolue du fichier en base (casse a la mise en ligne) et la mediatheque refuse les SVG.
+  - **Logo** (`esw-logo`) : par defaut `esquisse-web-compact-negatif.svg` du theme (logo v3). Le widget Image ecrirait l'URL absolue du fichier en base (casse a la mise en ligne) et la mediatheque refuse les SVG.
 - **Menus** : « Pied de page » a l'emplacement Footer (Accueil, Realisations, Services, Contact, Blog) et « Informations legales » (Mentions legales, Politique de confidentialite, CGV), choisi dans le widget. Liens personnalises vers des pages pas encore creees, comme le menu du header.
 - **Appel « Parlons de votre projet. »** (2026-12-14) : texte « Un premier echange, sans engagement. Je vous reponds personnellement, avec mon diagnostic et mes recommandations. », bouton « Diagnostic gratuit » (meme nom que le bouton de l'en-tete ; « Demander mon diagnostic gratuit » ne tient pas dans les 290 px du Bouton d'appel, sans texte court). **Colonne de texte de l'appel : largeur 50 % + taille flex « Agrandir »** (`_flex_size: grow`) : le texte remplit la place laissee par le groupe bouton + reseaux et passe sur deux lignes ; en largeur `auto`, un texte long poussait le groupe sous lui des 1440 px. Sous ~1100 px, le groupe passe dessous (deja le cas avant).
 - **Menu et logo partages avec le widget Navigation** par les traits `MenuWordPress` et `LogoTheme` (refactorisation a comportement constant).
@@ -37,7 +37,7 @@ Le pied de page de la maquette `Accueil v5`, present sur toutes les pages : une 
 - `assets/css/components/footer.css` — carte, cercles, focus creme, liens Contact, page sans appel, credit.
 - `assets/css/components/bouton-appel.css`, `liste-liens.css`, `logo.css` — feuilles des widgets, chargees par `get_style_depends()`.
 - `assets/js/components/bouton-appel.js` — signe de la pastille a l'entree a l'ecran, charge par `get_script_depends()`.
-- `assets/images/logo-assets/logo-complet-negatif-vectorise.svg` — 460 x 366 : anneau de `logo-complet-negatif.svg`, monogramme « EW » vectorise (Alex Brush 78 px), wordmark blanc vectorise decale de 236 px. 98 ko, pour l'essentiel l'anneau d'origine.
+- `assets/images/logo-assets/esquisse-web-compact-negatif.svg` — logo du pied de page ; `esquisse-web-icone-mini-negatif.svg` — icone du credit.
 
 ## Points de vigilance
 
@@ -47,7 +47,6 @@ Le pied de page de la maquette `Accueil v5`, present sur toutes les pages : une 
 - Cles des controles a utiliser en ecrivant le template : typographie de Liste de liens = groupe `typographie_*` (pas `typography_*`) ; bordure des Icones sociales = `image_border_*` (nom historique d'Elementor) ; lignes de grille en unite `custom` `auto`, sinon `repeat(2, 1fr)` par defaut cree une seconde rangee vide de meme hauteur.
 - **Cache d'element d'Elementor** : Bouton d'appel et Logo sont mis en cache (`is_dynamic_content()` a `false`), dependances comprises. Un `get_script_depends()` ou `get_style_depends()` ajoute apres coup n'est pas charge tant que `_elementor_element_cache` du template n'est pas purge (constate avec `bouton-appel.js`). Meme cache : l'URL absolue du logo par defaut et du lien par defaut reste celle de l'ancien domaine apres une mise en ligne, jusqu'a la purge (`wp elementor flush-css` et purge du cache d'element a la mise en ligne).
 - Les feuilles du template et des widgets sont imprimees en pied de page (rendu sur `wp_footer`) : sans effet visible, le pied de page est hors de l'ecran d'arrivee.
-- Monogramme regenere par un script Python (fontTools + uharfbuzz, police `alex-brush-latin-400-normal.woff2` de l'artefact « Direction artistique ») non conserve dans le depot, comme les wordmarks. HarfBuzz ne lit pas le woff2 : le decompresser en TTF avant de le lui passer.
 
 ## Tests
 
@@ -58,6 +57,10 @@ Le pied de page de la maquette `Accueil v5`, present sur toutes les pages : une 
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-24 — evolution : logo v3
+
+Logo compact negatif a la place du logo complet, texte alternatif « Esquisse Web » (la promesse n'est plus dans l'image), icone mini negative dans le credit. Sans accroc.
 
 ### 2026-12-14 — evolution (contenu de l'appel)
 

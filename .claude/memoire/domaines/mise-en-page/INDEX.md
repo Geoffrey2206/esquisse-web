@@ -78,7 +78,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 
 ## Fiches
 
-- [En-tete et menu mobile](features/en-tete-navigation.md) — widget Navigation, menu `<dialog>`, header transparent sur le hero, wordmarks vectorises
+- [En-tete et menu mobile](features/en-tete-navigation.md) — widget Navigation, menu `<dialog>`, header transparent sur le hero, logo compact v3
 - [Pied de page](features/pied-de-page.md) — template Footer natif, widgets Liste de liens, Bouton d'appel et Logo, reglage « Masquer l'appel »
 - [Hero de l'accueil](features/hero-accueil.md) — widget Hero, accroche en h1 (SEO), ligne de presentation et mention sous le bouton, intro animee en une propriete `@property`, cadre trace, page Accueil, priorite de la photo
 - [Services de l'accueil](features/services-accueil.md) — widget Services, en-tete de section par marqueur, apparition au defilement partagee, cadrage mobile par carte

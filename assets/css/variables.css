@@ -76,9 +76,9 @@ body {
 	   transparent s'y aligne. */
 	--esw-hero-marge: clamp( 8px, 1.2vw, 16px );
 
-	/* Hauteur de la barre du header, mesurée : 12 + bouton 44 + 12 + filet.
+	/* Hauteur de la barre du header, mesurée : 12 + logo 63 + 12 + filet.
 	   Décale les ancres (global.css). */
-	--esw-header-hauteur: 69px;
+	--esw-header-hauteur: 89px;
 
 	/* Initiales des avis (fond, encre), une paire par avis, en boucle de
 	   cinq : décor de la maquette, hors kit. Encre sur fond 5,9:1 au moins. */

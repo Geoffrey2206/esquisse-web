@@ -36,14 +36,12 @@ final class Navigation extends Widget_Base {
 	private const EMPLACEMENT = 'menu-1';
 
 	/**
-	 * Logos par défaut : wordmarks de la charte, texte vectorisé, 460 × 124.
-	 * Les wordmark-*.svg d'origine écrivent le texte en Alex Brush et EB
-	 * Garamond sans les embarquer : chargés en <img>, ils n'ont pas accès aux
-	 * polices de la page et s'affichent dans une police de repli.
+	 * Logos par défaut : logo compact de la charte v3 (sans la promesse),
+	 * prévu pour l'en-tête à partir de 140 px de large. Texte vectorisé.
 	 */
-	private const LOGO_FONCE = 'assets/images/logo-assets/wordmark-teal-vectorise.svg';
-	private const LOGO_CLAIR = 'assets/images/logo-assets/wordmark-blanc-vectorise.svg';
-	private const LOGO_DIMS  = [ 460, 124 ];
+	private const LOGO_FONCE = 'assets/images/logo-assets/esquisse-web-compact-couleur.svg';
+	private const LOGO_CLAIR = 'assets/images/logo-assets/esquisse-web-compact-negatif.svg';
+	private const LOGO_DIMS  = [ 460, 194 ];
 	private const LOGO_SIZES = '150px';
 
 	public function get_name(): string {
