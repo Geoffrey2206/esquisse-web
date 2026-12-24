@@ -20,3 +20,4 @@ Seul fichier de la memoire injecte a chaque session : il ne porte que le routage
 | [0007](decisions/0007-articles-elementor-gabarit-theme.md) | Articles ecrits dans Elementor, encadres par le gabarit du theme | 2026-12-02 |
 | [0008](decisions/0008-pas-de-bandeau-cookies.md) | Pas de bandeau cookies tant qu'aucun traceur n'est charge | 2026-12-02 |
 | [0009](decisions/0009-avis-section-masquee-sans-avis.md) | Section avis masquee tant qu'aucun avis ne s'affiche (remplace 0004) | 2026-12-14 |
+| [0010](decisions/0010-matomo-sans-cookie.md) | Mesure d'audience par Matomo auto-heberge, sans cookie ni bandeau | 2026-12-24 |

@@ -23,7 +23,7 @@ Non specialise : charte graphique et socle du theme (styles globaux, durcissemen
 
 - SEO d'une page : textes rediges et valides dans Notion (« Contenus du site Esquisse Web — atelier de reecriture », base « Pages du site »), puis reportes ; titre et meta dans l'encart Yoast de la page (ou `_yoast_wpseo_title` / `_yoast_wpseo_metadesc`).
 
-- `esw_charte_appliquer()` (`bin/elementor-kit-charte.php`) — `node bin/wp-local.mjs eval-file bin/elementor-kit-charte.php --user=1`
+- `esw_charte_appliquer()` (`bin/elementor-kit-charte.php`) — `node bin/wp-local.mjs eval-file bin/elementor-kit-charte.php --user=2`
 
 ## Fiches
 
@@ -32,6 +32,8 @@ Non specialise : charte graphique et socle du theme (styles globaux, durcissemen
 
 ## Pieges connus
 
+- **Comptes** : le compte `admin` (ID 1) est supprime depuis le 2026-12-24. Le seul administrateur est l'ID **2** : `--user=2` partout ou une ancienne fiche ecrit `--user=1`. Son `user_nicename` differe expres de son identifiant : ne pas les realigner.
+- **Commentaires** : fermes sur l'article 130. Le reglage par defaut de WordPress reste « ouvert » : les brouillons 132 a 142 le sont encore.
 - Titre et meta description : Google coupe en **pixels** (~580 px en Arial 20, ~920 px en Arial 14), pas en caracteres. Mesurer avant de valider (`System.Drawing` en PowerShell, sans dependance).
 - Favicon importe dans le personnalisateur mais non publie : `site_icon` reste a 0, aucun `<link rel="icon">` servi, sans erreur.
 - Contenu SEO (Yoast, textes Elementor, extraits des services) en base : il ne suit pas le depot, a reporter en preprod.
