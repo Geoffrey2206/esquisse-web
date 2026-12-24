@@ -134,7 +134,7 @@ final class ContactFormulaire extends Widget_Base {
 				'label'   => __( 'Texte', 'esquisse-web' ),
 				'type'    => Controls_Manager::TEXTAREA,
 				'rows'    => 3,
-				'default' => __( 'Je lis votre message et je reviens vers vous sous 48h avec votre diagnostic.', 'esquisse-web' ),
+				'default' => __( 'Je lis votre message et je vous contacte sous 48h pour fixer notre premier rendez-vous.', 'esquisse-web' ),
 			]
 		);
 

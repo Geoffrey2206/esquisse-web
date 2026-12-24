@@ -119,7 +119,7 @@ final class Engagements extends Widget_Base {
 		return [
 			[
 				'titre' => __( 'Diagnostic gratuit', 'esquisse-web' ),
-				'texte' => __( 'Sous 48h, trois recommandations concrètes et un devis chiffré, sans engagement.', 'esquisse-web' ),
+				'texte' => __( 'Un premier entretien pour comprendre votre besoin, puis trois recommandations concrètes et un devis chiffré.', 'esquisse-web' ),
 			],
 			[
 				'titre' => __( 'Garantie 30 jours', 'esquisse-web' ),

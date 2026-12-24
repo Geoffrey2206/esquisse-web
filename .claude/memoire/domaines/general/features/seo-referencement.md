@@ -44,6 +44,7 @@ Etre trouve par les artisans, commercants et entreprises qui cherchent un presta
 
 ## Points de vigilance
 
+- **Parcours a ecrire partout** (2026-12-24) : le client ecrit, Geoffrey le contacte sous 48h (appel ou premier rendez-vous), entretien gratuit, puis recommandations et devis chiffre. Ne jamais promettre un diagnostic ou un devis sous 48h des l'envoi du formulaire. « Diagnostic gratuit » reste sur tous les boutons. Metas de l'accueil et de Contact revues en consequence.
 - **Tout ce contenu vit dans la base locale** : a reporter en preprod (export de la base ou des pages), ou a refaire. Les scripts d'ecriture (`Document::save()`, `--user=1`) etaient jetables.
 - Le texte « Developpeur web » reste le libelle de metier (presentation, articles) ; ne pas le remettre en h1.
 - Ecrire une meta Yoast par `update_post_meta()` suffit en local (titre et description servis aussitot) ; si Yoast ne la reprend pas ailleurs (indexables), passer par l'editeur.
