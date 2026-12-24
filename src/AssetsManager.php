@@ -73,6 +73,11 @@ final class AssetsManager implements Hookable {
 		// SiteFooter) : leurs feuilles se chargent donc partout.
 		$this->style( 'esw-header', 'assets/css/components/header.css', [ 'esw-variables' ] );
 		$this->style( 'esw-footer', 'assets/css/components/footer.css', [ 'esw-variables' ] );
+
+		// Bouton WhatsApp : la feuille suit l'extension, et part avec elle.
+		if ( wp_style_is( 'qlwapp-frontend', 'registered' ) ) {
+			$this->style( 'esw-whatsapp', 'assets/css/components/whatsapp.css', [ 'esw-variables', 'qlwapp-frontend' ] );
+		}
 	}
 
 	/**

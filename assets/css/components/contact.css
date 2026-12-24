@@ -79,6 +79,9 @@
 }
 
 .esw-contact .esw-contact__coordonnees a {
+	display: inline-flex;
+	align-items: center;
+	min-height: var( --esw-cible-tactile );
 	color: var( --esw-color-primary );
 	font-weight: 700;
 	text-decoration: none;

@@ -26,6 +26,21 @@
 	color: var( --esw-liens-survol, var( --esw-color-sauge-pale ) );
 }
 
+/* Au doigt, les lignes se touchent : 44 px chacune, sans écart mort. */
+@media ( max-width: 1024px ), ( pointer: coarse ) {
+
+	.esw-liens .esw-liens__liste {
+		gap: 0;
+	}
+
+	.esw-liens .esw-liens__liste a {
+		display: inline-flex;
+		align-items: center;
+		min-width: 44px;
+		min-height: 44px;
+	}
+}
+
 /* La page en cours, que la couleur seule ne distinguerait pas. */
 .esw-liens .esw-liens__liste a[aria-current="page"] {
 	text-decoration: underline;

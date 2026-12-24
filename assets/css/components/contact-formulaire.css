@@ -314,6 +314,7 @@
 }
 
 .esw-contact-formulaire .esw-form__choix-bouton.esw-form__choix-bouton:hover {
+	border-color: var( --esw-color-accent );
 	background: var( --esw-color-creme );
 	color: var( --esw-color-text );
 }

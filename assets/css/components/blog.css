@@ -54,7 +54,11 @@
 	color: var( --esw-color-sauge-pale );
 }
 
+/* La zone tactile dépasse le texte sans écarter les lignes. */
 .esw-fil .esw-fil__lien {
+	display: inline-block;
+	padding-block: 12px;
+	margin-block: -12px;
 	color: var( --esw-color-gris );
 	text-decoration: none;
 	transition: color var( --esw-transition );
