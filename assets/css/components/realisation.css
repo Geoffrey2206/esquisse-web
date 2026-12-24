@@ -92,7 +92,8 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	margin-bottom: clamp( 28px, 4vw, 44px );
+	min-height: var( --esw-cible-tactile );
+	margin-bottom: clamp( 12px, 2vw, 24px );
 	color: var( --esw-color-primary );
 	font-size: 17px;
 	text-decoration: none;
@@ -423,6 +424,14 @@
 	cursor: pointer;
 }
 
+.esw-realisation .esw-realisation__declencheur:hover {
+	color: var( --esw-color-secondary );
+}
+
+.esw-realisation__declencheur:hover .esw-realisation__plus {
+	border-color: var( --esw-color-primary );
+}
+
 .esw-realisation__pastille {
 	display: grid;
 	flex: none;
@@ -451,7 +460,7 @@
 	height: 34px;
 	border: 1.5px solid var( --esw-color-sauge-pale );
 	border-radius: 50%;
-	transition: rotate 0.4s var( --esw-courbe );
+	transition: rotate 0.4s var( --esw-courbe ), border-color var( --esw-transition );
 }
 
 .esw-realisation__plus::before,
@@ -843,6 +852,11 @@
 	cursor: pointer;
 }
 
+/* Anneau de focus crème : celui du thème est teal, invisible sur la galerie. */
+.esw-realisation :is( .esw-realisation__fleche, .esw-realisation__vignette ):focus-visible {
+	outline-color: var( --esw-color-creme );
+}
+
 .esw-realisation .esw-realisation__fleche:hover {
 	border-color: var( --esw-color-creme );
 	background: var( --esw-color-creme );
@@ -971,8 +985,12 @@
 	transition: opacity 0.3s;
 }
 
-.esw-realisation .esw-realisation__vignette[aria-current="true"] {
+.esw-realisation .esw-realisation__vignette:is( :hover, :focus-visible, [aria-current="true"] ) {
 	opacity: 1;
+}
+
+.esw-realisation .esw-realisation__vignette:active {
+	opacity: 0.6;
 }
 
 .esw-realisation__miniature {

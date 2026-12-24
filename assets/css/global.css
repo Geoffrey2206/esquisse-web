@@ -61,6 +61,12 @@ textarea:focus-visible {
 	box-shadow: none;
 }
 
+/* --- Appui ---
+   Réponse immédiate au clic et au doigt, là où le survol n'existe pas. */
+:is( a, button, summary, [role="button"] ):active {
+	opacity: 0.8;
+}
+
 ::selection {
 	background: var( --esw-color-sauge-pale );
 	color: var( --esw-color-text );
