@@ -30,10 +30,12 @@ Non specialise : charte graphique et socle du theme (styles globaux, durcissemen
 - [Charte graphique](features/charte-graphique.md) — kit Elementor, jetons, police
 - [Referencement (SEO)](features/seo-referencement.md) — requetes « creation site internet + ville », h1 et textes de l'accueil, titre et meta mesures en pixels, textes des pages Realisations, Services, Blog et Contact, nom du site, organisation Yoast, favicon
 
+- [Preprod et deploiement](features/preprod-deploiement.md) — staging OVH protege, envoi du theme par GitHub Actions, reste a faire a la mise en ligne
+
 ## Pieges connus
 
 - **Comptes** : le compte `admin` (ID 1) est supprime depuis le 2026-12-24. Le seul administrateur est l'ID **2** : `--user=2` partout ou une ancienne fiche ecrit `--user=1`. Son `user_nicename` differe expres de son identifiant : ne pas les realigner.
-- **Commentaires** : fermes sur l'article 130. Le reglage par defaut de WordPress reste « ouvert » : les brouillons 132 a 142 le sont encore.
+- **Commentaires** : fermes sur tous les articles et par defaut (`default_comment_status`).
 - Titre et meta description : Google coupe en **pixels** (~580 px en Arial 20, ~920 px en Arial 14), pas en caracteres. Mesurer avant de valider (`System.Drawing` en PowerShell, sans dependance).
 - Favicon importe dans le personnalisateur mais non publie : `site_icon` reste a 0, aucun `<link rel="icon">` servi, sans erreur.
 - Contenu SEO (Yoast, textes Elementor, extraits des services) en base : il ne suit pas le depot, a reporter en preprod.

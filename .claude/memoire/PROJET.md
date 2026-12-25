@@ -38,7 +38,7 @@ Extensions actives (extrait) : Simple Cloudflare Turnstile, UpdraftPlus, Matomo,
 | Environnement | URL | Notes |
 |---|---|---|
 | Local | http://esquisse-web.local | Local by Flywheel, WP-CLI via `bin/wp-local.mjs` |
-| Recette | https://staging.esquisse-web.fr (prevue, pas encore creee) | OVH |
+| Recette | https://staging.esquisse-web.fr (protegee par mot de passe) | OVH |
 | Production | https://esquisse-web.fr (cible annoncee par la charte, pas encore en ligne) | Hebergeur : OVH |
 
 ## Perimetre du site
