@@ -26,7 +26,7 @@ final class LienService {
 	 * @param string $url  Adresse d'un lien.
 	 * @param string $slug Slug du service.
 	 */
-	public static function pourService( string $url, string $slug ): string {
+	private static function pourService( string $url, string $slug ): string {
 		if ( '' === $slug || ! self::versContact( $url ) ) {
 			return $url;
 		}

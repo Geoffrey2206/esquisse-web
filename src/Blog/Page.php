@@ -144,7 +144,9 @@ final class Page {
 	}
 
 	private static function partage( Article $article ): string {
-		$url    = rawurlencode( $article->lien );
+		$url = rawurlencode( $article->lien );
+		// get_the_title() rend des entités (&#8217;), qu'une adresse afficherait telles quelles.
+		$titre  = rawurlencode( html_entity_decode( $article->titre, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
 		$icones = [
 			'linkedin' => '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
 			'facebook' => '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
@@ -172,10 +174,10 @@ final class Page {
 			$svg( 'lien' ),
 			esc_html__( 'Copier le lien de l\'article', 'esquisse-web' ),
 			esc_attr__( 'Copie impossible : copiez l\'adresse de la page.', 'esquisse-web' ),
-			$reseau( 'whatsapp', 'https://wa.me/?text=' . rawurlencode( $article->titre . ' ' ) . $url, __( 'Partager sur WhatsApp (nouvelle fenêtre)', 'esquisse-web' ) ),
+			$reseau( 'whatsapp', 'https://wa.me/?text=' . $titre . '%20' . $url, __( 'Partager sur WhatsApp (nouvelle fenêtre)', 'esquisse-web' ) ),
 			sprintf(
 				'<a class="esw-partage__bouton" href="%1$s">%2$s<span class="screen-reader-text">%3$s</span></a>',
-				esc_url( 'mailto:?subject=' . rawurlencode( $article->titre ) . '&body=' . $url ),
+				esc_url( 'mailto:?subject=' . $titre . '&body=' . $url ),
 				$svg( 'courriel' ),
 				esc_html__( 'Envoyer par e-mail', 'esquisse-web' )
 			),

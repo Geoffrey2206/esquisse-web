@@ -61,7 +61,8 @@
 		}
 	} );
 
-	document.addEventListener( 'click', ( evenement ) => {
+	// pointerdown : iOS n'envoie pas toujours de click hors d'un élément interactif.
+	document.addEventListener( 'pointerdown', ( evenement ) => {
 		if ( ! menu.contains( evenement.target ) ) {
 			menu.open = false;
 		}

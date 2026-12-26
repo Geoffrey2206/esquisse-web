@@ -114,6 +114,8 @@
 		carrousel.classList.add( 'est-carrousel' );
 		fleches.hidden = false;
 		listeVignettes.hidden = false;
+		// Une zone qui défile prend le focus : flèches et vignettes suffisent.
+		fenetre.tabIndex = -1;
 
 		fleches.querySelectorAll( '[data-esw-pas]' ).forEach( function ( fleche ) {
 			fleche.addEventListener( 'click', function () {
@@ -154,14 +156,17 @@
 			{ passive: true }
 		);
 
-		// Le doigt reprend la main sur un défilement lancé par un bouton.
-		fenetre.addEventListener(
-			'touchstart',
-			function () {
-				visee = null;
-			},
-			{ passive: true }
-		);
+		// Le doigt ou la molette reprennent la main sur un défilement lancé
+		// par un bouton.
+		[ 'touchstart', 'pointerdown', 'wheel' ].forEach( function ( geste ) {
+			fenetre.addEventListener(
+				geste,
+				function () {
+					visee = null;
+				},
+				{ passive: true }
+			);
+		} );
 
 		// Rotation du téléphone : la capture en cours reste calée.
 		window.addEventListener( 'resize', function () {

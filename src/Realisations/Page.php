@@ -218,11 +218,11 @@ final class Page {
 	 * @param string $valeur Valeur saisie.
 	 */
 	private static function valeur( string $valeur ): string {
-		if ( ! preg_match( '/^(\S*\d(?:[\d\s.,]*\d)?)\s+(\D+)$/u', $valeur, $parties ) ) {
+		if ( ! preg_match( '/^(\S*\d(?:[\d\s.,]*\d)?)(\s+)(\D+)$/u', $valeur, $parties ) ) {
 			return esc_html( $valeur );
 		}
 
-		return esc_html( $parties[1] ) . ' <span class="esw-realisation__unite">' . esc_html( $parties[2] ) . '</span>';
+		return esc_html( $parties[1] . $parties[2] ) . '<span class="esw-realisation__unite">' . esc_html( $parties[3] ) . '</span>';
 	}
 
 	/**

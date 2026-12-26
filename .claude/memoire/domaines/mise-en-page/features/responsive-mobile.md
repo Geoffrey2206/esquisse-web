@@ -34,6 +34,7 @@ Site confortable au doigt sur un telephone courant (390 px, sans debordement des
 - Apres deploiement, vider le cache d'Elementor (rendu du widget Liste des services modifie).
 - Une unite de chiffre longue (plus de 10 lettres environ) remplit l'anneau : rester court dans la fiche du projet.
 - Renvois de l'article 130 vers les services : contenu en base, a poser en preprod.
+- **Pied de page, ordre au clavier** : les reseaux sont dans le bloc de l'appel, donc lus avant Navigation alors qu'ils s'affichent en dernier. A corriger en preprod en deplacant le widget dans le template « Footer ».
 
 ## Tests
 
@@ -47,3 +48,5 @@ Premiere passe mobile, puis variantes choisies sur planche : realisation A, chif
 
 **Difficulte** : la carte du projet seul (ordinateur) partage ses regles avec la carte en colonne.
 **Solution** : la colonne est la base de `--fixe`, `--seul` retablit la carte large a partir de 1025 px.
+
+Revue : titre decode avant partage (entites), galerie qui rend la main a la molette, zone defilante hors tabulation, menu ferme par `pointerdown`.
