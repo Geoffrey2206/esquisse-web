@@ -90,3 +90,64 @@
 	line-height: 1.45;
 	text-wrap: pretty;
 }
+
+/* --- Mobile : une liste, plus de défilement ---
+   Coupée au bord de la carte, la rangée passait pour un défaut
+   d'affichage. Un fil relie les anneaux, de l'un à l'autre. */
+@media ( max-width: 767px ) {
+
+	.esw-engagements {
+		margin-bottom: 0;
+		padding-bottom: 0;
+		overflow-x: visible;
+	}
+
+	.esw-engagements .esw-engagements__liste {
+		grid-auto-flow: row;
+		grid-auto-columns: auto;
+		gap: 0;
+	}
+
+	.esw-engagements__item {
+		position: relative;
+		display: grid;
+		grid-template-columns: 48px minmax( 0, 1fr );
+		gap: 4px 18px;
+		align-content: start;
+		padding-bottom: 28px;
+	}
+
+	.esw-engagements__item:last-child {
+		padding-bottom: 0;
+	}
+
+	.esw-engagements__item:not( :last-child )::before {
+		content: "";
+		position: absolute;
+		top: 48px;
+		bottom: 0;
+		left: 23.5px;
+		width: 1px;
+		background: var( --esw-color-sauge-pale );
+	}
+
+	.esw-engagements__pastille {
+		grid-row: 1 / span 2;
+		width: 48px;
+		height: 48px;
+		margin: 0;
+	}
+
+	/* Titre seul ou suivi d'un texte : centré sur l'anneau, ou au-dessus. */
+	.esw-engagements .esw-engagements__titre {
+		padding-top: 11px;
+	}
+
+	.esw-engagements :is( .esw-engagements__titre, .esw-engagements__texte ) {
+		grid-column: 2;
+	}
+
+	.esw-engagements .esw-engagements__texte {
+		font-size: 17px;
+	}
+}

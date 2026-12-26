@@ -4,8 +4,7 @@
  * Maquettes « Trait-Paralleles » (ordinateur) et « Trait-Mobile ». Un
  * article par service : grande photo ronde coupée par le bord de l'écran,
  * à droite puis à gauche ; de l'autre côté, mot-clé, nom, accroche, nom et
- * délai des formules, prix, lien vers la page du service (pilule) et appel
- * (lien souligné). Quatre traits parallèles passent d'une photo à la
+ * délai des formules, prix, lien vers la page du service (pilule). Quatre traits parallèles passent d'une photo à la
  * suivante, calculés et tracés au défilement par services-liste.js.
  *
  * Jusqu'à 1024 px : photo au-dessus du texte, traits dans la bande de la
@@ -203,13 +202,9 @@
 	line-height: 1.5;
 }
 
-/* --- Lien vers la page du service et appel --- */
+/* --- Lien vers la page du service --- */
 
 .esw-services-liste .esw-services-liste__actions {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 10px 22px;
 	margin: 21px 0 0;
 }
 
@@ -240,30 +235,17 @@
 	color: var( --esw-color-text );
 }
 
+/* Texte court du bouton, en mobile. */
+.esw-services-liste__court {
+	display: none;
+}
+
 .esw-services-liste__detail [aria-hidden] {
 	transition: translate var( --esw-transition );
 }
 
 .esw-services-liste__detail:hover [aria-hidden] {
 	translate: 4px 0;
-}
-
-.esw-services-liste .esw-services-liste__appel,
-.esw-services-liste .esw-services-liste__appel:hover {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-height: var( --esw-cible-tactile );
-	color: var( --esw-color-primary );
-	font-size: 17px;
-	text-decoration: underline;
-	text-decoration-color: var( --esw-color-sauge-pale );
-	text-decoration-thickness: 1.5px;
-	text-underline-offset: 5px;
-}
-
-.esw-services-liste .esw-services-liste__appel:hover {
-	color: var( --esw-color-orange-texte );
 }
 
 /* --- Raccourcis de l'en-tête --- */
@@ -364,10 +346,19 @@
 }
 
 @media ( max-width: 767px ) {
-	.esw-services-liste .esw-services-liste__actions {
-		flex-direction: column;
-		align-items: stretch;
-		gap: 8px;
+	/* Le bouton prend son texte court. */
+	.esw-services-liste .esw-services-liste__detail,
+	.esw-services-liste .esw-services-liste__detail:hover {
+		min-height: var( --esw-cible-tactile );
+		padding-inline: 22px;
+	}
+
+	.esw-services-liste__long {
+		display: none;
+	}
+
+	.esw-services-liste .esw-services-liste__court {
+		display: inline;
 	}
 
 	.esw-services-raccourcis {

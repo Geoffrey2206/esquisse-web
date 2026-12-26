@@ -84,7 +84,7 @@
 /* --- En-tête --- */
 
 .esw-service__entete {
-	padding-top: clamp( 96px, 11vw, 124px );
+	padding-top: var( --esw-haut-page, clamp( 96px, 11vw, 124px ) );
 }
 
 .esw-service .esw-service__retour {

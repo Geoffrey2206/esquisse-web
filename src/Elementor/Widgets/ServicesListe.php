@@ -7,7 +7,6 @@ namespace EsquisseWeb\Theme\Elementor\Widgets;
 use Elementor\Controls_Manager;
 use Elementor\Widget_Base;
 use EsquisseWeb\Theme\Elementor\WidgetsManager;
-use EsquisseWeb\Theme\Formulaires\LienService;
 use EsquisseWeb\Theme\Services\Service;
 use EsquisseWeb\Theme\Services\TypeService;
 use EsquisseWeb\Theme\Support\PhotoRognee;
@@ -16,24 +15,23 @@ use EsquisseWeb\Theme\Support\PhotoRognee;
  * Les services de la page Services (maquettes « Trait-Paralleles » et
  * « Trait-Mobile ») : un article par service, grande photo ronde sur un
  * bord de l'écran, à droite puis à gauche ; de l'autre côté, le mot-clé,
- * le nom, l'accroche, le nom et le délai des formules, le prix, le lien
- * vers la page du service et l'appel au diagnostic. Le détail des formules
- * et ce qui est inclus restent sur la page du service.
+ * le nom, l'accroche, le nom et le délai des formules, le prix et le lien
+ * vers la page du service. Le détail des formules, ce qui est inclus et
+ * l'appel au diagnostic restent sur la page du service : répété à chaque
+ * article, l'appel concurrençait le lien.
  *
  * Quatre traits parallèles passent d'une photo à la suivante et se tracent
  * au défilement : services-liste.js les calcule dans le SVG vide rendu
  * ici. Sans JS, pas de traits, rien d'autre ne change.
  *
  * Tout vient du type de contenu (menu Services) ; le widget ne règle que
- * l'appel et le lien. L'identifiant de chaque article est l'adresse du
+ * le texte du lien. L'identifiant de chaque article est l'adresse du
  * service (#site-vitrine) : le widget « Raccourcis des services » y mène.
  *
  * Une liste de contenus structurés : hors de portée d'Elementor gratuit,
  * sans boucle ni balises dynamiques (ADR 0001).
  */
 final class ServicesListe extends Widget_Base {
-
-	use CibleLien;
 
 	public const STYLE = 'esw-services-liste';
 
@@ -77,7 +75,7 @@ final class ServicesListe extends Widget_Base {
 	}
 
 	protected function register_controls(): void {
-		$this->start_controls_section( 'section_liens', [ 'label' => __( 'Liens', 'esquisse-web' ) ] );
+		$this->start_controls_section( 'section_liens', [ 'label' => __( 'Lien', 'esquisse-web' ) ] );
 
 		$this->add_control(
 			'aide',
@@ -85,25 +83,6 @@ final class ServicesListe extends Widget_Base {
 				'type'            => Controls_Manager::RAW_HTML,
 				'raw'             => esc_html__( 'Les services, leurs textes, formules et photos se modifient dans le menu Services du tableau de bord ; leur ordre par l\'attribut « Ordre ».', 'esquisse-web' ),
 				'content_classes' => 'elementor-descriptor',
-			]
-		);
-
-		$this->add_control(
-			'appel_texte',
-			[
-				'label'     => __( 'Texte de l\'appel', 'esquisse-web' ),
-				'type'      => Controls_Manager::TEXT,
-				'default'   => __( 'Demander mon diagnostic', 'esquisse-web' ),
-				'separator' => 'before',
-			]
-		);
-
-		$this->add_control(
-			'appel_lien',
-			[
-				'label'   => __( 'Lien de l\'appel', 'esquisse-web' ),
-				'type'    => Controls_Manager::URL,
-				'default' => [ 'url' => home_url( '/contact/' ) ],
 			]
 		);
 
@@ -129,19 +108,12 @@ final class ServicesListe extends Widget_Base {
 		}
 
 		$s     = $this->get_settings_for_display();
-		$appel = (array) ( $s['appel_lien'] ?? [] );
-
-		$liens = [
-			'appel'  => trim( (string) ( $appel['url'] ?? '' ) ),
-			'cible'  => $this->attributsCibleLien( $appel ),
-			'texte'  => trim( (string) ( $s['appel_texte'] ?? '' ) ),
-			'detail' => trim( (string) ( $s['detail_texte'] ?? '' ) ),
-		];
+		$texte = trim( (string) ( $s['detail_texte'] ?? '' ) );
 
 		echo '<div class="esw-services-liste"><svg class="esw-services-liste__traits" aria-hidden="true" focusable="false"></svg>';
 
 		foreach ( $services as $service ) {
-			echo $this->article( $service, $liens ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- assemblé et échappé par article().
+			echo $this->article( $service, $texte ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- assemblé et échappé par article().
 		}
 
 		echo '</div>';
@@ -150,10 +122,10 @@ final class ServicesListe extends Widget_Base {
 	/**
 	 * Un service.
 	 *
-	 * @param Service               $service Le service.
-	 * @param array<string, string> $liens   Appel (adresse, cible, texte) et texte du lien vers le service.
+	 * @param Service $service Le service.
+	 * @param string  $texte   Texte du lien, si le service n'a pas le sien.
 	 */
-	private function article( Service $service, array $liens ): string {
+	private function article( Service $service, string $texte ): string {
 		$titre_id = 'esw-service-' . $service->slug;
 
 		return sprintf(
@@ -166,7 +138,7 @@ final class ServicesListe extends Widget_Base {
 			'' === $service->accroche ? '' : '<p class="esw-services-liste__accroche">' . esc_html( $service->accroche ) . '</p>',
 			$this->formules( $service ),
 			'' === $service->prix ? '' : '<p class="esw-services-liste__prix">' . esc_html( $service->prix ) . '</p>',
-			$this->actions( $service, $liens )
+			$this->lien( $service, $texte )
 		);
 	}
 
@@ -190,36 +162,28 @@ final class ServicesListe extends Widget_Base {
 	}
 
 	/**
-	 * Le lien vers la page du service, en pilule, et l'appel au diagnostic.
+	 * Le lien vers la page du service, en pilule.
 	 *
-	 * @param Service               $service Le service.
-	 * @param array<string, string> $liens   Réglages des liens.
+	 * @param Service $service Le service.
+	 * @param string  $commun  Texte du lien, si le service n'a pas le sien.
 	 */
-	private function actions( Service $service, array $liens ): string {
-		$texte = '' === $service->lien_texte ? $liens['detail'] : $service->lien_texte;
+	private function lien( Service $service, string $commun ): string {
+		$texte = '' === $service->lien_texte ? $commun : $service->lien_texte;
+
+		if ( '' === $texte ) {
+			return '';
+		}
 
 		// Le texte commun est le même pour tous : le nom du service suit,
 		// pour distinguer les liens dans la liste d'un lecteur d'écran.
-		$detail = '' === $texte
-			? ''
-			: sprintf(
-				'<a class="esw-services-liste__detail" href="%1$s">%2$s%3$s <span aria-hidden="true">→</span></a>',
-				esc_url( $service->lien ),
-				esc_html( $texte ),
-				'' === $service->lien_texte ? $this->nomCache( $service ) : ''
-			);
-
-		$appel = '' === $liens['appel'] || '' === $liens['texte']
-			? ''
-			: sprintf(
-				'<a class="esw-services-liste__appel" href="%1$s"%2$s>%3$s%4$s</a>',
-				esc_url( LienService::pourService( $liens['appel'], $service->slug ) ),
-				$liens['cible'],
-				esc_html( $liens['texte'] ),
-				$this->nomCache( $service )
-			);
-
-		return '' === $detail . $appel ? '' : '<p class="esw-services-liste__actions">' . $detail . $appel . '</p>';
+		return sprintf(
+			'<p class="esw-services-liste__actions"><a class="esw-services-liste__detail" href="%1$s"><span class="esw-services-liste__long">%2$s%3$s</span><span class="esw-services-liste__court">%4$s%5$s</span> <span aria-hidden="true">→</span></a></p>',
+			esc_url( $service->lien ),
+			esc_html( $texte ),
+			'' === $service->lien_texte ? $this->nomCache( $service ) : '',
+			esc_html__( 'Découvrir', 'esquisse-web' ),
+			$this->nomCache( $service )
+		);
 	}
 
 	/**

@@ -28,6 +28,7 @@ final class Gabarits implements Hookable {
 			}
 
 			wp_enqueue_style( Cartes::STYLE );
+			wp_enqueue_script( Cartes::SCRIPT );
 			wp_enqueue_script( 'esw-apparition' );
 			return;
 		}

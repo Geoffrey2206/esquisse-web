@@ -85,7 +85,7 @@
 /* --- En-tête --- */
 
 .esw-realisation__entete {
-	padding-top: clamp( 96px, 11vw, 124px );
+	padding-top: var( --esw-haut-page, clamp( 96px, 11vw, 124px ) );
 }
 
 .esw-realisation .esw-realisation__retour {
@@ -337,6 +337,11 @@
 	font-size: clamp( 36px, 4vw, 52px );
 	font-weight: 700;
 	line-height: 1.1;
+}
+
+/* L'anneau n'entoure la valeur qu'en mobile. */
+.esw-realisation__chiffre .esw-realisation__anneau {
+	display: none;
 }
 
 /* --- Récit et fiche technique --- */
@@ -900,6 +905,18 @@
 	background: var( --esw-color-fond-sauge );
 }
 
+/* Défilement natif, calé écran par écran : la capture suit le doigt. */
+.est-carrousel .esw-realisation__fenetre {
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.est-carrousel .esw-realisation__fenetre::-webkit-scrollbar {
+	display: none;
+}
+
 /* Sans JS : les écrans s'empilent. Le script pose .est-carrousel. */
 .esw-realisation .esw-realisation__piste {
 	margin: 0;
@@ -913,11 +930,12 @@
 
 .est-carrousel .esw-realisation__piste {
 	display: flex;
-	transition: translate 0.6s var( --esw-courbe );
 }
 
 .est-carrousel .esw-realisation__diapo {
 	flex: 0 0 100%;
+	scroll-snap-align: start;
+	scroll-snap-stop: always;
 }
 
 .esw-realisation .esw-realisation__legende {
@@ -1093,22 +1111,88 @@
 	text-transform: uppercase;
 }
 
-.esw-realisation .esw-realisation__etiquettes {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px;
+.esw-realisation .esw-realisation__points {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.esw-realisation__etiquettes li {
-	padding: 8px 16px;
-	border: 1px solid var( --esw-color-sauge-pale );
-	border-radius: var( --esw-radius-pilule );
-	background: var( --esw-color-creme );
+/* Un numéro par point, dans un anneau ; un fil relie les anneaux, comme
+   dans les engagements de la page Services. */
+.esw-realisation__points li {
+	position: relative;
+	display: grid;
+	grid-template-columns: 48px minmax( 0, 1fr );
+	align-items: start;
+	gap: 18px;
+	padding-bottom: 22px;
 	color: var( --esw-color-primary );
-	font-size: 16px;
+	font-size: clamp( 19px, 1.7vw, 22px );
+	font-weight: 700;
+	line-height: 1.3;
+	counter-increment: esw-point;
+}
+
+.esw-realisation__points li:last-child {
+	padding-bottom: 0;
+}
+
+.esw-realisation__points li::before {
+	content: counter( esw-point );
+	grid-area: 1 / 1;
+	font-size: 19px;
+	line-height: 48px;
+	text-align: center;
+}
+
+.esw-realisation__points li:not( :last-child )::after {
+	content: "";
+	position: absolute;
+	top: 48px;
+	bottom: 0;
+	left: 23.5px;
+	width: 1px;
+	background: var( --esw-color-sauge-pale );
+}
+
+.esw-realisation__points .esw-realisation__anneau {
+	grid-area: 1 / 1;
+	width: 48px;
+	height: 48px;
+}
+
+.esw-realisation__points li > span {
+	grid-column: 2;
+	padding-top: 11px;
+}
+
+/* --- Anneau (chiffres en mobile, « En bref ») --- */
+
+.esw-realisation__anneau {
+	overflow: visible;
+}
+
+.esw-realisation__trait,
+.esw-realisation__arc {
+	fill: none;
+	stroke: var( --esw-color-sauge-pale );
+	stroke-width: 1;
+	vector-effect: non-scaling-stroke;
+}
+
+.esw-realisation__arc {
+	stroke: var( --esw-color-accent );
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	transform-origin: 100px 100px;
+}
+
+:is( .esw-realisation__points li, .esw-realisation__chiffre ):nth-child( 3n + 2 ) .esw-realisation__arc {
+	rotate: 115deg;
+}
+
+:is( .esw-realisation__points li, .esw-realisation__chiffre ):nth-child( 3n ) .esw-realisation__arc {
+	rotate: 230deg;
 }
 
 /* --- Questions fréquentes (accordéon : faq.css) --- */
@@ -1263,27 +1347,62 @@
 		transform: translate( -50%, -50% ) translate( -70%, 34% ) rotateY( 16deg ) rotateZ( -8deg ) scale( 0.66 );
 	}
 
+	/* Un anneau par chiffre, son libellé à droite ; un sur deux est décalé. */
 	.esw-realisation .esw-realisation__chiffres {
-		grid-template-columns: repeat( 3, minmax( 0, 1fr ) );
+		grid-template-columns: minmax( 0, 1fr );
+		gap: 6px;
+	}
+
+	.esw-realisation__chiffres::before,
+	.esw-realisation__chiffres::after {
+		content: none;
 	}
 
 	.esw-realisation__chiffre {
+		flex-direction: row-reverse;
 		align-items: center;
-		gap: 4px;
-		padding: 14px 6px;
-		text-align: center;
+		gap: 18px;
+		padding: 0;
 	}
 
-	.esw-realisation__chiffre + .esw-realisation__chiffre {
-		border-left: 1px solid var( --esw-color-filet );
+	.esw-realisation__chiffre:nth-child( even ) {
+		padding-left: 34px;
 	}
 
 	.esw-realisation__chiffre dt {
-		font-size: 13px;
+		flex: 1;
+		font-size: 17px;
+		line-height: 1.35;
 	}
 
 	.esw-realisation__chiffre dd {
-		font-size: 26px;
+		position: relative;
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 118px;
+		height: 118px;
+		font-size: 28px;
+		line-height: 1;
+		text-align: center;
+	}
+
+	.esw-realisation__chiffre dd > span {
+		max-width: 100px;
+	}
+
+	.esw-realisation__chiffre .esw-realisation__anneau {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.esw-realisation__unite {
+		display: block;
+		margin-top: 2px;
+		font-size: 17px;
 	}
 
 	.esw-realisation__fleches,
@@ -1342,7 +1461,6 @@
 @media ( prefers-reduced-motion: reduce ) {
 	.esw-realisation__panneau,
 	.esw-realisation__plus,
-	.est-carrousel .esw-realisation__piste,
 	.esw-realisation__suivant-cercle path,
 	.esw-realisation__suivant-fleche,
 	.esw-comparaison__etiquette {

@@ -3,7 +3,7 @@
  *
  * Le thème encadre le corps, écrit dans Elementor : en-tête, colonne du
  * sommaire et du partage, appel (template Elementor), « Écrit par ». Fil
- * d'Ariane et cartes de « Dans le même esprit » : blog.css.
+ * d'Ariane et cartes de « D'autres articles à lire » : blog.css.
  *
  * Le corps reçoit ici la typographie de la maquette (texte en 20 px, titres
  * teal, listes, citations, légendes) : la cliente n'a rien à régler pour un
@@ -40,7 +40,7 @@
 /* --- En-tête --- */
 
 .esw-article__entete {
-	padding-top: clamp( 110px, 12vw, 140px );
+	padding-top: var( --esw-haut-page, clamp( 110px, 12vw, 140px ) );
 }
 
 .esw-article__titraille {
@@ -305,6 +305,7 @@
 
 .esw-partage__boutons {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 10px;
 }
 
@@ -520,7 +521,7 @@
 	box-sizing: border-box;
 	max-width: 760px;
 	margin-inline: auto;
-	padding: clamp( 110px, 12vw, 140px ) var( --esw-gouttiere ) clamp( 72px, 8vw, 112px );
+	padding: var( --esw-haut-page, clamp( 110px, 12vw, 140px ) ) var( --esw-gouttiere ) clamp( 72px, 8vw, 112px );
 }
 
 .esw-article-protege .esw-article-protege__titre {
@@ -533,11 +534,13 @@
 
 /* --- Écrit par --- */
 
+/* Photo et nom côte à côte, à toutes les largeurs ; la biographie passe
+   dessous en mobile. */
 .esw-auteur {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-start;
-	gap: 22px;
+	display: grid;
+	grid-template-columns: auto minmax( 0, 1fr );
+	align-items: center;
+	gap: 6px 22px;
 	margin-top: clamp( 56px, 6vw, 80px );
 	padding: clamp( 24px, 3vw, 32px );
 	border-radius: 28px;
@@ -553,13 +556,8 @@
 	object-fit: cover;
 }
 
-.esw-auteur__texte {
-	flex: 1 1 280px;
-	min-width: 0;
-}
-
 .esw-auteur .esw-auteur__surtitre {
-	margin: 0 0 6px;
+	margin: 0 0 4px;
 	color: var( --esw-color-gris );
 	font-size: 14px;
 	letter-spacing: 0.2em;
@@ -567,35 +565,43 @@
 }
 
 .esw-auteur .esw-auteur__nom {
-	margin: 0 0 6px;
+	margin: 0;
 	color: var( --esw-color-primary );
 	font-size: 22px;
 	font-weight: 700;
+	line-height: 1.2;
 }
 
-.esw-auteur__texte p {
-	margin: 0 0 12px;
+.esw-auteur__bio {
+	grid-column: 2;
+}
+
+.esw-auteur .esw-auteur__bio p {
+	margin: 0;
 	font-size: 17px;
 	line-height: 1.55;
 }
 
-.esw-auteur .esw-auteur__suite {
-	margin: 0;
+.esw-auteur .esw-auteur__bio p + p {
+	margin-top: 12px;
 }
 
-/* 48 px de haut pour le doigt ; la marge négative garde la mise en page. */
-.esw-auteur .esw-auteur__lien {
-	display: inline-flex;
-	align-items: center;
-	min-height: var( --esw-cible-tactile );
-	margin-block: -11px;
-	color: var( --esw-color-primary );
-	font-size: 17px;
-	font-weight: 700;
-	text-decoration: none;
-	transition: color 0.3s;
-}
+@media ( max-width: 767px ) {
+	.esw-auteur {
+		gap: 14px 16px;
+	}
 
-.esw-auteur .esw-auteur__lien:hover {
-	color: var( --esw-color-orange-texte );
+	.esw-auteur .esw-auteur__photo {
+		width: 68px;
+		height: 68px;
+	}
+
+	/* Prénom composé et nom sur une ligne, à 390 px. */
+	.esw-auteur .esw-auteur__nom {
+		font-size: 20px;
+	}
+
+	.esw-auteur__bio {
+		grid-column: 1 / -1;
+	}
 }

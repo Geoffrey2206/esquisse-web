@@ -8,7 +8,7 @@ use EsquisseWeb\Theme\Contracts\Hookable;
 
 /**
  * Champs ACF du blog, déclarés dans le code (ADR 0003) :
- * - « Rang » d'un thème (Articles > Catégories) : ordre des pastilles de la
+ * - « Rang » d'un thème (Articles > Catégories) : ordre du menu de la
  *   page Blog ;
  * - « Photo » d'un utilisateur (Profil) : l'auteur en tête de l'article et
  *   dans « Écrit par ». Une photo de la médiathèque, pas Gravatar : aucun
@@ -38,7 +38,7 @@ final class Champs implements Hookable {
 						'label'        => __( 'Rang', 'esquisse-web' ),
 						'name'         => Themes::ORDRE,
 						'type'         => 'number',
-						'instructions' => __( 'Place de la pastille du thème sur la page Blog (1 en premier). Sans rang, le thème passe après les autres, par nom.', 'esquisse-web' ),
+						'instructions' => __( 'Place du thème dans le menu de la page Blog (1 en premier). Sans rang, le thème passe après les autres, par nom.', 'esquisse-web' ),
 						'min'          => 1,
 						'max'          => 20,
 						'step'         => 1,
