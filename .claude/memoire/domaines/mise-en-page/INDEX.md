@@ -54,6 +54,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `src/Formulaires/ChoixServices.php`, `LienService.php`, `BoutonEnvoi.php` — cases CF7 `data:esw_services` remplies et cochees par `?service=`, liens d'appel vers Contact, balise `[esw_envoi]` en pilule
 - `src/Formulaires/BalisageManuel.php`, `AntiSpam.php`, `assets/css/components/anti-spam.css` — bibliotheque : autop coupe sur `esw-form`, pot de miel
 - `src/Support/Pilule.php` — interieur de la pilule d'appel (lien des widgets, bouton d'envoi)
+- `src/Formulaires/MailHtml.php`, `src/Formulaires/gabarits-mail/` — courriel de notification en HTML, active par `esw_mail: cercle` dans le formulaire
 - `assets/css/components/contact.css` — section Contact (marqueur `esw-contact`) : coupe au bord, colonne devant les anneaux, photo, pastille
 - `home.php`, `category.php`, `search.php`, `src/Blog/Archive.php`, `Requetes.php` — listes du blog : en-tete (template « Blog — en-tete »), « A la une », themes et recherche cote serveur, grille, pages ; `pre_get_posts` (9 par page, « A la une » hors grille)
 - `single.php`, `src/Blog/Page.php`, `Sommaire.php` — page d'un article : corps Elementor encadre par le theme, ancres et sommaire des `h2`, partage, appel (template « Article — appel »), « Ecrit par », articles lies (ADR 0007)

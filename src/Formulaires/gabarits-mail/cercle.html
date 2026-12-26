@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{langue}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>{{titre}}</title>
+<style>
+	body { margin: 0; padding: 0; }
+	a:hover { opacity: 0.85; }
+	@media (max-width: 600px) {
+		.marge { padding-left: 20px !important; padding-right: 20px !important; }
+		.bandeau { padding-left: 12px !important; padding-right: 12px !important; }
+		.anneau { padding: 7px !important; }
+		.cercle { height: 340px !important; padding: 0 24px !important; }
+		.cercle-long { height: auto !important; padding: 28px 20px !important; }
+		.cercle-long, .anneau-long { border-radius: 40px !important; }
+		.titre { display: none !important; }
+		.nom { font-size: 28px !important; line-height: 34px !important; }
+		.tel { font-size: 24px !important; line-height: 30px !important; }
+		.message { font-size: 19px !important; line-height: 30px !important; }
+	}
+</style>
+</head>
+<body style="margin: 0; padding: 0; background: #ffffff;">
+<div style="display: none; max-height: 0; overflow: hidden;">{{apercu}}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center">
+<table role="presentation" width="680" cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width: 680px; font-family: {{police}}; color: {{texte}};">
+<tr><td class="bandeau" align="center" bgcolor="{{primaire}}" style="padding: 26px 84px 36px; background: {{primaire}}; border-radius: 0 0 50% 50% / 0 0 56px 56px; color: {{sur_primaire}};">
+	<img src="cid:esw-logo" alt="{{site}}" width="118" height="50" style="display: block; border: 0; color: inherit; font-size: 20px;">
+	<table role="presentation" width="512" cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width: 512px; margin-top: 16px; border-collapse: separate;"><tr><td class="anneau anneau-{{longueur}}" style="padding: 15px; border: 1px solid {{anneau}}; border-radius: 50%;">
+	<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: separate;"><tr><td class="cercle cercle-{{longueur}}" align="center" valign="middle" height="474" bgcolor="{{fond}}" style="height: 474px; padding: 0 56px; border: 3px solid {{accent}}; border-radius: 50%; background: {{fond}}; color: {{texte}}; font-family: {{police}};">
+		<p class="titre" style="margin: 0; font-size: 17px; line-height: 24px; color: {{gris}};">{{titre}}</p>
+		<h1 class="nom" style="margin: 8px 0 0; font-size: {{taille_nom}}px; line-height: 1.15; font-weight: 400; color: {{primaire}}; word-break: break-word;">{{nom_complet}}</h1>
+		<!-- si:services --><p style="margin: 12px 0 0; font-size: 19px; line-height: 27px;">{{services_liste}}</p><!-- fin:services -->
+		<!-- si:tel --><p class="tel" style="margin: 22px 0 0; font-size: 30px; line-height: 36px;"><a href="{{tel_lien}}" style="color: {{texte}}; text-decoration: none;">{{tel}}</a></p><!-- fin:tel -->
+		<p style="margin: 6px 0 0; font-size: 18px; line-height: 26px; word-break: break-word;"><a href="{{email_lien}}" style="color: {{primaire}};">{{email}}</a></p>
+		<p style="margin: 24px 0 0;"><a href="{{email_lien}}" style="display: inline-block; padding: 14px 26px; border: 2px solid {{accent}}; border-radius: 999px; background: {{accent}}; color: {{sur_accent}}; font-family: {{police}}; font-size: 17px; line-height: 20px; text-decoration: none;">{{repondre}}</a></p>
+	</td></tr></table>
+	</td></tr></table>
+</td></tr>
+<tr><td class="marge" style="padding: 36px 60px 40px; font-family: {{police}};">
+	<h2 style="margin: 0 0 14px; font-size: 28px; line-height: 34px; font-weight: 400; color: {{primaire}};">Son message</h2>
+	<div class="message" style="font-size: 21px; line-height: 34px; color: {{texte}}; word-break: break-word;">{{message}}</div>
+	<p style="margin: 32px 0 0; font-size: 15px; line-height: 24px; color: {{gris}};">Demande reçue le {{date}}, depuis <a href="{{page}}" style="color: {{primaire}};">cette page du site</a></p>
+</td></tr>
+</table>
+</td></tr></table>
+</body>
+</html>
