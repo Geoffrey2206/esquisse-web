@@ -32,6 +32,9 @@ env:
   # tout ce qui n'est pas dans le paquet, et le même compte ouvre aussi le
   # dossier du site en ligne.
   DOSSIER_DISTANT: staging/wp-content/themes/esquisse-web
+  # Pages gardées par WP Super Cache, pour ce seul nom de domaine. En dur, comme
+  # ci-dessus : le vidage supprime ce dossier.
+  CACHE_PAGES: cache/supercache/staging.esquisse-web.fr
   URL_PREPROD: https://staging.esquisse-web.fr
   # Une page par gabarit.
   PAGES: / /services/ /services/site-vitrine/ /realisations/ /realisations/vision-d-un-jour/ /blog/ /contact/
@@ -143,6 +146,37 @@ jobs:
             mirror --reverse --delete --no-perms --verbose --parallel=2 paquet/ .;
             bye
           "
+
+      # Sans quoi l'ancien rendu resterait servi, y compris au contrôle qui suit.
+      - name: Vider le cache des pages
+        env:
+          HOTE: ${{ secrets.PREPROD_SFTP_HOTE }}
+          UTILISATEUR: ${{ secrets.PREPROD_SFTP_UTILISATEUR }}
+        run: |
+          set -euo pipefail
+          if [ "$CACHE_PAGES" != 'cache/supercache/staging.esquisse-web.fr' ]; then
+            echo "::error::Dossier de cache refusé : $CACHE_PAGES"
+            exit 1
+          fi
+          # Le dossier n'existe pas si rien n'est en cache : la suppression peut
+          # échouer, c'est la relecture de wp-content/cache qui compte.
+          reste="$(lftp -u "$UTILISATEUR," "sftp://$HOTE" -e "
+            set cmd:fail-exit yes;
+            set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/deploiement -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o StrictHostKeyChecking=yes';
+            set net:max-retries 6;
+            set net:reconnect-interval-base 5;
+            set net:timeout 30;
+            cd staging/wp-content;
+            set cmd:fail-exit no;
+            rm -r -f $CACHE_PAGES;
+            set cmd:fail-exit yes;
+            find cache/;
+            bye
+          ")"
+          if grep -qF "$CACHE_PAGES" <<< "$reste"; then
+            echo "::error::Le cache des pages n'a pas été vidé."
+            exit 1
+          fi
 
       - name: Effacer la clé
         if: always()
