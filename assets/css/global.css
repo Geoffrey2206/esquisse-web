@@ -20,6 +20,7 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	gap: 8px; /* L'espace avant une flèche, que flex supprime. */
 	min-height: var( --esw-cible-tactile );
 }
 
@@ -31,6 +32,16 @@
 	transition-property: background-color, border-color, color, box-shadow, transform;
 	transition-duration: 300ms;
 	transition-timing-function: ease;
+}
+
+/* --- Boutons : survol de la charte ---
+   Orange et encre, comme dans le kit. Redit ici parce que le survol des
+   liens du kit (texte vert sauge) prend la main si celui des boutons manque
+   à sa feuille. 0,3,1 : au-dessus du kit (0,3,0), sous un survol réglé sur
+   un bouton dans Elementor (0,5,0). */
+a.elementor-button.elementor-button:is( :hover, :focus ) {
+	background-color: var( --esw-color-accent );
+	color: var( --esw-color-text );
 }
 
 /* --- Ancres : ne pas finir sous le header collant ---
@@ -50,6 +61,23 @@ h1,
 h2,
 h3 {
 	overflow-wrap: break-word;
+}
+
+/* --- Mobile : le titre remonte sous le header ---
+   Premier conteneur d'une page Elementor, sauf le hero de l'accueil et la
+   page 404, qui gèrent leur hauteur. Classe doublée : le rembourrage réglé
+   dans Elementor est en 0,3,0, chargé après. */
+@media ( max-width: 767px ) {
+	.elementor[data-elementor-type="wp-page"] > .e-con.e-parent:first-child:not( :has( .esw-hero ) ) {
+		--padding-top: var( --esw-haut-page );
+	}
+
+	/* « Justifié » en mobile : dans un conteneur en ligne, Elementor laisse
+	   le widget à la largeur du texte, et le bouton s'arrête avant le bord. */
+	:is( .e-con, .e-con-inner ) > .elementor-widget-button.elementor-mobile-align-justify,
+	.elementor-widget-button.elementor-mobile-align-justify .elementor-button {
+		width: 100%;
+	}
 }
 
 /* --- Focus clavier : l'anneau de la charte ---

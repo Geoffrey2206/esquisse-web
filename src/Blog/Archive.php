@@ -95,38 +95,63 @@ final class Archive {
 	}
 
 	/**
-	 * Pastilles des thèmes, champ de recherche et nombre d'articles.
+	 * Menu déroulant des thèmes, recherche et nombre d'articles.
+	 *
+	 * Sans JS : le menu est un <details>, et le champ de recherche reste
+	 * ouvert à côté. blog.js le replie derrière la loupe.
 	 *
 	 * @param \WP_Query $query Requête principale.
 	 * @param int       $total Articles de la liste, « À la une » compris.
 	 */
 	private static function filtres( \WP_Query $query, int $total ): string {
-		$courant  = $query->is_category() ? (int) $query->get_queried_object_id() : 0;
-		$pastille = static fn( string $libelle, string $url, bool $actif ): string => sprintf(
+		$courant = $query->is_category() ? (int) $query->get_queried_object_id() : 0;
+		$tous    = __( 'Tous les articles', 'esquisse-web' );
+		$choisi  = $query->is_search() ? __( 'Choisir un thème', 'esquisse-web' ) : $tous;
+
+		$entree = static fn( string $libelle, string $url, bool $actif ): string => sprintf(
 			'<li><a class="esw-blog__theme" href="%1$s"%2$s>%3$s</a></li>',
 			esc_url( $url ),
 			$actif ? ' aria-current="page"' : '',
 			esc_html( $libelle )
 		);
 
-		$pastilles = $pastille( __( 'Tous les articles', 'esquisse-web' ), Requetes::lienBlog(), $query->is_home() );
+		$entrees = $entree( $tous, Requetes::lienBlog(), $query->is_home() );
 
 		foreach ( Themes::liste() as $theme ) {
 			$lien = get_term_link( $theme );
 
-			if ( ! is_wp_error( $lien ) ) {
-				$pastilles .= $pastille( $theme->name, $lien, $theme->term_id === $courant );
+			if ( is_wp_error( $lien ) ) {
+				continue;
 			}
+
+			$actif    = $theme->term_id === $courant;
+			$choisi   = $actif ? $theme->name : $choisi;
+			$entrees .= $entree( $theme->name, $lien, $actif );
 		}
 
-		return sprintf(
-			'<div class="esw-blog__filtres"><div class="esw-blog__barre esw-apparition"><nav class="esw-blog__themes" aria-label="%1$s"><ul class="esw-blog__pastilles">%2$s</ul></nav><form class="esw-blog__recherche" role="search" method="get" action="%3$s"><label class="screen-reader-text" for="esw-blog-recherche">%4$s</label><svg class="esw-blog__loupe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input class="esw-blog__champ" id="esw-blog-recherche" type="search" name="s" value="%5$s" placeholder="%4$s"><button class="esw-blog__chercher screen-reader-text" type="submit">%6$s</button></form></div><p class="esw-blog__compte">%7$s</p></div>',
+		$menu = sprintf(
+			'<details class="esw-blog__themes"><summary class="esw-blog__choix"><span class="screen-reader-text">%1$s</span>%2$s<svg class="esw-blog__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><nav class="esw-blog__menu" aria-label="%3$s"><ul class="esw-blog__menu-liste">%4$s</ul></nav></details>',
+			esc_html__( 'Thème affiché :', 'esquisse-web' ) . ' ',
+			esc_html( $choisi ),
 			esc_attr__( 'Thèmes du blog', 'esquisse-web' ),
-			$pastilles,
+			$entrees
+		);
+
+		$loupe     = '<svg class="esw-blog__loupe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>';
+		$recherche = sprintf(
+			'<form class="esw-blog__recherche" role="search" method="get" action="%1$s"><button class="esw-blog__ouvrir" type="button" aria-expanded="false" aria-controls="esw-blog-saisie" hidden>%2$s<span class="screen-reader-text">%3$s</span></button><div class="esw-blog__saisie" id="esw-blog-saisie"><button class="esw-blog__envoyer" type="submit">%2$s<span class="screen-reader-text">%4$s</span></button><label class="screen-reader-text" for="esw-blog-recherche">%3$s</label><input class="esw-blog__champ" id="esw-blog-recherche" type="search" name="s" value="%5$s" placeholder="%3$s" enterkeyhint="search"><button class="esw-blog__fermer" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="screen-reader-text">%6$s</span></button></div></form>',
 			esc_url( home_url( '/' ) ),
+			$loupe,
 			esc_html__( 'Rechercher un article', 'esquisse-web' ),
+			esc_html__( 'Lancer la recherche', 'esquisse-web' ),
 			esc_attr( get_search_query( false ) ),
-			esc_html__( 'Rechercher', 'esquisse-web' ),
+			esc_html__( 'Fermer la recherche', 'esquisse-web' )
+		);
+
+		return sprintf(
+			'<div class="esw-blog__filtres"><div class="esw-blog__barre">%1$s%2$s</div><p class="esw-blog__compte">%3$s</p></div>',
+			$menu,
+			$recherche,
 			/* translators: %d: nombre d'articles. */
 			esc_html( sprintf( _n( '%d article', '%d articles', $total, 'esquisse-web' ), $total ) )
 		);

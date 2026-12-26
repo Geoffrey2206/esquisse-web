@@ -15,9 +15,6 @@
 ( () => {
 	'use strict';
 
-	/** Sous ce seuil (mobile d'Elementor), le cadre part des coins, sans amorce. */
-	const AVEC_AMORCE = window.matchMedia( '(min-width: 768px)' );
-
 	/** Bas du cadre sans bouton : à ce retrait du bord, comme avec. */
 	const RETRAIT_BAS = 52;
 
@@ -46,9 +43,9 @@
 		const R = bouton ? L + bouton.offsetWidth : w / 2;
 		const r = bouton ? bouton.offsetHeight / 2 : 0;
 
-		const amorce = AVEC_AMORCE.matches;
-		const sx = amorce ? L : x0 + rr;
-		const ex = amorce ? R : x1 - rr;
+		// Un bouton presque aussi large que la carte : le cadre part des coins.
+		const sx = Math.max( L, x0 + rr );
+		const ex = Math.min( R, x1 - rr );
 		const arc = ( x, y ) => `A${ rr } ${ rr } 0 0 1 ${ x } ${ y }`;
 
 		const cadre = [
@@ -100,11 +97,6 @@
 			redimensionnement?.observe( carte );
 		} );
 	};
-
-	// Le seuil de l'amorce change sans forcément changer la taille de la carte.
-	AVEC_AMORCE.addEventListener( 'change', () => {
-		document.querySelectorAll( '.esw-hero__carte[data-esw-hero]' ).forEach( tracer );
-	} );
 
 	// Premier focus pendant l'intro : elle s'achève (hero.css).
 	document.addEventListener(

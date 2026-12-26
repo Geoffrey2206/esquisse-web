@@ -80,9 +80,83 @@
 	}
 }
 
+/* --- Mobile : quatre blocs en 2 × 2 ---
+   Navigation et Informations, puis Contact et les réseaux sociaux. Les
+   icônes vivent dans le bloc de l'appel : les conteneurs s'effacent
+   (display: contents) et leurs enfants se rangent dans une seule grille.
+   Contact porte déjà « ordre 1 » dans Elementor. */
+@media ( max-width: 767px ) {
+
+	.esw-footer .esw-pied.esw-pied.e-con {
+		display: grid;
+		grid-template-columns: minmax( 0, 1.1fr ) minmax( 0, 1fr );
+		align-items: start;
+		gap: 28px 12px;
+	}
+
+	.esw-footer .esw-pied .esw-pied__appel.e-con,
+	.esw-footer .esw-pied .esw-pied__appel.e-con > .e-con:last-child,
+	.esw-footer .esw-pied .esw-pied__grille.e-con {
+		display: contents;
+	}
+
+	.esw-pied > .elementor-widget,
+	.esw-pied > .e-con:last-child,
+	.esw-pied__appel > .e-con:first-child,
+	.esw-pied__appel .elementor-widget-esw-bouton-appel {
+		grid-column: 1 / -1;
+	}
+
+	.esw-footer .esw-pied.esw-pied > .elementor-widget {
+		justify-self: center;
+		margin-bottom: 0;
+	}
+
+	/* « Parlons de votre projet. » mesure 9,72 em, sur 100vw - 68 px. */
+	.esw-pied .esw-pied__appel .elementor-heading-title {
+		font-size: min( 34px, ( 100vw - 68px ) / 9.85 );
+		white-space: nowrap;
+	}
+
+	/* Le filet qui séparait l'appel des colonnes. */
+	.esw-pied__appel .elementor-widget-esw-bouton-appel {
+		padding-bottom: 32px;
+		border-bottom: 1px solid color-mix( in srgb, var( --esw-color-creme ) 25%, transparent );
+	}
+
+	.esw-pied__appel .elementor-widget-social-icons {
+		order: 2;
+	}
+
+	.esw-pied__appel .elementor-social-icons-wrapper.elementor-grid {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+	}
+
+	.esw-pied > .e-con:last-child {
+		order: 3;
+	}
+
+	/* L'adresse e-mail (9,33 em) tient sur une ligne dès 360 px. */
+	.esw-pied .esw-pied__contact {
+		font-size: min( 17px, 4.2vw );
+	}
+}
+
 /* --- Page sans appel (Contact) --- */
 .esw-footer--sans-appel .esw-pied__appel {
 	display: none;
+}
+
+/* En mobile, le bloc porte aussi les réseaux sociaux : seul l'appel part. */
+@media ( max-width: 767px ) {
+
+	.esw-footer--sans-appel .esw-pied__appel > .e-con:first-child,
+	.esw-footer--sans-appel .esw-pied__appel .elementor-widget-esw-bouton-appel {
+		display: none;
+	}
 }
 
 /* Quatre classes : le rembourrage d'Elementor est en 0,3,0, chargé après. */

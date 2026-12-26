@@ -115,3 +115,11 @@ body {
 	--esw-z-header: 100;
 	--esw-z-modal: 1000;
 }
+
+/* Mobile : air entre le header et le premier texte de la page. Lu par
+   global.css (pages Elementor) et par les gabarits du thème. */
+@media ( max-width: 767px ) {
+	:root {
+		--esw-haut-page: 36px;
+	}
+}

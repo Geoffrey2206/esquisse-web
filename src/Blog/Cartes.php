@@ -8,7 +8,7 @@ use EsquisseWeb\Theme\Support\ImagePrioritaire;
 
 /**
  * Les cartes d'article (maquettes Blog et Article) : grille de la page Blog,
- * « Dans le même esprit » sous un article, et la grande carte « À la une ».
+ * « D'autres articles à lire » sous un article, et la grande carte « À la une ».
  * Feuille blog.css.
  *
  * Toute la carte est cliquable, mais le lien est le titre : son nom
@@ -18,6 +18,9 @@ use EsquisseWeb\Theme\Support\ImagePrioritaire;
 final class Cartes {
 
 	public const STYLE = 'esw-blog';
+
+	/** Barre des thèmes et de la recherche (Archive). */
+	public const SCRIPT = 'esw-blog';
 
 	/** Délai d'apparition entre deux cartes d'une rangée, en ms. */
 	private const DELAI = 110;

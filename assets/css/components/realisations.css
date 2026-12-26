@@ -306,9 +306,10 @@
 }
 
 /* Un ou deux projets (esw-realisations--fixe) : pas de ruban, cartes
-   ouvertes en permanence. En colonne (photo, puis texte centré) : les deux
-   projets côte à côte, ou le projet seul sous 1025 px ; au-delà, le projet
-   seul reprend la carte large de la maquette. */
+   ouvertes en permanence. En colonne, la photo ronde est coupée par le coin
+   de la carte et le texte, aligné à gauche, vient dessous : les deux projets
+   côte à côte, ou le projet seul sous 1025 px ; au-delà, le projet seul
+   reprend la carte large de la maquette. */
 
 .esw-realisations--fixe {
 	--esw-realisations-o: 1;
@@ -333,24 +334,41 @@
 }
 
 .esw-realisations--fixe .esw-realisations__carte {
-	--esw-realisations-taille: clamp( 180px, 18vw, 240px );
+	/* Diamètre de l'anneau, dont 62 px sortent en haut et à droite. */
+	--esw-realisations-taille: 282px;
+
+	position: relative;
 	flex-direction: column;
+	align-items: stretch;
 	width: auto;
 	height: 100%;
-	padding: 32px 28px 36px;
-	border-radius: 28px;
-	text-align: center;
+	box-sizing: border-box;
+	padding: 236px 24px 28px;
+	border-radius: 32px;
 }
 
-/* Largeur de la carte : centré par la carte, le bloc prendrait celle de son
-   plus long enfant (380 px) et déborderait. Sans effet sur la carte large,
-   où flex: 1 décide. */
+.esw-realisations--fixe .esw-realisations__cercle {
+	position: absolute;
+	top: -62px;
+	right: -62px;
+}
+
+.esw-realisations--fixe .esw-realisations__photo {
+	inset: 16px;
+}
+
+/* L'arc du côté resté visible, en bas à gauche. */
+.esw-realisations--fixe .esw-realisations__arc {
+	rotate: 150deg;
+}
+
+/* Largeur de la carte : les largeurs fixes de la carte large déborderaient. */
 .esw-realisations--fixe .esw-realisations__details {
 	display: flex;
 	flex-direction: column;
-	align-items: center;
+	align-items: flex-start;
 	width: 100%;
-	padding: 24px 0 0;
+	padding: 0;
 }
 
 /* Pas d'ouverture qui transite : le texte peut passer à la ligne, et ses
@@ -361,13 +379,34 @@
 	white-space: normal;
 }
 
-.esw-realisations--fixe .esw-realisations__resume,
-.esw-realisations--fixe .esw-realisations__etiquettes {
-	max-width: 100%;
+.esw-realisations--fixe .esw-realisations__details .esw-realisations__nom {
+	font-size: 30px;
 }
 
+.esw-realisations--fixe .esw-realisations__resume {
+	width: auto;
+	font-size: 18px;
+}
+
+/* Les points forts en lignes, pas en pastilles. */
 .esw-realisations--fixe .esw-realisations__etiquettes {
-	justify-content: center;
+	display: block;
+	width: 100%;
+	margin-bottom: 16px;
+}
+
+.esw-realisations--fixe .esw-realisations__etiquette {
+	display: block;
+	padding: 9px 0;
+	border: 0;
+	border-top: 1px solid color-mix( in srgb, var( --esw-color-creme ) 22%, transparent );
+	border-radius: 0;
+	font-size: 17px;
+	white-space: normal;
+}
+
+.esw-realisations--fixe .esw-realisations__technos {
+	display: none;
 }
 
 /* Le lien au bas de la carte : les deux cartes ont la hauteur de la plus haute. */
@@ -408,11 +447,25 @@
 	.esw-realisations--seul .esw-realisations__carte {
 		--esw-realisations-taille: var( --esw-realisations-d1 );
 		flex-direction: row;
+		align-items: center;
 		width: calc( var( --esw-realisations-d1 ) + var( --esw-realisations-texte ) );
 		height: var( --esw-realisations-d1 );
 		padding: 0;
 		border-radius: var( --esw-radius-pilule );
-		text-align: start;
+	}
+
+	.esw-realisations--seul .esw-realisations__cercle {
+		position: relative;
+		top: auto;
+		right: auto;
+	}
+
+	.esw-realisations--seul .esw-realisations__photo {
+		inset: 8%;
+	}
+
+	.esw-realisations--seul .esw-realisations__arc {
+		rotate: calc( var( --esw-realisations-arc, 0deg ) + 70deg );
 	}
 
 	.esw-realisations--seul .esw-realisations__details {
@@ -420,8 +473,30 @@
 		padding: 0 40px 0 30px;
 	}
 
+	.esw-realisations--seul .esw-realisations__details .esw-realisations__nom {
+		font-size: 27px;
+	}
+
+	.esw-realisations--seul .esw-realisations__resume {
+		width: 370px;
+		font-size: 16px;
+	}
+
 	.esw-realisations--seul .esw-realisations__etiquettes {
-		justify-content: start;
+		display: flex;
+		width: 380px;
+		margin-bottom: 8px;
+	}
+
+	.esw-realisations--seul .esw-realisations__etiquette {
+		padding: 5px 12px;
+		border: 1px solid color-mix( in srgb, var( --esw-color-creme ) 45%, transparent );
+		border-radius: var( --esw-radius-pilule );
+		font-size: 14px;
+	}
+
+	.esw-realisations--seul .esw-realisations__technos {
+		display: block;
 	}
 }
 

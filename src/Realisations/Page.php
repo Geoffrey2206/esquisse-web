@@ -4,6 +4,7 @@ declare( strict_types=1 );
 
 namespace EsquisseWeb\Theme\Realisations;
 
+use EsquisseWeb\Theme\Support\Anneau;
 use EsquisseWeb\Theme\Support\ElementorTemplate;
 
 /**
@@ -71,7 +72,7 @@ final class Page {
 		$en_ligne = '' === $fiche->adresse_site
 			? ''
 			: sprintf(
-				'<a class="elementor-button esw-realisation__en-ligne" href="%1$s" target="_blank" rel="noopener">%2$s <span aria-hidden="true">↗</span><span class="screen-reader-text"> %3$s</span></a>',
+				'<a class="elementor-button esw-realisation__en-ligne" href="%1$s" target="_blank" rel="noopener">%2$s<span class="screen-reader-text"> %3$s</span></a>',
 				esc_url( $fiche->adresse_site ),
 				$projet->demo ? esc_html__( 'Voir la démo en ligne', 'esquisse-web' ) : esc_html__( 'Voir le site en ligne', 'esquisse-web' ),
 				esc_html__( '(nouvel onglet)', 'esquisse-web' )
@@ -200,13 +201,28 @@ final class Page {
 
 		foreach ( $fiche->chiffres as $chiffre ) {
 			$lignes .= sprintf(
-				'<div class="esw-realisation__chiffre"><dt>%1$s</dt><dd>%2$s</dd></div>',
+				'<div class="esw-realisation__chiffre"><dt>%1$s</dt><dd>%2$s<span>%3$s</span></dd></div>',
 				esc_html( $chiffre['libelle'] ),
-				esc_html( $chiffre['valeur'] )
+				Anneau::svg( 'esw-realisation' ),
+				self::valeur( $chiffre['valeur'] )
 			);
 		}
 
 		return '<dl class="esw-realisation__chiffres esw-apparition">' . $lignes . '</dl>';
+	}
+
+	/**
+	 * La valeur d'un chiffre, son unité à part (« 10 » et « jours ») : en
+	 * mobile, elle passe sous le nombre, dans l'anneau.
+	 *
+	 * @param string $valeur Valeur saisie.
+	 */
+	private static function valeur( string $valeur ): string {
+		if ( ! preg_match( '/^(\S*\d(?:[\d\s.,]*\d)?)(\s+)(\D+)$/u', $valeur, $parties ) ) {
+			return esc_html( $valeur );
+		}
+
+		return esc_html( $parties[1] . $parties[2] ) . '<span class="esw-realisation__unite">' . esc_html( $parties[3] ) . '</span>';
 	}
 
 	/**
@@ -407,9 +423,9 @@ final class Page {
 			);
 		} elseif ( [] !== $projet->points_forts ) {
 			$encart = sprintf(
-				'<div class="esw-realisation__en-bref"><p class="esw-realisation__en-bref-titre">%1$s</p><ul class="esw-realisation__etiquettes" role="list">%2$s</ul></div>',
+				'<div class="esw-realisation__en-bref"><p class="esw-realisation__en-bref-titre">%1$s</p><ol class="esw-realisation__points" role="list">%2$s</ol></div>',
 				esc_html__( 'En bref', 'esquisse-web' ),
-				implode( '', array_map( static fn( string $p ): string => '<li>' . esc_html( $p ) . '</li>', $projet->points_forts ) )
+				implode( '', array_map( static fn( string $p ): string => '<li>' . Anneau::svg( 'esw-realisation' ) . '<span>' . esc_html( $p ) . '</span></li>', $projet->points_forts ) )
 			);
 		} else {
 			$encart = '';

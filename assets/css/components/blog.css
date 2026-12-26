@@ -1,6 +1,6 @@
 /**
  * Blog — listes (home.php, category.php, search.php) et cartes d'article,
- * reprises sous un article (« Dans le même esprit »). Maquette « Blog ».
+ * reprises sous un article (« D'autres articles à lire »). Maquette « Blog ».
  *
  * Les gabarits ne sont pas des documents Elementor : rien n'y pose de
  * marges de section, elles sont toutes ici (largeur 1240 px, gouttière du
@@ -77,7 +77,7 @@
 
 .esw-blog__entete {
 	position: relative;
-	padding-top: clamp( 110px, 12vw, 140px );
+	padding-top: var( --esw-haut-page, clamp( 110px, 12vw, 140px ) );
 	padding-bottom: clamp( 36px, 4vw, 56px );
 }
 
@@ -89,6 +89,15 @@
 	overflow: visible;
 	pointer-events: none;
 	fill: none;
+}
+
+/* Mobile : l'en-tête remonte, les anneaux aussi, hors du texte. */
+@media ( max-width: 767px ) {
+	.esw-blog .esw-blog__anneaux {
+		top: -110px;
+		right: -120px;
+		width: 240px;
+	}
 }
 
 .esw-blog__anneau-1 {
@@ -312,7 +321,10 @@
 	translate: 6px 0;
 }
 
-/* --- Thèmes, recherche, nombre --- */
+/* --- Thèmes, recherche, nombre ---
+   À gauche, le menu déroulant des thèmes ; à droite, la loupe. Elle ouvre
+   le champ, qui se déplie depuis la droite sur toute la barre et prend la
+   place du menu (classe est-recherche, blog.js). */
 
 .esw-blog__filtres {
 	position: relative;
@@ -320,94 +332,180 @@
 }
 
 .esw-blog__barre {
+	position: relative;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
-	gap: 18px 24px;
-	padding: 22px 0;
+	gap: 14px 24px;
+	padding: 14px 0;
 	border-block: 1px solid var( --esw-color-filet );
 }
 
 .esw-blog__themes {
-	min-width: 0;
+	position: relative;
+	transition: opacity 0.25s, translate 0.35s var( --esw-courbe ), visibility 0.25s;
 }
 
-.esw-blog .esw-blog__pastilles {
-	display: flex;
-	flex-wrap: wrap;
+.esw-blog .esw-blog__choix {
+	display: inline-flex;
+	align-items: center;
 	gap: 10px;
+	min-height: var( --esw-cible-tactile );
+	color: var( --esw-color-primary );
+	font-size: 19px;
+	font-weight: 700;
+	line-height: 1.2;
+	cursor: pointer;
+	list-style: none;
+}
+
+.esw-blog__choix::-webkit-details-marker {
+	display: none;
+}
+
+.esw-blog .esw-blog__barre svg {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.esw-blog__chevron {
+	transition: rotate 0.3s var( --esw-courbe );
+}
+
+.esw-blog__themes[open] .esw-blog__chevron {
+	rotate: 180deg;
+}
+
+.esw-blog__menu {
+	position: absolute;
+	top: calc( 100% + 8px );
+	left: 0;
+	box-sizing: border-box;
+	width: max-content;
+	min-width: 240px;
+	max-width: calc( 100vw - 2 * var( --esw-gouttiere ) );
+	padding: 10px;
+	border-radius: 24px;
+	background: var( --esw-color-blanc );
+	box-shadow: 0 18px 44px color-mix( in srgb, var( --esw-color-text ) 16%, transparent );
+}
+
+.esw-blog .esw-blog__menu-liste {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
 .esw-blog .esw-blog__theme {
-	display: inline-flex;
+	display: flex;
 	align-items: center;
+	gap: 12px;
 	box-sizing: border-box;
-	min-height: 44px;
-	padding: 10px 20px;
-	border: 1.5px solid var( --esw-color-sauge-pale );
+	min-height: var( --esw-cible-tactile );
+	padding: 8px 16px;
 	border-radius: var( --esw-radius-pilule );
 	color: var( --esw-color-primary );
-	font-size: 17px;
+	font-size: 18px;
 	line-height: 1.2;
 	text-decoration: none;
-	white-space: nowrap;
-	transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+	transition: background-color 0.2s;
 }
 
 .esw-blog .esw-blog__theme:hover {
-	border-color: var( --esw-color-primary );
+	background: var( --esw-color-fond-sauge );
 	color: var( --esw-color-primary );
 }
 
+/* Le thème affiché : un point orange, et le gras. */
 .esw-blog .esw-blog__theme[aria-current="page"] {
-	border-color: var( --esw-color-primary );
-	background: var( --esw-color-primary );
-	color: var( --esw-color-creme );
+	font-weight: 700;
 }
 
+.esw-blog__theme[aria-current="page"]::after {
+	content: "";
+	flex: none;
+	width: 8px;
+	height: 8px;
+	margin-left: auto;
+	border-radius: 50%;
+	background: var( --esw-color-accent );
+}
+
+/* --- Recherche --- */
+
 .esw-blog__recherche {
-	position: relative;
-	flex: 1 1 300px;
-	min-width: 220px;
-	max-width: 420px;
 	margin: 0;
 }
 
-.esw-blog .esw-blog__loupe {
-	position: absolute;
-	top: 50%;
-	left: 18px;
-	width: 18px;
-	height: 18px;
-	translate: 0 -50%;
-	pointer-events: none;
-	fill: none;
-	stroke: var( --esw-color-primary );
-	stroke-width: 1.8;
-	stroke-linecap: round;
+/* Trois classes : le kit repeint tout <button> survolé (0,2,1). */
+.esw-blog .esw-blog__recherche :is( .esw-blog__ouvrir, .esw-blog__envoyer, .esw-blog__fermer ) {
+	display: grid;
+	flex: none;
+	place-items: center;
+	box-sizing: border-box;
+	width: var( --esw-cible-tactile );
+	height: var( --esw-cible-tactile );
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var( --esw-color-primary );
+	cursor: pointer;
+	transition: background-color 0.3s;
+}
+
+.esw-blog .esw-blog__recherche :is( .esw-blog__ouvrir, .esw-blog__envoyer, .esw-blog__fermer ):hover {
+	background: var( --esw-color-fond-sauge );
+}
+
+.esw-blog .esw-blog__recherche button[hidden] {
+	display: none;
+}
+
+.esw-blog__saisie {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	border: 1.5px solid var( --esw-color-primary );
+	border-radius: var( --esw-radius-pilule );
+	background: var( --esw-color-blanc );
+}
+
+/* L'anneau de focus entoure le champ entier, pas la zone de texte. */
+.esw-blog__saisie:has( .esw-blog__champ:focus-visible ) {
+	outline: 2px solid var( --esw-color-primary );
+	outline-offset: 3px;
 }
 
 /* Deux classes : le reset d'Hello cible input[type="search"] (0,1,1). */
-.esw-blog .esw-blog__champ {
+.esw-blog .esw-blog__recherche .esw-blog__champ {
+	flex: 1 1 auto;
 	box-sizing: border-box;
 	width: 100%;
+	min-width: 0;
 	min-height: var( --esw-cible-tactile );
-	padding: 11px 18px 11px 46px;
-	border: 1.5px solid var( --esw-color-sauge-pale );
-	border-radius: var( --esw-radius-pilule );
-	background: var( --esw-color-blanc );
+	padding: 8px 4px;
+	border: 0;
+	outline: 0;
+	background: transparent;
 	color: var( --esw-color-text );
 	font: inherit;
-	font-size: 17px;
-	transition: border-color 0.3s;
+	font-size: 18px;
+	appearance: none;
+	/* Hello anime tout : le champ, encore masqué, refuserait le focus. */
+	transition: none;
 }
 
-.esw-blog .esw-blog__champ:hover {
-	border-color: var( --esw-color-primary );
+/* La croix du navigateur ferait double emploi avec « Fermer ». */
+.esw-blog__champ::-webkit-search-cancel-button {
+	display: none;
 }
 
 .esw-blog .esw-blog__champ::placeholder {
@@ -415,20 +513,44 @@
 	opacity: 1;
 }
 
-/* Le bouton d'envoi, masqué, reçoit le focus quand on tabule : il se montre. */
-.esw-blog .esw-blog__chercher:focus {
-	top: 50%;
-	right: 6px;
-	left: auto;
-	width: auto;
-	height: auto;
-	clip-path: none;
-	translate: 0 -50%;
-	padding: 6px 14px;
-	border-radius: var( --esw-radius-pilule );
-	background: var( --esw-color-primary );
-	color: var( --esw-color-creme );
-	font-size: 15px;
+/* Avec le script : replié sur la loupe, à droite de la barre. */
+.esw-blog__barre.est-prete .esw-blog__saisie {
+	position: absolute;
+	inset: 0;
+	height: 52px;
+	margin-block: auto;
+	clip-path: inset( 0 0 0 calc( 100% - 50px ) round 26px );
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		clip-path 0.5s var( --esw-courbe ),
+		opacity 0.2s 0.25s,
+		visibility 0s 0.5s;
+}
+
+.esw-blog__barre.est-recherche .esw-blog__saisie {
+	/* Au-delà des bords : la découpe ne mange pas l'anneau de focus. */
+	clip-path: inset( -8px round 34px );
+	opacity: 1;
+	visibility: visible;
+	transition:
+		clip-path 0.5s var( --esw-courbe ),
+		opacity 0.15s;
+}
+
+.esw-blog__barre.est-recherche :is( .esw-blog__themes, .esw-blog__ouvrir ) {
+	opacity: 0;
+	visibility: hidden;
+}
+
+.esw-blog__barre.est-recherche .esw-blog__themes {
+	translate: -16px 0;
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.esw-blog__barre :is( .esw-blog__themes, .esw-blog__saisie, .esw-blog__chevron ) {
+		transition: none;
+	}
 }
 
 .esw-blog .esw-blog__compte {
@@ -437,33 +559,6 @@
 	font-size: 15px;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
-}
-
-@media ( max-width: 699px ) {
-	/* Les pastilles défilent sur une ligne, d'un bord à l'autre de l'écran. */
-	.esw-blog__themes {
-		flex: 1 1 100%;
-		margin-inline: calc( -1 * var( --esw-gouttiere ) );
-	}
-
-	.esw-blog .esw-blog__pastilles {
-		flex-wrap: nowrap;
-		overflow-x: auto;
-		padding: 0 var( --esw-gouttiere ) 4px;
-		scrollbar-width: none;
-	}
-
-	.esw-blog__pastilles::-webkit-scrollbar {
-		display: none;
-	}
-
-	.esw-blog__pastilles > li {
-		flex: none;
-	}
-
-	.esw-blog__recherche {
-		max-width: none;
-	}
 }
 
 /* --- Grille et cartes --- */
@@ -664,7 +759,7 @@
 	color: var( --esw-color-creme );
 }
 
-/* --- Dans le même esprit (sous un article) --- */
+/* --- D'autres articles à lire (sous un article) --- */
 
 .esw-article-suite {
 	padding-bottom: clamp( 88px, 10vw, 140px );

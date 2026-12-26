@@ -1,0 +1,52 @@
+# Responsive mobile
+
+**Domaine** : mise-en-page · **Creee** : 2026-12-26 · **Derniere intervention** : 2026-12-26
+
+## Objectif metier
+
+Site confortable au doigt sur un telephone courant (390 px, sans debordement des 320).
+
+## Decisions en vigueur
+
+- **Corrections dans le theme, pas dans Elementor** : la preprod recoit le theme par GitHub, sa base est separee.
+- **`--esw-haut-page`** (36 px, defini sous 768 px seulement) : air au-dessus du titre. `global.css` l'applique au premier conteneur des pages Elementor, les gabarits par `var( --esw-haut-page, <valeur bureau> )`. En mobile, il remplace donc le rembourrage haut regle dans Elementor.
+- **Bouton d'appel** : survol et signe de la pastille reserves a la souris (`hover: hover`) ; au doigt, l'etat restait colle.
+- **Pied de page en 2 x 2** : conteneurs en `display: contents`, une seule grille sur `.esw-pied` ; reseaux sociaux par `order`. Sur Contact, l'appel part mais les reseaux restent.
+- **Galerie d'un projet** : defilement natif cale (`scroll-snap`) a la place du `translate` et du `touchend`.
+- **Engagements** : liste verticale reliee par un fil ; la rangee qui defilait passait pour un defaut.
+- **Barre du blog** : themes dans un `<details>`, champ replie derriere la loupe (`blog.js`), a toutes les largeurs.
+- **Liste des services** : un seul lien par service, « Decouvrir » (texte court sous 768 px). L'appel au diagnostic, repete quatre fois, le concurrencait ; il reste sur la page de chaque service.
+- **Carte de la realisation (accueil)** : en colonne, photo ronde coupee par le coin, texte a gauche, points forts en lignes. Vaut aussi pour deux projets sur ordinateur ; le projet seul garde la carte large. Ecartes : medaillon, version sans carte.
+- **Chiffres d'un projet** : un anneau par chiffre en mobile, unite sous le nombre (`Page::valeur()`), un sur deux decale. Ecartes : une ligne par chiffre, un grand et deux petits.
+- **« En bref »** : anneaux numerotes relies par un fil, a toutes les largeurs, comme les engagements. Plus de pastilles.
+- **Survol des boutons Elementor** redit dans `global.css` (orange, encre) : vert sauge vu sur « Demander mon diagnostic gratuit », jamais reproduit en local. Cause supposee : regle du kit absente, le survol des liens (`link_hover_color`) prend alors la main. Un survol regle sur un bouton precis reste prioritaire.
+
+## Fichiers et fonctions
+
+- `assets/css/variables.css`, `global.css` — jeton et regles communes
+- `assets/css/components/{hero,bouton-appel,footer,engagements,realisation,realisations,blog,article,services-liste}.css`
+- `assets/js/components/blog.js`, `realisation.js` (`galerie()`), `hero.js` (`geometrie()`)
+- `Realisations\Page::chiffres()`, `valeur()`, `resultat()` ; `Blog\Archive::filtres()`, `Blog\Page::partage()`, `auteur()`
+
+## Points de vigilance
+
+- Hello pose `transition: all` sur les champs : un champ qui redevient visible refuse le focus tant que sa `visibility` s'anime (`transition: none` sur le champ).
+- Apres deploiement, vider le cache d'Elementor (rendu du widget Liste des services modifie).
+- Une unite de chiffre longue (plus de 10 lettres environ) remplit l'anneau : rester court dans la fiche du projet.
+- Renvois de l'article 130 vers les services : contenu en base, a poser en preprod.
+- **Pied de page, ordre au clavier** : les reseaux sont dans le bloc de l'appel, donc lus avant Navigation alors qu'ils s'affichent en dernier. A corriger en preprod en deplacant le widget dans le template « Footer ».
+
+## Tests
+
+- Aucun test automatise. Controle en Chrome headless a 320, 360, 390 et 1366 px, balayage tactile simule.
+
+## Journal
+
+### 2026-12-26 — creation
+
+Premiere passe mobile, puis variantes choisies sur planche : realisation A, chiffres C, « En bref » A.
+
+**Difficulte** : la carte du projet seul (ordinateur) partage ses regles avec la carte en colonne.
+**Solution** : la colonne est la base de `--fixe`, `--seul` retablit la carte large a partir de 1025 px.
+
+Revue : titre decode avant partage (entites), galerie qui rend la main a la molette, zone defilante hors tabulation, menu ferme par `pointerdown`.

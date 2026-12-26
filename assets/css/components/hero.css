@@ -411,16 +411,38 @@ body:has( .esw-hero ) .esw-header--sur-hero > * {
 		background: linear-gradient(
 			180deg,
 			color-mix( in srgb, var( --esw-color-voile ) 35%, transparent ) 0%,
-			color-mix( in srgb, var( --esw-color-voile ) 20%, transparent ) 30%,
-			color-mix( in srgb, var( --esw-color-voile ) 78%, transparent ) 58%,
-			color-mix( in srgb, var( --esw-color-voile ) 92%, transparent ) 100%
+			color-mix( in srgb, var( --esw-color-voile ) 25%, transparent ) 22%,
+			color-mix( in srgb, var( --esw-color-voile ) 86%, transparent ) 44%,
+			color-mix( in srgb, var( --esw-color-voile ) 94%, transparent ) 100%
 		);
+	}
+
+	/* Le voile suit le texte : sur un écran court, le surtitre remonte sur
+	   la partie claire de la photo. */
+	.esw-hero .esw-hero__contenu {
+		isolation: isolate;
+	}
+
+	.esw-hero .esw-hero__contenu::before {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		inset: -110px -28px -20px;
+		background: linear-gradient(
+			180deg,
+			transparent,
+			color-mix( in srgb, var( --esw-color-voile ) 62%, transparent ) 110px,
+			color-mix( in srgb, var( --esw-color-voile ) 62%, transparent ) 60%,
+			transparent
+		);
+		opacity: clamp( 0, ( var( --esw-hero-t ) - 0.05 ) / 0.35, 1 );
+		pointer-events: none;
 	}
 
 	/* Le texte se cale en bas, au-dessus du bouton. */
 	.esw-hero {
 		--esw-hero-reserve-haut: 100px;
-		--esw-hero-reserve-bas: 128px;
+		--esw-hero-reserve-bas: 116px;
 	}
 
 	.esw-hero .esw-hero__carte {
@@ -429,8 +451,10 @@ body:has( .esw-hero ) .esw-header--sur-hero > * {
 
 	.esw-hero .esw-hero__accroche {
 		margin-bottom: 14px;
-		font-size: 14px;
-		letter-spacing: 0.08em; /* Deux lignes dès 360 px. */
+		font-size: 16px;
+		font-weight: 600;
+		letter-spacing: 0.04em; /* Deux lignes dès 360 px. */
+		line-height: 1.4;
 	}
 
 	.esw-hero .esw-hero__titre {
@@ -446,9 +470,20 @@ body:has( .esw-hero ) .esw-header--sur-hero > * {
 		font-size: 14px;
 	}
 
-	/* 128 px sans mention + 32 px dont le bouton remonte (48 au lieu de 16). */
+	/* 116 px sans mention + 32 px dont le bouton remonte (48 au lieu de 16). */
 	.esw-hero:has( .esw-hero__mention ) {
-		--esw-hero-reserve-bas: 160px;
+		--esw-hero-reserve-bas: 148px;
+	}
+
+	/* La pilule serre son texte, centré entre le bord et la pastille. */
+	.esw-hero a.esw-hero__bouton {
+		--esw-appel-largeur: 246px;
+		--esw-appel-hauteur: 56px;
+		--esw-appel-pastille: 36px;
+		--esw-appel-pastille-marge: 10px;
+		--esw-appel-taille: 21px;
+		--esw-appel-texte-gauche: 14px;
+		--esw-appel-texte-droite: 50px;
 	}
 
 	.esw-hero .esw-hero__mention {
@@ -461,14 +496,6 @@ body:has( .esw-hero ) .esw-header--sur-hero > * {
 
 	.esw-hero .esw-hero__mobile {
 		display: inline;
-	}
-}
-
-@media ( max-width: 479px ) {
-
-	.esw-hero a.esw-hero__bouton {
-		--esw-appel-texte-gauche: 0;
-		--esw-appel-texte-droite: 0;
 	}
 }
 

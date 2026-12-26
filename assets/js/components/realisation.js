@@ -6,7 +6,7 @@
  *    première, puis chaque bouton ouvre ou ferme son panneau.
  *
  * 2. Galerie « En images » : une capture à la fois. Flèches, vignettes,
- *    flèches du clavier dans la galerie et balayage tactile. Le compte, le
+ *    flèches du clavier dans la galerie, et défilement natif au doigt. Le compte, le
  *    libellé et la légende, dans une zone polie, annoncent la capture. Les
  *    captures hors champ sont masquées aux technologies d'assistance. Sans
  *    JS, elles s'empilent, sans flèches ni vignettes.
@@ -20,8 +20,6 @@
  */
 ( function () {
 	'use strict';
-
-	const BALAYAGE = 40;
 
 	function accordeon() {
 		document.querySelectorAll( '.esw-realisation__declencheur' ).forEach( function ( bouton, rang ) {
@@ -45,7 +43,7 @@
 	}
 
 	function galerie( carrousel ) {
-		const piste = carrousel.querySelector( '.esw-realisation__piste' );
+		const fenetre = carrousel.querySelector( '.esw-realisation__fenetre' );
 		const diapos = carrousel.querySelectorAll( '.esw-realisation__diapo' );
 		const vignettes = carrousel.querySelectorAll( '.esw-realisation__vignette' );
 		const fleches = carrousel.querySelector( '.esw-realisation__fleches' );
@@ -53,9 +51,13 @@
 		const compte = carrousel.querySelector( '.esw-realisation__compte' );
 		const texte = carrousel.querySelector( '.esw-realisation__legende-texte' );
 		const n = diapos.length;
+		const immobile = window.matchMedia( '( prefers-reduced-motion: reduce )' );
 		let courante = 0;
+		// Capture visée par un bouton : celles que le défilement traverse
+		// pour y aller ne sont pas annoncées.
+		let visee = null;
 
-		if ( ! piste || n < 2 ) {
+		if ( ! fenetre || n < 2 ) {
 			return;
 		}
 
@@ -65,9 +67,8 @@
 
 		// Au chargement (annoncer faux), la légende du serveur est déjà juste :
 		// la réécrire la ferait lire par la zone polie.
-		function aller( cible, annoncer ) {
-			courante = ( ( cible % n ) + n ) % n;
-			piste.style.translate = ( -100 * courante ) + '% 0';
+		function afficher( rang, annoncer ) {
+			courante = rang;
 
 			diapos.forEach( function ( diapo, k ) {
 				diapo.setAttribute( 'aria-hidden', String( k !== courante ) );
@@ -101,9 +102,20 @@
 			compte.textContent = deux( courante + 1 ) + ' / ' + deux( n );
 		}
 
+		function aller( cible ) {
+			visee = ( ( cible % n ) + n ) % n;
+			fenetre.scrollTo( {
+				left: visee * fenetre.clientWidth,
+				behavior: immobile.matches ? 'auto' : 'smooth',
+			} );
+			afficher( visee );
+		}
+
 		carrousel.classList.add( 'est-carrousel' );
 		fleches.hidden = false;
 		listeVignettes.hidden = false;
+		// Une zone qui défile prend le focus : flèches et vignettes suffisent.
+		fenetre.tabIndex = -1;
 
 		fleches.querySelectorAll( '[data-esw-pas]' ).forEach( function ( fleche ) {
 			fleche.addEventListener( 'click', function () {
@@ -124,33 +136,44 @@
 			}
 		} );
 
-		let depart = null;
+		fenetre.addEventListener(
+			'scroll',
+			function () {
+				const rang = Math.min( n - 1, Math.max( 0, Math.round( fenetre.scrollLeft / fenetre.clientWidth ) ) );
 
-		piste.addEventListener(
-			'touchstart',
-			function ( evenement ) {
-				depart = { x: evenement.touches[ 0 ].clientX, y: evenement.touches[ 0 ].clientY };
+				if ( null !== visee ) {
+					if ( rang === visee ) {
+						visee = null;
+					}
+
+					return;
+				}
+
+				if ( rang !== courante ) {
+					afficher( rang );
+				}
 			},
 			{ passive: true }
 		);
 
-		piste.addEventListener( 'touchend', function ( evenement ) {
-			if ( null === depart ) {
-				return;
-			}
-
-			const ecart = evenement.changedTouches[ 0 ].clientX - depart.x;
-			const derive = evenement.changedTouches[ 0 ].clientY - depart.y;
-
-			depart = null;
-
-			// Un défilement de la page en diagonale n'est pas un balayage.
-			if ( Math.abs( ecart ) > BALAYAGE && Math.abs( ecart ) > Math.abs( derive ) ) {
-				aller( courante + ( ecart < 0 ? 1 : -1 ) );
-			}
+		// Le doigt ou la molette reprennent la main sur un défilement lancé
+		// par un bouton.
+		[ 'touchstart', 'pointerdown', 'wheel' ].forEach( function ( geste ) {
+			fenetre.addEventListener(
+				geste,
+				function () {
+					visee = null;
+				},
+				{ passive: true }
+			);
 		} );
 
-		aller( 0, false );
+		// Rotation du téléphone : la capture en cours reste calée.
+		window.addEventListener( 'resize', function () {
+			fenetre.scrollTo( { left: courante * fenetre.clientWidth, behavior: 'instant' } );
+		} );
+
+		afficher( 0, false );
 	}
 
 	const BORD = 12;

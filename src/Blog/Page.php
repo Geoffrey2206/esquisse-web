@@ -4,7 +4,6 @@ declare( strict_types=1 );
 
 namespace EsquisseWeb\Theme\Blog;
 
-use EsquisseWeb\Theme\Services\TypeService;
 use EsquisseWeb\Theme\Support\ElementorTemplate;
 use EsquisseWeb\Theme\Support\ImagePrioritaire;
 
@@ -16,7 +15,7 @@ use EsquisseWeb\Theme\Support\ImagePrioritaire;
  * (l'extrait saisi), auteur, date et temps de lecture, image mise en avant ;
  * puis le sommaire et le partage en colonne, à côté du corps, suivi de
  * l'appel (template Elementor « Article — appel ») et de « Écrit par » ;
- * enfin « Dans le même esprit ».
+ * enfin « D'autres articles à lire ».
  *
  * Les questions fréquentes d'un article sont dans son corps (widget FAQ du
  * thème, dans Elementor) : elles précèdent donc l'appel, que la maquette
@@ -31,7 +30,7 @@ final class Page {
 	/** Template Elementor de l'appel, modifiable par la cliente. */
 	public const TEMPLATE_APPEL = 'Article — appel';
 
-	/** Articles de « Dans le même esprit ». */
+	/** Articles de « D'autres articles à lire ». */
 	private const SUITE = 3;
 
 	/**
@@ -53,7 +52,7 @@ final class Page {
 
 	/**
 	 * La suite : sommaire et partage, corps, appel, « Écrit par », puis
-	 * « Dans le même esprit ».
+	 * « D'autres articles à lire ».
 	 *
 	 * @param Article $article L'article.
 	 * @param string  $contenu Corps rendu par le filtre the_content.
@@ -145,10 +144,16 @@ final class Page {
 	}
 
 	private static function partage( Article $article ): string {
-		$url    = rawurlencode( $article->lien );
+		$url = rawurlencode( $article->lien );
+		// get_the_title() rend des entités (&#8217;), qu'une adresse afficherait telles quelles.
+		$titre  = rawurlencode( html_entity_decode( $article->titre, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
 		$icones = [
 			'linkedin' => '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
 			'facebook' => '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+			// Contour de la bulle WhatsApp, combiné plein.
+			'whatsapp' => '<path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/><path fill="currentColor" stroke="none" d="M9.2 7.3c.3 0 .5.1.6.4l.7 1.6c.1.3 0 .5-.1.7l-.6.7c.7 1.3 1.6 2.2 3 2.9l.7-.8c.2-.2.4-.3.7-.2l1.6.8c.3.1.4.3.4.6 0 1.2-1 2.1-2.1 2.1-3.3 0-6.7-3.4-6.7-6.7 0-1.1.8-2.1 1.8-2.1z"/>',
+			'courriel' => '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+			'plus'     => '<path d="M12 15V3"/><path d="M8 6.5L12 3l4 3.5"/><path d="M6 11H5v10h14V11h-1"/>',
 			'lien'     => '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
 		];
 		$svg    = static fn( string $nom ): string => '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">' . $icones[ $nom ] . '</svg>';
@@ -160,7 +165,7 @@ final class Page {
 		);
 
 		return sprintf(
-			'<div class="esw-partage"><p class="esw-partage__titre">%1$s</p><div class="esw-partage__boutons">%2$s%3$s<button class="esw-partage__bouton esw-partage__copier" type="button" data-esw-lien="%4$s" data-esw-copie="%5$s" data-esw-erreur="%8$s" hidden>%6$s<span class="screen-reader-text">%7$s</span></button></div><p class="esw-partage__etat" role="status"></p></div>',
+			'<div class="esw-partage"><p class="esw-partage__titre">%1$s</p><div class="esw-partage__boutons">%2$s%3$s%9$s%10$s<button class="esw-partage__bouton esw-partage__copier" type="button" data-esw-lien="%4$s" data-esw-copie="%5$s" data-esw-erreur="%8$s" hidden>%6$s<span class="screen-reader-text">%7$s</span></button><button class="esw-partage__bouton esw-partage__plus" type="button" data-esw-lien="%4$s" data-esw-titre="%11$s" hidden>%12$s<span class="screen-reader-text">%13$s</span></button></div><p class="esw-partage__etat" role="status"></p></div>',
 			esc_html__( 'Partager', 'esquisse-web' ),
 			$reseau( 'linkedin', 'https://www.linkedin.com/sharing/share-offsite/?url=' . $url, __( 'Partager sur LinkedIn (nouvelle fenêtre)', 'esquisse-web' ) ),
 			$reseau( 'facebook', 'https://www.facebook.com/sharer/sharer.php?u=' . $url, __( 'Partager sur Facebook (nouvelle fenêtre)', 'esquisse-web' ) ),
@@ -168,13 +173,22 @@ final class Page {
 			esc_attr__( 'Lien copié.', 'esquisse-web' ),
 			$svg( 'lien' ),
 			esc_html__( 'Copier le lien de l\'article', 'esquisse-web' ),
-			esc_attr__( 'Copie impossible : copiez l\'adresse de la page.', 'esquisse-web' )
+			esc_attr__( 'Copie impossible : copiez l\'adresse de la page.', 'esquisse-web' ),
+			$reseau( 'whatsapp', 'https://wa.me/?text=' . $titre . '%20' . $url, __( 'Partager sur WhatsApp (nouvelle fenêtre)', 'esquisse-web' ) ),
+			sprintf(
+				'<a class="esw-partage__bouton" href="%1$s">%2$s<span class="screen-reader-text">%3$s</span></a>',
+				esc_url( 'mailto:?subject=' . $titre . '&body=' . $url ),
+				$svg( 'courriel' ),
+				esc_html__( 'Envoyer par e-mail', 'esquisse-web' )
+			),
+			esc_attr( $article->titre ),
+			$svg( 'plus' ),
+			esc_html__( 'Partager avec une autre application', 'esquisse-web' )
 		);
 	}
 
 	/**
-	 * « Écrit par » : photo, nom et biographie de l'auteur, lien vers les
-	 * services. Sans biographie, pas de bloc.
+	 * « Écrit par » : photo, nom et biographie de l'auteur. Sans biographie, pas de bloc.
 	 *
 	 * @param Article $article L'article.
 	 */
@@ -186,13 +200,11 @@ final class Page {
 		}
 
 		return sprintf(
-			'<section class="esw-auteur esw-apparition" aria-labelledby="esw-auteur-nom">%1$s<div class="esw-auteur__texte"><p class="esw-auteur__surtitre">%2$s</p><p class="esw-auteur__nom" id="esw-auteur-nom">%3$s</p>%4$s<p class="esw-auteur__suite"><a class="esw-auteur__lien" href="%5$s">%6$s <span aria-hidden="true">→</span></a></p></div></section>',
+			'<section class="esw-auteur esw-apparition" aria-labelledby="esw-auteur-nom">%1$s<div class="esw-auteur__identite"><p class="esw-auteur__surtitre">%2$s</p><p class="esw-auteur__nom" id="esw-auteur-nom">%3$s</p></div><div class="esw-auteur__bio">%4$s</div></section>',
 			self::photo( $article->auteur, 'esw-auteur__photo', 84 ),
 			esc_html__( 'Écrit par', 'esquisse-web' ),
 			esc_html( get_the_author_meta( 'display_name', $article->auteur ) ),
-			wpautop( esc_html( $bio ) ),
-			esc_url( TypeService::lienPage() ),
-			esc_html__( 'Découvrir mes services', 'esquisse-web' )
+			wpautop( esc_html( $bio ) )
 		);
 	}
 
@@ -228,7 +240,7 @@ final class Page {
 	}
 
 	/**
-	 * « Dans le même esprit » : les articles du même thème, les plus
+	 * « D'autres articles à lire » : les articles du même thème, les plus
 	 * récents, complétés par les derniers parus.
 	 *
 	 * @param Article $article L'article affiché.
@@ -273,7 +285,7 @@ final class Page {
 
 		return sprintf(
 			'<section class="esw-article-suite" aria-labelledby="esw-article-suite-titre"><div class="esw-article-suite__tete esw-apparition"><h2 class="esw-article-suite__titre" id="esw-article-suite-titre">%1$s</h2><a class="esw-article-suite__tous" href="%2$s">%3$s <span aria-hidden="true">→</span></a></div>%4$s</section>',
-			esc_html__( 'Dans le même esprit', 'esquisse-web' ),
+			esc_html__( 'D\'autres articles à lire', 'esquisse-web' ),
 			esc_url( Requetes::lienBlog() ),
 			esc_html__( 'Tous les articles', 'esquisse-web' ),
 			Cartes::grille( $posts, 'h3' )

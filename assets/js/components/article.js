@@ -158,4 +158,19 @@
 			);
 		} );
 	}
+
+	/* --- Partage du téléphone (Messages, Instagram…) ---
+	   Au doigt seulement : sur ordinateur, la fenêtre du système fait
+	   double emploi avec les boutons. */
+
+	const autre = article.querySelector( '.esw-partage__plus' );
+
+	if ( autre && navigator.share && window.matchMedia( '( pointer: coarse )' ).matches ) {
+		autre.hidden = false;
+
+		autre.addEventListener( 'click', function () {
+			// Refermer la fenêtre sans partager rejette la promesse : rien à dire.
+			navigator.share( { title: autre.dataset.eswTitre, url: autre.dataset.eswLien } ).catch( function () {} );
+		} );
+	}
 }() );

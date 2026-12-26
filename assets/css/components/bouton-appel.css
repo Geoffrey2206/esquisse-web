@@ -105,38 +105,50 @@
 	font-size: calc( var( --esw-appel-pastille, 36px ) / 2 );
 }
 
-/* --- Survol et focus --- */
-.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__pastille {
-	animation: none;
+/* --- Survol et focus ---
+   Avec une souris seulement : au doigt, le survol reste collé après l'appui
+   et le bouton gardait son second texte. L'appui répond par global.css. */
+@media ( hover: hover ) and ( pointer: fine ) {
+
+	.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__pastille {
+		animation: none;
+	}
+
+	.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__fond {
+		right: 6px;
+		width: calc( 100% - 12px );
+		height: calc( var( --esw-appel-hauteur, 60px ) - 12px );
+	}
+
+	.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__fleche {
+		color: var( --esw-color-text );
+	}
+
+	.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__texte {
+		opacity: 0;
+		transform: translate( -16px, -50% );
+	}
+
+	/* Sans second texte, le premier reste, en encre devant l'orange : la
+	   pastille, qui le suit, le couvrirait. */
+	.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__texte:not( :has( ~ .esw-bouton-appel__survol ) ) {
+		z-index: 1;
+		color: var( --esw-color-text );
+		opacity: 1;
+		transform: translateY( -50% );
+	}
+
+	.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__survol {
+		opacity: 1;
+		transform: translate( 0, -50% );
+	}
 }
 
-.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__fond {
-	right: 6px;
-	width: calc( 100% - 12px );
-	height: calc( var( --esw-appel-hauteur, 60px ) - 12px );
-}
+@media ( hover: none ), ( pointer: coarse ) {
 
-.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__fleche {
-	color: var( --esw-color-text );
-}
-
-.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__texte {
-	opacity: 0;
-	transform: translate( -16px, -50% );
-}
-
-/* Sans second texte, le premier reste, en encre devant l'orange : la
-   pastille, qui le suit, le couvrirait. */
-.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__texte:not( :has( ~ .esw-bouton-appel__survol ) ) {
-	z-index: 1;
-	color: var( --esw-color-text );
-	opacity: 1;
-	transform: translateY( -50% );
-}
-
-.esw-bouton-appel:is( :hover, :focus-visible ) .esw-bouton-appel__survol {
-	opacity: 1;
-	transform: translate( 0, -50% );
+	.esw-bouton-appel .esw-bouton-appel__pastille {
+		animation: none;
+	}
 }
 
 @keyframes esw-appel-signe {

@@ -39,7 +39,7 @@ Presenter les prestations d'Esquisse Web au-dela des cartes de l'accueil (fiche 
 - `src/Services/Service.php` — lecture d'un service (`depuis()`).
 - `src/Services/Cartes.php` — cartes de l'accueil ; `src/Services/Blocs.php` — remarques, inclus.
 - `src/Services/Page.php` (`titre()`, `offre()`, `formules()`, `durees()`), `single-esw_service.php`, `assets/css/components/service.css` — page d'un service ; `assets/js/components/service.js` (handle `esw-service`, enregistre par `WidgetsManager`) — animation des formules ; `src/Services/Gabarits.php` — ses assets (script seulement si formules).
-- `src/Elementor/Widgets/ServicesListe.php` (`article()`, `formules()`, `actions()`), `ServicesRaccourcis.php`, `assets/css/components/services-liste.css` — liste et raccourcis ; `assets/js/components/services-liste.js` (`monterLarge()`, `monterEtroit()`, `angleDePassage()`, `lancer()`) — traits.
+- `src/Elementor/Widgets/ServicesListe.php` (`article()`, `formules()`, `lien()`), `ServicesRaccourcis.php`, `assets/css/components/services-liste.css` — liste et raccourcis ; `assets/js/components/services-liste.js` (`monterLarge()`, `monterEtroit()`, `angleDePassage()`, `lancer()`) — traits.
 - `src/Elementor/Widgets/Engagements.php`, `assets/css/components/engagements.css`.
 - `src/Elementor/Widgets/Faq.php`, `src/Support/Accordeon.php` (`rendre()`, `valides()`), `assets/css/components/faq.css`, `assets/js/components/faq.js`.
 - `src/Support/BalisageFaq.php` (`ajouter()`), `src/Elementor/FaqBalisee.php` (widget `esw-faq` d'une page Elementor), `src/Services/Questions.php` (questions propres d'un service) — balisage FAQPage, detail dans la fiche [Referencement](../../general/features/seo-referencement.md).
@@ -62,7 +62,7 @@ Presenter les prestations d'Esquisse Web au-dela des cartes de l'accueil (fiche 
 - Trait sous le titre : `pathLength` + `stroke-dasharray`, sans `vector-effect: non-scaling-stroke` (qui peut faire ignorer `pathLength` hors Chrome).
 - **Suite prevue** : feuille d'anneau commune (`.esw-anneau`, `__trait`, `__arc`) emise par `Support\Anneau` ; aujourd'hui la geometrie de l'anneau est repetee dans `services.css` et `service.css` (seuls `inset` de la photo et rotation different), et Engagements dessine son propre anneau 56 × 56.
 - Les ancres de la page Services sont les slugs nus (`#site-vitrine`) : un service nomme comme un identifiant de la page entrerait en collision (identifiants Elementor haches, risque faible).
-- Le lien « Posez-la-moi directement » de la FAQ et l'appel de la liste pointent vers `/contact/` (page 125) ; les liens d'appel de la liste et du template « Service — appel » recoivent `?service=<slug>` (`Formulaires\LienService`), qui coche le service dans le formulaire (fiche [Page Contact](page-contact.md)).
+- Le lien « Posez-la-moi directement » de la FAQ pointe vers `/contact/` (page 125) ; le lien d'appel du template « Service — appel » recoit `?service=<slug>` (`Formulaires\LienService`), qui coche le service dans le formulaire (fiche [Page Contact](page-contact.md)).
 
 ## Tests
 
