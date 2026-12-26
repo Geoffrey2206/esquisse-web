@@ -44,6 +44,7 @@ final class Theme {
 				new Formulaires\AntiSpam(),
 				new Formulaires\ChoixServices(),
 				new Formulaires\BoutonEnvoi(),
+				new Formulaires\MailHtml(),
 				new Elementor\WidgetsManager(),
 				new Elementor\FaqBalisee(),
 				new Seo\DescriptionUnique(),

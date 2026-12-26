@@ -1,6 +1,6 @@
 # Page Contact (formulaire de diagnostic)
 
-**Domaine** : mise-en-page · **Creee** : 2026-11-30 · **Derniere intervention** : 2026-12-24
+**Domaine** : mise-en-page · **Creee** : 2026-11-30 · **Derniere intervention** : 2026-12-26
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -23,6 +23,7 @@ Recevoir les demandes de diagnostic gratuit, action principale du site (maquette
 - **Widget « Formulaire de contact »** (`esw-contact-formulaire`, jamais en cache : la presélection depend de l'adresse) : reglages formulaire CF7 (20 au plus, lus une fois par requete : Elementor declare les controles au rendu aussi), titre et niveau, titre / texte / lien du remerciement. ≥ 1025 px : cercle de diametre `--esw-contact-d` = `clamp( 800px, 60vw, 940px )`, le widget occupe 90 % du diametre, le cercle deborde de 10 % a droite (coupe par la section) ; contenu a 60 % du diametre, decale de 20 % / 17 % ; trois anneaux en `pathLength="1"` traces de 1 a 0. En dessous : carte rayon 40 (28 sous 768), anneau de la charte en coin sous 768.
 - **Formulaire tenu dans le cercle** : message a 110 px de haut (pas `rows="4"`), ecarts 14, messages d'erreur compacts ; en etat `invalid`, le resume `.wpcf7-response-output` est masque (chaque champ porte son message ; `.screen-reader-response` reste). Marge restante : voir Points de vigilance.
 - **Section en widgets natifs** (marqueur `esw-contact`, `contact.css`) : conteneur boxed 1400, colonne `esw-contact__infos` (aussi `esw-entete-section` pour l'`<em>` du titre, et `esw-apparition`) en `flex: 1 1 360px`, max 600, **`z-index: 1` devant les anneaux** (l'anneau orange passe derriere la photo, demande de l'utilisateur) ; photo `esw-contact__photo` en 5/4 (16/10 sous 768), rayon et ombre dans Elementor ; pastille `esw-contact__badge` (widget Titre masque en ordinateur et tablette) ; coordonnees `esw-contact__coordonnees`.
+- **Courriel de notification en HTML, modele « Le grand cercle »** (choisi le 2026-12-26 parmi trois) : `Formulaires\MailHtml`, active par `esw_mail: cercle` dans les Reglages supplementaires du formulaire. Le corps CF7 **reste en texte brut** (ne pas cocher « format HTML ») : version alternative et secours. HTML pose sur `phpmailer_init` (priorite 20, apres CF7), logo joint en `cid` (les messageries bloquent les images distantes), Georgia. Message du client en encre sur blanc, 21 px (demande de l'utilisateur). Les trois modeles sont dans la bibliotheque : `cf7-mails-html`.
 - **Pied de page sans appel** : reglage de page `esw_footer_sans_appel` active (verifie : `esw-footer--sans-appel`, appel masque).
 - **Ecarts assumes a la maquette** : anneaux sans rotation infinie et signe unique du bouton (WCAG 2.2.2) ; focus des champs = bord orange + anneau creme (le halo orange seul fait 2,7:1 sur le teal) ; grille des champs fixee a 2 colonnes (1 sous 768) — `auto-fit` donnait 3 colonnes pour 4 champs a 800 px ; entre 1025 et ~1180 px, le cercle passe sous la colonne (comme la maquette entre 1000 et 1180).
 - Ecarte : formulaire code dans le theme, autre extension de formulaires (ADR 0006) ; liste deroulante en `role="listbox"` comme la maquette (a recoder entierement, moins solide que des cases natives).
@@ -33,6 +34,7 @@ Recevoir les demandes de diagnostic gratuit, action principale du site (maquette
 - `assets/css/components/contact-formulaire.css`, `assets/js/components/contact-formulaire.js` — cercle, champs, liste deroulante, remerciement.
 - `src/Formulaires/ChoixServices.php`, `LienService.php`, `BoutonEnvoi.php` — services du formulaire, liens d'appel, bouton d'envoi.
 - `src/Formulaires/BalisageManuel.php`, `AntiSpam.php`, `assets/css/components/anti-spam.css` — bibliotheque maison (`cf7-balisage-manuel`, `cf7-pot-de-miel`).
+- `src/Formulaires/MailHtml.php`, `src/Formulaires/gabarits-mail/cercle.html`, `assets/images/mail/logo-negatif.png` — courriel de notification.
 - `src/Support/Pilule.php` — interieur de la pilule d'appel, partage avec `PiluleAppel`.
 - `assets/css/components/contact.css` — section (marqueur `esw-contact` dans `AssetsManager::SECTIONS`).
 - `src/Elementor/Widgets/ServicesListe.php`, `src/Services/Page.php` — liens d'appel passes par `LienService`.
@@ -43,6 +45,7 @@ Recevoir les demandes de diagnostic gratuit, action principale du site (maquette
 - Le slug de la page Contact est **`contact`** dans `LienService::PAGE` : renommer la page coupe la presélection depuis les services.
 - Le formulaire est choisi par identifiant dans le widget (72) : un formulaire supprime fait disparaitre le widget du rendu, sans erreur.
 - Courriels : destinataire `contact@esquisse-web.fr` (saisi dans le formulaire 72), `Reply-To: [email]`, expediteur `wordpress@esquisse-web.local` (defaut CF7). **A regler en preprod** : expediteur sur le domaine du site, SMTP authentifie (SPF, DKIM, DMARC), boite reellement lue, envoi reel apres deploiement — sinon « Merci » s'affiche et la demande se perd.
+- **Courriel HTML** : couleurs et noms des champs sont en constantes dans `MailHtml` ; un champ renomme disparait du mail, sans erreur. En preprod, ajouter `esw_mail: cercle` au formulaire, sinon le texte brut continue de partir. Outlook Windows peut rendre les cercles carres.
 - **Turnstile branche** (2026-12-24) : balise `[cf7-simple-turnstile]` dans `<div class="esw-form__verification">`, en tete de `.esw-form__envoi` (formulaire 72, en base). Options : `cfturnstile_appearance` a `interaction-only` (encadre visible seulement si Cloudflare demande une action), `cfturnstile_error_message` en francais et court (une ligne de moins dans le cercle). A partir de 1025 px l'encadre est hors du flux, sous la note : dans le flux, il pousse le titre hors du cercle. A refaire en preprod : options et gabarit, nom d'hote autorise dans Cloudflare, envoi reel, puis envoi REST sans jeton refuse. Les cles restent en base, jamais dans le depot.
 - **RGPD** : la note du formulaire renvoie a la politique de confidentialite (lien relatif `/politique-de-confidentialite/`, page 3), qui decrit finalite, bases legales, duree (3 ans apres le dernier contact) et droits : voir la fiche [Pages legales](pages-legales.md).
 - **Cache de page en production** : le rendu depend de `?service=` ; exclure ou faire varier le cache sur ce parametre, sinon une presélection est servie a tous.
@@ -59,12 +62,22 @@ Recevoir les demandes de diagnostic gratuit, action principale du site (maquette
 - Mesure le 2026-11-30 en Chrome headless (agent render-inspector) a 1440, 1100, 800 et 390 : `scrollWidth` egal a la fenetre partout ; 1440 : cercle 864 a cote de la colonne, deborde de 86 px a droite sans defilement, traces a dashoffset 0, grille 2 colonnes, bouton 340 × 62 creme au survol (pastille 328 px) ; 1100 : cercle 800 sous la colonne ; 800 : carte 736 rayon 40 ; 390 : carte 350 rayon 28, champs rayon 16, bouton pleine largeur, pastille de la photo visible, anneau en coin. Liste deroulante : ouverture, resume « Site vitrine, Je ne sais pas encore », Echap rend le focus. Remerciement « Merci Marie, c'est bien recu. » focalise. Anneau orange sous la photo (`elementFromPoint` en 3 points).
 - 2026-12-24, Chrome headless : textes servis (`curl`) ; `scrollWidth` sans debordement a 1440, 1100, 800 (colonne de gauche) et 390 ; formulaire vide → 4 messages, telephone non reclame ; message trop court → « Dites-m'en un peu plus sur votre projet. » ; remerciement « Merci Paul, c'est bien recu. » par le vrai script de CF7, reponse du serveur simulee (`fetch` remplace), sans courriel envoye.
 - Turnstile, 2026-12-24 : envoi REST sans jeton refuse (`validation_failed`) ; Chrome headless a 1440, 1100, 390, 360 et 320 sans debordement, au repos, champs vides et verification refusee ; `/contact/` : aucun cookie, seul hote tiers `challenges.cloudflare.com`, cle `persist:qlwapp:2` (WhatsApp) en stockage local.
+- Courriel HTML, 2026-12-26 : compose par CF7 en local sans envoi (`multipart/alternative`, logo joint, balises saisies echappees, bloc telephone absent si vide, texte brut sans le reglage) ; Chrome headless a 680 et 390. **Non verifie** : vraies messageries.
 - Non verifie : etat d'erreur a 1100 a l'ecran (mesure seulement), console JS et requetes en echec (non exposees par l'outil), Firefox et Safari, editeur Elementor (choix du formulaire, apercu, relance par `element_ready`), lecteur d'ecran reel, vrai appareil tactile, envoi sans JS, reception reelle du courriel (boite locale non relue), envoi humain reel avec jeton Turnstile valide.
 
 ## Journal
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-26 — evolution (courriel de notification en HTML)
+
+Service `MailHtml`, gabarit `cercle`, reglage `esw_mail` pose sur le formulaire 72 en local.
+
+- **Difficulte** : sur telephone, un nom ou une adresse longue debordait du cercle.
+- **Solution** : au-dela d'un seuil (`longueur`), le cercle devient une carte arrondie sous 600 px.
+- **Difficulte** (revue) : une adresse valide comme `x?bcc=…@…` ajoutait une copie cachee au lien « Repondre » ; `esc_url` ne protege pas la syntaxe `mailto:`.
+- **Solution** : adresse passee par `rawurlencode` (sauf `@`) ; `(0)` retire des numeros internationaux dans `tel:`. Ecarte : libelles en `__()`, site en francais seulement.
 
 ### 2026-12-24 — correctifs d'accessibilite (audit `.claude/audits/2026-12-24-web-moderne.md`)
 
