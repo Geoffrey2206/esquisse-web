@@ -14,6 +14,7 @@ declare( strict_types=1 );
 
 use EsquisseWeb\Theme\Realisations\Liste;
 use EsquisseWeb\Theme\Realisations\TypeRealisation;
+use EsquisseWeb\Theme\Support\Fleche;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -34,7 +35,7 @@ if ( '' === trim( wp_strip_all_tags( $esw_description ) ) ) {
 ?>
 <main class="esw-archive-realisations">
 	<header class="esw-archive-realisations__entete esw-apparition">
-		<a class="esw-archive-realisations__retour" href="<?php echo esc_url( TypeRealisation::lienPage() ); ?>"><span aria-hidden="true">←</span> <?php esc_html_e( 'Toutes les réalisations', 'esquisse-web' ); ?></a>
+		<a class="esw-archive-realisations__retour" href="<?php echo esc_url( TypeRealisation::lienPage() ); ?>"><span aria-hidden="true"><?php echo Fleche::GAUCHE; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- balisage fixe. ?></span> <?php esc_html_e( 'Toutes les réalisations', 'esquisse-web' ); ?></a>
 		<h1 class="esw-archive-realisations__titre"><?php echo esc_html( $esw_nom ); ?></h1>
 		<div class="esw-archive-realisations__intro"><?php echo wp_kses_post( $esw_description ); ?></div>
 	</header>

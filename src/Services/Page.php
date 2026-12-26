@@ -12,6 +12,7 @@ use EsquisseWeb\Theme\Realisations\TypeRealisation;
 use EsquisseWeb\Theme\Support\Accordeon;
 use EsquisseWeb\Theme\Support\Anneau;
 use EsquisseWeb\Theme\Support\ElementorTemplate;
+use EsquisseWeb\Theme\Support\Fleche;
 
 /**
  * La page d'un service, rendue par single-esw_service.php : un seul
@@ -149,7 +150,7 @@ final class Page {
 	private static function entete( Service $service, bool $appel ): string {
 		$bouton = $appel
 			? sprintf(
-				'<p class="esw-service__boutons"><a class="elementor-button esw-service__bouton" href="#%1$s">%2$s <span aria-hidden="true">→</span></a></p>',
+				'<p class="esw-service__boutons"><a class="elementor-button esw-service__bouton" href="#%1$s">%2$s <span aria-hidden="true">' . Fleche::DROITE . '</span></a></p>',
 				esc_attr( self::ANCRE_APPEL ),
 				esc_html__( 'Demander mon diagnostic gratuit', 'esquisse-web' )
 			)
@@ -175,7 +176,7 @@ final class Page {
 			: '';
 
 		return sprintf(
-			'<header class="esw-service__entete"><a class="esw-service__retour" href="%1$s"><span aria-hidden="true">←</span> %2$s</a><div class="esw-service__titraille"><div class="esw-service__intro esw-apparition">%3$s<h1 class="esw-service__nom">%4$s</h1>%5$s%6$s</div>%7$s</div></header>',
+			'<header class="esw-service__entete"><a class="esw-service__retour" href="%1$s"><span aria-hidden="true">' . Fleche::GAUCHE . '</span> %2$s</a><div class="esw-service__titraille"><div class="esw-service__intro esw-apparition">%3$s<h1 class="esw-service__nom">%4$s</h1>%5$s%6$s</div>%7$s</div></header>',
 			esc_url( TypeService::lienPage() ),
 			esc_html__( 'Tous les services', 'esquisse-web' ),
 			self::surtitre( '' === $service->mot_cle ? __( 'Service', 'esquisse-web' ) : $service->mot_cle ),
@@ -342,7 +343,7 @@ final class Page {
 			! is_string( $lien ) || '' === $lien
 				? ''
 				: sprintf(
-					'<p class="esw-service__tous"><a class="esw-service__lien" href="%1$s">%2$s <span aria-hidden="true">→</span></a></p>',
+					'<p class="esw-service__tous"><a class="esw-service__lien" href="%1$s">%2$s <span aria-hidden="true">' . Fleche::DROITE . '</span></a></p>',
 					esc_url( $lien ),
 					/* translators: %s: type de projet, « Site vitrine ». */
 					esc_html( sprintf( __( 'Tous les projets « %s »', 'esquisse-web' ), $type->name ) )

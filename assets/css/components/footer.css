@@ -128,6 +128,26 @@
 		order: 2;
 	}
 
+	/* Le titre de la colonne, comme les trois autres (style global
+	   « surtitre »). Ici et pas dans Elementor : sur ordinateur, les icônes
+	   restent à côté du bouton, sans titre. */
+	.esw-pied__appel .elementor-widget-social-icons::before {
+		content: "Réseaux";
+		display: block;
+		margin-bottom: 14px;
+		color: var( --esw-color-sauge-pale );
+		font-size: var( --e-global-typography-surtitre-font-size, 14px );
+		line-height: var( --e-global-typography-surtitre-line-height, 1.4em );
+		letter-spacing: var( --e-global-typography-surtitre-letter-spacing, 0.2em );
+		text-align: left;
+		text-transform: uppercase;
+	}
+
+	/* 48 px au lieu de 60 : à l'échelle des liens voisins. */
+	.esw-footer .esw-pied .esw-pied__appel .elementor-widget-social-icons .elementor-social-icon {
+		--icon-padding: 12.5px;
+	}
+
 	.esw-pied__appel .elementor-social-icons-wrapper.elementor-grid {
 		display: flex;
 		flex-direction: column;
@@ -142,6 +162,15 @@
 	/* L'adresse e-mail (9,33 em) tient sur une ligne dès 360 px. */
 	.esw-pied .esw-pied__contact {
 		font-size: min( 17px, 4.2vw );
+	}
+}
+
+/* Très petits écrans : « Informations » dépassait de la carte. */
+@media ( max-width: 359px ) {
+
+	.esw-footer .esw-pied .esw-pied__grille .elementor-widget-heading .elementor-heading-title,
+	.esw-pied__appel .elementor-widget-social-icons::before {
+		letter-spacing: 0.06em;
 	}
 }
 

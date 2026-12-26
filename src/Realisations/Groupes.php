@@ -4,6 +4,8 @@ declare( strict_types=1 );
 
 namespace EsquisseWeb\Theme\Realisations;
 
+use EsquisseWeb\Theme\Support\Fleche;
+
 /**
  * Les groupes de la page Réalisations : un par type de projet, dans l'ordre
  * de leur rang (TypeRealisation::types()), en damier.
@@ -215,7 +217,7 @@ final class Groupes {
 		$titre = sprintf( _n( 'Et %d autre projet', 'Et %d autres projets', $reste, 'esquisse-web' ), $reste );
 
 		return sprintf(
-			'<div class="esw-projets__projet esw-projets__projet--plus%1$s"><a class="esw-projets__visuel" href="%2$s" tabindex="-1" aria-hidden="true"><span class="esw-projets__ecran"><span class="esw-projets__barre"><span></span><span></span><span></span></span><span class="esw-projets__image esw-projets__reste">+%3$d</span></span></a><div class="esw-projets__texte"><p class="esw-projets__surtitre"><span class="esw-projets__type">%4$s</span></p><h3 class="esw-projets__nom">%5$s</h3><a class="esw-projets__lien" href="%2$s">%6$s<span class="screen-reader-text"> : %7$s</span> <span class="esw-projets__fleche" aria-hidden="true">→</span></a></div></div>',
+			'<div class="esw-projets__projet esw-projets__projet--plus%1$s"><a class="esw-projets__visuel" href="%2$s" tabindex="-1" aria-hidden="true"><span class="esw-projets__ecran"><span class="esw-projets__barre"><span></span><span></span><span></span></span><span class="esw-projets__image esw-projets__reste">+%3$d</span></span></a><div class="esw-projets__texte"><p class="esw-projets__surtitre"><span class="esw-projets__type">%4$s</span></p><h3 class="esw-projets__nom">%5$s</h3><a class="esw-projets__lien" href="%2$s">%6$s<span class="screen-reader-text"> : %7$s</span> <span class="esw-projets__fleche" aria-hidden="true">' . Fleche::DROITE . '</span></a></div></div>',
 			Liste::sens( $rang ),
 			esc_url( $lien ),
 			(int) $reste,

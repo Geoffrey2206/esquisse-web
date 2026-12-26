@@ -8,6 +8,7 @@ use Elementor\Controls_Manager;
 use Elementor\Repeater;
 use Elementor\Widget_Base;
 use EsquisseWeb\Theme\Elementor\WidgetsManager;
+use EsquisseWeb\Theme\Support\Fleche;
 
 /**
  * Avis clients de l'accueil : note Google, carrousel de citations, liens
@@ -508,7 +509,7 @@ final class Avis extends Widget_Base {
 				esc_url( $url ),
 				$this->attributsCibleLien( $lien ),
 				esc_html( $texte ),
-				'tous' === $cle ? '<span class="esw-avis__fleche" aria-hidden="true"> →</span>' : ''
+				'tous' === $cle ? '<span class="esw-avis__fleche" aria-hidden="true"> ' . Fleche::DROITE . '</span>' : ''
 			);
 		}
 

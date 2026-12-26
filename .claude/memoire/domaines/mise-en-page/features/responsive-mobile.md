@@ -11,10 +11,10 @@ Site confortable au doigt sur un telephone courant (390 px, sans debordement des
 - **Corrections dans le theme, pas dans Elementor** : la preprod recoit le theme par GitHub, sa base est separee.
 - **`--esw-haut-page`** (36 px, defini sous 768 px seulement) : air au-dessus du titre. `global.css` l'applique au premier conteneur des pages Elementor, les gabarits par `var( --esw-haut-page, <valeur bureau> )`. En mobile, il remplace donc le rembourrage haut regle dans Elementor.
 - **Bouton d'appel** : survol et signe de la pastille reserves a la souris (`hover: hover`) ; au doigt, l'etat restait colle.
-- **Pied de page en 2 x 2** : conteneurs en `display: contents`, une seule grille sur `.esw-pied` ; reseaux sociaux par `order`. Sur Contact, l'appel part mais les reseaux restent.
+- **Pied de page en 2 x 2** : conteneurs en `display: contents`, une seule grille sur `.esw-pied` ; reseaux sociaux par `order`. Sur Contact, l'appel part mais les reseaux restent. Colonne titree « Reseaux » par `::before` (sans titre sur ordinateur, « Reseaux sociaux » ne tient pas sur une ligne).
 - **Galerie d'un projet** : defilement natif cale (`scroll-snap`) a la place du `translate` et du `touchend`.
 - **Engagements** : liste verticale reliee par un fil ; la rangee qui defilait passait pour un defaut.
-- **Barre du blog** : themes dans un `<details>`, champ replie derriere la loupe (`blog.js`), a toutes les largeurs.
+- **Barre du blog** : themes dans un `<details>`, champ replie derriere la loupe (`blog.js`), a toutes les largeurs. Le rond de la loupe s'etire en pilule vers la gauche et emmene sa loupe (`width`, modele choisi par l'utilisateur) ; le bouton d'ouverture, sans dessin, est pose dessus.
 - **Liste des services** : un seul lien par service, « Decouvrir » (texte court sous 768 px). L'appel au diagnostic, repete quatre fois, le concurrencait ; il reste sur la page de chaque service.
 - **Carte de la realisation (accueil)** : en colonne, photo ronde coupee par le coin, texte a gauche, points forts en lignes. Vaut aussi pour deux projets sur ordinateur ; le projet seul garde la carte large. Ecartes : medaillon, version sans carte.
 - **Chiffres d'un projet** : un anneau par chiffre en mobile, unite sous le nombre (`Page::valeur()`), un sur deux decale. Ecartes : une ligne par chiffre, un grand et deux petits.
@@ -41,6 +41,13 @@ Site confortable au doigt sur un telephone courant (390 px, sans debordement des
 - Aucun test automatise. Controle en Chrome headless a 320, 360, 390 et 1366 px, balayage tactile simule.
 
 ## Journal
+
+### 2026-12-26 — evolution
+
+Pied de page : titre « Reseaux » au-dessus des icones, reduites a 48 px. Recherche du blog : rond qui s'etire en pilule. Fleches « → » tracees en SVG (`Support\Fleche`).
+
+**Difficulte** : en Chrome headless, les transitions se figent dans un onglet non affiche, les mesures sont fausses.
+**Solution** : `getAnimations()` puis `finish()` avant de mesurer.
 
 ### 2026-12-26 — creation
 

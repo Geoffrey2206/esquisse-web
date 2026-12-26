@@ -44,6 +44,21 @@ a.elementor-button.elementor-button:is( :hover, :focus ) {
 	color: var( --esw-color-text );
 }
 
+/* --- Flèches des boutons et des liens (Support\Fleche) ---
+   À la taille et à la couleur du texte, posées à mi-hauteur des minuscules. */
+.esw-fleche {
+	display: inline-block;
+	flex: none;
+	width: 1.1em;
+	height: 1.1em;
+	vertical-align: -0.2em;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
 /* --- Ancres : ne pas finir sous le header collant ---
    Elementor pose scroll-behavior: smooth ; l'arrivée animée sur une ancre
    est calculée avant le chargement des polices et finit trop bas. */

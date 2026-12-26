@@ -9,6 +9,7 @@ use Elementor\Widget_Base;
 use EsquisseWeb\Theme\Elementor\WidgetsManager;
 use EsquisseWeb\Theme\Realisations\Realisation;
 use EsquisseWeb\Theme\Realisations\TypeRealisation;
+use EsquisseWeb\Theme\Support\Fleche;
 use EsquisseWeb\Theme\Support\PhotoRognee;
 
 /**
@@ -281,7 +282,7 @@ final class Realisations extends Widget_Base {
 			'' === $projet->resume ? '' : '<span class="esw-realisations__resume">' . esc_html( $projet->resume ) . '</span>',
 			$points,
 			'' === $technos ? '' : '<span class="esw-realisations__technos">' . esc_html( $technos ) . '</span>',
-			'' === $lien_texte ? '' : '<span class="esw-realisations__aller">' . esc_html( $lien_texte ) . ' <span aria-hidden="true">→</span></span>'
+			'' === $lien_texte ? '' : '<span class="esw-realisations__aller">' . esc_html( $lien_texte ) . ' <span aria-hidden="true">' . Fleche::DROITE . '</span></span>'
 		);
 	}
 

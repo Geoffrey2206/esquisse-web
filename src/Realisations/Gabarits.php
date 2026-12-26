@@ -55,9 +55,16 @@ final class Gabarits implements Hookable {
 			wp_enqueue_script( Page::SCRIPT );
 			wp_enqueue_script( 'esw-apparition' );
 
-			if ( [] !== Fiche::depuis( (int) get_queried_object_id() )->questions ) {
+			$fiche = Fiche::depuis( (int) get_queried_object_id() );
+
+			if ( [] !== $fiche->questions ) {
 				wp_enqueue_style( Accordeon::STYLE );
 				wp_enqueue_script( Accordeon::SCRIPT );
+			}
+
+			if ( [] !== $fiche->captures ) {
+				wp_enqueue_style( Visionneuse::STYLE );
+				wp_enqueue_script( Visionneuse::SCRIPT );
 			}
 		}
 	}

@@ -6,6 +6,7 @@ namespace EsquisseWeb\Theme\Realisations;
 
 use EsquisseWeb\Theme\Support\Anneau;
 use EsquisseWeb\Theme\Support\ElementorTemplate;
+use EsquisseWeb\Theme\Support\Fleche;
 
 /**
  * La page d'un projet (maquette « Realisation »), rendue par
@@ -81,7 +82,7 @@ final class Page {
 		$archive = TypeRealisation::lienPage();
 
 		return sprintf(
-			'<header class="esw-realisation__entete"><a class="esw-realisation__retour" href="%1$s"><span aria-hidden="true">←</span> %2$s</a><div class="esw-realisation__titraille esw-apparition"><div class="esw-realisation__intro"><p class="esw-realisation__badges"><span class="esw-realisation__badge%3$s">%4$s</span>%5$s</p><h1 class="esw-realisation__nom">%6$s</h1>%7$s%8$s</div>%9$s</div></header>',
+			'<header class="esw-realisation__entete"><a class="esw-realisation__retour" href="%1$s"><span aria-hidden="true">' . Fleche::GAUCHE . '</span> %2$s</a><div class="esw-realisation__titraille esw-apparition"><div class="esw-realisation__intro"><p class="esw-realisation__badges"><span class="esw-realisation__badge%3$s">%4$s</span>%5$s</p><h1 class="esw-realisation__nom">%6$s</h1>%7$s%8$s</div>%9$s</div></header>',
 			esc_url( $archive ),
 			esc_html__( 'Toutes les réalisations', 'esquisse-web' ),
 			$projet->demo ? '' : ' esw-realisation__badge--client',
@@ -349,10 +350,11 @@ final class Page {
 			$alt = sprintf( __( '%1$s du site %2$s', 'esquisse-web' ), $capture['libelle'], $projet->nom );
 
 			$diapos .= sprintf(
-				'<li class="esw-realisation__diapo" data-esw-libelle="%1$s" data-esw-legende="%2$s">%3$s</li>',
+				'<li class="esw-realisation__diapo" data-esw-libelle="%1$s" data-esw-legende="%2$s"%4$s>%3$s</li>',
 				esc_attr( $capture['libelle'] ),
 				esc_attr( $capture['legende'] ),
-				self::image( $capture['image'], $alt, '(max-width: 1180px) 92vw, 1100px' )
+				self::image( $capture['image'], $alt, '(max-width: 1180px) 92vw, 1100px' ),
+				Visionneuse::attributs( $capture['image'] )
 			);
 
 			$vignettes .= sprintf(
@@ -379,13 +381,13 @@ final class Page {
 
 		$premiere   = $captures[0];
 		$navigation = $n < 2 ? '' : sprintf(
-			'<div class="esw-realisation__fleches" hidden><button type="button" class="esw-realisation__fleche" data-esw-pas="-1"><span aria-hidden="true">←</span><span class="screen-reader-text">%1$s</span></button><button type="button" class="esw-realisation__fleche" data-esw-pas="1"><span aria-hidden="true">→</span><span class="screen-reader-text">%2$s</span></button></div>',
+			'<div class="esw-realisation__fleches" hidden><button type="button" class="esw-realisation__fleche" data-esw-pas="-1"><span aria-hidden="true">' . Fleche::GAUCHE . '</span><span class="screen-reader-text">%1$s</span></button><button type="button" class="esw-realisation__fleche" data-esw-pas="1"><span aria-hidden="true">' . Fleche::DROITE . '</span><span class="screen-reader-text">%2$s</span></button></div>',
 			esc_html__( 'Capture précédente', 'esquisse-web' ),
 			esc_html__( 'Capture suivante', 'esquisse-web' )
 		);
 
 		return sprintf(
-			'<section class="esw-realisation__galerie" aria-labelledby="esw-realisation-galerie-titre"><div class="esw-realisation__galerie-fond"><div class="esw-realisation__carrousel" style="%1$s" data-esw-total="%2$d"><div class="esw-realisation__galerie-tete esw-apparition"><div>%3$s<h2 class="esw-realisation__titre esw-realisation__titre--clair" id="esw-realisation-galerie-titre">%4$s</h2></div>%5$s</div><div class="esw-realisation__cadre esw-apparition" data-esw-delai="120">%6$s<div class="esw-realisation__fenetre"><ul class="esw-realisation__piste" role="list">%7$s</ul></div></div><p class="esw-realisation__legende" aria-live="polite"><span class="esw-realisation__compte">%8$s</span><span class="esw-realisation__legende-texte"><strong>%9$s</strong>%10$s</span></p>%11$s</div></div></section>',
+			'<section class="esw-realisation__galerie" aria-labelledby="esw-realisation-galerie-titre"><div class="esw-realisation__galerie-fond"><div class="esw-realisation__carrousel" style="%1$s" data-esw-total="%2$d"><div class="esw-realisation__galerie-tete esw-apparition"><div>%3$s<h2 class="esw-realisation__titre esw-realisation__titre--clair" id="esw-realisation-galerie-titre">%4$s</h2></div>%5$s</div><div class="esw-realisation__cadre esw-apparition" data-esw-delai="120">%6$s<div class="esw-realisation__ecran-galerie"><div class="esw-realisation__fenetre"><ul class="esw-realisation__piste" role="list">%7$s</ul></div>%12$s</div></div><p class="esw-realisation__legende" aria-live="polite"><span class="esw-realisation__compte">%8$s</span><span class="esw-realisation__legende-texte"><strong>%9$s</strong>%10$s</span></p>%11$s</div></div>%13$s</section>',
 			esc_attr( self::ratio( $premiere['image'] ) ),
 			(int) $n,
 			self::surtitre( __( 'En images', 'esquisse-web' ), 'clair' ),
@@ -396,7 +398,9 @@ final class Page {
 			esc_html( sprintf( '01 / %02d', $n ) ),
 			esc_html( $premiere['libelle'] ),
 			'' === $premiere['legende'] ? '' : ' <span>— ' . esc_html( $premiere['legende'] ) . '</span>',
-			$n < 2 ? '' : '<ul class="esw-realisation__vignettes" role="list" hidden>' . $vignettes . '</ul>'
+			$n < 2 ? '' : '<ul class="esw-realisation__vignettes" role="list" hidden>' . $vignettes . '</ul>',
+			Visionneuse::bouton(),
+			Visionneuse::rendre( $n )
 		);
 	}
 
@@ -493,7 +497,7 @@ final class Page {
 			: '';
 
 		return sprintf(
-			'<nav class="esw-realisation__suivant" aria-label="%1$s"><a class="esw-realisation__lien-suivant esw-apparition" href="%2$s"><span class="esw-realisation__suivant-texte"><span class="esw-realisation__suivant-surtitre">%3$s</span><span class="esw-realisation__suivant-nom">%4$s <span class="esw-realisation__suivant-fleche" aria-hidden="true">→</span></span>%5$s</span><span class="esw-realisation__suivant-cercle" aria-hidden="true"><svg viewBox="0 0 200 200" focusable="false"><circle cx="100" cy="100" r="99"></circle><path d="M 100 4 A 96 96 0 0 1 183 52"></path></svg><span class="esw-realisation__suivant-photo">%6$s</span></span></a></nav>',
+			'<nav class="esw-realisation__suivant" aria-label="%1$s"><a class="esw-realisation__lien-suivant esw-apparition" href="%2$s"><span class="esw-realisation__suivant-texte"><span class="esw-realisation__suivant-surtitre">%3$s</span><span class="esw-realisation__suivant-nom">%4$s <span class="esw-realisation__suivant-fleche" aria-hidden="true">' . Fleche::DROITE . '</span></span>%5$s</span><span class="esw-realisation__suivant-cercle" aria-hidden="true"><svg viewBox="0 0 200 200" focusable="false"><circle cx="100" cy="100" r="99"></circle><path d="M 100 4 A 96 96 0 0 1 183 52"></path></svg><span class="esw-realisation__suivant-photo">%6$s</span></span></a></nav>',
 			esc_attr__( 'Projet suivant', 'esquisse-web' ),
 			esc_url( $projet->lien ),
 			esc_html__( 'Projet suivant', 'esquisse-web' ),

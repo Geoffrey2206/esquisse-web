@@ -240,11 +240,11 @@
 	display: none;
 }
 
-.esw-services-liste__detail [aria-hidden] {
+.esw-services-liste__detail > [aria-hidden] {
 	transition: translate var( --esw-transition );
 }
 
-.esw-services-liste__detail:hover [aria-hidden] {
+.esw-services-liste__detail:hover > [aria-hidden] {
 	translate: 4px 0;
 }
 
@@ -367,7 +367,7 @@
 }
 
 @media ( prefers-reduced-motion: reduce ) {
-	.esw-services-liste__detail [aria-hidden] {
+	.esw-services-liste__detail > [aria-hidden] {
 		transition: none;
 	}
 }

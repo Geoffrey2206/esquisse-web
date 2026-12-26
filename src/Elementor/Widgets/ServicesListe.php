@@ -9,6 +9,7 @@ use Elementor\Widget_Base;
 use EsquisseWeb\Theme\Elementor\WidgetsManager;
 use EsquisseWeb\Theme\Services\Service;
 use EsquisseWeb\Theme\Services\TypeService;
+use EsquisseWeb\Theme\Support\Fleche;
 use EsquisseWeb\Theme\Support\PhotoRognee;
 
 /**
@@ -177,7 +178,7 @@ final class ServicesListe extends Widget_Base {
 		// Le texte commun est le même pour tous : le nom du service suit,
 		// pour distinguer les liens dans la liste d'un lecteur d'écran.
 		return sprintf(
-			'<p class="esw-services-liste__actions"><a class="esw-services-liste__detail" href="%1$s"><span class="esw-services-liste__long">%2$s%3$s</span><span class="esw-services-liste__court">%4$s%5$s</span> <span aria-hidden="true">→</span></a></p>',
+			'<p class="esw-services-liste__actions"><a class="esw-services-liste__detail" href="%1$s"><span class="esw-services-liste__long">%2$s%3$s</span><span class="esw-services-liste__court">%4$s%5$s</span> <span aria-hidden="true">' . Fleche::DROITE . '</span></a></p>',
 			esc_url( $service->lien ),
 			esc_html( $texte ),
 			'' === $service->lien_texte ? $this->nomCache( $service ) : '',
