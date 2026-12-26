@@ -17,7 +17,8 @@ use WPCF7_Submission;
  *
  * Le corps saisi dans l'onglet « E-mail » reste en texte brut : il part en
  * version alternative, et c'est lui qui arrive si une extension d'envoi
- * n'utilise pas PHPMailer. Le logo est joint au message (cid) plutôt que
+ * n'utilise pas PHPMailer. Ne pas cocher « format HTML » dans cet onglet : le
+ * courriel ne serait plus reconnu et partirait sans habillage. Le logo est joint au message (cid) plutôt que
  * chargé depuis le site : une messagerie bloque les images distantes.
  */
 final class MailHtml implements Hookable {
@@ -41,9 +42,6 @@ final class MailHtml implements Hookable {
 
 	private const TITRE         = 'Nouvelle demande de diagnostic';
 	private const OBJET_REPONSE = 'Votre demande de diagnostic';
-
-	/** Délai de réponse annoncé sur le site, en heures. */
-	private const DELAI_REPONSE = 48;
 
 	/** La charte, en dur : une messagerie ne lit pas les variables CSS. */
 	private const CHARTE = [
@@ -182,7 +180,10 @@ final class MailHtml implements Hookable {
 		$tel     = implode( ' ', $champs['tel'] );
 		$message = implode( "\n", $champs['message'] );
 		$recu    = (int) $envoi->get_meta( 'timestamp' );
-		$limite  = $recu + self::DELAI_REPONSE * HOUR_IN_SECONDS;
+
+		// Une adresse valide peut contenir « ? » ou « & » : encodée, elle ne peut
+		// pas ajouter un destinataire en copie au lien de réponse.
+		$adresse = str_replace( '%40', '@', rawurlencode( $email ) );
 
 		return [
 			'langue'         => esc_attr( get_bloginfo( 'language' ) ),
@@ -193,18 +194,16 @@ final class MailHtml implements Hookable {
 			'taille_nom'     => $this->tailleNom( $complet ),
 			// Sur téléphone, un contenu long passe du cercle à une carte arrondie.
 			'longueur'       => mb_strlen( $complet ) > 20 || mb_strlen( $email ) > 28 || count( $champs['services'] ) > 2 ? 'long' : 'court',
-			'initiales'      => esc_html( mb_strtoupper( mb_substr( $prenom, 0, 1 ) . mb_substr( $nom, 0, 1 ) ) ),
 			'repondre'       => esc_html( '' !== $prenom && mb_strlen( $prenom ) <= 16 ? 'Répondre à ' . $prenom : 'Répondre' ),
 			'services'       => esc_html( implode( ', ', $champs['services'] ) ),
 			// Au-delà de deux, une ligne par service ferait déborder le cercle.
 			'services_liste' => implode( count( $champs['services'] ) > 2 ? ', ' : '<br>', array_map( 'esc_html', $champs['services'] ) ),
 			'email'          => esc_html( $email ),
-			'email_lien'     => esc_url( 'mailto:' . $email . '?subject=' . rawurlencode( self::OBJET_REPONSE ) ),
+			'email_lien'     => esc_url( 'mailto:' . $adresse . '?subject=' . rawurlencode( self::OBJET_REPONSE ) ),
 			'tel'            => esc_html( $tel ),
-			'tel_lien'       => esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $tel ) ),
+			'tel_lien'       => esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', str_starts_with( $tel, '+' ) ? str_replace( '(0)', '', $tel ) : $tel ) ),
 			'message'        => str_replace( '<p>', '<p style="margin: 0 0 16px;">', wpautop( esc_html( $message ) ) ),
 			'date'           => esc_html( wp_date( 'j F \à G \h i', $recu ) ),
-			'date_limite'    => esc_html( wp_date( 'l j F, G \h i', $limite ) ),
 			'page'           => esc_url( (string) $envoi->get_meta( 'url' ) ),
 		];
 	}

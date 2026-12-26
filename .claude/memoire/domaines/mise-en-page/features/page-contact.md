@@ -76,6 +76,8 @@ Service `MailHtml`, gabarit `cercle`, reglage `esw_mail` pose sur le formulaire 
 
 - **Difficulte** : sur telephone, un nom ou une adresse longue debordait du cercle.
 - **Solution** : au-dela d'un seuil (`longueur`), le cercle devient une carte arrondie sous 600 px.
+- **Difficulte** (revue) : une adresse valide comme `x?bcc=…@…` ajoutait une copie cachee au lien « Repondre » ; `esc_url` ne protege pas la syntaxe `mailto:`.
+- **Solution** : adresse passee par `rawurlencode` (sauf `@`) ; `(0)` retire des numeros internationaux dans `tel:`. Ecarte : libelles en `__()`, site en francais seulement.
 
 ### 2026-12-24 — correctifs d'accessibilite (audit `.claude/audits/2026-12-24-web-moderne.md`)
 
