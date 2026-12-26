@@ -62,13 +62,14 @@ final class Visionneuse {
 		);
 
 		return sprintf(
-			'<dialog class="esw-visionneuse" aria-label="%1$s"><div class="esw-visionneuse__haut"><span class="esw-visionneuse__compte"></span><button type="button" class="esw-visionneuse__bouton esw-visionneuse__zoom" aria-pressed="false">%2$s<span class="screen-reader-text">%3$s</span></button><button type="button" class="esw-visionneuse__bouton esw-visionneuse__fermer">%4$s<span class="screen-reader-text">%5$s</span></button></div><div class="esw-visionneuse__scene"><img class="esw-visionneuse__image" alt="" decoding="async"></div><div class="esw-visionneuse__bas"><p class="esw-visionneuse__legende" role="status"></p>%6$s</div></dialog>',
+			'<dialog class="esw-visionneuse" aria-label="%1$s"><div class="esw-visionneuse__haut"><span class="esw-visionneuse__compte"></span><button type="button" class="esw-visionneuse__bouton esw-visionneuse__zoom" aria-pressed="false">%2$s<span class="screen-reader-text">%3$s</span></button><button type="button" class="esw-visionneuse__bouton esw-visionneuse__fermer">%4$s<span class="screen-reader-text">%5$s</span></button></div><div class="esw-visionneuse__scene" role="group" aria-label="%7$s"><img class="esw-visionneuse__image" alt="" decoding="async"></div><div class="esw-visionneuse__bas"><p class="esw-visionneuse__legende" role="status"></p>%6$s</div></dialog>',
 			esc_attr__( 'Capture en grand', 'esquisse-web' ),
 			self::icone( '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/><path class="esw-visionneuse__plus" d="M10.5 7.5v6"/>' ),
 			esc_html__( 'Agrandir', 'esquisse-web' ),
 			self::icone( '<path d="M5 5l14 14M19 5L5 19"/>' ),
 			esc_html__( 'Fermer', 'esquisse-web' ),
-			$fleches
+			$fleches,
+			esc_attr__( 'Capture, à déplacer avec les flèches une fois agrandie', 'esquisse-web' )
 		);
 	}
 

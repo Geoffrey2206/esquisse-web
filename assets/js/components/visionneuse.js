@@ -17,6 +17,9 @@
 	const BALAYAGE = 40;
 	/* En deçà, un déplacement de la souris reste un clic. */
 	const TREMBLE = 5;
+	/* Déplacement d'une capture agrandie, par appui sur une flèche. */
+	const PAS = 80;
+	const FLECHES = { ArrowLeft: [ -1, 0 ], ArrowRight: [ 1, 0 ], ArrowUp: [ 0, -1 ], ArrowDown: [ 0, 1 ] };
 
 	function monter( galerie ) {
 		const dialog = galerie.querySelector( '.esw-visionneuse' );
@@ -129,8 +132,16 @@
 			carrousel.dispatchEvent( new CustomEvent( 'esw-capture', { detail: courante } ) );
 		} );
 
-		// Agrandie, les flèches déplacent la capture (défilement natif).
+		// Agrandie, les flèches déplacent la capture, où que soit le focus.
 		dialog.addEventListener( 'keydown', ( evenement ) => {
+			const sens = FLECHES[ evenement.key ];
+
+			if ( agrandie && sens ) {
+				evenement.preventDefault();
+				scene.scrollBy( sens[ 0 ] * PAS, sens[ 1 ] * PAS );
+				return;
+			}
+
 			if ( agrandie || n < 2 || ! [ 'ArrowLeft', 'ArrowRight' ].includes( evenement.key ) ) {
 				return;
 			}
@@ -152,7 +163,9 @@
 		} );
 
 		scene.addEventListener( 'pointermove', ( evenement ) => {
-			if ( ! glisse ) {
+			// Bouton relâché hors de la scène, ou sur sa barre de défilement.
+			if ( ! glisse || ! ( evenement.buttons & 1 ) ) {
+				glisse = null;
 				return;
 			}
 
