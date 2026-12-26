@@ -28,6 +28,9 @@ final class Cartes {
 	/** Décalage d'apparition entre deux cartes, en millisecondes. */
 	private const DECALAGE = 100;
 
+	/** Côté de la photo ronde sur mobile, en px : cercle de 250 px, marge de 9 % de chaque côté (services.css). */
+	private const PHOTO_MOBILE = 205;
+
 	private function __construct() {}
 
 	/**
@@ -101,14 +104,17 @@ final class Cartes {
 		// La photo remplit un cercle : en paysage, il en faut plus large que lui.
 		$ratio = PhotoRognee::coefficient( $service->image_id );
 
+		// Sur mobile, le zoom du service fixe la largeur de la photo.
+		$mobile = (int) ceil( self::PHOTO_MOBILE * $service->mobile_zoom );
+
 		$img = wp_get_attachment_image(
 			$service->image_id,
 			'medium_large',
 			false,
 			[
 				'class'   => 'esw-services__image',
-				// Cercle de 210 à 300 px en grille, photo de 250 px agrandie sur mobile.
-				'sizes'   => sprintf( '(max-width: 767px) %1$dpx, %2$dpx', (int) ceil( 320 * $ratio ), (int) ceil( 300 * $ratio ) ),
+				// Cercle de 210 à 300 px en grille.
+				'sizes'   => sprintf( '(max-width: 767px) %1$dpx, %2$dpx', (int) ceil( $mobile * $ratio ), (int) ceil( 300 * $ratio ) ),
 				// Décorative : le nom, dans le même lien, la nomme déjà.
 				'alt'     => '',
 				// WordPress épargnerait la première, la prenant pour une image de tête.
@@ -127,10 +133,11 @@ final class Cartes {
 		}
 
 		return sprintf(
-			'<picture><source media="%1$s" srcset="%2$s" sizes="320px">%3$s</picture>',
+			'<picture><source media="%1$s" srcset="%2$s" sizes="%4$dpx">%3$s</picture>',
 			esc_attr( self::MEDIA_MOBILE ),
 			esc_attr( (string) $srcset ),
-			$img
+			$img,
+			$mobile
 		);
 	}
 

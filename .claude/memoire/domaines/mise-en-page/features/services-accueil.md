@@ -1,6 +1,6 @@
 # Services de l'accueil (widget Services, en-tete de section, apparition)
 
-**Domaine** : mise-en-page · **Creee** : 2026-11-29 · **Derniere intervention** : 2026-11-30
+**Domaine** : mise-en-page · **Creee** : 2026-11-29 · **Derniere intervention** : 2026-12-26
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -53,6 +53,10 @@ La section `#services` de la maquette `Accueil v5`, sous le hero : un en-tete (s
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-26 — correctif
+
+`sizes` mobile des photos calcule depuis le zoom du service (`Cartes::PHOTO_MOBILE`, 205 px : cercle de 250 moins 9 % de chaque cote) : 320 px etaient annonces pour 131 a 256 affiches. Si le cercle mobile change dans `services.css`, changer la constante.
 
 ### 2026-11-30 — evolution
 
