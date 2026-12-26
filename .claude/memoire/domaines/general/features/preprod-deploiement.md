@@ -1,6 +1,6 @@
 # Preprod OVH et deploiement du theme
 
-**Domaine** : general · **Creee** : 2026-12-25 · **Derniere intervention** : 2026-12-25
+**Domaine** : general · **Creee** : 2026-12-25 · **Derniere intervention** : 2026-12-26
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -18,6 +18,8 @@ Une copie du site sur `https://staging.esquisse-web.fr`, fermee par mot de passe
 - **Controle final sur de vraies pages** : `wp-cron.php` repond 200 avant de charger WordPress, il ne prouve rien.
 - **Protection** : `.htaccess` (mot de passe demande en HTTPS seulement, `noindex`), fichier de mots de passe hors de la racine web, `wp-cron.php` et `/.well-known/` exemptes. Mu-plugin `esw-preprod.php` sur le serveur : `blog_public` force a 0, mots de passe d'application coupes ; actif seulement si `WP_ENVIRONMENT_TYPE` vaut `staging`.
 - **Coupes sur la preprod** : comptage Matomo, sauvegardes planifiees d'UpdraftPlus (meme Google Drive que le local).
+- **Cache des pages : WP Super Cache**, methode Essentiel, coupe pour les utilisateurs connectes et les adresses a parametres, vide a chaque publication, en-tetes HTTP gardes (ceux de `Hardening` viennent de PHP). Le deploiement vide le dossier du domaine apres l'envoi.
+- **Cache du navigateur** dans le `.htaccess` : CSS et JS versionnes et polices un an, CSS et JS sans version un jour, images six mois.
 - Ecarte : bouton Git d'OVH — il relie le depot a la racine d'un site, or le depot n'est que le theme.
 
 ## Fichiers et fonctions
@@ -29,9 +31,11 @@ Une copie du site sur `https://staging.esquisse-web.fr`, fermee par mot de passe
 
 - `mirror --delete` : tout fichier pose a la main dans le theme de la preprod disparait au deploiement suivant.
 - Changer le mot de passe de la preprod oblige a refaire le secret `PREPROD_HTTP_AUTH`, sinon le controle final echoue (l'envoi, lui, a eu lieu).
-- Apres un changement de `render()` d'un widget, vider le cache d'Elementor sur la preprod (Elementor › Outils).
+- Une image remplacee sous le meme nom reste six mois chez un visiteur deja venu : changer le nom du fichier.
+- `lftp` : `glob --not-exist` renvoie toujours une erreur ; le vidage se controle en relisant le dossier.
+- Apres un changement de `render()` d'un widget, vider le cache d'Elementor sur la preprod (Elementor › Outils), puis celui des pages.
 - Le serveur coupe parfois la premiere connexion SSH et limite les processus : reessayer, deux envois en parallele au plus.
-- **A la mise en ligne** : retirer la protection et le `noindex`, `WP_ENVIRONMENT_TYPE` a `production`, relancer les sauvegardes, activer Matomo, declarer le domaine dans Turnstile. Reste `admin_email`, encore fictif.
+- **A la mise en ligne** : `http://esquisse-web.fr` repond sans rediriger vers HTTPS et sans HSTS (constate le 2026-12-26) ; adapter le dossier de cache vide au nom de domaine ; retirer la protection et le `noindex`, `WP_ENVIRONMENT_TYPE` a `production`, relancer les sauvegardes, activer Matomo, declarer le domaine dans Turnstile. Reste `admin_email`, encore fictif.
 
 ## Tests
 
@@ -41,6 +45,12 @@ Une copie du site sur `https://staging.esquisse-web.fr`, fermee par mot de passe
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-26 — evolution
+
+Mesure Lighthouse de la preprod (mediane de trois passages) : 95 a 99 en ordinateur, 95 a 98 en mobile, sauf Realisations a 82. Serveur entre 1,2 et 1,4 s sans cache. Ajoutes : cache des pages et son vidage au deploiement, durees de cache du navigateur, image de tete de Realisations en WebP (piece jointe 310, 559 Ko a 50 Ko en mobile), en base sur la preprod seulement.
+
+**Reste** : remesurer avec le cache, controler les en-tetes et le formulaire sur une page servie par le cache.
 
 ### 2026-12-25 — creation
 
