@@ -1,0 +1,220 @@
+/**
+ * Visionneuse des captures d'un projet (Realisations\Visionneuse).
+ *
+ * Bouton posé sur la galerie, puis <dialog> plein écran sur le teal très
+ * sombre du voile. La capture tient dans la scène ; agrandie, la scène
+ * défile (visionneuse.js pose la largeur et .est-agrandie).
+ */
+
+/* --- Ouverture, sur la galerie --- */
+
+.esw-realisation__fenetre.est-agrandissable {
+	cursor: zoom-in;
+}
+
+.esw-realisation__ecran-galerie {
+	position: relative;
+}
+
+/* Trois classes et les états : le kit peint button et button:hover. */
+.esw-realisation .esw-realisation__ecran-galerie .esw-visionneuse-ouvrir,
+.esw-realisation .esw-realisation__ecran-galerie .esw-visionneuse-ouvrir:is( :hover, :focus ) {
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
+	display: grid;
+	place-items: center;
+	width: var( --esw-cible-tactile );
+	height: var( --esw-cible-tactile );
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var( --esw-color-primary );
+	color: var( --esw-color-creme );
+	box-shadow: 0 6px 18px rgb( 0 0 0 / 28% );
+	cursor: zoom-in;
+	transition: background-color var( --esw-transition ), color var( --esw-transition );
+}
+
+.esw-realisation .esw-realisation__ecran-galerie .esw-visionneuse-ouvrir[hidden] {
+	display: none;
+}
+
+/* Collé au bord d'une capture claire : l'anneau passe à l'intérieur. */
+.esw-realisation .esw-visionneuse-ouvrir:focus-visible {
+	outline-color: var( --esw-color-creme );
+	outline-offset: -5px;
+}
+
+:is( .esw-visionneuse, .esw-visionneuse-ouvrir ) svg:not( .esw-fleche ) {
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* --- Plein écran --- */
+
+.esw-visionneuse {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	background: var( --esw-color-voile );
+	color: var( --esw-color-creme );
+	transition: opacity 300ms ease, overlay 300ms allow-discrete, display 300ms allow-discrete;
+}
+
+.esw-visionneuse:not( [open] ) {
+	display: none;
+	opacity: 0;
+}
+
+@starting-style {
+	.esw-visionneuse[open] {
+		opacity: 0;
+	}
+}
+
+/* La page derrière ne défile plus ; la place de sa barre de défilement,
+   réservée, prend la couleur de la visionneuse. */
+html:has( .esw-visionneuse[open] ) {
+	background: var( --esw-color-voile );
+	overflow: hidden;
+	scrollbar-gutter: stable;
+}
+
+.esw-visionneuse__haut,
+.esw-visionneuse__bas {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 12px;
+	padding: 12px var( --esw-gouttiere );
+}
+
+.esw-visionneuse__bas {
+	justify-content: space-between;
+	padding-bottom: max( 16px, env( safe-area-inset-bottom ) );
+}
+
+.esw-visionneuse__compte {
+	margin-right: auto;
+	color: var( --esw-color-sauge-pale );
+	font-size: 14px;
+	letter-spacing: 0.2em;
+}
+
+.esw-visionneuse .esw-visionneuse__legende {
+	min-width: 0;
+	margin: 0;
+	font-size: 17px;
+	line-height: 1.4;
+}
+
+.esw-visionneuse__fleches {
+	display: flex;
+	flex: none;
+	gap: 10px;
+}
+
+.esw-realisation .esw-visionneuse .esw-visionneuse__bouton,
+.esw-realisation .esw-visionneuse .esw-visionneuse__bouton:focus {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: var( --esw-cible-tactile );
+	height: var( --esw-cible-tactile );
+	padding: 0;
+	border: 1.5px solid rgb( 250 249 245 / 60% );
+	border-radius: 50%;
+	background: transparent;
+	color: var( --esw-color-creme );
+	font-size: 20px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+@media ( hover: hover ) and ( pointer: fine ) {
+
+	.esw-realisation .esw-realisation__ecran-galerie .esw-visionneuse-ouvrir:hover {
+		background: var( --esw-color-accent );
+		color: var( --esw-color-text );
+	}
+
+	.esw-realisation .esw-visionneuse .esw-visionneuse__bouton:hover {
+		border-color: var( --esw-color-creme );
+		background: var( --esw-color-creme );
+		color: var( --esw-color-primary );
+	}
+}
+
+@media ( hover: none ), ( pointer: coarse ) {
+
+	/* Au doigt, le survol du kit resterait collé après l'appui. */
+	.esw-realisation .esw-visionneuse .esw-visionneuse__bouton:hover {
+		background: transparent;
+		color: var( --esw-color-creme );
+	}
+}
+
+.esw-visionneuse :is( button, .esw-visionneuse__scene ):focus-visible {
+	outline-color: var( --esw-color-creme );
+}
+
+.esw-visionneuse__scene:focus-visible {
+	outline-offset: -3px;
+}
+
+/* Agrandie : la loupe perd son « + ». */
+.est-agrandie .esw-visionneuse__plus {
+	display: none;
+}
+
+/* margin: auto centre la capture sans couper son début quand elle dépasse. */
+.esw-visionneuse__scene {
+	display: flex;
+	flex: 1 1 0;
+	container-type: size;
+	min-height: 0;
+	overflow: hidden;
+}
+
+.est-agrandie .esw-visionneuse__scene {
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+
+.esw-visionneuse .esw-visionneuse__image {
+	flex: none;
+	/* Taille calculée des dimensions d'origine : pas de saut quand la grande
+	   image remplace la petite. */
+	width: min( 100cqw, 100cqh * var( --esw-visionneuse-ratio, 1.6 ), var( --esw-visionneuse-largeur, 100% ) );
+	max-width: none;
+	height: auto;
+	aspect-ratio: var( --esw-visionneuse-ratio, 1.6 );
+	margin: auto;
+	cursor: zoom-in;
+	user-select: none;
+}
+
+.est-agrandie .esw-visionneuse__image.esw-visionneuse__image {
+	cursor: zoom-out;
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+
+	.esw-visionneuse {
+		transition: none;
+	}
+}

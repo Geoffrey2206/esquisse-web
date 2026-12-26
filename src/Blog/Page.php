@@ -5,6 +5,7 @@ declare( strict_types=1 );
 namespace EsquisseWeb\Theme\Blog;
 
 use EsquisseWeb\Theme\Support\ElementorTemplate;
+use EsquisseWeb\Theme\Support\Fleche;
 use EsquisseWeb\Theme\Support\ImagePrioritaire;
 
 /**
@@ -284,7 +285,7 @@ final class Page {
 		}
 
 		return sprintf(
-			'<section class="esw-article-suite" aria-labelledby="esw-article-suite-titre"><div class="esw-article-suite__tete esw-apparition"><h2 class="esw-article-suite__titre" id="esw-article-suite-titre">%1$s</h2><a class="esw-article-suite__tous" href="%2$s">%3$s <span aria-hidden="true">→</span></a></div>%4$s</section>',
+			'<section class="esw-article-suite" aria-labelledby="esw-article-suite-titre"><div class="esw-article-suite__tete esw-apparition"><h2 class="esw-article-suite__titre" id="esw-article-suite-titre">%1$s</h2><a class="esw-article-suite__tous" href="%2$s">%3$s <span aria-hidden="true">' . Fleche::DROITE . '</span></a></div>%4$s</section>',
 			esc_html__( 'D\'autres articles à lire', 'esquisse-web' ),
 			esc_url( Requetes::lienBlog() ),
 			esc_html__( 'Tous les articles', 'esquisse-web' ),

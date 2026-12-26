@@ -168,6 +168,15 @@
 			);
 		} );
 
+		// La visionneuse se ferme : la galerie reprend à la capture qu'elle montrait.
+		carrousel.addEventListener( 'esw-capture', function ( evenement ) {
+			if ( evenement.detail !== courante ) {
+				visee = null;
+				afficher( evenement.detail );
+				fenetre.scrollTo( { left: courante * fenetre.clientWidth, behavior: 'instant' } );
+			}
+		} );
+
 		// Rotation du téléphone : la capture en cours reste calée.
 		window.addEventListener( 'resize', function () {
 			fenetre.scrollTo( { left: courante * fenetre.clientWidth, behavior: 'instant' } );

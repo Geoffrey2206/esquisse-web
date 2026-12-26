@@ -322,9 +322,9 @@
 }
 
 /* --- Thèmes, recherche, nombre ---
-   À gauche, le menu déroulant des thèmes ; à droite, la loupe. Elle ouvre
-   le champ, qui se déplie depuis la droite sur toute la barre et prend la
-   place du menu (classe est-recherche, blog.js). */
+   À gauche, le menu déroulant des thèmes ; à droite, la loupe dans son
+   rond, qui s'étire en champ sur toute la barre et prend la place du menu
+   (classe est-recherche, blog.js). */
 
 .esw-blog__filtres {
 	position: relative;
@@ -513,29 +513,69 @@
 	opacity: 1;
 }
 
-/* Avec le script : replié sur la loupe, à droite de la barre. */
+/* Avec le script : un rond à droite de la barre, qui s'étire en pilule
+   jusqu'au bord gauche. La loupe visible est toujours celle de la pilule :
+   elle part avec son bord gauche. Fermé, le bouton « Rechercher », sans
+   dessin, est posé dessus ; la pilule ne prend ni le focus ni le doigt. */
 .esw-blog__barre.est-prete .esw-blog__saisie {
 	position: absolute;
-	inset: 0;
+	inset: 0 0 0 auto;
+	width: 52px;
 	height: 52px;
 	margin-block: auto;
-	clip-path: inset( 0 0 0 calc( 100% - 50px ) round 26px );
-	opacity: 0;
-	visibility: hidden;
+	overflow: hidden;
+	pointer-events: none;
 	transition:
-		clip-path 0.5s var( --esw-courbe ),
-		opacity 0.2s 0.25s,
-		visibility 0s 0.5s;
+		width 0.6s var( --esw-courbe ),
+		background-color 0.3s;
 }
 
-.esw-blog__barre.est-recherche .esw-blog__saisie {
-	/* Au-delà des bords : la découpe ne mange pas l'anneau de focus. */
-	clip-path: inset( -8px round 34px );
+.esw-blog__barre.est-prete.est-recherche .esw-blog__saisie {
+	width: 100%;
+	pointer-events: auto;
+}
+
+.esw-blog__barre.est-prete:has( .esw-blog__ouvrir:hover ):not( .est-recherche ) .esw-blog__saisie {
+	background: var( --esw-color-fond-sauge );
+}
+
+.esw-blog .esw-blog__barre.est-prete .esw-blog__ouvrir.esw-blog__ouvrir {
+	position: relative;
+	z-index: 1;
+	width: 52px;
+	height: 52px;
+	background: transparent;
+}
+
+.esw-blog__ouvrir .esw-blog__loupe {
+	visibility: hidden;
+}
+
+.esw-blog__barre.est-prete:not( .est-recherche ) .esw-blog__envoyer {
+	visibility: hidden;
+}
+
+.esw-blog__barre.est-prete:not( .est-recherche ) .esw-blog__envoyer .esw-blog__loupe {
+	visibility: visible;
+}
+
+.esw-blog .esw-blog__barre.est-prete .esw-blog__recherche :is( .esw-blog__champ, .esw-blog__fermer ) {
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.15s, visibility 0s 0.15s;
+}
+
+/* Visible dès l'ouverture, sans transition : masqué, le champ refuserait
+   le focus. Le texte suit la pilule. */
+.esw-blog .esw-blog__barre.est-prete.est-recherche .esw-blog__recherche :is( .esw-blog__champ, .esw-blog__fermer ) {
 	opacity: 1;
 	visibility: visible;
-	transition:
-		clip-path 0.5s var( --esw-courbe ),
-		opacity 0.15s;
+	transition: opacity 0.3s 0.25s;
+}
+
+/* La pilule coupe ce qui dépasse : l'anneau de focus passe à l'intérieur. */
+.esw-blog__saisie button:focus-visible {
+	outline-offset: -5px;
 }
 
 .esw-blog__barre.est-recherche :is( .esw-blog__themes, .esw-blog__ouvrir ) {

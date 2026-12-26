@@ -8,6 +8,7 @@ use Elementor\Controls_Manager;
 use Elementor\Widget_Base;
 use EsquisseWeb\Theme\Elementor\WidgetsManager;
 use EsquisseWeb\Theme\Support\Anneau;
+use EsquisseWeb\Theme\Support\Fleche;
 
 /**
  * Formulaire de contact de la maquette Contact : un formulaire Contact
@@ -256,7 +257,7 @@ final class ContactFormulaire extends Widget_Base {
 			esc_html( self::sansPrenom( $modele ) ),
 			'' === $texte ? '' : '<p class="esw-contact-formulaire__texte">' . esc_html( $texte ) . '</p>',
 			'' === $url || '' === $libelle ? '' : sprintf(
-				'<a class="esw-contact-formulaire__lien" href="%1$s"%2$s>%3$s <span aria-hidden="true">→</span></a>',
+				'<a class="esw-contact-formulaire__lien" href="%1$s"%2$s>%3$s <span aria-hidden="true">' . Fleche::DROITE . '</span></a>',
 				esc_url( $url ),
 				$this->attributsCibleLien( $lien ),
 				esc_html( $libelle )

@@ -5,6 +5,7 @@ declare( strict_types=1 );
 namespace EsquisseWeb\Theme\Blog;
 
 use EsquisseWeb\Theme\Support\ElementorTemplate;
+use EsquisseWeb\Theme\Support\Fleche;
 use EsquisseWeb\Theme\Support\ImagePrioritaire;
 
 /**
@@ -185,8 +186,8 @@ final class Archive {
 				'type'               => 'array',
 				'mid_size'           => 1,
 				'before_page_number' => '<span class="screen-reader-text">' . esc_html__( 'Page', 'esquisse-web' ) . ' </span>',
-				'prev_text'          => '<span aria-hidden="true">←</span> ' . esc_html__( 'Précédent', 'esquisse-web' ),
-				'next_text'          => esc_html__( 'Suivant', 'esquisse-web' ) . ' <span aria-hidden="true">→</span>',
+				'prev_text'          => '<span aria-hidden="true">' . Fleche::GAUCHE . '</span> ' . esc_html__( 'Précédent', 'esquisse-web' ),
+				'next_text'          => esc_html__( 'Suivant', 'esquisse-web' ) . ' <span aria-hidden="true">' . Fleche::DROITE . '</span>',
 			]
 		);
 

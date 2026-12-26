@@ -5,6 +5,7 @@ declare( strict_types=1 );
 namespace EsquisseWeb\Theme\Services;
 
 use EsquisseWeb\Theme\Support\Anneau;
+use EsquisseWeb\Theme\Support\Fleche;
 use EsquisseWeb\Theme\Support\PhotoRognee;
 
 /**
@@ -64,7 +65,7 @@ final class Cartes {
 
 		$aller = '' === $lien_texte
 			? ''
-			: '<span class="esw-services__aller">' . esc_html( $lien_texte ) . ' <span aria-hidden="true">→</span></span>';
+			: '<span class="esw-services__aller">' . esc_html( $lien_texte ) . ' <span aria-hidden="true">' . Fleche::DROITE . '</span></span>';
 
 		$pied = '' === $service->mention && '' === $aller
 			? ''

@@ -38,6 +38,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `assets/css/components/realisations-liste.css`, `assets/js/components/realisations-liste.js` — rangees, groupes, carrousel, trace des anneaux
 - `taxonomy-esw_type_realisation.php` — archive d'un type `/realisations/categorie/{type}/`, en-tete depuis le terme
 - `single-esw_realisation.php`, `src/Realisations/Page.php`, `Fiche.php`, `assets/css/components/realisation.css`, `assets/js/components/realisation.js` — page projet
+- `src/Realisations/Visionneuse.php`, `assets/css/components/visionneuse.css`, `assets/js/components/visionneuse.js` — capture de la galerie en plein ecran, agrandie d'un appui
 - `src/Realisations/AvantApres.php` — avant / apres a poignee de la page projet (curseur range + pointeur) ; `src/Realisations/Questions.php` — FAQ du projet et balisage FAQPage (filtre Yoast `wpseo_schema_webpage`)
 - `src/Realisations/Gabarits.php` — assets des gabarits archive et page projet (pas de Theme Builder)
 - `src/AssetsManager.php` — marqueurs de section (`SECTIONS`, `SCRIPTS`) : feuille ou script charge si la classe est dans la page ; lit aussi les templates d'appel des pages projet et service
@@ -48,7 +49,7 @@ Templates « Header » et « Footer », widgets maison et leurs traits partages,
 - `src/Elementor/Widgets/Faq.php`, `src/Support/Accordeon.php`, `assets/css/components/faq.css`, `assets/js/components/faq.js` — questions frequentes en accordeon (widget et page d'un service) ; `$balises` ouvre les reponses a un lien (FAQ des projets seulement)
 - `single-esw_service.php`, `src/Services/Page.php`, `Gabarits.php`, `assets/css/components/service.css` — page d'un service (sans maquette), ses assets
 - `assets/js/components/service.js` — animation de la section Formules d'un service (`.est-anime`, `.est-joue` par partie)
-- `src/Support/ChampsAcf.php`, `Anneau.php` — briques des groupes ACF, SVG de l'anneau de la charte
+- `src/Support/ChampsAcf.php`, `Anneau.php`, `Fleche.php` — briques des groupes ACF, SVG de l'anneau de la charte, SVG des fleches (jamais de « → » en texte)
 - `src/Support/BalisageFaq.php`, `src/Elementor/FaqBalisee.php`, `src/Services/Questions.php` — balisage FAQPage (filtre Yoast `wpseo_schema_webpage`) : questions affichees par `Accordeon::valides()`, widget `esw-faq` d'une page Elementor (donnees du document), questions propres d'un service ; la page projet passe par le meme helper
 - `src/Elementor/Widgets/ContactFormulaire.php`, `assets/css/components/contact-formulaire.css`, `assets/js/components/contact-formulaire.js` — widget « Formulaire de contact » : formulaire CF7 dans le cercle (carte sous 1025), anneaux traces, liste des services deroulante, remerciement apres `wpcf7mailsent` (ADR 0006)
 - `src/Formulaires/ChoixServices.php`, `LienService.php`, `BoutonEnvoi.php` — cases CF7 `data:esw_services` remplies et cochees par `?service=`, liens d'appel vers Contact, balise `[esw_envoi]` en pilule

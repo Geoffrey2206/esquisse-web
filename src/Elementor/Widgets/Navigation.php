@@ -7,6 +7,7 @@ namespace EsquisseWeb\Theme\Elementor\Widgets;
 use Elementor\Controls_Manager;
 use Elementor\Widget_Base;
 use EsquisseWeb\Theme\Elementor\WidgetsManager;
+use EsquisseWeb\Theme\Support\Fleche;
 
 /**
  * Navigation du site : logo, liens, bouton de contact, et menu plein écran
@@ -280,7 +281,7 @@ final class Navigation extends Widget_Base {
 			'<ol class="esw-menu-mobile__liste">%3$s</ol>',
 			[
 				'link_before' => '<span class="esw-menu-mobile__libelle">',
-				'link_after'  => '</span><span class="esw-menu-mobile__fleche" aria-hidden="true">→</span>',
+				'link_after'  => '</span><span class="esw-menu-mobile__fleche" aria-hidden="true">' . Fleche::DROITE . '</span>',
 			]
 		);
 
@@ -345,7 +346,7 @@ final class Navigation extends Widget_Base {
 			esc_url( $url ),
 			$this->attributsCibleLien( $lien ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributs échappés par le trait.
 			esc_html( $texte ),
-			$fleche ? ' <span aria-hidden="true">→</span>' : ''
+			$fleche ? ' <span aria-hidden="true">' . Fleche::DROITE . '</span>' : '' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- balisage fixe.
 		);
 	}
 
