@@ -1,0 +1,171 @@
+# .github/workflows/deploiement.yml
+# Envoie le thème enfant sur la préprod à chaque mise à jour de main.
+#
+# Seul le code du thème part : le contenu (pages Elementor, réglages,
+# médiathèque) vit dans la base, pas dans ce dépôt.
+#
+# Secrets de l'environnement GitHub « preprod » (dépôt public : l'hôte et
+# l'utilisateur n'ont pas à y figurer) :
+#   PREPROD_SFTP_HOTE         serveur SFTP
+#   PREPROD_SFTP_UTILISATEUR  utilisateur SFTP
+#   PREPROD_SSH_KEY           clé privée ed25519 dédiée à ce workflow
+#   PREPROD_HTTP_AUTH         « identifiant:mot de passe » d'accès à la préprod
+name: Déploiement
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploiement-preprod
+  cancel-in-progress: false
+
+env:
+  # Empreinte de la clé ed25519 du serveur. Si l'hébergeur la change, le
+  # déploiement s'arrête plutôt que d'envoyer à un inconnu.
+  SFTP_EMPREINTE: SHA256:9qMjj4nx0ZF5L0s9LGrxNY/riLL8geIh2MuAT/2DKrQ
+  # Écrit en dur, jamais calculé : « mirror --delete » supprime dans ce dossier
+  # tout ce qui n'est pas dans le paquet, et le même compte ouvre aussi le
+  # dossier du site en ligne.
+  DOSSIER_DISTANT: staging/wp-content/themes/esquisse-web
+  URL_PREPROD: https://staging.esquisse-web.fr
+  # Une page par gabarit.
+  PAGES: / /services/ /services/site-vitrine/ /realisations/ /realisations/vision-d-un-jour/ /blog/ /contact/
+  # Le pare-feu d'OVH peut refuser curl sans User-Agent de navigateur.
+  NAVIGATEUR: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36
+
+jobs:
+  preprod:
+    name: Préprod
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: preprod
+      url: https://staging.esquisse-web.fr
+
+    steps:
+      # Actions figées sur un commit : ce travail manipule la clé du serveur.
+      - name: Récupérer le dépôt
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Installer PHP 8.4
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+
+      - name: Installer l'autoloader, sans les outils de développement
+        run: composer install --no-dev --optimize-autoloader --prefer-dist --no-progress --no-interaction
+
+      - name: Préparer le paquet du thème
+        run: |
+          set -euo pipefail
+          mkdir paquet
+          # Liste blanche : CLAUDE.md, composer.json, bin/… ne partent jamais
+          # sur le serveur, où Apache les servirait. Les .php de la racine sont
+          # functions.php et les gabarits de page.
+          cp -R ./*.php style.css assets src vendor paquet/
+          if [ -f screenshot.png ]; then cp screenshot.png paquet/; fi
+
+          # Le thème n'a aucune dépendance d'exécution : vendor/ se réduit à
+          # l'autoloader.
+          contenu_vendor="$(ls -A paquet/vendor | sort | tr '\n' ' ')"
+          if [ "$contenu_vendor" != "autoload.php composer " ]; then
+            echo "::error::vendor/ contient autre chose que l'autoloader : $contenu_vendor"
+            exit 1
+          fi
+
+          find paquet -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+          echo "Paquet : $(find paquet -type f | wc -l) fichiers, $(du -sh paquet | cut -f1)"
+
+      - name: Préparer la connexion SFTP
+        env:
+          CLE: ${{ secrets.PREPROD_SSH_KEY }}
+          HOTE: ${{ secrets.PREPROD_SFTP_HOTE }}
+          UTILISATEUR: ${{ secrets.PREPROD_SFTP_UTILISATEUR }}
+          ACCES: ${{ secrets.PREPROD_HTTP_AUTH }}
+        run: |
+          set -euo pipefail
+          for nom in CLE HOTE UTILISATEUR ACCES; do
+            if [ -z "${!nom}" ]; then
+              echo "::error::Un secret de l'environnement preprod manque ($nom)."
+              exit 1
+            fi
+          done
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$CLE" > ~/.ssh/deploiement
+          chmod 600 ~/.ssh/deploiement
+
+          # Le serveur coupe parfois la première connexion.
+          empreinte=''
+          for essai in 1 2 3 4 5; do
+            ssh-keyscan -T 15 -t ed25519 "$HOTE" > ~/.ssh/known_hosts 2> /dev/null || true
+            empreinte="$(ssh-keygen -lf ~/.ssh/known_hosts 2> /dev/null | awk '{print $2}' || true)"
+            if [ -n "$empreinte" ]; then break; fi
+            sleep 5
+          done
+          if [ "$empreinte" != "$SFTP_EMPREINTE" ]; then
+            echo "::error::Empreinte du serveur inattendue : ${empreinte:-aucune} (attendue : $SFTP_EMPREINTE)."
+            exit 1
+          fi
+
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Envoyer le thème sur la préprod
+        env:
+          HOTE: ${{ secrets.PREPROD_SFTP_HOTE }}
+          UTILISATEUR: ${{ secrets.PREPROD_SFTP_UTILISATEUR }}
+        run: |
+          set -euo pipefail
+          # Garde-fou avant « mirror --delete » : uniquement le thème de la préprod.
+          if [ "$DOSSIER_DISTANT" != 'staging/wp-content/themes/esquisse-web' ]; then
+            echo "::error::Dossier distant refusé : $DOSSIER_DISTANT"
+            exit 1
+          fi
+          # Deux envois à la fois : l'hébergement limite les processus par compte.
+          # cd d'abord : si le dossier n'existe pas, rien n'est envoyé.
+          lftp -u "$UTILISATEUR," "sftp://$HOTE" -e "
+            set cmd:fail-exit yes;
+            set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/deploiement -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o StrictHostKeyChecking=yes';
+            set net:max-retries 6;
+            set net:reconnect-interval-base 5;
+            set net:timeout 30;
+            cd $DOSSIER_DISTANT;
+            mirror --reverse --delete --no-perms --verbose --parallel=2 paquet/ .;
+            bye
+          "
+
+      - name: Effacer la clé
+        if: always()
+        run: rm -f ~/.ssh/deploiement
+
+      - name: Vérifier la préprod
+        env:
+          ACCES: ${{ secrets.PREPROD_HTTP_AUTH }}
+        run: |
+          set -euo pipefail
+          # Les vraies pages, pas wp-cron.php : il répond 200 avant de charger
+          # WordPress, donc même avec un thème cassé.
+          for page in $PAGES; do
+            reponse="$(curl -sS --retry 3 --max-time 60 -K - -A "$NAVIGATEUR" -w '\n%{http_code}' "$URL_PREPROD$page" <<< "user = \"$ACCES\"")"
+            code="$(tail -n 1 <<< "$reponse")"
+            echo "$page : $code"
+            if [ "$code" != '200' ] || ! grep -q '</html>' <<< "$reponse" || grep -qiE 'fatal error|erreur critique|critical error' <<< "$reponse"; then
+              echo "::error::La page $page ne s'affiche pas correctement ($code)."
+              exit 1
+            fi
+          done
+
+          # La préprod doit rester fermée sans mot de passe.
+          code="$(curl -s -o /dev/null -w '%{http_code}' -A "$NAVIGATEUR" "$URL_PREPROD/")"
+          echo "sans mot de passe : $code"
+          test "$code" = '401'
