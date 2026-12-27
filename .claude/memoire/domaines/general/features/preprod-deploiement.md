@@ -34,8 +34,9 @@ Une copie du site sur `https://staging.esquisse-web.fr`, fermee par mot de passe
 - `mirror --delete` : tout fichier pose a la main dans le theme de la preprod disparait au deploiement suivant.
 - Changer le mot de passe de la preprod oblige a refaire le secret `PREPROD_HTTP_AUTH`, sinon le controle final echoue (l'envoi, lui, a eu lieu).
 - Une image remplacee sous le meme nom reste six mois chez un visiteur deja venu : changer le nom du fichier.
-- `lftp` : `glob --not-exist` renvoie toujours une erreur ; le vidage se controle en relisant le dossier.
+- `lftp` : `glob --not-exist` renvoie toujours une erreur ; la presence du cache se lit dans la liste du dossier.
 - Apres un changement de `render()` d'un widget, vider le cache d'Elementor sur la preprod (Elementor › Outils), puis celui des pages.
+- **Vidage du cache : renommer le dossier, puis le supprimer**. Le 2026-12-27, la suppression sur place, pendant une visite, a laisse une fiche `meta-wp-cache-*` sans sa page : accueil blanc (200, 0 octet) une minute en production. Remede : supprimer la fiche orpheline.
 - Le serveur coupe parfois la premiere connexion SSH et limite les processus : reessayer, deux envois en parallele au plus.
 - **Reste apres la mise en ligne** : en-tete HSTS, a poser quand le site aura tourne quelques jours sans souci.
 
