@@ -6,7 +6,7 @@ name: Qualité
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [staging, main]
 
 permissions:
   contents: read
