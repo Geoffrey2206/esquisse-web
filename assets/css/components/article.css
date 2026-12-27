@@ -324,6 +324,15 @@
 	display: none;
 }
 
+/* À la souris (ordinateur), pas de partage par e-mail : sans messagerie
+   installée, le clic ne fait rien. « Copier le lien » le remplace. */
+@media ( hover: hover ) and ( pointer: fine ) {
+
+	.esw-article .esw-partage__bouton[href^="mailto:"] {
+		display: none;
+	}
+}
+
 .esw-article .esw-partage__bouton:hover {
 	border-color: var( --esw-color-primary );
 	background: var( --esw-color-primary );
