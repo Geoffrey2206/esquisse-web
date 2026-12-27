@@ -172,6 +172,22 @@ a.esw-services__carte:is( :hover, :focus-visible ) .esw-services__aller {
 	translate: 4px 0;
 }
 
+/* --- Tablette : deux cartes par ligne ---
+   Quatre cartes demandent 1040 px de contenu : en dessous, la grille
+   passerait à trois et laisserait la quatrième seule. Quatre cartes
+   exactement : trois tiennent sur une rangée. Cercle plafonné à
+   300 px, la taille annoncée par l'attribut sizes des photos. */
+@media ( min-width: 768px ) and ( max-width: 1149px ) {
+	.esw-services:has( > :nth-child( 4 ):last-child ) {
+		grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+		gap: 64px 40px;
+	}
+
+	.esw-services:has( > :nth-child( 4 ):last-child ) .esw-services__cercle {
+		max-width: 300px;
+	}
+}
+
 /* --- Mobile : une carte par ligne, photo à moitié sortie ---
    La carte recule de la gouttière de la section (le rembourrage du
    conteneur, réglé sur la même valeur) : le centre du cercle tombe sur le

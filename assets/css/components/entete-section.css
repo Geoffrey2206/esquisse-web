@@ -33,6 +33,21 @@
 	text-wrap: pretty;
 }
 
+/* Tablette : le bouton passe sous les cartes, comme sur mobile. La section
+   porte les deux dans Elementor, chacun masqué selon l'écran (« Masquer sur
+   tablette » pour celui du bas) : !important, comme la règle d'Elementor.
+   Sans bouton du bas, celui de l'en-tête reste. */
+@media ( min-width: 768px ) and ( max-width: 1024px ) {
+
+	:has( > .esw-entete-section ) > .e-con.elementor-hidden-tablet {
+		display: flex !important;
+	}
+
+	:has( > .esw-entete-section ):has( > .e-con.elementor-hidden-tablet ) > .esw-entete-section .elementor-widget-button.elementor-hidden-mobile {
+		display: none;
+	}
+}
+
 @media ( max-width: 767px ) {
 	.esw-entete-section h2.elementor-heading-title {
 		text-wrap: wrap;

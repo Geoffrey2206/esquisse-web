@@ -1317,6 +1317,146 @@
 	}
 }
 
+/* --- Tablette ---
+   Assez large pour deux colonnes, trop étroit pour celles de l'ordinateur :
+   chaque section y prend sa propre disposition au lieu de s'empiler sur
+   toute la largeur. */
+@media ( min-width: 760px ) and ( max-width: 1024px ) {
+
+	/* Chiffres : un anneau par valeur, comme en mobile, côte à côte. */
+	.esw-realisation .esw-realisation__chiffres {
+		grid-template-columns: repeat( auto-fit, minmax( 200px, 1fr ) );
+		gap: 32px 28px;
+	}
+
+	.esw-realisation__chiffres::before,
+	.esw-realisation__chiffres::after {
+		content: none;
+	}
+
+	.esw-realisation__chiffre {
+		align-items: center;
+		gap: 16px;
+		padding: 0;
+		text-align: center;
+	}
+
+	.esw-realisation__chiffre dt {
+		max-width: 230px;
+		font-size: 17px;
+		line-height: 1.35;
+		text-wrap: balance;
+	}
+
+	.esw-realisation__chiffre dd {
+		position: relative;
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 148px;
+		height: 148px;
+		font-size: 42px;
+		line-height: 1;
+	}
+
+	.esw-realisation__chiffre .esw-realisation__anneau {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.esw-realisation__unite {
+		display: block;
+		margin-top: 4px;
+		font-size: 20px;
+	}
+
+	/* Récit : le point de départ, titre à gauche et constats à droite ; puis
+	   les étapes, la fiche technique à côté d'elles. */
+	.esw-realisation__recit {
+		display: grid;
+		grid-template-columns: minmax( 0, 1.5fr ) minmax( 0, 1fr );
+		gap: 72px 40px;
+	}
+
+	.esw-realisation__colonne {
+		display: contents;
+	}
+
+	.esw-realisation__depart {
+		display: grid;
+		grid-template-columns: minmax( 0, 1fr ) minmax( 0, 1.5fr );
+		grid-template-rows: auto 1fr;
+		grid-column: 1 / -1;
+		column-gap: 40px;
+	}
+
+	.esw-realisation__depart .esw-realisation__constats {
+		grid-area: 1 / 2 / 3 / 3;
+	}
+
+	.esw-realisation__constat {
+		grid-template-columns: 30px minmax( 0, 1fr );
+	}
+
+	.esw-realisation__constat:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.esw-realisation__fiche {
+		max-width: none;
+	}
+
+	.esw-realisation__recit:not( :has( .esw-realisation__demarche ) ) .esw-realisation__fiche {
+		grid-column: 1 / -1;
+	}
+
+	.esw-realisation .esw-realisation__panneau p {
+		padding-right: 0;
+	}
+
+	/* Avant / après : l'ordinateur sur toute la largeur, puis le téléphone
+	   avec les légendes à côté de lui. */
+	.esw-realisation__comparaisons:has( .esw-comparaison--ordinateur ):has( .esw-comparaison--telephone ) {
+		display: grid;
+		grid-template-columns: 280px minmax( 0, 1fr );
+		gap: 48px 56px;
+	}
+
+	.esw-realisation__comparaisons:has( .esw-comparaison--ordinateur ) .esw-realisation__comparaisons-grille:has( .esw-comparaison--telephone ) {
+		display: contents;
+	}
+
+	.esw-comparaison--ordinateur {
+		grid-column: 1 / -1;
+	}
+
+	.esw-realisation .esw-realisation__comparaisons:has( .esw-comparaison--ordinateur ):has( .esw-comparaison--telephone ) .esw-realisation__comparaisons-legendes {
+		grid-template-columns: minmax( 0, 1fr );
+		align-content: center;
+		gap: 32px;
+		margin: 0;
+	}
+
+	.esw-realisation__comparaisons:has( .esw-comparaison--ordinateur ):has( .esw-comparaison--telephone ) .esw-realisation__comparaison-legende {
+		font-size: 19px;
+	}
+
+	/* Sans légendes, le téléphone est centré. */
+	.esw-realisation__comparaisons:not( :has( .esw-realisation__comparaisons-legendes ) ) .esw-comparaison--telephone {
+		grid-column: 1 / -1;
+	}
+
+	/* Résultat : le texte à gauche, « En bref » ou le témoignage à droite. */
+	.esw-realisation__resultat:has( .esw-realisation__bilan ):has( .esw-realisation__encart ) {
+		grid-template-columns: minmax( 0, 1.25fr ) minmax( 0, 1fr );
+		gap: 40px;
+	}
+}
+
 /* --- Mobile --- */
 
 @media ( max-width: 759px ) {

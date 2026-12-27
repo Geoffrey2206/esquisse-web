@@ -1,6 +1,6 @@
 # Page Contact (formulaire de diagnostic)
 
-**Domaine** : mise-en-page · **Creee** : 2026-11-30 · **Derniere intervention** : 2026-12-26
+**Domaine** : mise-en-page · **Creee** : 2026-11-30 · **Derniere intervention** : 2026-12-27
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -25,6 +25,7 @@ Recevoir les demandes de diagnostic gratuit, action principale du site (maquette
 - **Section en widgets natifs** (marqueur `esw-contact`, `contact.css`) : conteneur boxed 1400, colonne `esw-contact__infos` (aussi `esw-entete-section` pour l'`<em>` du titre, et `esw-apparition`) en `flex: 1 1 360px`, max 600, **`z-index: 1` devant les anneaux** (l'anneau orange passe derriere la photo, demande de l'utilisateur) ; photo `esw-contact__photo` en 5/4 (16/10 sous 768), rayon et ombre dans Elementor ; pastille `esw-contact__badge` (widget Titre masque en ordinateur et tablette) ; coordonnees `esw-contact__coordonnees`.
 - **Courriel de notification en HTML, modele « Le grand cercle »** (choisi le 2026-12-26 parmi trois) : `Formulaires\MailHtml`, active par `esw_mail: cercle` dans les Reglages supplementaires du formulaire. Le corps CF7 **reste en texte brut** (ne pas cocher « format HTML ») : version alternative et secours. HTML pose sur `phpmailer_init` (priorite 20, apres CF7), logo joint en `cid` (les messageries bloquent les images distantes), Georgia. Message du client en encre sur blanc, 21 px (demande de l'utilisateur). Les trois modeles sont dans la bibliotheque : `cf7-mails-html`.
 - **Pied de page sans appel** : reglage de page `esw_footer_sans_appel` active (verifie : `esw-footer--sans-appel`, appel masque).
+- **Tablette (768 a 1024 px)** : formulaire a droite sur un disque tronque, photo en petit rond sous les coordonnees ; champs de 44 px et bouton de 54 px sous 1025 px. Detail : [Responsive mobile](responsive-mobile.md).
 - **Ecarts assumes a la maquette** : anneaux sans rotation infinie et signe unique du bouton (WCAG 2.2.2) ; focus des champs = bord orange + anneau creme (le halo orange seul fait 2,7:1 sur le teal) ; grille des champs fixee a 2 colonnes (1 sous 768) — `auto-fit` donnait 3 colonnes pour 4 champs a 800 px ; entre 1025 et ~1180 px, le cercle passe sous la colonne (comme la maquette entre 1000 et 1180).
 - Ecarte : formulaire code dans le theme, autre extension de formulaires (ADR 0006) ; liste deroulante en `role="listbox"` comme la maquette (a recoder entierement, moins solide que des cases natives).
 

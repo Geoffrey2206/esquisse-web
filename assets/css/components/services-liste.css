@@ -7,7 +7,7 @@
  * délai des formules, prix, lien vers la page du service (pilule). Quatre traits parallèles passent d'une photo à la
  * suivante, calculés et tracés au défilement par services-liste.js.
  *
- * Jusqu'à 1024 px : photo au-dessus du texte, traits dans la bande de la
+ * Jusqu'à 767 px : photo au-dessus du texte, traits dans la bande de la
  * photo. Le seuil est aussi celui du script (etroit) : changer les deux.
  *
  * Le composant occupe toute la largeur de l'écran, hors des marges du
@@ -279,9 +279,17 @@
 	background: var( --esw-color-fond-sauge );
 }
 
-/* --- Tablette et mobile : photo au-dessus du texte --- */
+/* --- Tablette : la disposition de l'ordinateur, texte plus large --- */
 
-@media ( max-width: 1024px ) {
+@media ( min-width: 768px ) and ( max-width: 1024px ) {
+	.esw-services-liste__corps {
+		width: clamp( 380px, 48vw, 480px );
+	}
+}
+
+/* --- Mobile : photo au-dessus du texte --- */
+
+@media ( max-width: 767px ) {
 	/* 270 px dont 46 cachés, pour un écran de 390 (maquette). */
 	.esw-services-liste {
 		--esw-services-liste-d: min( 69vw, 420px );

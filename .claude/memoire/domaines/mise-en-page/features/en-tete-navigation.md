@@ -27,6 +27,8 @@ Un en-tete fidele a la maquette `Accueil v5`, que la cliente modifie sans code :
 - Ecarte : wordmarks SVG de la charte en `<img>` — leur texte est en `<text>` sans police embarquee ; en image, il sort dans une police de repli. Ecarte aussi : PNG de la maquette (premiere version, remplacee).
 - Ecarte : animation de fermeture du `<dialog>` en JS — `transition-behavior: allow-discrete` la donne la ou `overlay` existe, fermeture seche ailleurs.
 
+- **De 768 a 999 px, le menu s'ouvre en volet a droite** (400 px, voile sur la page), pas en plein ecran : meme `<dialog>`, CSS seul, plus la fermeture au clic sur le voile dans `navigation.js`. Choisi le 2026-12-27 ; ecartes : liens dans la barre, carte sous le bouton.
+
 ## Fichiers et fonctions
 
 - `src/Elementor/WidgetsManager.php` — categorie « Widgets du site », enregistrement des widgets, `wp_register_*` des assets (repris du composant `elementor-widgets-socle`). Les feuilles dependent de `esw-global`.

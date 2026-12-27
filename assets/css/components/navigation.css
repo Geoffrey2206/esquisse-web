@@ -1,5 +1,6 @@
 /**
- * Widget Navigation — logo, liens, bouton de contact, menu plein écran.
+ * Widget Navigation — logo, liens, bouton de contact, menu plein écran sur
+ * téléphone, en volet à droite sur tablette.
  *
  * Les couleurs suivent l'état du header (--esw-nav-*, header.css) : crème
  * sur le hero, encre et teal sur la barre crème. Les replis sont ceux de la
@@ -427,6 +428,75 @@ html:has( .esw-menu-mobile[open] ) {
 
 .esw-nav .esw-menu-mobile__infos a:hover {
 	color: var( --esw-color-sauge-pale );
+}
+
+/* --- Tablette : le même menu en volet à droite ---
+   La page reste visible derrière un voile ; un clic dessus ferme le volet
+   (navigation.js). Le logo de la page suffit : celui du menu s'efface.
+   La gouttière redéfinie resserre l'intérieur sans toucher aux règles. */
+@media ( min-width: 768px ) and ( max-width: 999px ) {
+
+	.esw-nav .esw-menu-mobile {
+		--esw-gouttiere: 32px;
+
+		inset: 0 0 0 auto;
+		width: 400px;
+		border-radius: 36px 0 0 36px;
+		transition: transform 500ms var( --esw-courbe ), opacity 300ms ease, overlay 500ms allow-discrete, display 500ms allow-discrete;
+	}
+
+	.esw-nav .esw-menu-mobile:not( [open] ) {
+		transform: translateX( 100% );
+	}
+
+	.esw-nav .esw-menu-mobile::backdrop {
+		background: color-mix( in srgb, var( --esw-color-text ) 45%, transparent );
+		opacity: 0;
+		transition: opacity 400ms ease, overlay 500ms allow-discrete, display 500ms allow-discrete;
+	}
+
+	.esw-nav .esw-menu-mobile[open]::backdrop {
+		opacity: 1;
+	}
+
+	@starting-style {
+		.esw-nav .esw-menu-mobile[open] {
+			opacity: 1;
+			transform: translateX( 100% );
+		}
+
+		.esw-nav .esw-menu-mobile[open]::backdrop {
+			opacity: 0;
+		}
+	}
+
+	.esw-nav .esw-menu-mobile__haut {
+		justify-content: flex-end;
+	}
+
+	.esw-nav .esw-menu-mobile__logo {
+		display: none;
+	}
+
+	.esw-nav .esw-menu-mobile__nav {
+		justify-content: flex-start;
+	}
+
+	.esw-nav .esw-menu-mobile__liste a {
+		padding-block: 16px;
+	}
+
+	.esw-nav .esw-menu-mobile__libelle {
+		font-size: 30px;
+	}
+
+	.esw-nav .esw-menu-mobile__liste a[aria-current="page"] .esw-menu-mobile__libelle {
+		font-style: normal;
+	}
+
+	.esw-nav .esw-menu-mobile__infos {
+		font-size: 15px;
+	}
 }
 
 /* Mouvement réduit : global.css ramène les durées à presque rien, pas les

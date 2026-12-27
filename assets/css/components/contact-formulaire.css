@@ -3,9 +3,11 @@
  *
  * À partir de 1025 px : un cercle teal de diamètre --esw-contact-d, qui
  * déborde à droite de 10 % (la section coupe au bord, contact.css),
- * entouré de trois anneaux tracés à l'arrivée. En dessous : une carte
- * arrondie, l'anneau de la charte en coin sous 768 px. Points de rupture
- * d'Elementor (la maquette coupait à 1000 et 760).
+ * entouré de trois anneaux tracés à l'arrivée. De 768 à 1024 px : un disque
+ * plus grand que l'écran, tronqué à droite et en haut comme la roue de la
+ * Méthode, le formulaire à côté du texte. En dessous : une carte arrondie,
+ * l'anneau de la charte en coin. Points de rupture d'Elementor (la maquette
+ * coupait à 1000 et 760).
  *
  * Les champs sont ceux du gabarit Contact Form 7 (classes esw-form*) ;
  * plusieurs règles doublent une classe ou un élément pour passer devant
@@ -636,6 +638,87 @@
 	}
 }
 
+/* --- Tablette et mobile : champs resserrés ---
+   44 px de haut, la cible tactile usuelle ; texte à 16 px, en dessous iOS
+   zoome sur le champ. */
+@media ( max-width: 1024px ) {
+
+	.esw-contact-formulaire .esw-form,
+	.esw-contact-formulaire .esw-form__grille {
+		gap: 12px;
+	}
+
+	.esw-contact-formulaire .esw-form__libelle {
+		margin-bottom: 5px;
+	}
+
+	.esw-contact-formulaire :is( input.wpcf7-form-control, textarea.wpcf7-form-control ),
+	.esw-contact-formulaire .esw-form__choix-bouton.esw-form__choix-bouton {
+		min-height: 44px;
+		padding: 8px 16px;
+		font-size: 16px;
+	}
+
+	.esw-contact-formulaire .esw-form__choix-bouton.esw-form__choix-bouton {
+		padding-right: 44px;
+	}
+
+	.esw-contact-formulaire textarea.wpcf7-form-control {
+		height: 96px;
+		min-height: 96px;
+		border-radius: 20px;
+	}
+
+	.esw-contact-formulaire .esw-form__choix .wpcf7-list-item label {
+		font-size: 16px;
+	}
+
+	.esw-contact-formulaire button.esw-bouton-appel {
+		--esw-appel-largeur: 300px;
+		--esw-appel-hauteur: 54px;
+		--esw-appel-pastille: 34px;
+	}
+}
+
+/* --- Tablette : le disque tronqué --- */
+@media ( min-width: 768px ) and ( max-width: 1024px ) {
+
+	:is( .e-con, .e-con-inner ) > .elementor-widget.elementor-widget-esw-contact-formulaire {
+		flex: 1 1 0;
+		width: auto;
+		min-width: 0;
+	}
+
+	.esw-contact-formulaire .esw-contact-formulaire__cercle {
+		min-height: 540px;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+	}
+
+	/* Diamètre tiré de la hauteur du formulaire : messages d'erreur compris,
+	   ses angles gauches restent dans le disque. Le retrait est l'écart des
+	   deux colonnes, moins l'air laissé au texte (contact.css). */
+	.esw-contact-formulaire .esw-contact-formulaire__cercle::before {
+		content: "";
+		position: absolute;
+		top: 47%;
+		left: calc( -1 * clamp( 60px, 9.4vw, 90px ) );
+		height: 190%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		outline: 1px solid color-mix( in srgb, var( --esw-color-accent ) 60%, transparent );
+		outline-offset: 7px;
+		background: var( --esw-color-primary );
+		translate: 0 -50%;
+	}
+
+	/* Au plus bas du formulaire, le bord du disque revient vers le texte. */
+	.esw-contact-formulaire .esw-form__note {
+		padding-inline: 24px;
+	}
+}
+
 /* --- Mobile --- */
 @media ( max-width: 767px ) {
 
@@ -659,12 +742,15 @@
 
 	.esw-contact-formulaire :is( input.wpcf7-form-control, textarea.wpcf7-form-control ),
 	.esw-contact-formulaire .esw-form__choix-bouton.esw-form__choix-bouton {
-		min-height: 52px;
-		border-radius: 16px;
+		border-radius: 14px;
 	}
 
 	.esw-contact-formulaire .esw-form__envoi {
 		align-items: stretch;
+	}
+
+	.esw-contact-formulaire button.esw-bouton-appel {
+		--esw-appel-largeur: 100%;
 	}
 }
 

@@ -3,9 +3,9 @@
  *
  * Quatre traits parallèles suivent une même courbe directrice, faite
  * d'arcs de cercle : même ordre partout, donc aucun croisement.
- * - Ordinateur (maquette « Trait-Paralleles ») : une seule courbe
+ * - Ordinateur et tablette (maquette « Trait-Paralleles ») : une seule courbe
  *   serpente de photo en photo, d'un bord de l'écran à l'autre.
- * - Jusqu'à 1024 px (« Trait-Mobile ») : un faisceau par photo entre par
+ * - Jusqu'à 767 px (« Trait-Mobile ») : un faisceau par photo entre par
  *   le bord opposé, contourne la photo et sort de son côté, sans jamais
  *   passer dans le texte.
  *
@@ -24,7 +24,7 @@
 	const RANGS = [ 1.5, 0.5, -0.5, -1.5 ];
 
 	/* Le même seuil que services-liste.css. */
-	const etroit = window.matchMedia( '(max-width: 1024px)' );
+	const etroit = window.matchMedia( '(max-width: 767px)' );
 	const calme = window.matchMedia( '(prefers-reduced-motion: reduce)' );
 
 	const borner = ( x, min, max ) => Math.min( max, Math.max( min, x ) );
@@ -86,7 +86,7 @@
 		chemin.style.visibility = part < 0.002 ? 'hidden' : 'visible';
 	}
 
-	/* --- Ordinateur : une courbe de photo en photo --- */
+	/* --- Ordinateur et tablette : une courbe de photo en photo --- */
 
 	/* Angle auquel la courbe quitte une photo et aborde la suivante. Plus
 	   l'écran est large et l'espace entre services court, plus elle
@@ -202,7 +202,7 @@
 		};
 	}
 
-	/* --- Tablette et mobile : un faisceau par photo --- */
+	/* --- Mobile : un faisceau par photo --- */
 
 	function monterEtroit( svg, photos, largeur ) {
 		const faisceaux = photos.map( ( c, i ) => {

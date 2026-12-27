@@ -617,3 +617,72 @@
 	max-width: 420px;
 	margin-bottom: 0;
 }
+
+/* --- Tablette --- */
+
+@media ( min-width: 768px ) and ( max-width: 1024px ) {
+
+	/* Appel (template Elementor) : texte à gauche, bouton à droite. Trois
+	   classes : les réglages d'Elementor sont en 0,3,0. */
+	.esw-service .esw-service__appel .elementor > .e-con.e-con {
+		--flex-direction: row;
+		--flex-wrap: nowrap;
+		--align-items: center;
+		--justify-content: space-between;
+		--gap: 32px;
+		--padding-top: 40px;
+		--padding-right: 40px;
+		--padding-bottom: 40px;
+		--padding-left: 40px;
+	}
+
+	.esw-service .esw-service__appel .e-con.esw-entete-section.e-child {
+		--width: auto;
+		flex: 1 1 0;
+		min-width: 0;
+	}
+
+	.esw-service .esw-service__appel .elementor-widget-button.elementor-widget-button {
+		flex: none;
+		width: auto;
+	}
+
+	/* Autres services : cartes larges, photo à gauche, texte à droite. */
+	.esw-service__autres .esw-services {
+		grid-template-columns: minmax( 0, 1fr );
+		gap: 0;
+	}
+
+	.esw-service__autres .esw-services .esw-services__carte {
+		display: grid;
+		grid-template-columns: 190px minmax( 0, 1fr );
+		align-content: center;
+		column-gap: 40px;
+		padding-block: 28px;
+		border-top: 1px solid var( --esw-color-filet );
+	}
+
+	.esw-service__autres .esw-services__carte:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.esw-service__autres .esw-services__carte > * {
+		grid-column: 2;
+	}
+
+	.esw-service__autres .esw-services__cercle {
+		grid-area: 1 / 1 / 5 / 2;
+		align-self: center;
+		margin: 0;
+	}
+
+	.esw-service__autres .esw-services__texte {
+		min-height: 0;
+	}
+
+	.esw-service__autres .esw-services__pied {
+		padding-top: 0;
+		border-top: 0;
+	}
+}
