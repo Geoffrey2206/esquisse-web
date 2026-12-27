@@ -1378,7 +1378,26 @@
 	.esw-realisation__recit {
 		display: grid;
 		grid-template-columns: minmax( 0, 1.5fr ) minmax( 0, 1fr );
-		gap: 72px 40px;
+		gap: 0 40px;
+	}
+
+	/* La fiche technique s'aligne sur la première étape, « En bref » sur le
+	   texte : surtitre, titre et contenu prennent chacun une rangée de la
+	   grille commune, l'encart la dernière. */
+	.esw-realisation__recit:has( .esw-realisation__fiche ) .esw-realisation__demarche,
+	.esw-realisation__resultat:has( .esw-realisation__encart ) .esw-realisation__bilan {
+		display: grid;
+		grid-row: 2 / span 3;
+		grid-template-rows: subgrid;
+	}
+
+	:is( .esw-realisation__demarche, .esw-realisation__bilan ) > :last-child {
+		grid-row: 3;
+	}
+
+	.esw-realisation__recit > .esw-realisation__fiche,
+	.esw-realisation__resultat > .esw-realisation__encart {
+		grid-row: 4;
 	}
 
 	.esw-realisation__colonne {
@@ -1391,6 +1410,7 @@
 		grid-template-rows: auto 1fr;
 		grid-column: 1 / -1;
 		column-gap: 40px;
+		margin-bottom: 72px;
 	}
 
 	.esw-realisation__depart .esw-realisation__constats {
@@ -1418,42 +1438,94 @@
 		padding-right: 0;
 	}
 
-	/* Avant / après : l'ordinateur sur toute la largeur, puis le téléphone
-	   avec les légendes à côté de lui. */
+	/* Avant / après : une scène, le téléphone devant l'écran d'ordinateur, sur
+	   un disque coupé par le bord ; les légendes sous l'ordinateur. */
+	.esw-realisation__avant-apres {
+		overflow-x: clip;
+	}
+
 	.esw-realisation__comparaisons:has( .esw-comparaison--ordinateur ):has( .esw-comparaison--telephone ) {
+		position: relative;
+		isolation: isolate;
 		display: grid;
-		grid-template-columns: 280px minmax( 0, 1fr );
-		gap: 48px 56px;
+		grid-template-columns: 78% minmax( 0, 1fr );
+		gap: 32px 0;
+		padding-top: 8px;
+	}
+
+	.esw-realisation__comparaisons:has( .esw-comparaison--ordinateur ):has( .esw-comparaison--telephone )::before {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		top: -70px;
+		right: -15%;
+		width: 68%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		outline: 1.5px solid color-mix( in srgb, var( --esw-color-accent ) 55%, transparent );
+		outline-offset: 12px;
+		background: var( --esw-color-fond-sauge );
 	}
 
 	.esw-realisation__comparaisons:has( .esw-comparaison--ordinateur ) .esw-realisation__comparaisons-grille:has( .esw-comparaison--telephone ) {
 		display: contents;
 	}
 
-	.esw-comparaison--ordinateur {
-		grid-column: 1 / -1;
+	.esw-realisation__comparaisons:has( .esw-comparaison--ordinateur ):has( .esw-comparaison--telephone ) .esw-comparaison--ordinateur {
+		grid-area: 1 / 1;
+	}
+
+	.esw-realisation__comparaisons:has( .esw-comparaison--ordinateur ):has( .esw-comparaison--telephone ) .esw-comparaison--telephone {
+		grid-area: 1 / 2 / 3 / 3;
+		align-self: start;
+		margin: 84px 0 0 -20px;
 	}
 
 	.esw-realisation .esw-realisation__comparaisons:has( .esw-comparaison--ordinateur ):has( .esw-comparaison--telephone ) .esw-realisation__comparaisons-legendes {
-		grid-template-columns: minmax( 0, 1fr );
-		align-content: center;
-		gap: 32px;
+		grid-area: 2 / 1;
+		grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+		align-content: start;
+		gap: 28px;
 		margin: 0;
+		padding-right: 14%;
 	}
 
 	.esw-realisation__comparaisons:has( .esw-comparaison--ordinateur ):has( .esw-comparaison--telephone ) .esw-realisation__comparaison-legende {
-		font-size: 19px;
-	}
-
-	/* Sans légendes, le téléphone est centré. */
-	.esw-realisation__comparaisons:not( :has( .esw-realisation__comparaisons-legendes ) ) .esw-comparaison--telephone {
-		grid-column: 1 / -1;
+		font-size: 17px;
 	}
 
 	/* Résultat : le texte à gauche, « En bref » ou le témoignage à droite. */
 	.esw-realisation__resultat:has( .esw-realisation__bilan ):has( .esw-realisation__encart ) {
 		grid-template-columns: minmax( 0, 1.25fr ) minmax( 0, 1fr );
-		gap: 40px;
+		align-items: start;
+		gap: 0 40px;
+	}
+
+	/* Appel : une bande arrondie, le texte à gauche, le bouton à droite.
+	   Trois classes : les réglages d'Elementor sont en 0,3,0. */
+	.esw-realisation .esw-realisation__appel .elementor > .e-con.e-con {
+		--flex-wrap: nowrap;
+		--gap: 32px;
+		--border-radius: 999px;
+		--padding-top: 30px;
+		--padding-right: 36px;
+		--padding-bottom: 30px;
+		--padding-left: 60px;
+	}
+
+	.esw-realisation .esw-realisation__appel .e-con.esw-entete-section.e-child {
+		--width: auto;
+		flex: 1 1 0;
+		min-width: 0;
+	}
+
+	.esw-realisation .esw-realisation__appel .elementor-widget-heading.elementor-widget-heading {
+		margin-bottom: 6px;
+	}
+
+	.esw-realisation .esw-realisation__appel .elementor-widget-button.elementor-widget-button {
+		flex: none;
+		width: auto;
 	}
 }
 
