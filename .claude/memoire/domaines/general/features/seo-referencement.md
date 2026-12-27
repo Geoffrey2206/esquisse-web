@@ -32,7 +32,7 @@ Etre trouve par les artisans, commercants et entreprises qui cherchent un presta
 - **Une seule meta description par page** (`Seo\DescriptionUnique`) : Hello Elementor imprimait la sienne (extrait) en plus de celle de Yoast ; elle n'est plus imprimee que la ou Yoast n'en a pas (repli). Limite : si la sortie de Yoast etait coupee, plus de description.
 - **Image de partage** (2026-12-24, media 238, `esquisse-web-partage-v3.jpg`, 1200 x 630, portrait et logo) : Yoast, page 62 et image par defaut du site. Une page avec sa propre photo garde la sienne.
 - **Organisation completee par le theme** (2026-12-24, `src/Seo/Organisation.php`, filtre `wpseo_schema_organization`) : e-mail, fondateur avec son LinkedIn, `areaServed` (Avignon, Orange, Vaucluse, France). Instagram dans Yoast (`other_social_urls`). `LocalBusiness` ecarte tant qu'aucune adresse postale n'est affichee sur l'accueil.
-- Non fait : fiche Google Business Profile (premier levier local, hors site).
+- **Fiche Google** : reliee au site le 2026-12-27 par `sameAs` (`Seo/Organisation.php`), avec son identifiant permanent `kgmid=/g/11_0pdx4cv` plutot que le lien court `share.google`. Sitemap lu par la Search Console le meme jour, 15 pages.
 
 ## Fichiers et fonctions
 
