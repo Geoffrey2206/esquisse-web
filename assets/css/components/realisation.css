@@ -206,6 +206,22 @@
 	perspective-origin: 50% 30%;
 }
 
+/* Le bouton vers le site, posé dans la scène, sous l'écran du centre. */
+.esw-realisation .esw-realisation__apercu .esw-realisation__en-ligne {
+	position: absolute;
+	z-index: 3;
+	bottom: clamp( 20px, 8vw - 52px, 56px );
+	left: 50%;
+	width: max-content;
+	background: var( --esw-color-creme );
+	color: var( --esw-color-primary );
+	translate: -50% 0;
+}
+
+.esw-realisation .esw-realisation__apercu .esw-realisation__en-ligne:focus-visible {
+	outline-color: var( --esw-color-creme );
+}
+
 /* Deux cercles de décor. */
 .esw-realisation__scene::before,
 .esw-realisation__scene::after {
@@ -1542,7 +1558,7 @@
 	}
 
 	.esw-realisation__scene {
-		height: clamp( 320px, 88vw, 460px );
+		height: clamp( 344px, 94vw, 480px );
 		border-radius: 0;
 	}
 
