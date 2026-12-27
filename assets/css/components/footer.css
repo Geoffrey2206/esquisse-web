@@ -162,11 +162,6 @@
 		margin: 24px 0 80px;
 	}
 
-	.esw-pied :is( a, button ).esw-bouton-appel {
-		--esw-appel-texte-gauche: 0;
-		--esw-appel-texte-droite: 0;
-	}
-
 	.esw-pied .esw-pied__grille > .e-con {
 		grid-column: span 3;
 	}
