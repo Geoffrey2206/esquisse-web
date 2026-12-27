@@ -102,11 +102,6 @@
 	color: var( --esw-color-sauge-pale );
 }
 
-.esw-introuvable .esw-bouton-appel {
-	--esw-appel-texte-gauche: 0;
-	--esw-appel-texte-droite: 0;
-}
-
 .esw-introuvable .esw-introuvable__texte {
 	max-width: 600px;
 	margin: 0 0 28px;

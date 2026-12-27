@@ -301,63 +301,60 @@
 	background: var( --esw-color-fond-sauge );
 }
 
-/* --- Chiffres clés --- */
+/* --- Chiffres clés ---
+   Un anneau par valeur, côte à côte ; en mobile, l'un sous l'autre. */
 
 .esw-realisation .esw-realisation__chiffres {
 	display: grid;
-	grid-template-columns: repeat( auto-fit, minmax( min( 100%, 220px ), 1fr ) );
+	grid-template-columns: repeat( auto-fit, minmax( 200px, 1fr ) );
+	gap: 32px 28px;
 	margin-top: clamp( 40px, 5vw, 64px );
 	margin-bottom: 0;
-}
-
-/* La bordure suit le contenu, pas la gouttière : sur un pseudo-élément. */
-.esw-realisation__chiffres {
-	position: relative;
-}
-
-.esw-realisation__chiffres::before,
-.esw-realisation__chiffres::after {
-	content: "";
-	position: absolute;
-	right: var( --esw-gouttiere );
-	left: var( --esw-gouttiere );
-	height: 1px;
-	background: var( --esw-color-filet );
-}
-
-.esw-realisation__chiffres::before {
-	top: 0;
-}
-
-.esw-realisation__chiffres::after {
-	bottom: 0;
 }
 
 .esw-realisation__chiffre {
 	display: flex;
 	flex-direction: column-reverse;
 	justify-content: flex-end;
-	gap: 6px;
-	padding: 24px 24px 24px 0;
+	align-items: center;
+	gap: 20px;
+	text-align: center;
 }
 
 .esw-realisation__chiffre dt {
+	max-width: 250px;
 	color: var( --esw-color-gris );
-	font-size: 15px;
-	line-height: 1.25;
+	font-size: 18px;
+	line-height: 1.35;
+	text-wrap: balance;
 }
 
 .esw-realisation__chiffre dd {
+	position: relative;
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 184px;
+	height: 184px;
 	margin: 0;
 	color: var( --esw-color-primary );
-	font-size: clamp( 36px, 4vw, 52px );
+	font-size: 54px;
 	font-weight: 700;
-	line-height: 1.1;
+	line-height: 1;
 }
 
-/* L'anneau n'entoure la valeur qu'en mobile. */
 .esw-realisation__chiffre .esw-realisation__anneau {
-	display: none;
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.esw-realisation__unite {
+	display: block;
+	margin-top: 4px;
+	font-size: 24px;
 }
 
 /* --- Récit et fiche technique --- */
@@ -1182,7 +1179,7 @@
 	padding-top: 11px;
 }
 
-/* --- Anneau (chiffres en mobile, « En bref ») --- */
+/* --- Anneau (chiffres, « En bref ») --- */
 
 .esw-realisation__anneau {
 	overflow: visible;
@@ -1339,53 +1336,22 @@
    toute la largeur. */
 @media ( min-width: 760px ) and ( max-width: 1024px ) {
 
-	/* Chiffres : un anneau par valeur, comme en mobile, côte à côte. */
-	.esw-realisation .esw-realisation__chiffres {
-		grid-template-columns: repeat( auto-fit, minmax( 200px, 1fr ) );
-		gap: 32px 28px;
-	}
-
-	.esw-realisation__chiffres::before,
-	.esw-realisation__chiffres::after {
-		content: none;
-	}
-
 	.esw-realisation__chiffre {
-		align-items: center;
 		gap: 16px;
-		padding: 0;
-		text-align: center;
 	}
 
 	.esw-realisation__chiffre dt {
 		max-width: 230px;
 		font-size: 17px;
-		line-height: 1.35;
-		text-wrap: balance;
 	}
 
 	.esw-realisation__chiffre dd {
-		position: relative;
-		display: grid;
-		flex: none;
-		place-items: center;
 		width: 148px;
 		height: 148px;
 		font-size: 42px;
-		line-height: 1;
-	}
-
-	.esw-realisation__chiffre .esw-realisation__anneau {
-		position: absolute;
-		inset: 0;
-		display: block;
-		width: 100%;
-		height: 100%;
 	}
 
 	.esw-realisation__unite {
-		display: block;
-		margin-top: 4px;
 		font-size: 20px;
 	}
 
@@ -1669,22 +1635,16 @@
 		transform: translate( -50%, -50% ) translate( -70%, 34% ) rotateY( 16deg ) rotateZ( -8deg ) scale( 0.66 );
 	}
 
-	/* Un anneau par chiffre, son libellé à droite ; un sur deux est décalé. */
+	/* Le libellé des chiffres passe à droite de l'anneau ; un sur deux est décalé. */
 	.esw-realisation .esw-realisation__chiffres {
 		grid-template-columns: minmax( 0, 1fr );
 		gap: 6px;
 	}
 
-	.esw-realisation__chiffres::before,
-	.esw-realisation__chiffres::after {
-		content: none;
-	}
-
 	.esw-realisation__chiffre {
 		flex-direction: row-reverse;
-		align-items: center;
 		gap: 18px;
-		padding: 0;
+		text-align: start;
 	}
 
 	.esw-realisation__chiffre:nth-child( even ) {
@@ -1693,19 +1653,15 @@
 
 	.esw-realisation__chiffre dt {
 		flex: 1;
+		max-width: none;
 		font-size: 17px;
-		line-height: 1.35;
+		text-wrap: wrap;
 	}
 
 	.esw-realisation__chiffre dd {
-		position: relative;
-		display: grid;
-		flex: none;
-		place-items: center;
 		width: 118px;
 		height: 118px;
 		font-size: 28px;
-		line-height: 1;
 		text-align: center;
 	}
 
@@ -1713,16 +1669,7 @@
 		max-width: 100px;
 	}
 
-	.esw-realisation__chiffre .esw-realisation__anneau {
-		position: absolute;
-		inset: 0;
-		display: block;
-		width: 100%;
-		height: 100%;
-	}
-
 	.esw-realisation__unite {
-		display: block;
 		margin-top: 2px;
 		font-size: 17px;
 	}

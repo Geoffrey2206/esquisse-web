@@ -8,7 +8,7 @@
 
 ## Objectif metier
 
-La section `#realisations` de la maquette `Accueil v5`, sous la methode : surtitre « Realisations », titre « De l'esquisse au site livre. », bouton « Toutes les realisations », puis un ruban de photos rondes qui defile en boucle. Au survol (ou au focus clavier), la pastille s'ouvre en carte teal : type et contexte, nom, description, points forts en etiquettes, « Realise avec … », « Voir le projet → ». Points et compteur « k / n » sous le ruban. La cliente ajoute, ordonne et modifie les projets dans le tableau de bord ; ils serviront aussi aux futures pages Realisations et projet. Au lancement, le site n'aura qu'un ou deux projets reels : l'affichage suit leur nombre jusqu'a l'arrivee du ruban.
+La section `#realisations` de la maquette `Accueil v5`, sous la methode : surtitre « Realisations », titre « De l'esquisse au site livre. », bouton « Toutes mes realisations », puis un ruban de photos rondes qui defile en boucle. Au survol (ou au focus clavier), la pastille s'ouvre en carte teal : type et contexte, nom, description, points forts en etiquettes, « Realise avec … », « Voir le projet → ». Points et compteur « k / n » sous le ruban. La cliente ajoute, ordonne et modifie les projets dans le tableau de bord ; ils serviront aussi aux futures pages Realisations et projet. Au lancement, le site n'aura qu'un ou deux projets reels : l'affichage suit leur nombre jusqu'a l'arrivee du ruban.
 
 ## Decisions en vigueur
 
