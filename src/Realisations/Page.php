@@ -70,15 +70,6 @@ final class Page {
 	private static function entete( Realisation $projet, Fiche $fiche ): string {
 		$meta = implode( ' · ', array_filter( [ $fiche->secteur, $fiche->lieu, $fiche->annee ], 'strlen' ) );
 
-		$en_ligne = '' === $fiche->adresse_site
-			? ''
-			: sprintf(
-				'<a class="elementor-button esw-realisation__en-ligne" href="%1$s" target="_blank" rel="noopener">%2$s<span class="screen-reader-text"> %3$s</span></a>',
-				esc_url( $fiche->adresse_site ),
-				$projet->demo ? esc_html__( 'Voir la démo en ligne', 'esquisse-web' ) : esc_html__( 'Voir le site en ligne', 'esquisse-web' ),
-				esc_html__( '(nouvel onglet)', 'esquisse-web' )
-			);
-
 		$archive = TypeRealisation::lienPage();
 
 		return sprintf(
@@ -91,8 +82,26 @@ final class Page {
 			esc_html( $projet->nom ),
 			'' === $meta ? '' : '<p class="esw-realisation__meta">' . esc_html( $meta ) . '</p>',
 			'' === $projet->resume ? '' : '<p class="esw-realisation__resume">' . esc_html( $projet->resume ) . '</p>',
-			$en_ligne
+			[] === $fiche->captures ? self::enLigne( $projet, $fiche ) : ''
 		);
+	}
+
+	/**
+	 * Le bouton vers le site : dans l'aperçu, ou dans l'en-tête quand le
+	 * projet n'a pas de capture.
+	 *
+	 * @param Realisation $projet Le projet.
+	 * @param Fiche       $fiche  Son détail.
+	 */
+	private static function enLigne( Realisation $projet, Fiche $fiche ): string {
+		return '' === $fiche->adresse_site
+			? ''
+			: sprintf(
+				'<a class="elementor-button esw-realisation__en-ligne" href="%1$s" target="_blank" rel="noopener">%2$s<span class="screen-reader-text"> %3$s</span></a>',
+				esc_url( $fiche->adresse_site ),
+				$projet->demo ? esc_html__( 'Voir la démo en ligne', 'esquisse-web' ) : esc_html__( 'Voir le site en ligne', 'esquisse-web' ),
+				esc_html__( '(nouvel onglet)', 'esquisse-web' )
+			);
 	}
 
 	/**
@@ -133,9 +142,10 @@ final class Page {
 		}
 
 		return sprintf(
-			'<div class="esw-realisation__apercu esw-apparition" data-esw-delai="120" style="%1$s"><div class="esw-realisation__scene" aria-hidden="true">%2$s</div></div>',
+			'<div class="esw-realisation__apercu esw-apparition" data-esw-delai="120" style="%1$s"><div class="esw-realisation__scene" aria-hidden="true">%2$s</div>%3$s</div>',
 			esc_attr( self::ratio( $captures[0]['image'] ) ),
-			$ecrans
+			$ecrans,
+			self::enLigne( $projet, $fiche )
 		);
 	}
 
