@@ -15,7 +15,8 @@ Une copie du site sur `https://staging.esquisse-web.fr`, fermee par mot de passe
 - **Deploiement par GitHub Actions** (`deploiement.yml`), en SFTP : `staging` vers la preprod, `main` vers la production, dossiers ecrits en dur. Theme seulement : textes, images et reglages vivent en base et se modifient sur la preprod.
 - **Liste blanche** : `*.php` de la racine (gabarits), `style.css`, `assets/`, `src/`, `vendor/` reduit a l'autoloader.
 - **Hote et utilisateur en secrets** de l'environnement `preprod` (depot public), cle dediee au workflow, environnement reserve a `staging`.
-- **Production verrouillee** : le travail ne part de `main` que si la variable de depot `PROD_ACTIVE` vaut `oui`. Avant : WordPress et le dossier du theme en place dans `~/esquisse-web`, environnement `production` reserve a `main`, secrets `PROD_SFTP_HOTE`, `PROD_SFTP_UTILISATEUR`, `PROD_SSH_KEY` (et `PROD_HTTP_AUTH` tant que le site est ferme).
+- **Une branche par modification, partie de `main`**, fusionnee dans `staging`, puis la meme dans `main` (methode : `05-git-versioning.md` du kit). `staging` n'exige pas de branche a jour, et GitHub ne supprime plus les branches fusionnees.
+- **Production verrouillee** : le travail ne part de `main` que si la variable de depot `PROD_ACTIVE` vaut `oui`. Avant : WordPress et le dossier du theme en place dans `~/esquisse-web`, environnement `production` (cree, reserve a `main`), secrets `PROD_SFTP_HOTE`, `PROD_SFTP_UTILISATEUR`, `PROD_SSH_KEY` (et `PROD_HTTP_AUTH` tant que le site est ferme).
 - **Controle final sur de vraies pages** : `wp-cron.php` repond 200 avant de charger WordPress, il ne prouve rien.
 - **Protection** : `.htaccess` (mot de passe demande en HTTPS seulement, `noindex`), fichier de mots de passe hors de la racine web, `wp-cron.php` et `/.well-known/` exemptes. Mu-plugin `esw-preprod.php` sur le serveur : `blog_public` force a 0, mots de passe d'application coupes ; actif seulement si `WP_ENVIRONMENT_TYPE` vaut `staging`.
 - **Coupes sur la preprod** : comptage Matomo, sauvegardes planifiees d'UpdraftPlus (meme Google Drive que le local).
@@ -49,7 +50,7 @@ Une copie du site sur `https://staging.esquisse-web.fr`, fermee par mot de passe
 
 ### 2026-12-27 — evolution
 
-Branche `staging` creee pour la preprod, `main` reservee a la production. Sur la preprod : Contact Form 7 6.2.7, Angie et Widgets for Google Reviews desactives (aucun contenu ne les utilisait) ; huit pages rendues sans erreur ensuite. Controle de securite des changements depuis le 2026-12-26 : rien a corriger.
+Branche `staging` creee pour la preprod, `main` reservee a la production. Sur la preprod : Contact Form 7 6.2.7, Angie et Widgets for Google Reviews desactives (aucun contenu ne les utilisait) ; huit pages rendues sans erreur ensuite. Controle de securite des changements depuis le 2026-12-26 : rien a corriger. Ecarte : faire partir le travail de `staging` et la copier dans `main`, qui aurait emporte des essais non valides.
 
 ### 2026-12-26 — evolution
 

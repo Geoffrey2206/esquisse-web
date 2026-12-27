@@ -10,7 +10,7 @@ Site vitrine d'Esquisse Web. <À compléter : ce qui doit rester modifiable dans
 
 - **La mémoire avant le code** : router par `.claude/memoire/INDEX.md` (injecté au démarrage), puis l'index du domaine, puis la fiche. Un index faux se corrige, il ne se contourne pas.
 - **Une fonctionnalité = une session.** Fiche consignée → `/clear`. Ne pas reprendre une session au-delà d'environ 200 k de contexte : chaque appel relit tout.
-- **Branches** : le travail part de `staging` et y revient par PR (préprod) ; `main` est la production, elle ne reçoit que `staging`.
+- **Branches** : le travail part de `main`. PR vers `staging` (préprod), vérification par l'utilisateur, puis la même branche en PR vers `main` (production). Jamais partir de `staging` ni la fusionner dans `main`.
 
 ## Périmètre
 
