@@ -107,6 +107,12 @@
 	.esw-contact {
 		--esw-haut-page: 88px;
 	}
+
+	/* Le lien, haut de 48 px pour le doigt, centre son texte : remonté pour que
+	   l'adresse s'aligne sur la première ligne du texte voisin. */
+	.esw-contact .esw-contact__coordonnees > :first-child {
+		margin-top: -9px;
+	}
 }
 
 /* Tablette : le formulaire s'ouvre avec la page. Titre, texte et coordonnées
