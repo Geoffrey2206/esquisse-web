@@ -178,25 +178,31 @@ jobs:
           UTILISATEUR: ${{ github.ref_name == 'main' && secrets.PROD_SFTP_UTILISATEUR || secrets.PREPROD_SFTP_UTILISATEUR }}
         run: |
           set -euo pipefail
-          # Le dossier n'existe pas si rien n'est en cache : la suppression peut
-          # échouer, c'est la relecture de wp-content/cache qui compte.
-          reste="$(lftp -u "$UTILISATEUR," "sftp://$HOTE" -e "
-            set cmd:fail-exit yes;
-            set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/deploiement -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o StrictHostKeyChecking=yes';
-            set net:max-retries 6;
-            set net:reconnect-interval-base 5;
-            set net:timeout 30;
-            cd $CONTENU_DISTANT;
-            set cmd:fail-exit no;
-            rm -r -f $CACHE_PAGES;
-            set cmd:fail-exit yes;
-            find cache/;
-            bye
-          ")"
-          if grep -qF "$CACHE_PAGES" <<< "$reste"; then
-            echo "::error::Le cache des pages n'a pas été vidé."
-            exit 1
+          distant() {
+            lftp -u "$UTILISATEUR," "sftp://$HOTE" -e "
+              set cmd:fail-exit yes;
+              set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/deploiement -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o StrictHostKeyChecking=yes';
+              set net:max-retries 6;
+              set net:reconnect-interval-base 5;
+              set net:timeout 30;
+              cd $CONTENU_DISTANT;
+              $1
+              bye
+            "
+          }
+
+          # Le dossier n'existe pas si rien n'est en cache.
+          if ! grep -qF "$CACHE_PAGES/" <<< "$(distant 'find cache/;')"; then
+            echo "Rien en cache."
+            exit 0
           fi
+
+          # Renommé d'un coup, puis supprimé. Supprimer sur place, fichier par
+          # fichier, pendant qu'un visiteur remplit le cache peut laisser une
+          # fiche sans sa page : WP Super Cache sert alors une page blanche.
+          ancien="$CACHE_PAGES-ancien-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          distant "mv $CACHE_PAGES $ancien;"
+          distant "rm -r -f $ancien;" || echo "::warning::Ancien cache non supprimé ($ancien) : il n'est plus servi."
 
       - name: Effacer la clé
         if: always()
