@@ -10,17 +10,15 @@
  *   seul le texte de l'étape active se lit, la roue tourne d'un cran par
  *   étape et montre sa photo.
  *
- * methode.js ne pose que --esw-methode-pos (0 à n − 1, l'étape lue, en
- * fraction) et la classe est-active : rotation, défilement, opacités et
- * progression en découlent ici. La géométrie suit la maquette, en unités de
- * conteneur (la scène) : roue de 150vh au plus, rentrée de 30 % de sa taille
- * à droite (22 % sur mobile), réduite pour laisser 400 px au texte.
+ * Ce qui suit le défilement (rotation, titres, progression) est animé par
+ * methode.js ; ici, l'état de départ et ce que change la classe est-active.
+ * La géométrie suit la maquette, en unités de conteneur (la scène) : roue de
+ * 150vh au plus, rentrée de 30 % de sa taille à droite (22 % sur mobile),
+ * réduite pour laisser 400 px au texte.
  */
 
 .esw-methode {
-	--esw-methode-pos: 0;
 	--esw-methode-pas: calc( 360deg / var( --esw-methode-n, 5 ) );
-	--esw-methode-rot: calc( var( --esw-methode-pos ) * var( --esw-methode-pas ) * -1 );
 	/* Hauteur d'une ligne de titre dans la fenêtre de défilement. */
 	--esw-methode-ligne: 76px;
 	/* Pastille de l'étape active. */
@@ -79,10 +77,6 @@
 }
 
 /* Trois ellipses orange, comme des traits d'esquisse repassés. */
-.esw-methode__traits {
-	rotate: var( --esw-methode-rot );
-}
-
 .esw-methode__traits > span {
 	border: 1px solid color-mix( in srgb, var( --esw-color-accent ) 45%, transparent );
 }
@@ -142,10 +136,10 @@
 	object-position: var( --esw-methode-x, 50% ) var( --esw-methode-y, 50% );
 }
 
-/* Point d'ancrage sur le cercle : l'étape i à 180° + i pas, moins la
- * rotation ; l'étape lue revient toujours à 180°, face au texte. */
+/* Point d'ancrage sur le cercle : l'étape i à 180° + i pas. En défilant,
+ * methode.js ramène l'étape lue à 180°, face au texte. */
 .esw-methode__pastille {
-	--esw-methode-angle: calc( 180deg + var( --esw-methode-i ) * var( --esw-methode-pas ) + var( --esw-methode-rot ) );
+	--esw-methode-angle: calc( 180deg + var( --esw-methode-i ) * var( --esw-methode-pas ) );
 
 	position: absolute;
 	top: 50%;
@@ -341,11 +335,6 @@
 	translate: 0 -50%;
 }
 
-.esw-methode--anime .esw-methode__etape {
-	/* Distance à l'étape lue, en lignes : |i − pos|. */
-	--esw-methode-d: max( var( --esw-methode-i ) - var( --esw-methode-pos ), var( --esw-methode-pos ) - var( --esw-methode-i ) );
-}
-
 .esw-methode--anime .esw-methode__nom {
 	position: absolute;
 	top: 50%;
@@ -357,11 +346,7 @@
 	font-size: clamp( 30px, 3.4vw, 48px );
 	line-height: 1;
 	white-space: nowrap;
-	/* Atténué avec la distance, et fondu aux bords de la fenêtre (1,7 ligne). */
-	opacity: calc( max( 0.12, 1 - var( --esw-methode-d ) * 0.6 ) * clamp( 0, ( 1.7 - var( --esw-methode-d ) ) / 1.088, 1 ) );
 	transform-origin: left center;
-	translate: 0 calc( ( var( --esw-methode-i ) - var( --esw-methode-pos ) ) * var( --esw-methode-ligne ) );
-	scale: max( 0.78, 1 - var( --esw-methode-d ) * 0.14 );
 	transition: color 0.3s;
 }
 
@@ -448,7 +433,7 @@
 	border-radius: inherit;
 	background: var( --esw-color-primary );
 	transform-origin: left center;
-	scale: calc( var( --esw-methode-pos ) / ( var( --esw-methode-n ) - 1 ) ) 1;
+	scale: 0 1;
 }
 
 /* Écran large mais peu haut (ordinateur portable) : tout se resserre, pour
@@ -543,6 +528,26 @@
 
 	.esw-methode__texte {
 		font-size: 17px;
+	}
+
+	/* Simple fondu : le volet masqué, large de 3,4 fois le texte, ramait sur
+	   téléphone. L'ancien texte s'efface d'abord, le nouveau paraît ensuite. */
+	.esw-methode--anime .esw-methode__etape :is( .esw-methode__volet, .esw-methode__fixe ) {
+		width: auto;
+		mask: none;
+		transform: none;
+		transition: none;
+		will-change: auto;
+	}
+
+	.esw-methode--anime .esw-methode__etape .esw-methode__volet {
+		opacity: 0;
+		transition: opacity 0.2s ease-out;
+	}
+
+	.esw-methode--anime .est-active .esw-methode__texte .esw-methode__volet {
+		opacity: 1;
+		transition: opacity 0.45s ease-out 0.15s;
 	}
 }
 

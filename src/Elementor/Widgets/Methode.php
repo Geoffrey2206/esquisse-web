@@ -19,9 +19,8 @@ use EsquisseWeb\Theme\Support\PhotoRognee;
  *
  * Le contenu est une vraie liste ordonnée — titre et texte de chaque étape —
  * lisible sans JS, en mouvement réduit et dans l'éditeur : la scène s'y
- * affiche à plat, étapes l'une sous l'autre. methode.js ne fait que poser
- * la position de défilement (--esw-methode-pos) et l'étape active ; toute la
- * géométrie est en CSS. La roue est décorative.
+ * affiche à plat, étapes l'une sous l'autre. methode.js anime
+ * d'après le défilement et marque l'étape active ; la géométrie est en CSS. La roue est décorative.
  */
 final class Methode extends Widget_Base {
 
