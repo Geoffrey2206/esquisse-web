@@ -146,7 +146,7 @@
    un disque teal que le bord de la section coupe. Le script pose les classes
    et les mesures (--esw-faq-*), et garde la liste classique en mobile, sans
    JS, dans un article, ou si une réponse ne tient pas dans le disque. */
-.esw-faq__rond,
+.esw-faq__rail,
 .esw-faq__rappel {
 	display: none;
 }
@@ -223,17 +223,27 @@
 	scale: 1;
 }
 
-.esw-faq--rond .esw-faq__rond {
+/* Le rail : la course du disque, du haut du titre au bas de la section. */
+.esw-faq--rond .esw-faq__rail {
 	position: absolute;
-	top: var( --esw-faq-centre );
+	top: var( --esw-faq-haut );
 	left: calc( 100% + var( --esw-faq-ecart ) );
 	display: block;
 	width: var( --esw-faq-diametre );
+	height: var( --esw-faq-course );
+}
+
+/* Il suit le défilement, au milieu de l'écran sous le header : la réponse
+   reste lisible jusqu'à la dernière question. */
+.esw-faq__rond {
+	position: sticky;
+	top: calc( ( 100vh + var( --esw-header-hauteur ) - var( --esw-faq-diametre ) ) / 2 );
+	top: calc( ( 100svh + var( --esw-header-hauteur ) - var( --esw-faq-diametre ) ) / 2 );
+	box-sizing: border-box;
 	aspect-ratio: 1;
 	border: 1px solid transparent; /* Visible en contraste élevé. */
 	border-radius: 50%;
 	background: var( --esw-color-primary );
-	translate: 0 -50%;
 }
 
 /* Le trait orange : un arc posé à gauche du disque (0 deg), que le script
@@ -254,14 +264,18 @@
 	transition: rotate 1.1s cubic-bezier( 0.45, 0, 0.15, 1 );
 }
 
+/* Après un tour pendant lequel la page a défilé. */
+.esw-faq__arc.est-recale {
+	transition: rotate 0.3s ease-out;
+}
+
 /* Toutes les réponses au même endroit, une seule visible : la hauteur de la
    section ne dépend pas de la question. */
 .esw-faq--rond .esw-faq__panneau,
 .esw-faq--rond .esw-faq__panneau.est-ferme {
 	position: absolute;
-	z-index: 1;
-	top: var( --esw-faq-centre );
-	left: calc( 100% + var( --esw-faq-ecart ) + var( --esw-faq-retrait ) );
+	top: 50%;
+	left: var( --esw-faq-retrait );
 	display: block;
 	width: var( --esw-faq-largeur );
 	translate: 0 -50%;

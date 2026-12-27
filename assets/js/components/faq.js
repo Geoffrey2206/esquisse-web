@@ -10,7 +10,8 @@
  *
  * À partir de 760 px, « rond des réponses » : les questions à gauche, la
  * réponse dans un disque à droite, toujours une d'ouverte ; un trait orange
- * fait le tour du disque et s'arrête en face de la question. Liste classique
+ * fait le tour du disque et s'arrête en face de la question. Le disque suit
+ * le défilement (sticky), l'arc reste tourné vers la question. Liste classique
  * en mobile, dans un article, ou si une réponse ne tient pas dans le disque.
  */
 ( function () {
@@ -55,17 +56,18 @@
 		}
 
 		const { section, cadre } = cadres;
-		const rond = document.createElement( 'span' );
+		const rail = document.createElement( 'div' );
 		let actif = false;
-		let rayon = 0;
-		let centre = 0;
+		let tours = 0;
+		let enTour = false;
 
-		rond.className = 'esw-faq__rond';
-		rond.setAttribute( 'aria-hidden', 'true' );
+		rail.className = 'esw-faq__rail';
 		// pathLength 360 : un arc de 56 degrés, centré sur la gauche du cercle.
-		rond.innerHTML = '<svg class="esw-faq__arc" viewBox="0 0 200 200" focusable="false"><circle cx="100" cy="100" r="99.5" pathLength="360" stroke-dasharray="56 304" stroke-dashoffset="-152"></circle></svg>';
-		liste.append( rond );
+		// aria-live : la réponse n'est plus juste après sa question.
+		rail.innerHTML = '<div class="esw-faq__rond" aria-live="polite"><svg class="esw-faq__arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="99.5" pathLength="360" stroke-dasharray="56 304" stroke-dashoffset="-152"></circle></svg></div>';
+		liste.append( rail );
 
+		const rond = rail.firstElementChild;
 		const arc = rond.firstElementChild;
 
 		// La question, redite au-dessus de sa réponse ; décor pour les
@@ -81,12 +83,25 @@
 		} );
 
 		const panneaux = Array.from( liste.querySelectorAll( '.esw-faq__panneau' ) );
+		const items = panneaux.map( function ( panneau ) {
+			return panneau.parentElement;
+		} );
 
 		function classes( oui ) {
 			section.classList.toggle( 'esw-faq-section', oui );
 			cadre.classList.toggle( 'esw-faq-cadre', oui );
 			liste.classList.toggle( 'esw-faq--rond', oui );
 			liste.classList.toggle( 'esw-faq--rappel', oui );
+
+			// Les réponses vont dans le disque pour le suivre, et reviennent
+			// sous leur question dans la liste classique.
+			panneaux.forEach( function ( panneau, rang ) {
+				const place = oui ? rond : items[ rang ];
+
+				if ( panneau.parentElement !== place ) {
+					place.append( panneau );
+				}
+			} );
 		}
 
 		function regler( nom, valeur ) {
@@ -115,6 +130,7 @@
 
 		function mesurer() {
 			actif = LARGE.matches;
+			enTour = false;
 			classes( actif );
 
 			if ( ! actif ) {
@@ -144,25 +160,31 @@
 			regler( 'diametre', d );
 			regler( 'hauteur', d + 40 + parseFloat( style.paddingTop ) + parseFloat( style.paddingBottom ) );
 
-			// Le disque est centré sur l'ensemble titre et liste.
-			const haut = cadre.firstElementChild.getBoundingClientRect().top;
+			// La course : du titre au bas de la section, et au moins le
+			// disque, centré sur le titre et la liste s'ils sont plus courts.
+			const titre = cadre.firstElementChild.getBoundingClientRect().top;
 			const place = liste.getBoundingClientRect();
+			const centre = ( titre + place.bottom ) / 2;
+			const haut = Math.min( titre, centre - d / 2 );
+			const bas = Math.max( centre + d / 2, section.getBoundingClientRect().bottom - 28 );
 
-			rayon = d / 2;
-			centre = ( haut + place.bottom ) / 2 - place.top;
-			regler( 'centre', centre );
+			regler( 'haut', haut - place.top );
+			regler( 'course', bas - haut );
 		}
 
 		/** L'angle qui met l'arc en face d'une question. */
 		function visee( bouton ) {
 			const place = bouton.getBoundingClientRect();
-			const y = place.top + place.height / 2 - liste.getBoundingClientRect().top - centre;
+			const disque = rond.getBoundingClientRect();
+			const y = place.top + place.height / 2 - disque.top - disque.height / 2;
 
-			return -Math.asin( Math.max( -0.95, Math.min( 0.95, y / rayon ) ) ) * 180 / Math.PI;
+			return -Math.asin( Math.max( -0.95, Math.min( 0.95, y / ( disque.height / 2 ) ) ) ) * 180 / Math.PI;
 		}
 
-		function poserArc( valeur, anime ) {
-			arc.classList.toggle( 'est-lance', anime );
+		function poserArc( valeur, mouvement ) {
+			enTour = 'est-lance' === mouvement;
+			arc.classList.toggle( 'est-lance', enTour );
+			arc.classList.toggle( 'est-recale', 'est-recale' === mouvement );
 			arc.style.setProperty( '--esw-faq-angle', valeur + 'deg' );
 		}
 
@@ -171,15 +193,39 @@
 				return actif;
 			},
 			mesurer: mesurer,
+			/** L'arc suit la question au défilement ; un tour lancé va à son terme. */
 			viser: function ( bouton ) {
-				poserArc( visee( bouton ), false );
+				if ( ! enTour ) {
+					poserArc( tours + visee( bouton ) );
+				}
+			},
+			/** Fait défiler juste ce qu'il faut si la réponse choisie est coupée. */
+			montrer: function ( bouton ) {
+				const place = panneaux[ boutons.indexOf( bouton ) ].getBoundingClientRect();
+				// La hauteur du header, posée par global.css pour les ancres.
+				const header = parseFloat( window.getComputedStyle( document.documentElement ).scrollPaddingTop ) || 0;
+				const haut = place.top - header - 24;
+				const bas = place.bottom - window.innerHeight + 24;
+				const ecart = haut < 0 ? haut : Math.max( 0, Math.min( bas, haut ) );
+
+				if ( ecart ) {
+					window.scrollBy( { top: ecart, behavior: CALME.matches ? 'instant' : 'smooth' } );
+				}
+			},
+			/** Fin du tour : la page a pu défiler entre-temps. */
+			finTour: function ( rappel ) {
+				arc.addEventListener( 'transitionend', function () {
+					if ( enTour ) {
+						poserArc( tours + visee( rappel() ), 'est-recale' );
+					}
+				} );
 			},
 			/** Un tour dans le sens du déplacement, puis l'arrêt en face. */
 			tourner: function ( bouton, versLeBas ) {
 				const cible = visee( bouton );
 
 				if ( CALME.matches ) {
-					poserArc( cible, false );
+					poserArc( tours + cible );
 					return;
 				}
 
@@ -193,7 +239,8 @@
 					arrivee += 360 * sens;
 				}
 
-				poserArc( arrivee, true );
+				tours = arrivee - cible;
+				poserArc( arrivee, 'est-lance' );
 			},
 		};
 	}
@@ -238,6 +285,7 @@
 
 				if ( enRond ) {
 					rond.tourner( bouton, rang > boutons.indexOf( avant ) );
+					rond.montrer( bouton );
 				}
 			} );
 		} );
@@ -266,6 +314,22 @@
 
 			etait = est;
 		}
+
+		rond.finTour( ouverte );
+
+		let image = 0;
+
+		window.addEventListener( 'scroll', function () {
+			if ( ! image && rond.actif() ) {
+				image = window.requestAnimationFrame( function () {
+					image = 0;
+
+					if ( rond.actif() ) {
+						rond.viser( ouverte() );
+					}
+				} );
+			}
+		}, { passive: true } );
 
 		// La largeur seule : la hauteur de la page change à chaque réponse
 		// ouverte, et avec la barre d'adresse au téléphone.
