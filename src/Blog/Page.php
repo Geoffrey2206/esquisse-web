@@ -73,14 +73,12 @@ final class Page {
 
 	private static function entete( Article $article ): string {
 		$etapes = FilAriane::debut();
-		$theme  = '';
 
 		if ( $article->theme ) {
 			$lien = get_term_link( $article->theme );
 
 			if ( ! is_wp_error( $lien ) ) {
 				$etapes[] = [ $article->theme->name, $lien ];
-				$theme    = sprintf( '<a class="esw-article__theme" href="%1$s">%2$s</a>', esc_url( $lien ), esc_html( $article->theme->name ) );
 			}
 		}
 
@@ -99,9 +97,8 @@ final class Page {
 			: '';
 
 		return sprintf(
-			'<header class="esw-article__entete">%1$s<div class="esw-article__titraille esw-apparition">%2$s<h1 class="esw-article__titre">%3$s</h1>%4$s<div class="esw-article__signature">%5$s<p class="esw-article__infos"><span class="esw-article__auteur">%6$s</span><br>%7$s</p></div></div>%8$s</header>',
+			'<header class="esw-article__entete">%1$s<div class="esw-article__titraille esw-apparition"><h1 class="esw-article__titre">%2$s</h1>%3$s<div class="esw-article__signature">%4$s<p class="esw-article__infos"><span class="esw-article__auteur">%5$s</span><br>%6$s</p></div></div>%7$s</header>',
 			FilAriane::rendre( $etapes ),
-			$theme,
 			esc_html( $article->titre ),
 			'' === $article->chapo ? '' : '<p class="esw-article__chapo">' . esc_html( $article->chapo ) . '</p>',
 			self::photo( $article->auteur, 'esw-article__portrait', 48 ),

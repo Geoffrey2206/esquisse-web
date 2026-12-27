@@ -78,15 +78,15 @@ h3 {
 	overflow-wrap: break-word;
 }
 
-/* --- Mobile : le titre remonte sous le header ---
+/* --- Le même air sous le header sur toutes les pages ---
    Premier conteneur d'une page Elementor, sauf le hero de l'accueil et la
    page 404, qui gèrent leur hauteur. Classe doublée : le rembourrage réglé
    dans Elementor est en 0,3,0, chargé après. */
-@media ( max-width: 767px ) {
-	.elementor[data-elementor-type="wp-page"] > .e-con.e-parent:first-child:not( :has( .esw-hero ) ) {
-		--padding-top: var( --esw-haut-page );
-	}
+.elementor[data-elementor-type="wp-page"] > .e-con.e-parent:first-child:not( :has( .esw-hero ) ) {
+	--padding-top: var( --esw-haut-page );
+}
 
+@media ( max-width: 767px ) {
 	/* « Justifié » en mobile : dans un conteneur en ligne, Elementor laisse
 	   le widget à la largeur du texte, et le bouton s'arrête avant le bord. */
 	:is( .e-con, .e-con-inner ) > .elementor-widget-button.elementor-mobile-align-justify,

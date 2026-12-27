@@ -77,7 +77,7 @@
 
 .esw-blog__entete {
 	position: relative;
-	padding-top: var( --esw-haut-page, clamp( 110px, 12vw, 140px ) );
+	padding-top: var( --esw-haut-page );
 	padding-bottom: clamp( 36px, 4vw, 56px );
 }
 
@@ -89,6 +89,13 @@
 	overflow: visible;
 	pointer-events: none;
 	fill: none;
+}
+
+/* Tablette : le texte passe sous les anneaux, qui remontent. */
+@media ( min-width: 768px ) and ( max-width: 1024px ) {
+	.esw-blog .esw-blog__anneaux {
+		top: -172px;
+	}
 }
 
 /* Mobile : l'en-tête remonte, les anneaux aussi, hors du texte. */

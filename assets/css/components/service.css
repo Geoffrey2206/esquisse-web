@@ -84,7 +84,7 @@
 /* --- En-tête --- */
 
 .esw-service__entete {
-	padding-top: var( --esw-haut-page, clamp( 96px, 11vw, 124px ) );
+	padding-top: var( --esw-haut-page );
 }
 
 .esw-service .esw-service__retour {
@@ -404,6 +404,14 @@
 		margin-top: 40px;
 		padding: 28px 24px;
 		border-radius: 24px;
+	}
+}
+
+/* Inclus : deux colonnes, sinon le quatrième point se retrouve seul. */
+@media ( min-width: 760px ) and ( max-width: 1199px ) {
+	.esw-service .esw-service__inclus {
+		grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+		gap: 20px 48px;
 	}
 }
 
