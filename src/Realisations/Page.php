@@ -223,8 +223,8 @@ final class Page {
 	}
 
 	/**
-	 * La valeur d'un chiffre, son unité à part (« 10 » et « jours ») : en
-	 * mobile, elle passe sous le nombre, dans l'anneau.
+	 * La valeur d'un chiffre, son unité à part (« 10 » et « jours ») : elle
+	 * passe sous le nombre, dans l'anneau.
 	 *
 	 * @param string $valeur Valeur saisie.
 	 */

@@ -10,6 +10,9 @@
  * Écart assumé à la maquette : second texte en encre sur l'orange (5,6:1),
  * comme le survol des boutons de la charte ; en crème, il tombait à 2,7:1.
  *
+ * Texte centré dans la pilule, la pastille à côté. Un bouton trop étroit pour
+ * cela le recentre entre le bord et la pastille (hero.css, sous 768 px).
+ *
  * Mesures en propriétés --esw-appel-* : le hero en reprend une version
  * agrandie (hero.css) sans dupliquer la mécanique.
  *
@@ -53,8 +56,8 @@
 }
 
 .esw-bouton-appel .esw-bouton-appel__texte {
-	left: var( --esw-appel-texte-gauche, 26px );
-	right: var( --esw-appel-texte-droite, auto );
+	left: var( --esw-appel-texte-gauche, 0 );
+	right: var( --esw-appel-texte-droite, 0 );
 	text-align: center;
 	transform: translateY( -50% );
 }
@@ -187,7 +190,7 @@
 	}
 }
 
-/* Mobile : 300 px, texte centré ; toute la ligne était trop long. Le
+/* Mobile : 300 px ; toute la ligne était trop long. Le
    conteneur du widget prend toute la ligne : sans largeur propre (textes
    en position absolue), il retomberait à 0 px dans un conteneur en ligne. */
 @media ( max-width: 767px ) {
@@ -198,8 +201,6 @@
 
 	:is( a, button ).esw-bouton-appel {
 		--esw-appel-largeur: min( 300px, 100% );
-		--esw-appel-texte-gauche: 0;
-		--esw-appel-texte-droite: 0;
 	}
 }
 
