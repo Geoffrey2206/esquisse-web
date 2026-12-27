@@ -1545,6 +1545,100 @@
 	}
 }
 
+/* --- Petit écran déplié ---
+   Assez large pour poser le téléphone devant l'ordinateur et la fiche en
+   largeur, pas pour les deux colonnes du récit. */
+@media ( min-width: 480px ) and ( max-width: 759px ) {
+	.esw-realisation__fiche {
+		max-width: none;
+	}
+
+	.esw-realisation__carte dl {
+		display: grid;
+		grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+		column-gap: 28px;
+	}
+
+	/* Services : sur toute la largeur, en deux colonnes. */
+	.esw-realisation__ligne:has( .esw-realisation__service ) {
+		display: grid;
+		grid-template-columns: subgrid;
+		grid-column: 1 / -1;
+	}
+
+	.esw-realisation__ligne:has( .esw-realisation__service ) dt {
+		grid-column: 1 / -1;
+	}
+
+	.esw-realisation__carte .esw-realisation__service {
+		align-items: baseline;
+	}
+
+	.esw-realisation__service::before {
+		translate: 0 -3px;
+	}
+
+	.esw-realisation__avant-apres {
+		overflow-x: clip;
+	}
+
+	.esw-realisation__comparaisons-grille:has( .esw-comparaison--ordinateur ):has( .esw-comparaison--telephone ) {
+		position: relative;
+		isolation: isolate;
+		grid-template-columns: 74% minmax( 0, 1fr );
+		align-items: start;
+		gap: 0;
+	}
+
+	/* Le disque de la tablette, coupé par le bord de l'écran. */
+	.esw-realisation__comparaisons-grille:has( .esw-comparaison--ordinateur ):has( .esw-comparaison--telephone )::before {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		top: -32px;
+		right: -18%;
+		width: 66%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		outline: 1.5px solid color-mix( in srgb, var( --esw-color-accent ) 55%, transparent );
+		outline-offset: 10px;
+		background: var( --esw-color-fond-sauge );
+	}
+
+	.esw-realisation__comparaisons-grille:has( .esw-comparaison--ordinateur ) .esw-comparaison--telephone {
+		z-index: 1;
+		margin: 56px 0 0 -28px;
+	}
+
+	.esw-realisation__comparaisons-grille:has( .esw-comparaison--ordinateur ) .esw-comparaison--telephone .esw-comparaison__cadre {
+		border-width: 6px;
+		border-radius: 28px;
+	}
+
+	.esw-realisation__comparaisons-grille:has( .esw-comparaison--ordinateur ) .esw-comparaison--telephone .esw-comparaison__encoche {
+		top: 6px;
+		height: 12px;
+	}
+
+	.esw-realisation__comparaisons-grille:has( .esw-comparaison--ordinateur ) .esw-comparaison--telephone .esw-comparaison__etiquette {
+		top: 26px;
+		padding: 3px 6px;
+		font-size: 9px;
+		letter-spacing: 0.08em;
+	}
+
+	.esw-realisation .esw-realisation__comparaisons:has( .esw-comparaison--ordinateur ):has( .esw-comparaison--telephone ) .esw-realisation__comparaisons-legendes {
+		grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+	}
+}
+
+/* Type, durée et outils sur une seule rangée. */
+@media ( min-width: 600px ) and ( max-width: 759px ) {
+	.esw-realisation__carte dl {
+		grid-template-columns: repeat( 3, minmax( 0, 1fr ) );
+	}
+}
+
 /* --- Mobile --- */
 
 @media ( max-width: 759px ) {

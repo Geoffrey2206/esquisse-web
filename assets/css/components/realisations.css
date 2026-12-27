@@ -570,3 +570,11 @@
 		transition: none;
 	}
 }
+
+/* Accueil, mobile : sections plus proches (voir services.css). */
+@media ( max-width: 767px ) {
+	.e-con.e-con.e-parent:has( > .e-con-inner > .elementor-widget-esw-realisations, > .elementor-widget-esw-realisations ) {
+		--padding-top: 40px;
+		--padding-bottom: 24px; /* « À propos » garde aussi la hauteur du header. */
+	}
+}

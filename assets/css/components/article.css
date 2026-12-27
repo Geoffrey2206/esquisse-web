@@ -582,6 +582,42 @@
 }
 
 @media ( max-width: 767px ) {
+	/* Un titre long tient en trois lignes sur un téléphone courant. */
+	.esw-article .esw-article__titre {
+		margin-bottom: 16px;
+		font-size: clamp( 28px, 8vw, 40px );
+		line-height: 1.1;
+	}
+
+	.esw-article .esw-article__chapo {
+		margin-bottom: 24px;
+		font-size: 18px;
+	}
+
+	/* Portrait et nom sur une ligne : la date passe dessous s'il le faut. */
+	.esw-article__signature {
+		flex-wrap: nowrap;
+	}
+
+	.esw-article .esw-article__infos {
+		min-width: 0;
+		font-size: 15px;
+	}
+
+	/* Appel (template Elementor) : trois classes, ses réglages sont en 0,3,0. */
+	.esw-article .esw-article__appel .elementor-widget-text-editor.elementor-widget-text-editor {
+		font-size: 16px;
+		line-height: 1.5;
+	}
+
+	.esw-article .esw-article__corps h2 {
+		font-size: 26px;
+	}
+
+	.esw-article .esw-article__corps h3 {
+		font-size: 21px;
+	}
+
 	.esw-auteur {
 		gap: 14px 16px;
 	}

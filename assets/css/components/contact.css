@@ -158,9 +158,63 @@
 	}
 }
 
+/* Mobile : le formulaire d'abord. La photo reste au-dessus, en petit rond à
+   gauche du texte : on voit à qui l'on écrit sans perdre le premier écran.
+   Les coordonnées passent sous le formulaire. */
 @media ( max-width: 767px ) {
 
-	.esw-contact .esw-contact__photo img {
-		aspect-ratio: 16 / 10;
+	.esw-contact.esw-contact > .e-con-inner {
+		display: grid;
+		grid-template-columns: 92px minmax( 0, 1fr );
+		align-items: center;
+		gap: 18px;
+	}
+
+	.esw-contact.esw-contact > .e-con-inner > .esw-contact__infos,
+	.elementor .esw-contact.esw-contact .esw-contact__photo + .e-con.e-con {
+		display: contents;
+	}
+
+	.esw-contact.esw-contact > .e-con-inner > .elementor-widget-esw-contact-formulaire,
+	.esw-contact.esw-contact .esw-contact__infos > .elementor-widget-heading,
+	.elementor .esw-contact.esw-contact .esw-contact__coordonnees.e-con {
+		grid-column: 1 / -1;
+	}
+
+	.esw-contact.esw-contact .esw-contact__infos > .elementor-widget-heading {
+		margin: 0;
+	}
+
+	.elementor .esw-contact.esw-contact .esw-contact__photo.e-con {
+		align-self: start;
+		width: 92px;
+		margin: 4px 0 0;
+	}
+
+	.elementor .esw-contact.esw-contact .esw-contact__photo.esw-contact__photo img {
+		aspect-ratio: 1;
+		border-radius: 50%;
+		box-shadow: none;
+		transform: scale( 1.9 ); /* Cadré sur le visage : la photo entière serait illisible en 92 px. */
+		transform-origin: 58% 14%;
+	}
+
+	.esw-contact.esw-contact .esw-contact__photo .elementor-widget-image {
+		overflow: hidden;
+		border-radius: 50%;
+	}
+
+	/* Le texte annonce déjà la réponse sous 48 h. */
+	.esw-contact.esw-contact .esw-contact__badge.elementor-widget {
+		display: none;
+	}
+
+	.esw-contact.esw-contact > .e-con-inner > .elementor-widget-esw-contact-formulaire {
+		margin-top: 8px;
+	}
+
+	.elementor .esw-contact.esw-contact .esw-contact__coordonnees.e-con {
+		order: 1;
+		margin-top: 16px;
 	}
 }

@@ -745,11 +745,13 @@
 		display: none;
 	}
 
-	/* Le lien devient un bouton pleine largeur. */
+	/* Le lien devient un bouton, de largeur fixe. */
 	.esw-projets .esw-projets__lien {
 		display: flex;
 		justify-content: center;
-		width: 100%;
+		box-sizing: border-box;
+		width: 240px;
+		max-width: 100%;
 		min-height: var( --esw-cible-tactile );
 		padding: 13px 20px;
 		border-radius: var( --esw-radius-pilule );

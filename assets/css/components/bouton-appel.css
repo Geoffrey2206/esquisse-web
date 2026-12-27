@@ -187,7 +187,7 @@
 	}
 }
 
-/* Mobile : pleine largeur, texte centré (maquette, sous 760 px). Le
+/* Mobile : 300 px, texte centré ; toute la ligne était trop long. Le
    conteneur du widget prend toute la ligne : sans largeur propre (textes
    en position absolue), il retomberait à 0 px dans un conteneur en ligne. */
 @media ( max-width: 767px ) {
@@ -197,7 +197,7 @@
 	}
 
 	:is( a, button ).esw-bouton-appel {
-		--esw-appel-largeur: 100%;
+		--esw-appel-largeur: min( 300px, 100% );
 		--esw-appel-texte-gauche: 0;
 		--esw-appel-texte-droite: 0;
 	}

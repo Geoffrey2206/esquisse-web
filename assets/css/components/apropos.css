@@ -227,7 +227,7 @@
 @media ( max-width: 767px ) {
 
 	.esw-apropos__scene {
-		padding-block: clamp( 56px, 12vw, 88px );
+		padding-block: 48px;
 	}
 
 	.esw-apropos__portrait {
@@ -283,6 +283,9 @@
 		--esw-apropos-cy: clamp( var( --esw-header-hauteur ) + var( --esw-apropos-r0 ) + 24px, var( --esw-apropos-yn ) * 1vh, 100vh - var( --esw-apropos-r0 ) - 24px );
 		--esw-apropos-rf: calc( hypot( 50vw, max( var( --esw-apropos-cy ), 100vh - var( --esw-apropos-cy ) ) ) + 20px );
 
+		/* Le disque laisse la place du header au-dessus de lui : la section remonte d'autant, sous la précédente. */
+		margin-top: -48px;
+		pointer-events: none; /* Le bouton recouvert reste cliquable ; le contenu les reprend. */
 		padding-bottom: clamp( 56px, 14vw, 88px );
 	}
 
@@ -338,6 +341,7 @@
 	.esw-apropos--anime .esw-apropos__contenu {
 		position: relative;
 		margin-top: 60vh;
+		pointer-events: auto;
 		padding: 0 clamp( 20px, 6vw, 32px ) clamp( 64px, 14vw, 96px );
 	}
 
