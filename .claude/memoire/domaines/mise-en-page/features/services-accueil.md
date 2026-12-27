@@ -50,6 +50,10 @@ La section `#services` de la maquette `Accueil v5`, sous le hero : un en-tete (s
 - Non verifie : Firefox et Safari (`rotate` / `translate` en proprietes, WAAPI `translate`), editeur Elementor (repeteur, apercu des cadrages), lecteur d'ecran reel, vrai appareil mobile.
 
 ## Journal
+### 2026-12-27 — correctif
+
+Tablette (768 a 1149 px) : grille en 2 x 2, cercle plafonne a 300 px. L'`auto-fit` donnait trois cartes puis une seule en dessous. 1149 = largeur ou quatre colonnes de 230 px (1040 px de contenu) ne tiennent plus. Mesure a 930 px sur le HTML de la preprod servi en local avec cette feuille : quatre cartes de 408 px, sans debordement ; a 416 px, liste inchangee.
+
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).

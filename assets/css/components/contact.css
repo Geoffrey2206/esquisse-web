@@ -101,6 +101,55 @@
 	}
 }
 
+/* Tablette : le formulaire s'ouvre avec la page. Titre, texte et coordonnées
+   à gauche, photo en petit rond dessous ; à droite, le formulaire sur son
+   disque tronqué (contact-formulaire.css). Classes doublées et !important :
+   passer devant les réglages d'Elementor, faits pour la grande photo. */
+@media ( min-width: 768px ) and ( max-width: 1024px ) {
+
+	.elementor .esw-contact.esw-contact.esw-contact.e-con {
+		--padding-top: 40px;
+		--padding-bottom: 128px; /* Le disque finit avant le pied de page, teal aussi. */
+
+		overflow: clip;
+	}
+
+	.esw-contact.esw-contact > .e-con-inner {
+		flex-wrap: nowrap;
+		align-items: flex-start;
+		gap: clamp( 72px, 11vw, 104px );
+	}
+
+	.esw-contact.esw-contact > .e-con-inner > .esw-contact__infos {
+		flex: 0 0 29%;
+		max-width: none;
+	}
+
+	.esw-contact.esw-contact .esw-contact__infos h1.elementor-heading-title {
+		font-size: clamp( 30px, 4.1vw, 40px ) !important;
+	}
+
+	.elementor .esw-contact.esw-contact .esw-contact__photo.e-con {
+		order: 3;
+		width: 170px;
+		margin-top: 28px;
+	}
+
+	.elementor .esw-contact.esw-contact .esw-contact__photo.esw-contact__photo img {
+		aspect-ratio: 1;
+		border-radius: 50%;
+		object-position: 50% 20%;
+		box-shadow: none;
+	}
+
+	/* Texte et coordonnées : l'un sous l'autre. */
+	.elementor .esw-contact.esw-contact .esw-contact__photo + .e-con.e-con {
+		--e-con-grid-template-columns: minmax( 0, 1fr );
+		--margin-top: 0px;
+		--row-gap: 20px;
+	}
+}
+
 @media ( max-width: 767px ) {
 
 	.esw-contact .esw-contact__photo img {

@@ -1,6 +1,6 @@
 # Pages Blog (page Blog, archives par thème, recherche, page d'un article)
 
-**Domaine** : mise-en-page · **Creee** : 2026-12-02 · **Derniere intervention** : 2026-12-24
+**Domaine** : mise-en-page · **Creee** : 2026-12-02 · **Derniere intervention** : 2026-12-27
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -18,6 +18,8 @@ Publier des conseils pour les artisans et commerçants du Vaucluse (maquettes «
 - **Gabarits du thème** (pas de Theme Builder) : `home.php`, `category.php`, `search.php` → `Archive::rendre( $wp_query )` ; `single.php` → `Page::ouvrir()`, filtre `the_content`, `Page::fermer()`. Parties éditables dans Elementor : templates « Blog — en-tête » (144, widgets natifs dans un conteneur `esw-entete-section`, contient le `h1`) et « Article — appel » (146, conteneur teal marqué `esw-appel-anneau`), trouvés par leur titre ; sans template d'en-tête, repli sur un `h1` « Blog ».
 - **Requête principale** (`Requetes`, `pre_get_posts`, hors admin et hors flux) : 9 par page (`PAR_PAGE`), `ignore_sticky_posts`, `has_password => false` ; recherche limitée aux articles (seule recherche du site), recherche vide (`/?s=`) redirigée vers `/blog/` (`rechercheVide()`) ; sur la page Blog, « À la une » exclue de la grille à toutes les pages (`post__not_in`, fusionné avec l'existant). **À la une** = le plus récent des articles épinglés (« Mettre en avant »), à défaut le plus récent ; seulement en page 1 de `/blog/`. Le compteur l'inclut.
 - **Thèmes = catégories** (`Themes`) : menu des thèmes non vides, ordre du champ ACF « Rang » (méta `esw_ordre`) puis nom ; la catégorie par défaut n'est jamais montrée (ni menu, ni badge). Thème affiché d'un article : le premier par rang. Filtres et recherche **côté serveur** (liens, formulaire GET vers `home_url( '/' )`, champ replié derrière la loupe).
+- **Barre des thèmes, recherche et nombre d'articles** : rendus à partir de deux articles publiés dans le blog (`Requetes::plusieurs()`), pas avant ; sans article sous « À la une », `.esw-blog__liste` n'est pas rendue non plus. Ouvert, le champ fait 360 px à côté du menu ; sous 768 px, il prend toute la barre à la place du menu.
+- **Sommaire de 900 à 1199 px** : colonne de 190 à 250 px, écart de 36 px, au profit du texte (624 px au lieu de 500 à 930) ; boutons de partage sur deux rangées.
 - **Article** (`Article::depuis()`) : temps de lecture = mots de `post_content` (copie texte écrite par Elementor) / 200, 1 min au moins ; chapô = extrait saisi seulement ; extrait de carte = extrait saisi, à défaut 28 mots du texte.
 - **Cartes** (`Cartes`) : lien = le titre, étendu à la carte par `::after` (nom accessible = titre) ; contour de focus sur la carte (`:has( :focus-visible )`) ; « Lire l'article » `aria-hidden`. Carte « À la une » : `isolation: isolate`, anneau en `z-index: -1` placé sur la carte (requête de conteneur à 840 px pour la position en deux colonnes) — aucun ancêtre positionné entre le lien et la carte.
 - **Corps de l'article** : écrit dans Elementor (widgets Titre, Éditeur de texte, Image, Encadré, FAQ) ; `article.css` lui donne la typographie de la maquette, deux classes pour battre le kit, un réglage de widget passe devant. Écart avant un `h2` = 36 px de marge + 20 px d'écart du conteneur. Questions fréquentes = widget FAQ dans le corps, donc **avant** l'appel (la maquette les met après).
@@ -36,7 +38,7 @@ Publier des conseils pour les artisans et commerçants du Vaucluse (maquettes «
 ## Fichiers et fonctions
 
 - `home.php`, `category.php`, `search.php`, `single.php` — gabarits.
-- `src/Blog/Requetes.php` — `ajuster()` (`pre_get_posts`), `une()`, `lienBlog()`, `PAR_PAGE`.
+- `src/Blog/Requetes.php` — `ajuster()` (`pre_get_posts`), `une()`, `plusieurs()`, `lienBlog()`, `PAR_PAGE`.
 - `src/Blog/Archive.php` — `rendre()`, `entete()`, `filtres()`, `pages()`, `TEMPLATE_ENTETE`.
 - `src/Blog/Page.php` — `ouvrir()`, `fermer()`, `aside()`, `partage()`, `auteur()`, `suite()`, `TEMPLATE_APPEL`.
 - `src/Blog/Article.php`, `Themes.php`, `Cartes.php` (`grille()`, `carte()`, `une()`), `Sommaire.php`, `FilAriane.php`.
@@ -56,6 +58,8 @@ Publier des conseils pour les artisans et commerçants du Vaucluse (maquettes «
 - `.esw-une` est un conteneur de requêtes (`container-type: inline-size`) : ne pas lui donner une largeur dépendant de son contenu.
 - Contenu local posé par script (non versionné, à refaire en préprod) : réglages d'adresses, page 128 en page des articles, thèmes 13 à 16 (rangs 1 à 4, 16 = « Maintenance », description du 13), article 130 publié (extrait réécrit) et 132 à 142 en brouillon, textes des templates 144 et 146, réglages Yoast ([[seo-referencement]]), profil de l'administrateur (nom affiché, biographie, photo 12), « Bonjour tout le monde » à la corbeille.
 
+- Lien sur fond teal : écrire aussi le `:hover` avec la classe du composant, sinon le kit (`a:hover`, 0,2,1) le repeint en sauge, presque invisible (titre « À la une », corrigé le 2026-12-27).
+
 ## Tests
 
 - Pas de test automatisé. Le 2026-12-02, avec 7 articles publiés : PHPCS, `node --check`, pages en HTTP 200 sans erreur (`/blog/`, deux articles, deux thèmes, recherche avec et sans résultat), recherche vide 302 vers `/blog/`, article 142 protégé le temps du test (titre, formulaire, feuille, absent de la liste ; rétabli), flux RSS à 7 articles, règles de réécriture simulées (`WP::parse_request`) pour `/blog/page/2/`, `/blog/categorie/x/` et sa page 2, un article.
@@ -67,6 +71,10 @@ Publier des conseils pour les artisans et commerçants du Vaucluse (maquettes «
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-27 — survol, recherche, sommaire
+
+Titre « À la une » illisible au survol, à toutes les largeurs : corrigé. Barre masquée avec un seul article, champ de recherche réduit, colonne du sommaire resserrée. Vérifié à 416, 768, 930 et 1366 px sur le HTML de la préprod rendu avec les classes modifiées, avec un puis sept articles (brouillons inclus en mémoire seulement).
 
 ### 2026-12-24 — correctifs d'accessibilite (audit `.claude/audits/2026-12-24-web-moderne.md`)
 

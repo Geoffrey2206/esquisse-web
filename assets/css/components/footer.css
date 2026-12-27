@@ -80,24 +80,120 @@
 	}
 }
 
-/* --- Mobile : quatre blocs en 2 × 2 ---
-   Navigation et Informations, puis Contact et les réseaux sociaux. Les
-   icônes vivent dans le bloc de l'appel : les conteneurs s'effacent
-   (display: contents) et leurs enfants se rangent dans une seule grille.
-   Contact porte déjà « ordre 1 » dans Elementor. */
-@media ( max-width: 767px ) {
+/* --- Tablette et mobile : les réseaux sociaux en colonne ---
+   Les icônes vivent dans le bloc de l'appel : les conteneurs s'effacent
+   (display: contents) et leurs enfants se rangent dans la grille de la
+   carte, réglée plus bas pour chaque largeur. */
+@media ( max-width: 1024px ) {
 
 	.esw-footer .esw-pied.esw-pied.e-con {
 		display: grid;
-		grid-template-columns: minmax( 0, 1.1fr ) minmax( 0, 1fr );
 		align-items: start;
-		gap: 28px 12px;
 	}
 
 	.esw-footer .esw-pied .esw-pied__appel.e-con,
 	.esw-footer .esw-pied .esw-pied__appel.e-con > .e-con:last-child,
 	.esw-footer .esw-pied .esw-pied__grille.e-con {
 		display: contents;
+	}
+
+	/* Le titre de la colonne, comme les trois autres (style global
+	   « surtitre »). Ici et pas dans Elementor : sur ordinateur, les icônes
+	   restent à côté du bouton, sans titre. */
+	.esw-pied__appel .elementor-widget-social-icons::before {
+		content: "Réseaux";
+		display: block;
+		margin-bottom: 14px;
+		color: var( --esw-color-sauge-pale );
+		font-size: var( --e-global-typography-surtitre-font-size, 14px );
+		line-height: var( --e-global-typography-surtitre-line-height, 1.4em );
+		letter-spacing: var( --e-global-typography-surtitre-letter-spacing, 0.2em );
+		text-align: left;
+		text-transform: uppercase;
+	}
+
+	/* 48 px au lieu de 60 : à l'échelle des liens voisins. */
+	.esw-footer .esw-pied .esw-pied__appel .elementor-widget-social-icons .elementor-social-icon {
+		--icon-padding: 12.5px;
+	}
+
+	.esw-pied__appel .elementor-social-icons-wrapper.elementor-grid {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+	}
+}
+
+/* --- Tablette ---
+   En haut, le logo à gauche, l'appel (titre, accroche, bouton) à droite ;
+   sous le filet, quatre colonnes ; puis le copyright. Le logo du haut est
+   celui du mobile, masqué sur tablette dans Elementor (d'où !important) ;
+   il occupe toute la rangée pour porter le filet, l'appel se pose dessus. */
+@media ( min-width: 768px ) and ( max-width: 1024px ) {
+
+	.esw-footer .esw-pied.esw-pied.e-con {
+		grid-template-columns: repeat( 12, minmax( 0, 1fr ) );
+		gap: 0 12px;
+	}
+
+	.esw-footer .esw-pied.esw-pied > .elementor-widget {
+		display: flex !important;
+		grid-area: 1 / 1 / 3 / -1;
+		align-items: center;
+		align-self: stretch;
+		width: 100%;
+		margin: 0 0 40px;
+		padding-bottom: 40px;
+		border-bottom: 1px solid color-mix( in srgb, var( --esw-color-creme ) 25%, transparent );
+	}
+
+	.esw-footer .esw-pied .esw-pied__grille > .elementor-widget {
+		display: none;
+	}
+
+	.esw-footer .esw-pied .esw-pied__appel > .e-con:first-child {
+		grid-area: 1 / 6 / 2 / -1;
+		width: 100%;
+	}
+
+	.esw-footer .esw-pied .esw-pied__appel .elementor-widget-esw-bouton-appel {
+		grid-area: 2 / 6 / 3 / -1;
+		margin: 24px 0 80px;
+	}
+
+	.esw-pied :is( a, button ).esw-bouton-appel {
+		--esw-appel-texte-gauche: 0;
+		--esw-appel-texte-droite: 0;
+	}
+
+	.esw-pied .esw-pied__grille > .e-con {
+		grid-column: span 3;
+	}
+
+	.esw-pied .esw-pied__grille > .e-con:has( > .esw-pied__contact ) {
+		grid-column: span 4;
+	}
+
+	.esw-pied .esw-pied__appel .elementor-widget-social-icons {
+		grid-column: span 2;
+		order: 2;
+	}
+
+	.esw-pied.esw-pied > .e-con:last-child {
+		grid-column: 1 / -1;
+		order: 3;
+	}
+}
+
+/* --- Mobile : quatre blocs en 2 × 2 ---
+   Navigation et Informations, puis Contact et les réseaux sociaux.
+   Contact porte déjà « ordre 1 » dans Elementor. */
+@media ( max-width: 767px ) {
+
+	.esw-footer .esw-pied.esw-pied.e-con {
+		grid-template-columns: minmax( 0, 1.1fr ) minmax( 0, 1fr );
+		gap: 28px 12px;
 	}
 
 	.esw-pied > .elementor-widget,
@@ -128,33 +224,6 @@
 		order: 2;
 	}
 
-	/* Le titre de la colonne, comme les trois autres (style global
-	   « surtitre »). Ici et pas dans Elementor : sur ordinateur, les icônes
-	   restent à côté du bouton, sans titre. */
-	.esw-pied__appel .elementor-widget-social-icons::before {
-		content: "Réseaux";
-		display: block;
-		margin-bottom: 14px;
-		color: var( --esw-color-sauge-pale );
-		font-size: var( --e-global-typography-surtitre-font-size, 14px );
-		line-height: var( --e-global-typography-surtitre-line-height, 1.4em );
-		letter-spacing: var( --e-global-typography-surtitre-letter-spacing, 0.2em );
-		text-align: left;
-		text-transform: uppercase;
-	}
-
-	/* 48 px au lieu de 60 : à l'échelle des liens voisins. */
-	.esw-footer .esw-pied .esw-pied__appel .elementor-widget-social-icons .elementor-social-icon {
-		--icon-padding: 12.5px;
-	}
-
-	.esw-pied__appel .elementor-social-icons-wrapper.elementor-grid {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 12px;
-	}
-
 	.esw-pied > .e-con:last-child {
 		order: 3;
 	}
@@ -179,8 +248,8 @@
 	display: none;
 }
 
-/* En mobile, le bloc porte aussi les réseaux sociaux : seul l'appel part. */
-@media ( max-width: 767px ) {
+/* Tablette et mobile : le bloc porte aussi les réseaux sociaux, seul l'appel part. */
+@media ( max-width: 1024px ) {
 
 	.esw-footer--sans-appel .esw-pied__appel > .e-con:first-child,
 	.esw-footer--sans-appel .esw-pied__appel .elementor-widget-esw-bouton-appel {

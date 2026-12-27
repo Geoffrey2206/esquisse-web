@@ -438,6 +438,37 @@
 	}
 }
 
+/* Tablette, projet seul : carte sur toute la largeur, texte à gauche, photo
+   ronde coupée par le bord droit. */
+@media ( min-width: 768px ) and ( max-width: 1024px ) {
+
+	.esw-realisations--seul .esw-realisations__piste {
+		grid-template-columns: minmax( 0, 1fr );
+	}
+
+	.esw-realisations--seul .esw-realisations__carte {
+		--esw-realisations-taille: min( 430px, 46vw );
+
+		justify-content: center;
+		min-height: 400px;
+		padding: 36px calc( var( --esw-realisations-taille ) - 28px ) 36px 40px;
+	}
+
+	.esw-realisations--seul .esw-realisations__cercle {
+		top: 50%;
+		translate: 0 -50%;
+	}
+
+	/* L'arc sur le côté gauche, le long du texte. */
+	.esw-realisations--seul .esw-realisations__arc {
+		rotate: 235deg;
+	}
+
+	.esw-realisations--seul .esw-realisations__aller {
+		margin-top: 0;
+	}
+}
+
 @media ( min-width: 1025px ) {
 
 	.esw-realisations--seul .esw-realisations__piste {

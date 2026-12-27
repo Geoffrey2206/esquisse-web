@@ -427,6 +427,27 @@
 	}
 }
 
+/* --- Tablette et mobile : aligné sur les autres sections, titre décollé
+   de la barre du header --- */
+
+@media ( max-width: 1024px ) {
+
+	.esw-methode__scene {
+		--esw-methode-gauche: var( --esw-gouttiere );
+	}
+
+	.esw-methode--anime .esw-methode__entete {
+		top: max( var( --esw-header-hauteur ) + 28px, clamp( 72px, 12vh, 120px ) );
+	}
+}
+
+@media ( min-width: 768px ) and ( max-width: 1024px ) and ( max-height: 760px ) {
+
+	.esw-methode--anime .esw-methode__etapes {
+		top: 53%;
+	}
+}
+
 /* --- Mobile : roue en fond, voilée, texte sur toute la largeur --- */
 
 @media ( max-width: 767px ) {
@@ -464,7 +485,28 @@
 		display: none;
 	}
 
+	/* La pastille ouverte sortait de l'écran, son mot coupé : un simple
+	   point, le nom de l'étape dit la même chose. */
+	.esw-methode__pastille.est-active .esw-methode__mot {
+		width: 16px;
+		height: 16px;
+		padding: 0;
+		color: transparent;
+	}
+
 	.esw-methode__texte {
 		font-size: 17px;
+	}
+}
+
+/* Téléphone peu haut : les titres se resserrent, le texte tient dessous. */
+@media ( max-width: 767px ) and ( max-height: 760px ) {
+
+	.esw-methode--anime .esw-methode__scene {
+		--esw-methode-ligne: 56px;
+	}
+
+	.esw-methode--anime .esw-methode__etapes {
+		top: 51%;
 	}
 }

@@ -404,6 +404,31 @@ body:has( .esw-hero ) .esw-header--sur-hero > * {
 	}
 }
 
+/* --- Tablette ---
+   La photo est rognée : l'écran clair passe sous le texte. Voile plus dense
+   et plus large, surtitre sur deux lignes, avant cet écran. */
+@media ( min-width: 768px ) and ( max-width: 1024px ) {
+
+	.esw-hero .esw-hero__voile {
+		background: linear-gradient(
+			90deg,
+			color-mix( in srgb, var( --esw-color-voile ) 84%, transparent ) 0%,
+			color-mix( in srgb, var( --esw-color-voile ) 70%, transparent ) 58%,
+			color-mix( in srgb, var( --esw-color-voile ) 12%, transparent ) 100%
+		);
+	}
+
+	.esw-hero .esw-hero__accroche {
+		max-width: 26em;
+		font-weight: 600;
+	}
+
+	.esw-hero a.esw-hero__bouton {
+		--esw-appel-texte-gauche: 0;
+		--esw-appel-texte-droite: 0;
+	}
+}
+
 /* --- Mobile (point de rupture d'Elementor) --- */
 @media ( max-width: 767px ) {
 

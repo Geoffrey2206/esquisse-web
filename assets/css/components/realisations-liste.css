@@ -625,6 +625,58 @@
 	color: var( --esw-color-creme );
 }
 
+/* --- Tablette : le côte à côte, allégé ---
+   La colonne de texte est étroite : nom, résumé et lien seulement, le
+   détail est sur la page du projet. Les anneaux s'arrêtent avant le texte
+   et débordent du côté du bord de l'écran. */
+@media ( min-width: 760px ) and ( max-width: 1024px ) {
+	.esw-projets .esw-projets__projet {
+		flex-wrap: nowrap;
+		gap: 48px;
+	}
+
+	.esw-projets .esw-projets__visuel {
+		flex: 0 0 50%;
+		margin-block: 24px;
+	}
+
+	.esw-projets .esw-projets__image {
+		height: 340px;
+	}
+
+	.esw-projets__anneaux {
+		left: -12%;
+		width: 116%;
+	}
+
+	.est-inverse .esw-projets__anneaux {
+		left: -4%;
+	}
+
+	.esw-projets__texte {
+		flex: 1 1 0;
+	}
+
+	.esw-projets .esw-projets__surtitre {
+		gap: 4px 12px;
+		font-size: 13px;
+		letter-spacing: 0.14em;
+	}
+
+	.esw-projets .esw-projets__nom {
+		font-size: 40px;
+	}
+
+	.esw-projets .esw-projets__resume {
+		margin-bottom: 28px;
+	}
+
+	.esw-projets .esw-projets__infos,
+	.esw-projets .esw-projets__etiquettes {
+		display: none;
+	}
+}
+
 /* --- Mobile : une carte par projet --- */
 
 @media ( max-width: 759px ) {

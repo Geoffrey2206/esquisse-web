@@ -21,6 +21,12 @@ Site confortable au doigt sur un telephone courant (390 px, sans debordement des
 - **« En bref »** : anneaux numerotes relies par un fil, a toutes les largeurs, comme les engagements. Plus de pastilles.
 - **Survol des boutons Elementor** redit dans `global.css` (orange, encre) : vert sauge vu sur « Demander mon diagnostic gratuit », jamais reproduit en local. Cause supposee : regle du kit absente, le survol des liens (`link_hover_color`) prend alors la main. Un survol regle sur un bouton precis reste prioritaire.
 
+- **Tablette (768 a 1024 px), corrigee dans le theme comme le mobile** : boutons « Tous les services » et « Toutes les realisations » sous les cartes (`entete-section.css` renverse la visibilite d'Elementor) ; hero, voile plus dense et surtitre sur deux lignes ; projet seul en carte large, texte a gauche ; Methode alignee sur `--esw-gouttiere`, titre a 28 px sous la barre ; pied de page, logo a gauche et appel a droite, filet, quatre colonnes dont Reseaux.
+- **Page Services sur tablette** : la disposition de l'ordinateur (photo a cote du texte, traits d'une photo a l'autre) des 768 px ; l'empilement reste au telephone. Seuil de 767 px a garder identique dans `services-liste.css` et `services-liste.js`.
+- **Page d'un service sur tablette** : appel avec le bouton a droite du texte ; autres services en cartes larges, une par rangee. La grille 2 x 2 de `services.css` ne vaut que pour quatre cartes exactement.
+- **Contact sur tablette** (choix de l'utilisateur) : texte, coordonnees et petite photo ronde a gauche, formulaire a droite sur un disque tronque (`::before` a 190 % de la hauteur du formulaire, messages d'erreur compris) ; en 930 x 700, tout le formulaire tient a l'ouverture. Champs de 44 px, texte 16 px (minimum : iOS zoome en dessous), bouton de 54 px, tablette et mobile.
+- **Methode sur telephone** : pastille de l'etape reduite a un point, son mot sortait de l'ecran.
+
 ## Fichiers et fonctions
 
 - `assets/css/variables.css`, `global.css` — jeton et regles communes
@@ -36,11 +42,17 @@ Site confortable au doigt sur un telephone courant (390 px, sans debordement des
 - Renvois de l'article 130 vers les services : contenu en base, a poser en preprod.
 - **Pied de page, ordre au clavier** : les reseaux sont dans le bloc de l'appel, donc lus avant Navigation alors qu'ils s'affichent en dernier. A corriger en preprod en deplacant le widget dans le template « Footer ».
 
+- **Rendre la preprod en SSH** : definir `WP_CACHE` a false et `DONOTCACHEPAGE` avant `wp-load.php`, sinon WP Super Cache relit une ancienne copie et enregistre le rendu.
+
 ## Tests
 
 - Aucun test automatise. Controle en Chrome headless a 320, 360, 390 et 1366 px, balayage tactile simule.
 
 ## Journal
+### 2026-12-27 — tablette
+
+Formats de reference donnes par l'utilisateur : 930 x 700 et 416 x 657. Verifie sur le HTML de la preprod (genere en SSH, lecture seule) servi en local avec les feuilles du depot : 416, 768, 930, 1024 sans debordement ; 1366 identique a avant, a la position pres de chaque element de l'accueil. Page Realisations et page projet « Vision d'un Jour » verifiees de meme (768, 930 ; 416, 700, 1025, 1366 inchangees). Page Services et page d'un service verifiees de meme. Blog et a propos non verifiees.
+
 
 ### 2026-12-26 — evolution
 

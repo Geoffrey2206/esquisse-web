@@ -6,7 +6,8 @@
  *
  * - ouverture et fermeture là où les commandes d'invocation manquent ;
  * - fermeture au clic sur un lien (une ancre de la page défilerait sous le
- *   menu) et quand l'écran s'élargit au-delà de la barre complète ;
+ *   menu), sur le voile à côté du volet (tablette) et quand l'écran
+ *   s'élargit au-delà de la barre complète ;
  * - en mode « transparent sur le hero », la barre crème fixe passé 85 % de
  *   la hauteur d'écran (header.css).
  */
@@ -26,6 +27,16 @@
 		if ( lien ) {
 			lien.closest( '.esw-menu-mobile' ).close();
 			return;
+		}
+
+		// Clic sur le voile : la cible est le <dialog>, hors de sa boîte.
+		if ( event.target.matches( '.esw-menu-mobile[open]' ) ) {
+			const boite = event.target.getBoundingClientRect();
+
+			if ( event.clientX < boite.left ) {
+				event.target.close();
+				return;
+			}
 		}
 
 		const bouton = invocationNative ? null : event.target.closest( 'button[commandfor]' );

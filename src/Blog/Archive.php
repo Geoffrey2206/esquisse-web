@@ -14,7 +14,8 @@ use EsquisseWeb\Theme\Support\ImagePrioritaire;
  *
  * De haut en bas : fil d'Ariane et en-tête, l'article « À la une » (page
  * Blog, première page), la barre des thèmes et de la recherche, le nombre
- * d'articles, la grille, les pages.
+ * d'articles, la grille, les pages. Barre et nombre n'apparaissent qu'à
+ * partir de deux articles dans le blog.
  *
  * L'en-tête de la page Blog est le template Elementor « Blog — en-tête »,
  * modifiable par la cliente ; celui d'un thème, son nom et sa description
@@ -38,14 +39,15 @@ final class Archive {
 		$une      = $query->is_home() && $premiere ? Requetes::une() : null;
 		$total    = (int) $query->found_posts + ( $query->is_home() && Requetes::une() ? 1 : 0 );
 
+		$liste = ( $query->have_posts() ? Cartes::grille( $query->posts, 'h2', null === $une ) : self::vide( $query, null !== $une ) )
+			. self::pages( $query );
+
 		return '<main class="esw-blog">'
 			. self::entete( $query )
 			. ( $une ? '<div class="esw-blog__une">' . Cartes::une( Article::depuis( $une ) ) . '</div>' : '' )
-			. self::filtres( $query, $total )
-			. '<div class="esw-blog__liste">'
-			. ( $query->have_posts() ? Cartes::grille( $query->posts, 'h2', null === $une ) : self::vide( $query, null !== $une ) )
-			. self::pages( $query )
-			. '</div></main>';
+			. ( Requetes::plusieurs() ? self::filtres( $query, $total ) : '' )
+			. ( '' !== $liste ? '<div class="esw-blog__liste">' . $liste . '</div>' : '' )
+			. '</main>';
 	}
 
 	private static function entete( \WP_Query $query ): string {
