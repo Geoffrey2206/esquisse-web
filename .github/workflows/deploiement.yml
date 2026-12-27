@@ -1,57 +1,84 @@
 # .github/workflows/deploiement.yml
-# Envoie le thème enfant sur la préprod à chaque mise à jour de main.
+# Envoie le thème enfant sur le site qui correspond à la branche :
+#   staging → préprod (staging.esquisse-web.fr)
+#   main    → production (esquisse-web.fr)
 #
 # Seul le code du thème part : le contenu (pages Elementor, réglages,
 # médiathèque) vit dans la base, pas dans ce dépôt.
 #
-# Secrets de l'environnement GitHub « preprod » (dépôt public : l'hôte et
-# l'utilisateur n'ont pas à y figurer) :
-#   PREPROD_SFTP_HOTE         serveur SFTP
-#   PREPROD_SFTP_UTILISATEUR  utilisateur SFTP
-#   PREPROD_SSH_KEY           clé privée ed25519 dédiée à ce workflow
-#   PREPROD_HTTP_AUTH         « identifiant:mot de passe » d'accès à la préprod
+# La production ne reçoit rien tant que la variable de dépôt PROD_ACTIVE ne
+# vaut pas « oui » : à poser une fois le site installé.
+#
+# Secrets des environnements GitHub « preprod » et « production » (dépôt
+# public : l'hôte et l'utilisateur n'ont pas à y figurer), préfixés PREPROD_
+# ou PROD_ :
+#   …_SFTP_HOTE         serveur SFTP
+#   …_SFTP_UTILISATEUR  utilisateur SFTP
+#   …_SSH_KEY           clé privée ed25519 dédiée à ce workflow
+#   …_HTTP_AUTH         « identifiant:mot de passe » d'accès au site ; en
+#                       production, seulement tant qu'il est fermé
 name: Déploiement
 
 on:
   push:
-    branches: [main]
+    branches: [staging, main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: deploiement-preprod
+  group: deploiement-${{ github.ref_name }}
   cancel-in-progress: false
 
 env:
-  # Empreinte de la clé ed25519 du serveur. Si l'hébergeur la change, le
-  # déploiement s'arrête plutôt que d'envoyer à un inconnu.
+  # Empreinte de la clé ed25519 du serveur, commun aux deux sites. Si
+  # l'hébergeur la change, le déploiement s'arrête plutôt que d'envoyer à un
+  # inconnu.
   SFTP_EMPREINTE: SHA256:9qMjj4nx0ZF5L0s9LGrxNY/riLL8geIh2MuAT/2DKrQ
-  # Écrit en dur, jamais calculé : « mirror --delete » supprime dans ce dossier
-  # tout ce qui n'est pas dans le paquet, et le même compte ouvre aussi le
-  # dossier du site en ligne.
-  DOSSIER_DISTANT: staging/wp-content/themes/esquisse-web
-  # Pages gardées par WP Super Cache, pour ce seul nom de domaine. En dur, comme
-  # ci-dessus : le vidage supprime ce dossier.
-  CACHE_PAGES: cache/supercache/staging.esquisse-web.fr
-  URL_PREPROD: https://staging.esquisse-web.fr
   # Une page par gabarit.
   PAGES: / /services/ /services/site-vitrine/ /realisations/ /realisations/vision-d-un-jour/ /blog/ /contact/
   # Le pare-feu d'OVH peut refuser curl sans User-Agent de navigateur.
   NAVIGATEUR: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36
 
 jobs:
-  preprod:
-    name: Préprod
-    if: github.ref == 'refs/heads/main'
+  envoi:
+    name: ${{ github.ref_name == 'main' && 'Production' || 'Préprod' }}
+    if: github.ref == 'refs/heads/staging' || (github.ref == 'refs/heads/main' && vars.PROD_ACTIVE == 'oui')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
-      name: preprod
-      url: https://staging.esquisse-web.fr
+      name: ${{ github.ref_name == 'main' && 'production' || 'preprod' }}
+      url: ${{ github.ref_name == 'main' && 'https://esquisse-web.fr' || 'https://staging.esquisse-web.fr' }}
 
     steps:
+      # Dossiers écrits en dur, jamais calculés : « mirror --delete » supprime
+      # tout ce qui n'est pas dans le paquet, et le même compte ouvre les deux
+      # sites.
+      - name: Choisir le site d'après la branche
+        run: |
+          set -euo pipefail
+          case "$GITHUB_REF" in
+            refs/heads/staging)
+              racine='staging'
+              domaine='staging.esquisse-web.fr'
+              ;;
+            refs/heads/main)
+              racine='esquisse-web'
+              domaine='esquisse-web.fr'
+              ;;
+            *)
+              echo "::error::Aucun site pour $GITHUB_REF."
+              exit 1
+              ;;
+          esac
+          {
+            echo "CONTENU_DISTANT=$racine/wp-content"
+            echo "DOSSIER_DISTANT=$racine/wp-content/themes/esquisse-web"
+            echo "CACHE_PAGES=cache/supercache/$domaine"
+            echo "URL_SITE=https://$domaine"
+          } >> "$GITHUB_ENV"
+
       # Actions figées sur un commit : ce travail manipule la clé du serveur.
       - name: Récupérer le dépôt
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -91,15 +118,17 @@ jobs:
 
       - name: Préparer la connexion SFTP
         env:
-          CLE: ${{ secrets.PREPROD_SSH_KEY }}
-          HOTE: ${{ secrets.PREPROD_SFTP_HOTE }}
-          UTILISATEUR: ${{ secrets.PREPROD_SFTP_UTILISATEUR }}
-          ACCES: ${{ secrets.PREPROD_HTTP_AUTH }}
+          CLE: ${{ github.ref_name == 'main' && secrets.PROD_SSH_KEY || secrets.PREPROD_SSH_KEY }}
+          HOTE: ${{ github.ref_name == 'main' && secrets.PROD_SFTP_HOTE || secrets.PREPROD_SFTP_HOTE }}
+          UTILISATEUR: ${{ github.ref_name == 'main' && secrets.PROD_SFTP_UTILISATEUR || secrets.PREPROD_SFTP_UTILISATEUR }}
+          ACCES: ${{ github.ref_name == 'main' && secrets.PROD_HTTP_AUTH || secrets.PREPROD_HTTP_AUTH }}
         run: |
           set -euo pipefail
-          for nom in CLE HOTE UTILISATEUR ACCES; do
+          requis='CLE HOTE UTILISATEUR'
+          if [ "$GITHUB_REF_NAME" = 'staging' ]; then requis="$requis ACCES"; fi
+          for nom in $requis; do
             if [ -z "${!nom}" ]; then
-              echo "::error::Un secret de l'environnement preprod manque ($nom)."
+              echo "::error::Un secret de l'environnement manque ($nom)."
               exit 1
             fi
           done
@@ -123,17 +152,12 @@ jobs:
       - name: Installer lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
-      - name: Envoyer le thème sur la préprod
+      - name: Envoyer le thème
         env:
-          HOTE: ${{ secrets.PREPROD_SFTP_HOTE }}
-          UTILISATEUR: ${{ secrets.PREPROD_SFTP_UTILISATEUR }}
+          HOTE: ${{ github.ref_name == 'main' && secrets.PROD_SFTP_HOTE || secrets.PREPROD_SFTP_HOTE }}
+          UTILISATEUR: ${{ github.ref_name == 'main' && secrets.PROD_SFTP_UTILISATEUR || secrets.PREPROD_SFTP_UTILISATEUR }}
         run: |
           set -euo pipefail
-          # Garde-fou avant « mirror --delete » : uniquement le thème de la préprod.
-          if [ "$DOSSIER_DISTANT" != 'staging/wp-content/themes/esquisse-web' ]; then
-            echo "::error::Dossier distant refusé : $DOSSIER_DISTANT"
-            exit 1
-          fi
           # Deux envois à la fois : l'hébergement limite les processus par compte.
           # cd d'abord : si le dossier n'existe pas, rien n'est envoyé.
           lftp -u "$UTILISATEUR," "sftp://$HOTE" -e "
@@ -150,14 +174,10 @@ jobs:
       # Sans quoi l'ancien rendu resterait servi, y compris au contrôle qui suit.
       - name: Vider le cache des pages
         env:
-          HOTE: ${{ secrets.PREPROD_SFTP_HOTE }}
-          UTILISATEUR: ${{ secrets.PREPROD_SFTP_UTILISATEUR }}
+          HOTE: ${{ github.ref_name == 'main' && secrets.PROD_SFTP_HOTE || secrets.PREPROD_SFTP_HOTE }}
+          UTILISATEUR: ${{ github.ref_name == 'main' && secrets.PROD_SFTP_UTILISATEUR || secrets.PREPROD_SFTP_UTILISATEUR }}
         run: |
           set -euo pipefail
-          if [ "$CACHE_PAGES" != 'cache/supercache/staging.esquisse-web.fr' ]; then
-            echo "::error::Dossier de cache refusé : $CACHE_PAGES"
-            exit 1
-          fi
           # Le dossier n'existe pas si rien n'est en cache : la suppression peut
           # échouer, c'est la relecture de wp-content/cache qui compte.
           reste="$(lftp -u "$UTILISATEUR," "sftp://$HOTE" -e "
@@ -166,7 +186,7 @@ jobs:
             set net:max-retries 6;
             set net:reconnect-interval-base 5;
             set net:timeout 30;
-            cd staging/wp-content;
+            cd $CONTENU_DISTANT;
             set cmd:fail-exit no;
             rm -r -f $CACHE_PAGES;
             set cmd:fail-exit yes;
@@ -182,15 +202,18 @@ jobs:
         if: always()
         run: rm -f ~/.ssh/deploiement
 
-      - name: Vérifier la préprod
+      - name: Vérifier le site
         env:
-          ACCES: ${{ secrets.PREPROD_HTTP_AUTH }}
+          ACCES: ${{ github.ref_name == 'main' && secrets.PROD_HTTP_AUTH || secrets.PREPROD_HTTP_AUTH }}
         run: |
           set -euo pipefail
+          reglage=''
+          if [ -n "$ACCES" ]; then reglage="user = \"$ACCES\""; fi
+
           # Les vraies pages, pas wp-cron.php : il répond 200 avant de charger
           # WordPress, donc même avec un thème cassé.
           for page in $PAGES; do
-            reponse="$(curl -sS --retry 3 --max-time 60 -K - -A "$NAVIGATEUR" -w '\n%{http_code}' "$URL_PREPROD$page" <<< "user = \"$ACCES\"")"
+            reponse="$(curl -sS --retry 3 --max-time 60 -K - -A "$NAVIGATEUR" -w '\n%{http_code}' "$URL_SITE$page" <<< "$reglage")"
             code="$(tail -n 1 <<< "$reponse")"
             echo "$page : $code"
             if [ "$code" != '200' ] || ! grep -q '</html>' <<< "$reponse" || grep -qiE 'fatal error|erreur critique|critical error' <<< "$reponse"; then
@@ -200,6 +223,8 @@ jobs:
           done
 
           # La préprod doit rester fermée sans mot de passe.
-          code="$(curl -s -o /dev/null -w '%{http_code}' -A "$NAVIGATEUR" "$URL_PREPROD/")"
-          echo "sans mot de passe : $code"
-          test "$code" = '401'
+          if [ "$GITHUB_REF_NAME" = 'staging' ]; then
+            code="$(curl -s -o /dev/null -w '%{http_code}' -A "$NAVIGATEUR" "$URL_SITE/")"
+            echo "sans mot de passe : $code"
+            test "$code" = '401'
+          fi
