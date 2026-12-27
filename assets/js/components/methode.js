@@ -7,6 +7,8 @@
  * - --esw-methode-pos : l'étape lue, de 0 à n − 1, en fraction, d'après la
  *   part de la section déjà défilée ;
  * - est-active sur l'étape, la photo et la pastille de l'étape arrondie ;
+ * - est-passee sur les étapes déjà lues : leur texte sort à droite, celui
+ *   des suivantes attend à gauche ;
  * - est-sortie sur l'étape quittée, le temps que son texte s'efface ;
  * - --esw-methode-haut : la hauteur du plus long texte, pour que la barre
  *   de progression reste en place.
@@ -52,6 +54,21 @@
 
 		const textes = Array.from( racine.querySelectorAll( '.esw-methode__texte' ) );
 
+		// Le volet masqué et le texte qui compense son glissement (methode.css).
+		textes.forEach( ( texte ) => {
+			const volet = document.createElement( 'span' );
+			const fixe = document.createElement( 'span' );
+
+			volet.className = 'esw-methode__volet';
+			fixe.className = 'esw-methode__fixe';
+			fixe.append( ...texte.childNodes );
+			volet.append( fixe );
+			texte.append( volet );
+			volet.addEventListener( 'transitionend', () => {
+				texte.closest( '.esw-methode__etape' ).classList.remove( 'est-sortie' );
+			} );
+		} );
+
 		const hauteur = () => {
 			racine.style.setProperty( '--esw-methode-haut', '0px' );
 			const haut = Math.max( 0, ...textes.map( ( texte ) => texte.offsetHeight ) );
@@ -59,10 +76,9 @@
 		};
 
 		const activer = ( rang ) => {
-			etapes.forEach( ( etape ) => etape.classList.remove( 'est-sortie' ) );
-			// Texte replacé à gauche, sans transition, avant de le découvrir.
-			void etapes[ rang ].offsetWidth;
 			etapes[ active ].classList.add( 'est-sortie' );
+			etapes[ rang ].classList.remove( 'est-sortie' );
+			etapes.forEach( ( etape, i ) => etape.classList.toggle( 'est-passee', i < rang ) );
 
 			[ etapes, photos, pastilles ].forEach( ( liste ) => {
 				liste[ active ]?.classList.remove( 'est-active' );

@@ -153,13 +153,16 @@
 	transform: rotate( var( --esw-methode-angle ) ) translateX( calc( var( --esw-methode-taille ) / 2 ) ) rotate( calc( var( --esw-methode-angle ) * -1 ) );
 }
 
+/* Toujours à sa taille ouverte (132 px), réduite à un point de 16 px par
+   scale : animer la largeur recalculerait la mise en page à chaque image. */
 .esw-methode__mot {
 	position: absolute;
 	display: grid;
 	place-items: center;
-	width: 16px;
-	height: 16px;
-	padding: 0;
+	box-sizing: border-box;
+	width: var( --esw-methode-pastille );
+	height: var( --esw-methode-pastille );
+	padding: 0 10px;
 	overflow: hidden;
 	border-radius: 50%;
 	background: var( --esw-color-primary );
@@ -171,14 +174,12 @@
 	text-align: center;
 	text-transform: uppercase;
 	translate: -50% -50%;
-	transition: width 0.5s var( --esw-courbe ), height 0.5s var( --esw-courbe ), color 0.3s;
+	scale: 0.121;
+	transition: scale 0.5s var( --esw-courbe ), color 0.3s;
 }
 
 .esw-methode__pastille.est-active .esw-methode__mot {
-	width: var( --esw-methode-pastille );
-	height: var( --esw-methode-pastille );
-	/* Au repos, sans rembourrage : il ferait du point un ovale de 20 × 16. */
-	padding: 0 10px;
+	scale: 1;
 	color: var( --esw-color-creme );
 }
 
@@ -369,9 +370,11 @@
 }
 
 /* Texte de l'étape lue, sous la fenêtre. D'une étape à l'autre, un même
-   bord fondu balaie la ligne de gauche à droite : il efface l'ancien texte
-   et découvre le nouveau. Le masque fait 3,4 fois la largeur du texte :
-   transparent (1), fondu (0,2), plein (1), fondu (0,2), transparent (1). */
+   bord fondu balaie la ligne : il efface l'ancien texte et découvre le
+   nouveau, de gauche à droite en descendant, l'inverse en remontant.
+   Un volet masqué glisse, le texte glisse d'autant en sens inverse et paraît
+   immobile : deux transform, rien n'est redessiné. Le volet fait 3,4 fois le
+   texte : transparent (1), fondu (0,2), plein (1), fondu, transparent. */
 .esw-methode--anime .esw-methode__detail {
 	position: absolute;
 	top: calc( 100% + 8px );
@@ -388,17 +391,40 @@
 .esw-methode--anime .esw-methode__texte {
 	min-height: var( --esw-methode-haut, 4.5em );
 	margin-bottom: 22px;
-	mask: linear-gradient( 90deg, transparent 29.41%, #000 35.29%, #000 64.71%, transparent 70.59% ) 100% 0 / 340% 100% no-repeat;
+	overflow-x: clip;
 }
 
-.esw-methode--anime .est-active .esw-methode__texte {
-	mask-position: 50% 0;
-	transition: mask-position 0.9s cubic-bezier( 0.45, 0.05, 0.35, 1 );
+.esw-methode--anime .esw-methode__volet,
+.esw-methode--anime .esw-methode__fixe {
+	display: block;
+	will-change: transform;
 }
 
-.esw-methode--anime .est-sortie .esw-methode__texte {
-	mask-position: 0% 0;
-	transition: mask-position 0.9s cubic-bezier( 0.45, 0.05, 0.35, 1 );
+.esw-methode--anime .esw-methode__volet {
+	width: 340%;
+	mask: linear-gradient( 90deg, transparent 29.41%, #000 35.29%, #000 64.71%, transparent 70.59% );
+	transform: translateX( calc( -100% * 2.4 / 3.4 ) );
+}
+
+.esw-methode--anime .esw-methode__fixe {
+	width: calc( 100% / 3.4 );
+	transform: translateX( 240% );
+}
+
+.esw-methode--anime .est-passee :is( .esw-methode__volet, .esw-methode__fixe ) {
+	transform: translateX( 0 );
+}
+
+.esw-methode--anime .est-active .esw-methode__volet {
+	transform: translateX( calc( -100% * 1.2 / 3.4 ) );
+}
+
+.esw-methode--anime .est-active .esw-methode__fixe {
+	transform: translateX( 120% );
+}
+
+.esw-methode--anime :is( .est-active, .est-sortie ) :is( .esw-methode__volet, .esw-methode__fixe ) {
+	transition: transform 0.9s cubic-bezier( 0.4, 0, 0.3, 1 );
 }
 
 /* Les barres se superposent et avancent ensemble : une seule suffit. */
@@ -511,9 +537,7 @@
 	/* La pastille ouverte sortait de l'écran, son mot coupé : un simple
 	   point, le nom de l'étape dit la même chose. */
 	.esw-methode__pastille.est-active .esw-methode__mot {
-		width: 16px;
-		height: 16px;
-		padding: 0;
+		scale: 0.121;
 		color: transparent;
 	}
 
