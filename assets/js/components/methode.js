@@ -2,19 +2,19 @@
  * Widget Méthode — scène collante pilotée par le défilement.
  *
  * Passe la section en mode animé (.esw-methode--anime : section allongée,
- * scène collante), puis, à chaque image où elle est à l'écran, pose :
+ * scène collante), puis :
  *
- * - --esw-methode-pos : l'étape lue, de 0 à n − 1, en fraction, d'après la
- *   part de la section déjà défilée ;
+ * - anime d'après le défilement la roue, les titres et la progression. Ces
+ *   animations suivent la page d'elles-mêmes (ViewTimeline), hors du fil
+ *   principal ; sans ViewTimeline, leur avancée est posée à chaque image.
+ *   Passer par une variable CSS recalculait les styles à chaque image, ce
+ *   qui ramait sur téléphone ;
  * - est-active sur l'étape, la photo et la pastille de l'étape arrondie ;
  * - est-passee sur les étapes déjà lues : leur texte sort à droite, celui
  *   des suivantes attend à gauche ;
  * - est-sortie sur l'étape quittée, le temps que son texte s'efface ;
  * - --esw-methode-haut : la hauteur du plus long texte, pour que la barre
  *   de progression reste en place.
- *
- * Tout le reste (rotation, défilement des titres, opacités, progression)
- * est calculé par methode.css à partir de ces deux valeurs.
  *
  * Sans JS, en mouvement réduit ou dans l'éditeur : la section reste à plat,
  * toutes les étapes lisibles l'une sous l'autre.
@@ -34,6 +34,81 @@
 	const borner = ( valeur ) => Math.min( 1, Math.max( 0, valeur ) );
 
 	/**
+	 * Images clés du titre i : une ligne plus bas par étape de retard, atténué
+	 * et réduit avec la distance, fondu aux bords de la fenêtre (1,7 ligne).
+	 * Huit par étape : l'opacité ne varie pas en ligne droite.
+	 *
+	 * @param {number} i Rang du titre.
+	 * @param {number} n Nombre d'étapes.
+	 * @return {Object[]} Images clés, à intervalles réguliers.
+	 */
+	const clesTitre = ( i, n ) =>
+		Array.from( { length: ( n - 1 ) * 8 + 1 }, ( _, k ) => {
+			const d = Math.abs( i - k / 8 );
+
+			return {
+				translate: `0 ${ ( i - k / 8 ) * 100 }%`,
+				opacity: Math.max( 0.12, 1 - d * 0.6 ) * borner( ( 1.7 - d ) / 1.088 ),
+				scale: Math.max( 0.78, 1 - d * 0.14 ),
+			};
+		} );
+
+	/**
+	 * Crée les animations de la scène, de la première à la dernière étape.
+	 *
+	 * @param {HTMLElement} racine Élément .esw-methode.
+	 * @param {number}      n      Nombre d'étapes.
+	 * @return {Animation[]} Animations à faire avancer à la main ; vide si
+	 *                       elles suivent seules le défilement.
+	 */
+	const creerAnimations = ( racine, n ) => {
+		const pas = 360 / n;
+		const tour = pas * ( n - 1 );
+		const options = { duration: 1000, fill: 'both' };
+		const chrono = 'ViewTimeline' in window ? new window.ViewTimeline( { subject: racine } ) : null;
+		// Un parent qui défile ou coupe (overflow) capterait la chronologie.
+		const seul = chrono?.source === document.scrollingElement;
+
+		if ( seul ) {
+			// Du haut de la section en haut de l'écran à son bas en bas.
+			Object.assign( options, {
+				duration: 'auto',
+				timeline: chrono,
+				rangeStart: 'contain 0%',
+				rangeEnd: 'contain 100%',
+			} );
+		}
+
+		const animations = [];
+		const ajouter = ( element, cles, plus = {} ) => {
+			if ( element ) {
+				animations.push( element.animate( cles, { ...options, ...plus } ) );
+			}
+		};
+		const ancre = ( angle ) => ( {
+			transform: `rotate( ${ angle }deg ) translateX( calc( var( --esw-methode-taille ) / 2 ) ) rotate( ${ -angle }deg )`,
+		} );
+
+		ajouter( racine.querySelector( '.esw-methode__traits' ), { rotate: [ '0deg', `${ -tour }deg` ] } );
+		racine.querySelectorAll( '.esw-methode__pastille' ).forEach( ( pastille, i ) =>
+			ajouter( pastille, [ ancre( 180 + i * pas ), ancre( 180 + i * pas - tour ) ] )
+		);
+		racine.querySelectorAll( '.esw-methode__nom' ).forEach( ( nom, i ) => ajouter( nom, clesTitre( i, n ) ) );
+		ajouter(
+			racine.querySelector( '.esw-methode__progression' ),
+			{ scale: [ '0 1', '1 1' ] },
+			{ pseudoElement: '::before' }
+		);
+
+		if ( seul ) {
+			return [];
+		}
+
+		animations.forEach( ( animation ) => animation.pause() );
+		return animations;
+	};
+
+	/**
 	 * @param {HTMLElement} racine Élément .esw-methode.
 	 */
 	const animer = ( racine ) => {
@@ -48,6 +123,8 @@
 		}
 
 		racine.classList.add( 'esw-methode--anime' );
+
+		const animations = creerAnimations( racine, n );
 
 		let active = 0;
 		let demande = 0;
@@ -94,10 +171,12 @@
 			// innerHeight, qui varie avec la barre d'adresse sur mobile.
 			const boite = racine.getBoundingClientRect();
 			const course = Math.max( 1, boite.height - scene.offsetHeight );
-			const pos = borner( -boite.top / course ) * ( n - 1 );
-			const rang = Math.round( pos );
+			const part = borner( -boite.top / course );
+			const rang = Math.round( part * ( n - 1 ) );
 
-			racine.style.setProperty( '--esw-methode-pos', pos.toFixed( 4 ) );
+			animations.forEach( ( animation ) => {
+				animation.currentTime = part * 1000;
+			} );
 
 			if ( rang !== active ) {
 				activer( rang );
@@ -122,7 +201,15 @@
 			}
 		} ).observe( racine );
 
-		window.addEventListener( 'resize', hauteur );
+		// À la largeur seulement : la barre d'adresse d'un téléphone change la
+		// hauteur en plein défilement, sans changer les textes.
+		let largeur = window.innerWidth;
+		window.addEventListener( 'resize', () => {
+			if ( window.innerWidth !== largeur ) {
+				largeur = window.innerWidth;
+				hauteur();
+			}
+		} );
 		document.fonts?.ready.then( hauteur );
 		hauteur();
 		mesurer();

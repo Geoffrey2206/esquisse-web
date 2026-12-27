@@ -1,6 +1,6 @@
 # Methode de l'accueil (widget Methode, roue et scene collante)
 
-**Domaine** : mise-en-page · **Creee** : 2026-11-29 · **Derniere intervention** : 2026-12-24
+**Domaine** : mise-en-page · **Creee** : 2026-11-29 · **Derniere intervention** : 2026-12-27
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -12,11 +12,13 @@ La section `#methode` de la maquette `Accueil v5`, sous les services : surtitre 
 
 ## Decisions en vigueur
 
-- **Textes des etapes balayes de gauche a droite** (demande le 2026-12-27), l'inverse en remontant : un volet masque glisse et le texte glisse d'autant en sens inverse (`transform` seuls, `methode.js` pose volet et texte). Ecartes, mesures a l'appui : `mask-position` anime (repeint a chaque image, a-coups), un `<span>` anime par mot (plus lourd). La pastille active grandit par `scale`, plus par `width`. Barre de progression fixe, sous la hauteur du plus long texte (`--esw-methode-haut`).
+- **Mouvements lies au defilement en animations natives** (2026-12-27, « ca rame » sur telephone) : `creerAnimations()` anime traits, pastilles, titres et progression par `element.animate()` sur une `ViewTimeline` (plage `contain`) ; sans elle, memes animations en pause, `currentTime` pose a chaque image. Remplace la variable `--esw-methode-pos`, qui faisait recalculer le style de toute la section a chaque image : ne pas y revenir. Ecartes, mesures a l'appui : variable posee sur les seuls elements mobiles (moitie du gain), `@property` non heritee (pire).
+- **Mobile : simple fondu des textes** (0,2 s puis 0,45 s), sans volet ni masque. `--esw-methode-haut` n'est remesuree que si la largeur change (la barre d'adresse change la hauteur en plein defilement).
+- **Textes des etapes balayes de gauche a droite, a partir de 768 px** (demande le 2026-12-27), l'inverse en remontant : un volet masque glisse et le texte glisse d'autant en sens inverse (`transform` seuls, `methode.js` pose volet et texte). Ecartes, mesures a l'appui : `mask-position` anime (repeint a chaque image, a-coups), un `<span>` anime par mot (plus lourd). La pastille active grandit par `scale`, plus par `width`. Barre de progression fixe, sous la hauteur du plus long texte (`--esw-methode-haut`).
 - **Widget maison « Methode de l'accueil »** (`esw-methode`, ADR 0001) portant toute la section, en-tete compris : surtitre et titre sont places dans la scene collante, des widgets natifs ne s'y positionneraient pas. Repeteur d'etapes : titre, texte, mot de la roue, photo, point de cadrage x / y (`--esw-methode-x/-y` par `selectors` `{{CURRENT_ITEM}}`, lus en `object-position`).
 - **Contenu = vraie liste** `<ol>` : `h3` (numero `aria-hidden` + titre) et `p` par etape. **A plat** sans JS, en mouvement reduit, dans l'editeur et sans `container-type` : en-tete puis etapes empilees, devant la roue arretee sur l'etape 1. La roue entiere est `aria-hidden`, photos `alt=""` et `loading="lazy"` force.
-- **Mode anime** (`.esw-methode--anime`, pose par `methode.js`) : section de `100vh + (n − 1) × 105vh` (80vh sous 768 px), scene `sticky` de 100vh. Le script ne pose que **`--esw-methode-pos`** (0 a n − 1, d'apres la part de la section defilee) et **`est-active`** sur etape, photo et pastille de l'etape arrondie ; il n'ecoute le defilement que quand la section est a l'ecran (`IntersectionObserver`), une mesure par image. **Course = hauteur de la section − hauteur de la scene**, jamais `innerHeight` : sur mobile celui-ci varie avec la barre d'adresse alors que la scene fait `100vh`, et la progression n'atteignait pas la derniere etape.
-- **Toute la geometrie en CSS**, d'apres les formules de la maquette, en unites de la scene (`container-type: inline-size`, `cqw`) : retrait gauche `clamp(24px, 6cqw, 96px)`, roue `max(340px, min(150vh, 1500px, 130cqw, (100cqw − 538px − gauche) × 1,25))` (la boucle « reduire tant que le texte n'a pas 400 px » de la maquette, resolue), texte `clamp(300px, …, 500px)`, roue rentree de 30 % de sa taille (22 % mobile). Rotation `−pos × 360°/n` ; pastille i a `180° + i × pas + rotation` (l'etape lue revient toujours a 180°) ; distance `|i − pos|` ecrite `max(i − pos, pos − i)` pour opacite, echelle et fondu des titres.
+- **Mode anime** (`.esw-methode--anime`, pose par `methode.js`) : section de `100vh + (n − 1) × 105vh` (80vh sous 768 px), scene `sticky` de 100vh. Le script lance les animations liees au defilement et pose **`est-active`** sur etape, photo et pastille de l'etape arrondie ; il n'ecoute le defilement que quand la section est a l'ecran (`IntersectionObserver`), une mesure par image. **Course = hauteur de la section − hauteur de la scene**, jamais `innerHeight` : sur mobile celui-ci varie avec la barre d'adresse alors que la scene fait `100vh`, et la progression n'atteignait pas la derniere etape.
+- **Toute la geometrie en CSS**, d'apres les formules de la maquette, en unites de la scene (`container-type: inline-size`, `cqw`) : retrait gauche `clamp(24px, 6cqw, 96px)`, roue `max(340px, min(150vh, 1500px, 130cqw, (100cqw − 538px − gauche) × 1,25))` (la boucle « reduire tant que le texte n'a pas 400 px » de la maquette, resolue), texte `clamp(300px, …, 500px)`, roue rentree de 30 % de sa taille (22 % mobile). Rotation `−pos × 360°/n` ; pastille i a `180° + i × pas + rotation` (l'etape lue revient toujours a 180°) ; opacite, echelle et fondu des titres selon la distance `|i − pos|` : `clesTitre()` dans `methode.js`.
 - **Fenetre des titres sans `mask-image` ni `overflow`** : les textes, enfants des `li`, sont positionnes sous la fenetre ; un masque ou un `overflow` les aurait coupes. Le fondu aux bords est un facteur d'opacite par titre (`clamp(0, (1,7 − d) / 1,088, 1)`, la rampe du masque de la maquette).
 - **Barre de progression recopiee dans chaque etape** (decorative) : elle suit le texte de l'etape, dont la hauteur varie, sans mesure en JS.
 - **Textes des etapes inactives a `opacity: 0`, pas masques aux technologies d'assistance** : un lecteur d'ecran lit la liste entiere, titre puis texte.
@@ -29,7 +31,7 @@ La section `#methode` de la maquette `Accueil v5`, sous les services : surtitre 
 
 - `src/Elementor/Widgets/Methode.php` — `champsEtape()`, `etapesParDefaut()`, `render()`, `etape()`, `roue()`, `photo()`.
 - `assets/css/components/methode.css` — a plat, puis `.esw-methode--anime`, puis mobile 767 px.
-- `assets/js/components/methode.js` — `animer()` : mode anime, `--esw-methode-pos`, `est-active`.
+- `assets/js/components/methode.js` — `clesTitre()`, `creerAnimations()`, `animer()` : mode anime, `est-active`.
 - `src/Elementor/WidgetsManager.php` — widget, style et script `esw-methode`.
 
 ## Points de vigilance
@@ -51,12 +53,17 @@ La section `#methode` de la maquette `Accueil v5`, sous les services : surtitre 
 
 - Pas de test automatise. Mesure le 2026-11-29 en Chrome headless (agent render-inspector), defilement reel aux positions 0 / 0,5 / fin. A 1440 × 900 : section 4680 px (900 + 4 × 945), scene collee (top 0), `pos` 0 / 2 / 4 et etape active 0 / 2 / 4 ; roue 1019,5 px centree a y = 450, bord gauche a 624 ; traits -0 / -144 / -288deg ; h3 actif opacite 1 teal, voisins 0,26 / scale 0,86, autres 0 ; un seul texte visible ; pastille active 132 px centree sur le bord gauche de la roue, les autres 20 px ; trait pointille de 40 px finissant 12 px avant la pastille ; barre 0 / 0,5 / 1 ; en-tete top 108, h2 42 px, sans chevauchement avec la fenetre des titres (321-579) ; texte actif et barre sous la fenetre, dans l'ecran (bas 732). A 390 × 844 : section 3544,8 (844 + 4 × 675), roue 507 px a 0,55, trait masque, h2 28 px, bas de la barre 686. `scrollWidth` = largeur de la fenetre. Mouvement reduit : pas de mode anime, liste a plat, tous les textes a opacite 1. Ancre `#methode` : debut de section sous le header. PHPCS, `node --check`.
 - Remesure apres les correctifs de revue : image = disque aux 5 etapes (927,7 px a 1440, 461,4 a 390), `object-position` par etape ; fin de course `pos` 4,0000 / 3,9999 et barre pleine aux deux largeurs ; pastilles inactives 16 × 16.
+- 2026-12-27, processeur ralenti 4 fois, 412 × 780 en densite 3 : recalcul de styles de 21 a 3 ms par image, 60 images par seconde tenues, avec ou sans `ViewTimeline`. Positions et opacites egales a l'ancien rendu (moins de 1 px) a 412, 820 et 1440 px, 7 points de defilement.
 - Non verifie : Firefox et Safari (`cqw`, `rotate` / `scale` / `translate` en proprietes, `color-mix`), editeur Elementor (repeteur, apercu a plat), lecteur d'ecran reel, vrai appareil mobile (barre d'adresse et `100vh`), console du navigateur.
 
 ## Journal
 
 > Entrees en ajout, la plus recente en premier. Au-dela de 250 lignes, de 15 ko ou de 10 entrees, le
 > journal ancien s'archive dans `archives/<fiche>-journal.md` (voir `09-memoire.md`).
+
+### 2026-12-27 — ralentissement sur telephone
+
+Animations natives liees au defilement a la place de `--esw-methode-pos`, fondu simple des textes sous 768 px.
 
 ### 2026-12-24 — correctifs d'accessibilite (audit `.claude/audits/2026-12-24-web-moderne.md`)
 
