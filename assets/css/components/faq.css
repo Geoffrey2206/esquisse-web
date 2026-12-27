@@ -141,6 +141,173 @@
 	}
 }
 
+/* --- Le rond des réponses (faq.js, à partir de 760 px) ---
+   Les questions à gauche, sous le titre ; à droite, la réponse ouverte dans
+   un disque teal que le bord de la section coupe. Le script pose les classes
+   et les mesures (--esw-faq-*), et garde la liste classique en mobile, sans
+   JS, dans un article, ou si une réponse ne tient pas dans le disque. */
+.esw-faq__rond,
+.esw-faq__rappel {
+	display: none;
+}
+
+.esw-faq-section.esw-faq-section {
+	overflow-x: clip;
+}
+
+/* Gabarits du thème : la section prend toute la largeur, pour que le disque
+   aille jusqu'au bord de l'écran ; son contenu reste sur 1240 px. */
+.esw-faq-cadre.esw-faq-section {
+	max-width: none;
+	padding-inline: max( var( --esw-gouttiere ), calc( ( 100% - 1240px ) / 2 + var( --esw-gouttiere ) ) );
+}
+
+.esw-faq-cadre.esw-faq-cadre {
+	display: grid;
+	grid-template-columns: clamp( 43%, 72% - 205px, 48% );
+	align-content: center;
+	justify-content: start;
+	gap: 20px;
+	min-height: var( --esw-faq-hauteur );
+}
+
+/* !important : Elementor pose les largeurs de colonne par identifiant. */
+.esw-faq-cadre.esw-faq-cadre > * {
+	width: auto !important;
+	max-width: none !important;
+	margin-block: 0;
+}
+
+.esw-faq--rond {
+	position: relative;
+	border: 0;
+}
+
+.esw-faq--rond .esw-faq__item {
+	border: 0;
+}
+
+.esw-faq.esw-faq--rond .esw-faq__declencheur.esw-faq__declencheur {
+	flex-direction: row-reverse;
+	justify-content: flex-end;
+	gap: 16px;
+	padding: 10px 0;
+	text-wrap: pretty;
+}
+
+/* Un point dans un cercle : il grossit sur la question lue. */
+.esw-faq--rond .esw-faq__signe {
+	width: 34px;
+	height: 34px;
+}
+
+.esw-faq--rond .esw-faq__signe::before {
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var( --esw-color-sauge-pale );
+	scale: 0.44;
+}
+
+.esw-faq--rond .esw-faq__signe::after {
+	content: none;
+}
+
+.esw-faq--rond .esw-faq__declencheur[aria-expanded="true"] .esw-faq__signe {
+	border-color: var( --esw-color-accent );
+	background: transparent;
+}
+
+.esw-faq--rond .esw-faq__declencheur[aria-expanded="true"] .esw-faq__signe::before {
+	background: var( --esw-color-primary );
+	scale: 1;
+}
+
+.esw-faq--rond .esw-faq__rond {
+	position: absolute;
+	top: var( --esw-faq-centre );
+	left: calc( 100% + var( --esw-faq-ecart ) );
+	display: block;
+	width: var( --esw-faq-diametre );
+	aspect-ratio: 1;
+	border: 1px solid transparent; /* Visible en contraste élevé. */
+	border-radius: 50%;
+	background: var( --esw-color-primary );
+	translate: 0 -50%;
+}
+
+/* Le trait orange : un arc posé à gauche du disque (0 deg), que le script
+   fait tourner jusqu'en face de la question. */
+.esw-faq__arc {
+	position: absolute;
+	inset: -14px;
+	width: calc( 100% + 28px );
+	height: calc( 100% + 28px );
+	fill: none;
+	stroke: var( --esw-color-accent );
+	stroke-width: 0.7;
+	stroke-linecap: round;
+	rotate: var( --esw-faq-angle, 0deg );
+}
+
+.esw-faq__arc.est-lance {
+	transition: rotate 1.1s cubic-bezier( 0.45, 0, 0.15, 1 );
+}
+
+/* Toutes les réponses au même endroit, une seule visible : la hauteur de la
+   section ne dépend pas de la question. */
+.esw-faq--rond .esw-faq__panneau,
+.esw-faq--rond .esw-faq__panneau.est-ferme {
+	position: absolute;
+	z-index: 1;
+	top: var( --esw-faq-centre );
+	left: calc( 100% + var( --esw-faq-ecart ) + var( --esw-faq-retrait ) );
+	display: block;
+	width: var( --esw-faq-largeur );
+	translate: 0 -50%;
+	transition: none;
+}
+
+.esw-faq--rond .esw-faq__contenu {
+	overflow: visible;
+	transition: opacity 0.4s 0.15s, translate 0.5s 0.15s var( --esw-courbe );
+}
+
+.esw-faq--rond .esw-faq__panneau.est-ferme .esw-faq__contenu {
+	translate: 0 10px;
+	transition: none;
+}
+
+.esw-faq.esw-faq--rond .esw-faq__contenu p {
+	padding: 0;
+	color: var( --esw-color-creme );
+	font-size: clamp( 18px, 1.6vw, 20px );
+}
+
+.esw-faq.esw-faq--rond .esw-faq__contenu p + p {
+	margin-top: 12px;
+}
+
+.esw-faq--rond .esw-faq__contenu a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.esw-faq--rond .esw-faq__contenu a:focus-visible {
+	outline-color: var( --esw-color-creme );
+}
+
+.esw-faq.esw-faq--rappel .esw-faq__contenu .esw-faq__rappel {
+	display: block;
+	margin-bottom: 12px;
+	color: var( --esw-color-creme );
+	font-family: var( --esw-font-heading );
+	font-size: clamp( 23px, 2.2vw, 29px );
+	font-weight: 700;
+	line-height: 1.2;
+	text-wrap: pretty;
+}
+
 /* Contraste élevé (Windows) : les fonds sont effacés, donc le signe dessiné. */
 @media ( forced-colors: active ) {
 	.esw-faq__declencheur .esw-faq__signe::before,
@@ -156,7 +323,9 @@
 	.esw-faq__contenu,
 	.esw-faq__signe,
 	.esw-faq__signe::before,
-	.esw-faq__signe::after {
+	.esw-faq__signe::after,
+	.esw-faq__arc.est-lance,
+	.esw-faq--rond .esw-faq__contenu {
 		transition: none;
 	}
 }

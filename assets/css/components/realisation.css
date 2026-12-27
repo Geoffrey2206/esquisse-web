@@ -85,7 +85,7 @@
 /* --- En-tête --- */
 
 .esw-realisation__entete {
-	padding-top: var( --esw-haut-page, clamp( 96px, 11vw, 124px ) );
+	padding-top: var( --esw-haut-page, clamp( 36px, 4.5vw, 56px ) );
 }
 
 .esw-realisation .esw-realisation__retour {
