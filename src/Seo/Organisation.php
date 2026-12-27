@@ -7,7 +7,8 @@ namespace EsquisseWeb\Theme\Seo;
 use EsquisseWeb\Theme\Contracts\Hookable;
 
 /**
- * Complète l'organisation du balisage de Yoast : contact, fondateur, zone.
+ * Complète l'organisation du balisage de Yoast : contact, fondateur, zone,
+ * fiche Google.
  *
  * Yoast gratuit n'en porte que le nom, l'adresse, le logo et les profils.
  * Uniquement des faits affichés sur le site. Sans adresse postale publiée,
@@ -19,6 +20,9 @@ final class Organisation implements Hookable {
 	private const TELEPHONE = '+33698566402';
 	private const FONDATEUR = 'Geoffrey-Alexandre Contat';
 	private const LINKEDIN  = 'https://www.linkedin.com/in/geoffrey-alexandre-contat-2abbb7244';
+
+	/** Fiche Google : identifiant permanent, le lien court de partage peut changer. */
+	private const FICHE_GOOGLE = 'https://www.google.com/search?kgmid=/g/11_0pdx4cv';
 
 	/** Zone desservie : nom => type schema.org. */
 	private const ZONES = [
@@ -51,6 +55,11 @@ final class Organisation implements Hookable {
 				'name'  => $nom,
 			];
 		}
+
+		// S'ajoute aux profils saisis dans Yoast (Instagram).
+		$organisation['sameAs'] = array_values(
+			array_unique( [ ...(array) ( $organisation['sameAs'] ?? [] ), self::FICHE_GOOGLE ] )
+		);
 
 		return $organisation + [
 			'email'      => self::EMAIL,
