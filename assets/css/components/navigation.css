@@ -430,11 +430,11 @@ html:has( .esw-menu-mobile[open] ) {
 	color: var( --esw-color-sauge-pale );
 }
 
-/* --- Tablette : le même menu en volet à droite ---
+/* --- Dès 480 px : le même menu en volet à droite ---
    La page reste visible derrière un voile ; un clic dessus ferme le volet
    (navigation.js). Le logo de la page suffit : celui du menu s'efface.
    La gouttière redéfinie resserre l'intérieur sans toucher aux règles. */
-@media ( min-width: 768px ) and ( max-width: 999px ) {
+@media ( min-width: 480px ) and ( max-width: 999px ) {
 
 	.esw-nav .esw-menu-mobile {
 		--esw-gouttiere: 32px;

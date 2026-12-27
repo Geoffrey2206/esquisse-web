@@ -99,7 +99,8 @@ final class Page {
 		return sprintf(
 			'<header class="esw-article__entete">%1$s<div class="esw-article__titraille esw-apparition"><h1 class="esw-article__titre">%2$s</h1>%3$s<div class="esw-article__signature">%4$s<p class="esw-article__infos"><span class="esw-article__auteur">%5$s</span><br>%6$s</p></div></div>%7$s</header>',
 			FilAriane::rendre( $etapes ),
-			esc_html( $article->titre ),
+			// Espace insécable avant « : ; ? ! » : le signe ne commence jamais une ligne.
+			esc_html( preg_replace( '/ (?=[:;?!»])/u', "\u{00A0}", $article->titre ) ?? $article->titre ),
 			'' === $article->chapo ? '' : '<p class="esw-article__chapo">' . esc_html( $article->chapo ) . '</p>',
 			self::photo( $article->auteur, 'esw-article__portrait', 48 ),
 			esc_html( get_the_author_meta( 'display_name', $article->auteur ) ),

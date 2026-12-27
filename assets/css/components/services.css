@@ -224,6 +224,14 @@ a.esw-services__carte:is( :hover, :focus-visible ) .esw-services__aller {
    visible : 75 % de la largeur du disque, 50 % de sa hauteur. translate
    en % se rapporte à la photo elle-même, quel que soit son format. */
 @media ( max-width: 767px ) {
+	/* Accueil : sections plus proches. La méthode, qui suit, garde la hauteur
+	   du header au-dessus de son titre : presque rien en bas ici. Trois
+	   classes et :has : le rembourrage d'Elementor est en 0,3,0. */
+	.e-con.e-con.e-parent:has( > .e-con-inner > .elementor-widget-esw-services, > .elementor-widget-esw-services ) {
+		--padding-top: 48px;
+		--padding-bottom: 16px;
+	}
+
 	.esw-services {
 		grid-template-columns: 1fr;
 		gap: 44px;

@@ -87,11 +87,15 @@ h3 {
 }
 
 @media ( max-width: 767px ) {
-	/* « Justifié » en mobile : dans un conteneur en ligne, Elementor laisse
-	   le widget à la largeur du texte, et le bouton s'arrête avant le bord. */
-	:is( .e-con, .e-con-inner ) > .elementor-widget-button.elementor-mobile-align-justify,
-	.elementor-widget-button.elementor-mobile-align-justify .elementor-button {
+	/* « Justifié » en mobile : une largeur fixe, la même partout. Toute la
+	   ligne donnait une barre de 700 px sur un petit écran déplié. */
+	:is( .e-con, .e-con-inner ) > .elementor-widget-button.elementor-mobile-align-justify {
 		width: 100%;
+	}
+
+	.elementor-widget-button.elementor-mobile-align-justify .elementor-button.elementor-button {
+		width: 300px;
+		max-width: 100%;
 	}
 }
 

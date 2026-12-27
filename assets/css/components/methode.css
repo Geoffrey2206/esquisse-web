@@ -456,6 +456,10 @@
 		height: calc( 100vh + ( var( --esw-methode-n ) - 1 ) * 80vh );
 	}
 
+	.esw-methode--anime .esw-methode__entete {
+		top: calc( var( --esw-header-hauteur ) + 16px );
+	}
+
 	.esw-methode__scene {
 		--esw-methode-taille: min( 150vh, 1500px, 130cqw );
 		--esw-methode-texte: calc( 100cqw - var( --esw-methode-gauche ) - var( --esw-gouttiere ) );

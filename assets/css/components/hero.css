@@ -511,6 +511,16 @@ body:has( .esw-hero ) .esw-header--sur-hero > * {
 		--esw-appel-texte-droite: 50px;
 	}
 
+	/* Le bouton a la largeur du texte court : le long, prévu dès 480 px
+	   par bouton-appel.css, passait sous la pastille. */
+	.esw-hero .esw-bouton-appel__long:has( ~ .esw-bouton-appel__court ) {
+		display: none;
+	}
+
+	.esw-hero .esw-bouton-appel .esw-bouton-appel__court {
+		display: inline;
+	}
+
 	.esw-hero .esw-hero__mention {
 		font-size: 14px;
 	}
