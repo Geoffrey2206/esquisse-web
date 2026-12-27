@@ -27,6 +27,7 @@ final class Theme {
 				new SiteHeader(),
 				new SiteFooter(),
 				new Introuvable(),
+				new Confidentialite(),
 				new Realisations\TypeRealisation(),
 				new Realisations\Champs(),
 				new Realisations\Favori(),
