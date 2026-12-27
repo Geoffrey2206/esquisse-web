@@ -9,7 +9,7 @@ Site confortable au doigt sur un telephone courant (390 px, sans debordement des
 ## Decisions en vigueur
 
 - **Corrections dans le theme, pas dans Elementor** : la preprod recoit le theme par GitHub, sa base est separee.
-- **`--esw-haut-page`** (36 px, defini sous 768 px seulement) : air au-dessus du titre. `global.css` l'applique au premier conteneur des pages Elementor, les gabarits par `var( --esw-haut-page, <valeur bureau> )`. En mobile, il remplace donc le rembourrage haut regle dans Elementor.
+- **`--esw-haut-page`** (36 a 56 px, a toutes les largeurs depuis le 2026-12-27) : air sous le header, le meme sur toutes les pages. `global.css` l'applique au premier conteneur des pages Elementor (sauf accueil et 404), les gabarits par `var( --esw-haut-page )` : il remplace le rembourrage haut regle dans Elementor. Contact le redefinit sur `.esw-contact` (40 px en tablette, 88 px sur ordinateur, pour que les anneaux ne touchent pas le header).
 - **Bouton d'appel** : survol et signe de la pastille reserves a la souris (`hover: hover`) ; au doigt, l'etat restait colle.
 - **Pied de page en 2 x 2** : conteneurs en `display: contents`, une seule grille sur `.esw-pied` ; reseaux sociaux par `order`. Sur Contact, l'appel part mais les reseaux restent. Colonne titree « Reseaux » par `::before` (sans titre sur ordinateur, « Reseaux sociaux » ne tient pas sur une ligne).
 - **Galerie d'un projet** : defilement natif cale (`scroll-snap`) a la place du `translate` et du `touchend`.

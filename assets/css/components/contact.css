@@ -101,6 +101,14 @@
 	}
 }
 
+/* Ordinateur : les anneaux du formulaire dépassent en haut, il leur faut un
+   peu plus d'air que le haut de page commun pour ne pas toucher le header. */
+@media ( min-width: 1025px ) {
+	.esw-contact {
+		--esw-haut-page: 88px;
+	}
+}
+
 /* Tablette : le formulaire s'ouvre avec la page. Titre, texte et coordonnées
    à gauche, photo en petit rond dessous ; à droite, le formulaire sur son
    disque tronqué (contact-formulaire.css). Classes doublées et !important :
@@ -108,7 +116,7 @@
 @media ( min-width: 768px ) and ( max-width: 1024px ) {
 
 	.elementor .esw-contact.esw-contact.esw-contact.e-con {
-		--padding-top: 40px;
+		--esw-haut-page: 40px;
 		--padding-bottom: 128px; /* Le disque finit avant le pied de page, teal aussi. */
 
 		overflow: clip;

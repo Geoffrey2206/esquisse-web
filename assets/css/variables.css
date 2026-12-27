@@ -112,14 +112,10 @@ body {
 	--esw-color-option-survol: #f2f3ec;
 	--esw-color-option-cochee: #e8eee6;
 
+	/* Air entre le header et le haut de la page. Lu par global.css (pages
+	   Elementor) et par les gabarits du thème. */
+	--esw-haut-page: clamp( 36px, 4.5vw, 56px );
+
 	--esw-z-header: 100;
 	--esw-z-modal: 1000;
-}
-
-/* Mobile : air entre le header et le premier texte de la page. Lu par
-   global.css (pages Elementor) et par les gabarits du thème. */
-@media ( max-width: 767px ) {
-	:root {
-		--esw-haut-page: 36px;
-	}
 }

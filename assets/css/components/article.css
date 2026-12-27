@@ -40,30 +40,11 @@
 /* --- En-tête --- */
 
 .esw-article__entete {
-	padding-top: var( --esw-haut-page, clamp( 110px, 12vw, 140px ) );
+	padding-top: var( --esw-haut-page );
 }
 
 .esw-article__titraille {
 	max-width: 880px;
-}
-
-.esw-article .esw-article__theme {
-	display: inline-block;
-	margin-bottom: 20px;
-	padding: 6px 16px;
-	border: 1px solid var( --esw-color-sauge-pale );
-	border-radius: var( --esw-radius-pilule );
-	background: var( --esw-color-fond-sauge );
-	color: var( --esw-color-primary );
-	font-size: 15px;
-	font-weight: 700;
-	text-decoration: none;
-	transition: border-color 0.3s;
-}
-
-.esw-article .esw-article__theme:hover {
-	border-color: var( --esw-color-primary );
-	color: var( --esw-color-primary );
 }
 
 .esw-article .esw-article__titre {
@@ -535,7 +516,7 @@
 	box-sizing: border-box;
 	max-width: 760px;
 	margin-inline: auto;
-	padding: var( --esw-haut-page, clamp( 110px, 12vw, 140px ) ) var( --esw-gouttiere ) clamp( 72px, 8vw, 112px );
+	padding: var( --esw-haut-page ) var( --esw-gouttiere ) clamp( 72px, 8vw, 112px );
 }
 
 .esw-article-protege .esw-article-protege__titre {
