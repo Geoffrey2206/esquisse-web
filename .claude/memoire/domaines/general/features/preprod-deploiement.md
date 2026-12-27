@@ -16,11 +16,11 @@ Une copie du site sur `https://staging.esquisse-web.fr`, fermee par mot de passe
 - **Liste blanche** : `*.php` de la racine (gabarits), `style.css`, `assets/`, `src/`, `vendor/` reduit a l'autoloader.
 - **Hote et utilisateur en secrets** de l'environnement `preprod` (depot public), cle dediee au workflow, environnement reserve a `staging`.
 - **Une branche par modification, partie de `main`**, fusionnee dans `staging`, puis la meme dans `main` (methode : `05-git-versioning.md` du kit). `staging` n'exige pas de branche a jour, et GitHub ne supprime plus les branches fusionnees.
-- **Production verrouillee** : le travail ne part de `main` que si la variable de depot `PROD_ACTIVE` vaut `oui`. Avant : WordPress et le dossier du theme en place dans `~/esquisse-web`, environnement `production` (cree, reserve a `main`), secrets `PROD_SFTP_HOTE`, `PROD_SFTP_UTILISATEUR`, `PROD_SSH_KEY` (et `PROD_HTTP_AUTH` tant que le site est ferme).
+- **Production ouverte le 2026-12-27** : chaque fusion dans `main` part sur `esquisse-web.fr` (`PROD_ACTIVE` a `oui`, secrets `PROD_SFTP_HOTE`, `PROD_SFTP_UTILISATEUR`, `PROD_SSH_KEY`, cle limitee au SFTP). Ne plus jamais restaurer la preprod par-dessus : le contenu se modifie sur chaque site.
 - **Controle final sur de vraies pages** : `wp-cron.php` repond 200 avant de charger WordPress, il ne prouve rien.
 - **Protection** : `.htaccess` (mot de passe demande en HTTPS seulement, `noindex`), fichier de mots de passe hors de la racine web, `wp-cron.php` et `/.well-known/` exemptes. Mu-plugin `esw-preprod.php` sur le serveur : `blog_public` force a 0, mots de passe d'application coupes ; actif seulement si `WP_ENVIRONMENT_TYPE` vaut `staging`.
 - **Coupes sur la preprod** : comptage Matomo, sauvegardes planifiees d'UpdraftPlus (meme Google Drive que le local).
-- **Cache des pages : WP Super Cache**, methode Essentiel, coupe pour les utilisateurs connectes et les adresses a parametres, vide a chaque publication, en-tetes HTTP gardes (ceux de `Hardening` viennent de PHP). Le deploiement vide le dossier du domaine apres l'envoi.
+- **Cache des pages : WP Super Cache**, methode Essentiel, coupe pour les utilisateurs connectes et les adresses a parametres, vide a chaque publication, en-tetes HTTP gardes (ceux de `Hardening` viennent de PHP). Le deploiement vide le dossier du domaine apres l'envoi. **Politique de confidentialite jamais en cache** (`src/Confidentialite.php`) : la case de refus de Matomo change selon le visiteur (« Ne pas me suivre », refus deja donne).
 - **Cache du navigateur** dans le `.htaccess` : CSS et JS versionnes et polices un an, CSS et JS sans version un jour, images six mois.
 - Ecarte : bouton Git d'OVH — il relie le depot a la racine d'un site, or le depot n'est que le theme.
 
@@ -37,7 +37,7 @@ Une copie du site sur `https://staging.esquisse-web.fr`, fermee par mot de passe
 - `lftp` : `glob --not-exist` renvoie toujours une erreur ; le vidage se controle en relisant le dossier.
 - Apres un changement de `render()` d'un widget, vider le cache d'Elementor sur la preprod (Elementor › Outils), puis celui des pages.
 - Le serveur coupe parfois la premiere connexion SSH et limite les processus : reessayer, deux envois en parallele au plus.
-- **A la mise en ligne** : `http://esquisse-web.fr` repond sans rediriger vers HTTPS et sans HSTS (constate le 2026-12-26) ; poser les secrets de production et `PROD_ACTIVE` ; retirer la protection et le `noindex`, `WP_ENVIRONMENT_TYPE` a `production`, relancer les sauvegardes, activer Matomo, declarer le domaine dans Turnstile. Reste `admin_email`, encore fictif.
+- **Reste apres la mise en ligne** : en-tete HSTS, a poser quand le site aura tourne quelques jours sans souci.
 
 ## Tests
 
