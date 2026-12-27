@@ -109,6 +109,7 @@ body {
 	   en texte sur le teal (8,1:1) comme en fond sous l'encre ; options
 	   survolée et cochée de la liste des services. */
 	--esw-color-erreur-pale: #f8e6da;
+	--esw-color-erreur: #c62f2f; /* Contour d'un champ refusé : 5:1 sur la crème du champ. */
 	--esw-color-option-survol: #f2f3ec;
 	--esw-color-option-cochee: #e8eee6;
 
