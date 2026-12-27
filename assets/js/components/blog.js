@@ -1,8 +1,8 @@
 /**
  * Blog — barre des thèmes et de la recherche (Blog\Archive, blog.css).
  *
- * - Le champ de recherche se replie derrière la loupe ; ouvert, il prend
- *   toute la barre et cache le menu des thèmes. Échap et la croix le
+ * - Le champ de recherche se replie derrière la loupe ; ouvert, il s'étire
+ *   à côté du menu des thèmes, ou à sa place sur mobile (blog.css). Échap et la croix le
  *   referment et rendent le focus à la loupe. Sur une page de résultats,
  *   il s'affiche ouvert, avec les termes cherchés.
  * - Le menu des thèmes, un <details>, se referme par Échap, au clic en

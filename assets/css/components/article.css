@@ -162,6 +162,20 @@
 	min-width: 0;
 }
 
+/* Tablette et petit ordinateur : la colonne du sommaire se resserre au
+   profit du texte ; les boutons de partage passent sur deux rangées. */
+@media ( max-width: 1199px ) {
+	.esw-article__colonnes {
+		grid-template-columns: clamp( 190px, 21vw, 250px ) minmax( 0, 760px );
+		column-gap: 36px;
+	}
+
+	.esw-article .esw-sommaire__lien {
+		padding-left: 14px;
+		font-size: 16px;
+	}
+}
+
 @media ( max-width: 899px ) {
 	.esw-article__colonnes {
 		grid-template-columns: minmax( 0, 1fr );

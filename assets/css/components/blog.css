@@ -254,8 +254,11 @@
 	text-wrap: balance;
 }
 
-/* Le lien du titre couvre la carte : toute la carte est cliquable. */
-.esw-une .esw-une__lien {
+/* Le lien du titre couvre la carte : toute la carte est cliquable. Le survol
+   est écrit aussi : le kit y met sa couleur de lien (0,2,1), illisible sur
+   le teal. */
+.esw-une .esw-une__lien,
+.esw-une .esw-une__lien:hover {
 	color: var( --esw-color-creme );
 	text-decoration: none;
 }
@@ -323,8 +326,9 @@
 
 /* --- Thèmes, recherche, nombre ---
    À gauche, le menu déroulant des thèmes ; à droite, la loupe dans son
-   rond, qui s'étire en champ sur toute la barre et prend la place du menu
-   (classe est-recherche, blog.js). */
+   rond, qui s'étire en champ (classe est-recherche, blog.js) : 360 px à
+   côté du menu, ou toute la barre à la place du menu sur mobile. Avec un
+   seul article, le bloc n'est pas rendu (Blog\Archive). */
 
 .esw-blog__filtres {
 	position: relative;
@@ -514,7 +518,7 @@
 }
 
 /* Avec le script : un rond à droite de la barre, qui s'étire en pilule
-   jusqu'au bord gauche. La loupe visible est toujours celle de la pilule :
+   vers la gauche. La loupe visible est toujours celle de la pilule :
    elle part avec son bord gauche. Fermé, le bouton « Rechercher », sans
    dessin, est posé dessus ; la pilule ne prend ni le focus ni le doigt. */
 .esw-blog__barre.est-prete .esw-blog__saisie {
@@ -531,7 +535,7 @@
 }
 
 .esw-blog__barre.est-prete.est-recherche .esw-blog__saisie {
-	width: 100%;
+	width: 360px;
 	pointer-events: auto;
 }
 
@@ -578,13 +582,22 @@
 	outline-offset: -5px;
 }
 
-.esw-blog__barre.est-recherche :is( .esw-blog__themes, .esw-blog__ouvrir ) {
+.esw-blog__barre.est-recherche .esw-blog__ouvrir {
 	opacity: 0;
 	visibility: hidden;
 }
 
-.esw-blog__barre.est-recherche .esw-blog__themes {
-	translate: -16px 0;
+/* Mobile : pas la place pour les deux, le champ remplace le menu. */
+@media ( max-width: 767px ) {
+	.esw-blog__barre.est-prete.est-recherche .esw-blog__saisie {
+		width: 100%;
+	}
+
+	.esw-blog__barre.est-recherche .esw-blog__themes {
+		opacity: 0;
+		visibility: hidden;
+		translate: -16px 0;
+	}
 }
 
 @media ( prefers-reduced-motion: reduce ) {

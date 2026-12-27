@@ -118,6 +118,26 @@ final class Requetes implements Hookable {
 	}
 
 	/**
+	 * Le blog compte au moins deux articles : en dessous, rien à trier ni à
+	 * chercher.
+	 */
+	public static function plusieurs(): bool {
+		$query = new \WP_Query(
+			[
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'posts_per_page'      => 2,
+				'has_password'        => false,
+				'ignore_sticky_posts' => true,
+				'no_found_rows'       => true,
+				'fields'              => 'ids',
+			]
+		);
+
+		return count( $query->posts ) > 1;
+	}
+
+	/**
 	 * L'adresse de la page Blog (Réglages > Lecture > Page des articles),
 	 * à défaut l'accueil du site.
 	 */
