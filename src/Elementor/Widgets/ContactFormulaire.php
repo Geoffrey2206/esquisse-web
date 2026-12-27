@@ -7,6 +7,7 @@ namespace EsquisseWeb\Theme\Elementor\Widgets;
 use Elementor\Controls_Manager;
 use Elementor\Widget_Base;
 use EsquisseWeb\Theme\Elementor\WidgetsManager;
+use EsquisseWeb\Theme\Formulaires\Validation;
 use EsquisseWeb\Theme\Support\Anneau;
 use EsquisseWeb\Theme\Support\Fleche;
 
@@ -209,12 +210,13 @@ final class ContactFormulaire extends Widget_Base {
 		$titre  = trim( (string) ( $s['titre'] ?? '' ) );
 
 		printf(
-			'<div class="esw-contact-formulaire">%1$s<div class="esw-contact-formulaire__cercle">%2$s<div class="esw-contact-formulaire__contenu"><div class="esw-contact-formulaire__demande">%3$s%4$s</div>%5$s</div></div></div>',
+			'<div class="esw-contact-formulaire" data-esw-regles="%6$s">%1$s<div class="esw-contact-formulaire__cercle">%2$s<div class="esw-contact-formulaire__contenu"><div class="esw-contact-formulaire__demande">%3$s%4$s</div>%5$s</div></div></div>',
 			self::traces(), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG constant.
 			Anneau::svg( 'esw-contact-formulaire' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé par Anneau.
 			'' === $titre ? '' : sprintf( '<%1$s class="esw-contact-formulaire__titre">%2$s</%1$s>', $balise, esc_html( $titre ) ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- balise prise dans une liste fermée.
 			$formulaire, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendu par Contact Form 7.
-			$this->merci( $s, $balise ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- assemblé et échappé par merci().
+			$this->merci( $s, $balise ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- assemblé et échappé par merci().
+			esc_attr( (string) wp_json_encode( Validation::regles() ) )
 		);
 	}
 

@@ -368,23 +368,42 @@
 	color: var( --esw-color-primary );
 }
 
-/* Texte de l'étape lue, sous la fenêtre ; les autres s'effacent. */
+/* Texte de l'étape lue, sous la fenêtre. D'une étape à l'autre, un même
+   bord fondu balaie la ligne de gauche à droite : il efface l'ancien texte
+   et découvre le nouveau. Le masque fait 3,4 fois la largeur du texte :
+   transparent (1), fondu (0,2), plein (1), fondu (0,2), transparent (1). */
 .esw-methode--anime .esw-methode__detail {
 	position: absolute;
 	top: calc( 100% + 8px );
 	left: 0;
 	width: 100%;
-	opacity: 0;
-	transition: opacity 0.4s ease;
+	pointer-events: none;
 }
 
 .esw-methode--anime .est-active .esw-methode__detail {
-	opacity: 1;
+	pointer-events: auto;
 }
 
+/* Hauteur du plus long des textes (methode.js) : la barre ne bouge plus. */
 .esw-methode--anime .esw-methode__texte {
-	min-height: 4.5em;
+	min-height: var( --esw-methode-haut, 4.5em );
 	margin-bottom: 22px;
+	mask: linear-gradient( 90deg, transparent 29.41%, #000 35.29%, #000 64.71%, transparent 70.59% ) 100% 0 / 340% 100% no-repeat;
+}
+
+.esw-methode--anime .est-active .esw-methode__texte {
+	mask-position: 50% 0;
+	transition: mask-position 0.9s cubic-bezier( 0.45, 0.05, 0.35, 1 );
+}
+
+.esw-methode--anime .est-sortie .esw-methode__texte {
+	mask-position: 0% 0;
+	transition: mask-position 0.9s cubic-bezier( 0.45, 0.05, 0.35, 1 );
+}
+
+/* Les barres se superposent et avancent ensemble : une seule suffit. */
+.esw-methode--anime .esw-methode__etape:not( :first-child ) .esw-methode__progression.esw-methode__progression {
+	display: none;
 }
 
 .esw-methode--anime .esw-methode__progression {

@@ -13,6 +13,10 @@
  * 3. Envoi refusé : le focus va au premier champ en erreur, qui peut être
  *    hors écran au-dessus du bouton sur téléphone. Son message, relié par
  *    CF7 (aria-describedby), est alors lu.
+ * 4. Forme des champs : à la sortie d'un champ, sa valeur est comparée à la
+ *    règle du serveur (data-esw-regles, Formulaires\Validation). Refusée,
+ *    le champ est marqué comme CF7 le ferait ; sinon CF7 fait ses propres
+ *    vérifications.
  *
  * Sans JS : cases à cocher visibles, et CF7 recharge la page à l'envoi.
  */
@@ -155,6 +159,51 @@
 		} );
 	};
 
+	const formes = ( racine ) => {
+		let regles = {};
+
+		try {
+			regles = JSON.parse( racine.dataset.eswRegles || '{}' );
+		} catch {
+			return;
+		}
+
+		// En capture : CF7 écoute le même événement sur le formulaire et
+		// effacerait le message.
+		racine.addEventListener( 'change', ( evenement ) => {
+			const champ = evenement.target;
+			const regle = Object.hasOwn( regles, champ.name ) ? regles[ champ.name ] : null;
+			const enveloppe = regle && champ.closest( '.wpcf7-form-control-wrap' );
+
+			if ( ! enveloppe ) {
+				return;
+			}
+
+			const valeur = champ.value.trim();
+
+			enveloppe.querySelector( '.wpcf7-not-valid-tip' )?.remove();
+
+			if ( ! valeur || new RegExp( regle.motif, 'u' ).test( valeur ) ) {
+				champ.classList.remove( 'wpcf7-not-valid' );
+				champ.setAttribute( 'aria-invalid', 'false' );
+				champ.removeAttribute( 'aria-describedby' );
+				return;
+			}
+
+			evenement.stopPropagation();
+
+			const message = document.createElement( 'span' );
+			message.className = 'wpcf7-not-valid-tip';
+			message.id = 'esw-erreur-' + champ.name;
+			message.setAttribute( 'role', 'alert' );
+			message.textContent = regle.message;
+			enveloppe.append( message );
+			champ.classList.add( 'wpcf7-not-valid' );
+			champ.setAttribute( 'aria-invalid', 'true' );
+			champ.setAttribute( 'aria-describedby', message.id );
+		}, true );
+	};
+
 	const lancer = ( racine ) => {
 		if ( racine.dataset.eswPret ) {
 			return;
@@ -164,6 +213,7 @@
 		racine.querySelectorAll( '.esw-form__choix' ).forEach( deroulante );
 		remerciement( racine );
 		erreurs( racine );
+		formes( racine );
 	};
 
 	document.querySelectorAll( '.esw-contact-formulaire' ).forEach( lancer );

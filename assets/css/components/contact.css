@@ -93,7 +93,7 @@
 	color: var( --esw-color-orange-texte );
 }
 
-@media ( max-width: 1024px ) {
+@media ( max-width: 1279px ) {
 
 	.esw-contact > .e-con-inner > .esw-contact__infos,
 	.esw-contact > .esw-contact__infos {
@@ -103,7 +103,7 @@
 
 /* Ordinateur : les anneaux du formulaire dépassent en haut, il leur faut un
    peu plus d'air que le haut de page commun pour ne pas toucher le header. */
-@media ( min-width: 1025px ) {
+@media ( min-width: 1280px ) {
 	.esw-contact {
 		--esw-haut-page: 88px;
 	}
@@ -113,7 +113,7 @@
    à gauche, photo en petit rond dessous ; à droite, le formulaire sur son
    disque tronqué (contact-formulaire.css). Classes doublées et !important :
    passer devant les réglages d'Elementor, faits pour la grande photo. */
-@media ( min-width: 768px ) and ( max-width: 1024px ) {
+@media ( min-width: 768px ) and ( max-width: 1279px ) {
 
 	.elementor .esw-contact.esw-contact.esw-contact.e-con {
 		--esw-haut-page: 40px;
@@ -158,16 +158,24 @@
 	}
 }
 
-/* Mobile : le formulaire d'abord. La photo reste au-dessus, en petit rond à
-   gauche du texte : on voit à qui l'on écrit sans perdre le premier écran.
-   Les coordonnées passent sous le formulaire. */
+/* Au-delà de 1024 px, Elementor passe aux marges de l'ordinateur, nulles à
+   droite pour le grand cercle : les champs toucheraient le bord. */
+@media ( min-width: 1025px ) and ( max-width: 1279px ) {
+
+	.elementor .esw-contact.esw-contact.esw-contact.e-con {
+		--padding-right: var( --esw-gouttiere );
+	}
+}
+
+/* Mobile : le formulaire d'abord. La photo en occupe le haut, derrière le
+   titre, et se fond dans le teal avant les champs : même case de grille, le
+   formulaire par-dessus. Les coordonnées passent dessous. */
 @media ( max-width: 767px ) {
 
 	.esw-contact.esw-contact > .e-con-inner {
 		display: grid;
-		grid-template-columns: 92px minmax( 0, 1fr );
-		align-items: center;
-		gap: 18px;
+		grid-template-columns: minmax( 0, 1fr );
+		gap: 14px;
 	}
 
 	.esw-contact.esw-contact > .e-con-inner > .esw-contact__infos,
@@ -175,33 +183,49 @@
 		display: contents;
 	}
 
-	.esw-contact.esw-contact > .e-con-inner > .elementor-widget-esw-contact-formulaire,
-	.esw-contact.esw-contact .esw-contact__infos > .elementor-widget-heading,
-	.elementor .esw-contact.esw-contact .esw-contact__coordonnees.e-con {
-		grid-column: 1 / -1;
-	}
-
 	.esw-contact.esw-contact .esw-contact__infos > .elementor-widget-heading {
+		grid-row: 1;
 		margin: 0;
 	}
 
-	.elementor .esw-contact.esw-contact .esw-contact__photo.e-con {
-		align-self: start;
-		width: 92px;
-		margin: 4px 0 0;
+	/* Sur une ligne dès 360 px. */
+	.esw-contact.esw-contact .esw-contact__infos h1.elementor-heading-title {
+		font-size: clamp( 28px, 8.2vw, 42px ) !important;
 	}
 
-	.elementor .esw-contact.esw-contact .esw-contact__photo.esw-contact__photo img {
-		aspect-ratio: 1;
-		border-radius: 50%;
-		box-shadow: none;
-		transform: scale( 1.9 ); /* Cadré sur le visage : la photo entière serait illisible en 92 px. */
-		transform-origin: 58% 14%;
+	.esw-contact.esw-contact .esw-contact__photo + .e-con > .elementor-widget-text-editor {
+		grid-row: 2;
+	}
+
+	.elementor .esw-contact.esw-contact .esw-contact__photo.e-con {
+		grid-area: 3 / 1;
+		align-self: start;
+		z-index: 0;
+		overflow: hidden;
+		width: 100%;
+		height: 340px;
+		margin: 8px 0 0;
+		padding: 0;
+		border-radius: 28px 28px 0 0;
 	}
 
 	.esw-contact.esw-contact .esw-contact__photo .elementor-widget-image {
-		overflow: hidden;
-		border-radius: 50%;
+		position: static;
+	}
+
+	/* Taille fixe, calée à droite : le visage reste à côté du titre à toute
+	   largeur ; ce que la photo ne couvre pas à gauche est en teal plein. */
+	.elementor .esw-contact.esw-contact .esw-contact__photo.esw-contact__photo img {
+		position: absolute;
+		top: -24px;
+		right: -110px;
+		left: auto;
+		width: 460px;
+		max-width: none;
+		height: auto;
+		aspect-ratio: 1;
+		border-radius: 0;
+		box-shadow: none;
 	}
 
 	/* Le texte annonce déjà la réponse sous 48 h. */
@@ -210,11 +234,31 @@
 	}
 
 	.esw-contact.esw-contact > .e-con-inner > .elementor-widget-esw-contact-formulaire {
+		position: relative;
+		z-index: 1;
+		grid-area: 3 / 1;
 		margin-top: 8px;
 	}
 
+	/* Sans l'apparition en échelle : la photo, derrière, ne bouge pas. */
+	.esw-contact.esw-contact .esw-contact-formulaire .esw-contact-formulaire__cercle {
+		padding-top: 118px;
+		background:
+			linear-gradient( 180deg, transparent, color-mix( in srgb, var( --esw-color-primary ) 74%, transparent ) 130px, var( --esw-color-primary ) 235px ),
+			linear-gradient( 90deg, var( --esw-color-primary ) calc( 100% - 346px ), color-mix( in srgb, var( --esw-color-primary ) 60%, transparent ) calc( 100% - 250px ), transparent calc( 100% - 120px ) );
+		animation: none;
+	}
+
+	.esw-contact.esw-contact .esw-contact-formulaire__demande > .esw-contact-formulaire__titre {
+		max-width: 250px;
+	}
+
+	.esw-contact.esw-contact .esw-contact-formulaire .esw-contact-formulaire__anneau {
+		display: none;
+	}
+
 	.elementor .esw-contact.esw-contact .esw-contact__coordonnees.e-con {
-		order: 1;
+		grid-row: 4;
 		margin-top: 16px;
 	}
 }

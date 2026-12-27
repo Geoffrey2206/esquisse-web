@@ -6,7 +6,10 @@
  *
  * - --esw-methode-pos : l'étape lue, de 0 à n − 1, en fraction, d'après la
  *   part de la section déjà défilée ;
- * - est-active sur l'étape, la photo et la pastille de l'étape arrondie.
+ * - est-active sur l'étape, la photo et la pastille de l'étape arrondie ;
+ * - est-sortie sur l'étape quittée, le temps que son texte s'efface ;
+ * - --esw-methode-haut : la hauteur du plus long texte, pour que la barre
+ *   de progression reste en place.
  *
  * Tout le reste (rotation, défilement des titres, opacités, progression)
  * est calculé par methode.css à partir de ces deux valeurs.
@@ -47,7 +50,20 @@
 		let active = 0;
 		let demande = 0;
 
+		const textes = Array.from( racine.querySelectorAll( '.esw-methode__texte' ) );
+
+		const hauteur = () => {
+			racine.style.setProperty( '--esw-methode-haut', '0px' );
+			const haut = Math.max( 0, ...textes.map( ( texte ) => texte.offsetHeight ) );
+			racine.style.setProperty( '--esw-methode-haut', haut + 'px' );
+		};
+
 		const activer = ( rang ) => {
+			etapes.forEach( ( etape ) => etape.classList.remove( 'est-sortie' ) );
+			// Texte replacé à gauche, sans transition, avant de le découvrir.
+			void etapes[ rang ].offsetWidth;
+			etapes[ active ].classList.add( 'est-sortie' );
+
 			[ etapes, photos, pastilles ].forEach( ( liste ) => {
 				liste[ active ]?.classList.remove( 'est-active' );
 				liste[ rang ]?.classList.add( 'est-active' );
@@ -90,6 +106,9 @@
 			}
 		} ).observe( racine );
 
+		window.addEventListener( 'resize', hauteur );
+		document.fonts?.ready.then( hauteur );
+		hauteur();
 		mesurer();
 	};
 
