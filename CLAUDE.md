@@ -2,7 +2,7 @@
 
 Site vitrine d'Esquisse Web. <À compléter : ce qui doit rester modifiable dans Elementor sans toucher au code.>
 
-**Stack** : WordPress 6.x · PHP 8.2+ · Hello Elementor + ce thème enfant · Elementor (version : `node bin/wp-local.mjs plugin list`, jamais écrite ici)
+**Stack** : WordPress 6.x · PHP 8.2+ · Hello Elementor + ce thème enfant · Elementor (version : `node bin/wp.mjs plugin list`, jamais écrite ici)
 **Préfixe global** : `esw_` / `ESW_` · **Namespace** : `EsquisseWeb\Theme\` → `src/`
 **Auteur** : Geoffrey Contat — Esquisse Web
 
@@ -49,15 +49,15 @@ Tout ce qui entre dans le contexte est relu à chaque appel.
 
 ## Commandes projet
 
-WP-CLI passe par `bin/wp-local.mjs`, qui retrouve PHP, son `php.ini` et le port MySQL du site dans Local by Flywheel (site démarré dans Local).
+WP-CLI passe par `bin/wp.mjs` : la préprod par SSH dès que `.wp-staging.json` existe (ignoré par Git), le site Local sinon ou avec `--sur=local`. Lecture seule par défaut ; `--ecrire` copie d'abord la base, **et se demande avant**. La production n'est pas accessible.
 
 ```bash
 composer install                              # après un clone
 composer lint                                 # PHPCS ; composer lint-fix pour corriger
-node bin/wp-local.mjs plugin list --update=available
-node bin/wp-local.mjs cache flush
-node bin/wp-local.mjs db export sauvegarde.sql   # hors du thème, jamais commitée
-node bin/wp-local.mjs eval-file bin/elementor-dump.php <page> [classe=… widget=… cles=…]   # jamais le _elementor_data brut
+node bin/wp.mjs plugin list --update=available
+node bin/wp.mjs --ecrire cache flush            # préprod ; en local : --sur=local cache flush
+node bin/wp.mjs db export - > ../sauvegarde.sql # hors du thème, jamais commitée
+node bin/wp.mjs eval-file bin/elementor-dump.php <page> [classe=… widget=… cles=…]   # jamais le _elementor_data brut
 ```
 
 Docs du kit : sécurité en 26 points `03-securite-deploiement.md` et mise en production `12-deploiement.md` (plugin `web-core`) ; côté `stack-wordpress`, `wordpress-conventions.md`, **`elementor-gratuit.md` avant toute écriture dans Elementor**, `mise-en-ligne-wordpress.md` pour la préprod.

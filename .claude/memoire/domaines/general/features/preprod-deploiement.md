@@ -27,6 +27,7 @@ Une copie du site sur `https://staging.esquisse-web.fr`, fermee par mot de passe
 ## Fichiers et fonctions
 
 - `.github/workflows/deploiement.yml` — paquet, envoi, controle des pages.
+- `bin/wp.mjs` — WP-CLI sur la preprod par SSH, ou en local (`--sur=local`) ; reglages dans `.wp-staging.json`, hors Git. Refuse tout site qui ne se declare pas `staging` a la bonne adresse. Lecture seule par defaut ; `--ecrire` copie d'abord la base dans `~/esw-sauvegardes/` et se demande avant. Mode d'emploi : `mise-en-ligne-wordpress.md` du kit.
 - Hors depot : `preprod-ovh/` a la racine du site Local (`.htaccess`, outil de creation du mot de passe).
 
 ## Points de vigilance
