@@ -1,6 +1,6 @@
 # Preprod OVH et deploiement du theme
 
-**Domaine** : general · **Creee** : 2026-12-25 · **Derniere intervention** : 2026-12-27
+**Domaine** : general · **Creee** : 2026-12-25 · **Derniere intervention** : 2026-12-28
 
 > Une fonctionnalite n'a **qu'une seule fiche** sur toute la vie du projet. Une nouvelle
 > intervention sur le meme sujet enrichit celle-ci : la tete est reecrite, le journal recoit
@@ -22,11 +22,13 @@ Une copie du site sur `https://staging.esquisse-web.fr`, fermee par mot de passe
 - **Coupes sur la preprod** : comptage Matomo, sauvegardes planifiees d'UpdraftPlus (meme Google Drive que le local).
 - **Cache des pages : WP Super Cache**, methode Essentiel, coupe pour les utilisateurs connectes et les adresses a parametres, vide a chaque publication, en-tetes HTTP gardes (ceux de `Hardening` viennent de PHP). Le deploiement vide le dossier du domaine apres l'envoi. **Politique de confidentialite jamais en cache** (`src/Confidentialite.php`) : la case de refus de Matomo change selon le visiteur (« Ne pas me suivre », refus deja donne).
 - **Cache du navigateur** dans le `.htaccess` : CSS et JS versionnes et polices un an, CSS et JS sans version un jour, images six mois.
+- **WP-CLI sur la preprod : `node bin/wp.mjs`**, par SSH, reglages dans `.wp-staging.json` (hors Git). Refuse tout site qui ne se declare pas `staging` a la bonne adresse. Lecture seule par defaut, session MySQL comprise ; `--ecrire` copie d'abord la base dans `~/esw-sauvegardes/` et se demande avant. Mode d'emploi : `mise-en-ligne-wordpress.md` du kit.
 - Ecarte : bouton Git d'OVH — il relie le depot a la racine d'un site, or le depot n'est que le theme.
 
 ## Fichiers et fonctions
 
 - `.github/workflows/deploiement.yml` — paquet, envoi, controle des pages.
+- `bin/wp.mjs` — WP-CLI, preprod ou local.
 - Hors depot : `preprod-ovh/` a la racine du site Local (`.htaccess`, outil de creation du mot de passe).
 
 ## Points de vigilance
