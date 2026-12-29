@@ -35,7 +35,7 @@ env:
   # Empreinte de la clé ed25519 du serveur, commun aux deux sites. Si
   # l'hébergeur la change, le déploiement s'arrête plutôt que d'envoyer à un
   # inconnu.
-  SFTP_EMPREINTE: SHA256:9qMjj4nx0ZF5L0s9LGrxNY/riLL8geIh2MuAT/2DKrQ
+  SFTP_EMPREINTE: SHA256:D5FyitgTZ3B6Na2yU2SL8TnudgA6Tmrq/NgOjs0JyCA
   # Une page par gabarit.
   PAGES: / /services/ /services/site-vitrine/ /realisations/ /realisations/vision-d-un-jour/ /blog/ /contact/
   # Le pare-feu d'OVH peut refuser curl sans User-Agent de navigateur.
